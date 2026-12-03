@@ -8,7 +8,7 @@ const makeStore=()=>{const m=new Map();return{
   removeItem:key=>m.delete(key)
 };};
 const host=()=>({innerHTML:'',handlers:[],addEventListener(event,listener){this.handlers.push([event,listener]);},querySelector(){return null;}});
-test('keeps the physical book, binding, page surfaces and Quick Tools',()=>{
+test('keeps the physical book, binding and note pages without Quick Tools',()=>{
   globalThis.localStorage=makeStore();
   const root=host();
   const cleanup=renderWorkspaceFieldGuide(root,[],{quickToolsHTML:'<section class="ns-guide6-quick-tools"><h2>Quick Access Tools</h2><a href="#guide/urge-pause">The Urge Pause</a></section>'});
@@ -17,8 +17,9 @@ test('keeps the physical book, binding, page surfaces and Quick Tools',()=>{
   assert.match(root.innerHTML,/ns-guide6-journal__page--right/);
   assert.match(root.innerHTML,/ns-guide6-journal__binding/);
   assert.match(root.innerHTML,/ns-guide6-journal__tab/);
-  assert.match(root.innerHTML,/Quick Access Tools/);
-  assert.match(root.innerHTML,/#guide\/urge-pause/);
+  assert.doesNotMatch(root.innerHTML,/Quick Access Tools/);
+  assert.doesNotMatch(root.innerHTML,/#guide\/urge-pause/);
+  assert.match(root.innerHTML,/data-nf-editor/);
   cleanup();
 });
 test('renders chapters, self-map, practice desk, conversation writing and archive',()=>{
@@ -45,6 +46,6 @@ test('a private source link is not silently created by simply reading progress',
   }));
   const root=host();
   renderWorkspaceFieldGuide(root,[]);
-  assert.match(root.innerHTML,/Saved progress from elsewhere/);
+  assert.doesNotMatch(root.innerHTML,/Saved progress from elsewhere/);
   assert.equal(JSON.parse(globalThis.localStorage.getItem('ns-field-guide-workspace-v2')||'{"records":[]}').records.length,0);
 });
