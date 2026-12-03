@@ -1,3 +1,4 @@
+import {openingReadings} from './learn-content/reading-openings.mjs';
 // Read-only lessons: the editorial source remains intact; no quiz state or scoring.
 const clean=x=>String(x??'').trim();
 const esc=x=>clean(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +25,7 @@ function directDraft(r,guide){
  return {context:setting,turns:[turn(a,'I’ve been trying to work out what’s happening here.'),turn(b,'What have you noticed?'),turn(a,cue),turn(b,'That’s worth looking at. What would be useful to do about it?'),turn(a,response),turn(b,'We can start there without assuming we know the whole explanation.')]};
 }
 function atlasReading(lesson,guide){
- const r=lesson.atlasRecord, bespoke=authored[r.id],feature=lesson.featuredCase;
+ const r=lesson.atlasRecord, bespoke=openingReadings[r.id]||authored[r.id],feature=lesson.featuredCase;
  const original=feature?.turns?.length?{context:feature.intro.replace(/The characters and circumstances are fictional;[\s\S]*$/i,'').trim(),turns:feature.turns.map(t=>turn(t.speaker,t.text))}:null;
  const chat=bespoke?{context:bespoke.context,turns:bespoke.turns.map(t=>turn(...t))}:original||directDraft(r,guide);
  let essay;
@@ -37,7 +38,7 @@ function atlasReading(lesson,guide){
    block('Understanding the distinction',limits),
    block('What this changes in practice',sentence(r.response),r.kind==='CARE'?'This is educational material about a family of clinical methods, not an individual treatment plan.':r.kind==='REASON'?'The quality of an argument and the character of the person making it are separate questions.':'The response is a possible starting point, not a rule that fits every situation. Consider what is safe, feasible and relevant before using it.')];
  }
- return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:[]};
+ return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:bespoke?.sources||[]};
 }
 const cast=/^(Nina|Asha|Maya|Ishan|Friend|Leah|Sister|Malik|Jonah|Amir|Oliver|Person A|Person B|Therapist|Coach|Partner|Parent|Student|Colleague|One thinks|The other thinks):\s*(.+)$/i;
 const production=/^(?:On screen|Conversation|Explanation|Reveal|Feedback|Follow-up|Email card|Answer choices|Interaction(?: note)?|Button|Correct answer|Best(?:-supported)? answer|Best(?:-supported)? response|No question yet|Question|Learner|Screen|Teaching purpose|Correct order|Optional activity|Self-check|Answer:)(?:\s*:.*|$)/i;
@@ -46,7 +47,7 @@ const cswFallback={
  'csw-lesson-6':[['Nina','The revised application still needs work. I thought I had sorted it.'],['Reflective voice','What exactly needs changing?'],['Nina','The costs aren’t clear enough.'],['Reflective voice','That is a problem with the proposal we can investigate. It doesn’t settle whether we’re capable of doing this.']],
  'csw-review-2':[['Alex','I did everything I could and they still chose someone else.'],['Jo','What does that tell you about the decision?'],['Alex','I’m worried it means I’m not good enough.'],['Jo','Perhaps there is a difference between what happened and what you’re afraid it says about you.']],
  'csw-review-3':[['Reflective voice','What happens when the result becomes a test of our worth?'],['Critical voice','Every mistake feels like something we have to hide or undo.'],['Reflective voice','Can we care about the result without making it a verdict on everything we are?']],
- 'csw-intro':[['Critical voice','One mistake and suddenly the whole day feels different.'],['Reflective voice','Is it the mistake itself, or what we think it says about us?'],['Critical voice','Maybe both.'],['Reflective voice','That distinction is what we’re going to explore.']]
+ 'csw-introduction':[['Critical voice','One mistake and suddenly the whole day feels different.'],['Reflective voice','Is it the mistake itself, or what we think it says about us?'],['Critical voice','Maybe both.'],['Reflective voice','That distinction is what we’re going to explore.']]
 };
 function authoredReading(lesson){
  const threads=[],essay=[];
@@ -56,7 +57,7 @@ function authoredReading(lesson){
   const prose=(s.paragraphs||[]).filter(proseLine).filter(p=>!/\b(?:tap|learner selects|choose the best|answer choices|correct answer|continue to lesson)\b/i.test(p));
   if(prose.length)essay.push(block(s.heading,...prose));
  }
- if(!threads.length){const fallback=cswFallback[lesson.id]||cswFallback['csw-intro'];threads.push({turns:fallback.map(t=>turn(...t))});}
+ if(!threads.length){const fallback=cswFallback[lesson.id]||cswFallback['csw-introduction'];threads.push({mode:['csw-lesson-6','csw-review-3','csw-introduction'].includes(lesson.id)?'thoughts':'messages',turns:fallback.map(t=>turn(...t))});}
  return {context:'A fictional conversation from the contingent self-worth unit.',threads,essay,editorial:'adapted',sources:[]};
 }
 function legacyReading(lesson){
@@ -71,7 +72,7 @@ export function readingForLesson(lesson,guide){return lesson.atlasRecord?atlasRe
 export function inferThreadMode(thread,context=''){
  if(['thoughts','messages'].includes(thread?.mode))return thread.mode;
  const speakers=(thread?.turns||[]).map(t=>clean(t.speaker));
- const inner=/^(?:(?:critical|reflective|worried|anxious|protective|compassionate|inner|wise|calm|fearful|younger|older|judging|observing|practical|doubting|hopeful)\s+(?:voice|mind|part|self|thought)|inner critic|part of me|me|myself|one thinks|the other thinks)$/i;
+ const inner=/^(?:(?:critical|reflective|worried|anxious|protective|compassionate|inner|wise|calm|fearful|younger|older|judging|observing|practical|doubting|hopeful|curious)\s+(?:voice|mind|part|self|thought)|inner critic|part of me|me|myself|one thinks|the other thinks)$/i;
  if(speakers.length&&speakers.every(s=>inner.test(s)))return 'thoughts';
  if(/\b(?:internal (?:conversation|dialogue|monologue)|inner (?:conversation|dialogue|monologue)|parts of (?:the |my )?(?:mind|self))\b/i.test((thread?.title||'')+' '+context))return 'thoughts';
  return 'messages';
