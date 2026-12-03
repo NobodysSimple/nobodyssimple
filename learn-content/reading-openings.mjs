@@ -228,7 +228,7 @@ export const openingReadings={
       [
         "An attainable standard",
         "A finite review could establish whether the message states the decision and uses respectful language. Once those aims have been met, further editing may have little value. Sending the message leaves some uncertainty about the friend's reaction; that uncertainty was present even during the rewriting.",
-        "For a sensitive legal or work message, more review may be justified. The question is whether an additional edit improves the communication or temporarily reduces the fear of being misunderstood."
+        "A sensitive message to a loved one about a serious disagreement may deserve more careful review. The question is whether an additional edit improves the communication or temporarily reduces the fear of being misunderstood."
       ]
     ]
   },
