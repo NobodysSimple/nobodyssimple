@@ -56,7 +56,7 @@ export function buildStrategyBundle(original,source){
  for(const [entryIndex,entry] of ordered.entries()){
    const alternate=baseCourse.strategies.find(x=>x!==entry&&x.section===entry.section&&x.kind===entry.kind)||baseCourse.strategies.find(x=>x!==entry&&x.kind===entry.kind)||baseCourse.strategies.find(x=>x!==entry);
    const contrast={title:alternate.title,cue:alternate.cue};
-   const group=entry.id===scenarioAnchor[original.id]?"START HERE · Story Lab":entry.kind==="EXTENSION"?"Advanced variations":protect(entry.section)||"Core techniques";
+   const group=entry.id===scenarioAnchor[original.id]?"Start here · A conversation":entry.kind==="EXTENSION"?"Advanced variations":protect(entry.section)||"Core techniques";
    let unit=blocks[blocks.length-1];
    if(!unit||unit.title!==group){
      unit={id:original.id+"-strategy-unit-"+String(blocks.length+1).padStart(2,"0"),kind:"strategy",title:group,lessons:[]};blocks.push(unit);
@@ -74,7 +74,7 @@ export function buildStrategyBundle(original,source){
  }
  return {
    id:original.id,version:original.version,status:"published",title:original.title,
-   description:"One strategy per lesson. Follow vivid conversations, learn why the pattern may happen, practise across contexts and earn mastery with new transfer challenges.",
+   description:"One psychological idea per lesson. Read a conversation, then explore what is happening, possible alternative explanations and what the idea means in practice.",
    strategyCurriculum:true,atlasSourceVersion:2,originalLessonCount:original.modules.flatMap(m=>m.lessons||[]).length,
    modules:blocks
  };
