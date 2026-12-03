@@ -94,3 +94,24 @@ body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options ul{display:
 body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options li{display:list-item;font:400 15px/1.75 system-ui,sans-serif;color:#344e3c;margin:8px 0;padding:0;overflow-wrap:anywhere}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options{background:#304636;border-color:#536d55}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options li{color:#dce8d9}
+
+/* Familiar course characters above their own messages and inner voices. */
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-speaker-meta{
+ display:flex;align-items:center;gap:8px;margin:0 0 8px;text-align:left;
+}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-speaker-meta .ns-reading-speaker{
+ display:block;font:650 12px/1.4 system-ui,sans-serif;color:#50745a;margin:0;overflow-wrap:anywhere;
+}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar{
+ display:inline-flex;position:relative;align-items:center;justify-content:center;flex:0 0 36px;
+ width:36px;height:36px;overflow:hidden;border-radius:50%;border:1px solid #c8d6c4;background:#f7f5e9;box-sizing:border-box;
+}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar--companion{background:#e5eddf}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar-sprite{
+ display:block;position:absolute;top:0;left:50%;width:48px;height:48px;transform:translateX(-50%);
+ background:url('media/lifelab/companions.png') var(--cast-x) var(--cast-y)/400% 500% no-repeat;
+}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar svg{display:block;width:30px;height:30px}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar{background:#d8e3d0;border-color:#60765e}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-speaker-meta .ns-reading-speaker{color:#bad9bb}
