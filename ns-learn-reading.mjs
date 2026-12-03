@@ -37,7 +37,7 @@ function atlasReading(lesson,guide){
    block('Understanding the distinction',limits),
    block('What this changes in practice',sentence(r.response),r.kind==='CARE'?'This is educational material about a family of clinical methods, not an individual treatment plan.':r.kind==='REASON'?'The quality of an argument and the character of the person making it are separate questions.':'The response is a possible starting point, not a rule that fits every situation. Consider what is safe, feasible and relevant before using it.')];
  }
- return {context:chat.context,threads:[{turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:[]};
+ return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:[]};
 }
 const cast=/^(Nina|Asha|Maya|Ishan|Friend|Leah|Sister|Malik|Jonah|Amir|Oliver|Person A|Person B|Therapist|Coach|Partner|Parent|Student|Colleague|One thinks|The other thinks):\s*(.+)$/i;
 const production=/^(?:On screen|Conversation|Explanation|Reveal|Feedback|Follow-up|Email card|Answer choices|Interaction(?: note)?|Button|Correct answer|Best(?:-supported)? answer|Best(?:-supported)? response|No question yet|Question|Learner|Screen|Teaching purpose|Correct order|Optional activity|Self-check|Answer:)(?:\s*:.*|$)/i;
@@ -67,8 +67,19 @@ function legacyReading(lesson){
  return {context:'An illustrative conversation about this lesson.',threads,essay:essays.length?essays:[block('Understanding the idea',lesson.teach,lesson.takeaway)],editorial:'adapted',sources};
 }
 export function readingForLesson(lesson,guide){return lesson.atlasRecord?atlasReading(lesson,guide):lesson.authoringType==='contingent-self-worth'?authoredReading(lesson):legacyReading(lesson);}
+// Explicit mode wins; infer only from the actual thread, never the course subject.
+export function inferThreadMode(thread,context=''){
+ if(['thoughts','messages'].includes(thread?.mode))return thread.mode;
+ const speakers=(thread?.turns||[]).map(t=>clean(t.speaker));
+ const inner=/^(?:(?:critical|reflective|worried|anxious|protective|compassionate|inner|wise|calm|fearful|younger|older|judging|observing|practical|doubting|hopeful)\s+(?:voice|mind|part|self|thought)|inner critic|part of me|me|myself|one thinks|the other thinks)$/i;
+ if(speakers.length&&speakers.every(s=>inner.test(s)))return 'thoughts';
+ if(/\b(?:internal (?:conversation|dialogue|monologue)|inner (?:conversation|dialogue|monologue)|parts of (?:the |my )?(?:mind|self))\b/i.test((thread?.title||'')+' '+context))return 'thoughts';
+ return 'messages';
+}
 export function readingMarkup(lesson,guide){
  const r=readingForLesson(lesson,guide);
- const threads=r.threads.map(t=>'<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-atlas-lesson__thread ns-reading-thread" aria-label="Conversation">'+t.turns.map((x,i)=>'<li class="'+(x.speaker===t.turns[0].speaker?'':'is-other')+'"><span>'+esc(x.speaker)+'</span><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>').join('');
- return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">THE CONVERSATION</p><h2>A moment in someone’s life</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('')+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
+ const modes=r.threads.map(t=>inferThreadMode(t,r.context));
+ const threads=r.threads.map((t,i)=>{const mode=modes[i];return '<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-reading-thread ns-reading-thread--'+mode+'" aria-label="'+(mode==='thoughts'?'Internal dialogue':'Text message conversation')+'">'+t.turns.map(x=>'<li class="ns-reading-bubble'+(mode==='messages'&&x.speaker!==t.turns[0].speaker?' is-other':'')+'"><span class="ns-reading-speaker">'+esc(x.speaker)+'</span><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>';}).join('');
+ const heading=modes.every(m=>m==='thoughts')?'Inside someone’s mind':'A moment in someone’s life';
+ return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">THE CONVERSATION</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('')+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
 }
