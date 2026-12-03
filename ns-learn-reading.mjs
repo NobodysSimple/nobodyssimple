@@ -112,7 +112,7 @@ const FOCAL_SPEAKERS=Object.freeze({
  'csw-lesson-3':'Nina','csw-lesson-4':'Nina','csw-lesson-7':'Nina'
 });
 const INNER_NAMES=Object.freeze({'10-003':'Iris','csw-introduction':'Nina','csw-lesson-6':'Nina'});
-const regexEscape=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\export function readingMarkup(lesson,guide){');
+const regexEscape=s=>s.replace(/[.*+?^{()|[\]\\]/g,m=>'\\'+m);
 export function personaliseReading(reading,lesson,guide){
  const name=clean(typeof guide==='string'?guide:guide?.companionName);
  if(!name)return reading;
