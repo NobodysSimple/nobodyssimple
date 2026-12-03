@@ -1,0 +1,57 @@
+/* Journal overview only: the other Field Guide pages keep their original layout. */
+body.app-body.ns-shell-v1 #main .ns-fw .nf-editor,
+body.app-body.ns-shell-v1 #main .ns-fw .nf-library{display:flex;flex-direction:column;gap:13px;min-width:0;min-height:690px;color:var(--fw-text,#34523f);position:relative;z-index:1}
+.nf-heading,.nf-editor-head,.nf-toolbar,.nf-bottom,.nf-filters,.nf-saved-searches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nf-heading,.nf-editor-head{justify-content:space-between}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-heading h1,
+body.app-body.ns-shell-v1 #main .ns-fw .nf-heading h2{font:400 clamp(27px,3vw,42px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:4px 0;color:#274c37}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-editor-head h2{font:400 clamp(20px,2vw,27px)/1.2 Georgia,serif;margin:0}
+.nf-heading>div:last-child,.nf-editor-head>div{display:flex;gap:5px;flex-wrap:wrap}
+.nf-start,.nf-toolbar label,.nf-search-help label{font:500 12px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+.nf-start input,.nf-search-help input,.nf-preview input[type=checkbox]{accent-color:#315d43}
+.nf-editor [data-nf-editor]{display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+.nf-editor :is(input:not([type=checkbox]):not([type=file]),select),.nf-library :is(input,select),.nf-folder-dialog select{min-width:0;border:1px solid #d2c7ac;background:#fffdf6;color:#294d38;border-radius:8px;padding:9px 10px;font:400 13px/1.3 system-ui,sans-serif;box-sizing:border-box;max-width:100%}
+.nf-title input,.nf-search input,.nf-meta input{width:100%}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-title input{font:400 24px/1.3 Georgia,serif;background:transparent;border:0;border-bottom:1px solid #d7ccb0;border-radius:0;padding:8px 3px}
+.nf-toolbar .nf-folder-label{flex:1;min-width:125px}.nf-toolbar .nf-folder-label select{flex:1}
+.nf-toolbar select{padding:6px;max-width:160px}.nf-toolbar button{margin-left:auto}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-editor textarea[name=body],.nf-preview{width:100%;box-sizing:border-box;min-height:470px;flex:1;border:1px solid #d6c9ac;border-radius:11px;padding:14px 17px;background-color:#fffdf5;color:#304d3a;font:400 15px/1.8 system-ui,sans-serif;resize:vertical;outline-offset:2px;overflow-wrap:anywhere}
+.nf-editor textarea[name=body]{background-image:repeating-linear-gradient(transparent 0,transparent 26px,#d6c9ac25 26px,#d6c9ac25 27px);background-origin:content-box}
+.nf-preview{overflow:auto;min-height:470px;max-height:700px;resize:vertical}
+.nf-preview[hidden],.nf-editor [hidden],.nf-library [hidden]{display:none!important}
+.nf-preview :is(h2,h3,h4,h5,h6){font-family:Georgia,serif;line-height:1.2;margin:16px 0 8px}
+.nf-preview p{margin:7px 0;white-space:pre-wrap}
+.nf-preview pre,.nf-editor [data-nf-history] pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#ebe9df;border-radius:7px;padding:10px;font:12px/1.6 ui-monospace,monospace}
+.nf-preview code,.nf-search-help code{font:12px/1.4 ui-monospace,monospace;background:#ebe9df;padding:2px 4px;border-radius:4px}
+.nf-preview ul{padding-left:22px}.nf-preview li{margin:4px 0}.nf-preview label{display:inline-flex;align-items:center;gap:6px}
+.nf-table{overflow-x:auto}.nf-table table{border-collapse:collapse;min-width:100%;font-size:13px}.nf-table :is(td,th){padding:6px;border:1px solid #cfc4a9;text-align:left}
+.nf-editor button:not(.ns-guide6-primary),.nf-library button:not(.nf-card),.nf-folder-dialog button,.nf-file{font:600 12px/1.3 system-ui,sans-serif;padding:7px 10px;min-height:32px;color:#31583e;background:#f5f2e5;border:1px solid #d3c9b0;border-radius:7px;cursor:pointer}
+.nf-editor button[aria-pressed=true],.nf-library button[aria-pressed=true]{background:#e5ecdc;border-color:#91a78c}
+.nf-bottom .ns-guide6-primary{min-height:36px;padding:8px 16px}
+.nf-file{display:inline-flex;align-items:center;position:relative;overflow:hidden}.nf-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.nf-meta{display:flex;flex-direction:column;gap:5px}.nf-status,.nf-muted,.nf-empty{font:400 12px/1.5 system-ui,sans-serif;color:#637363;margin:0}
+.nf-library .nf-search{display:block}.nf-library .nf-search input{font-size:14px;padding:12px}
+.nf-filters select{flex:1}.nf-saved-searches select{flex:1}.nf-menu{position:relative;flex:none}.nf-menu summary,.nf-search-help summary,.nf-link-panel summary{cursor:pointer;font:600 12px/1.4 system-ui,sans-serif;color:#31583e}
+.nf-menu summary{padding:8px}.nf-menu>div{position:absolute;right:0;top:100%;background:#fffdf5;border:1px solid #d3c9b0;padding:9px;display:grid;gap:5px;width:175px;z-index:5;box-shadow:0 4px 12px #493c2720;border-radius:8px}
+.nf-menu p,.nf-search-help p{font:400 12px/1.4 system-ui,sans-serif;color:#627362;margin:6px 0}
+.nf-search-help{border-bottom:1px solid #ddd1b5;padding-bottom:8px}
+.nf-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:660px;overflow:auto;padding:2px 4px 6px 0;align-content:start}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-card{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px;text-align:left;color:#294c38;background:#fffdf6;border:1px solid #d6c9ac;border-radius:10px;box-shadow:1px 2px 3px #62502e13;cursor:pointer}
+body.app-body.ns-shell-v1 #main .ns-fw .nf-card.is-active{background:#eaf0e1;border-color:#8ca68b;box-shadow:0 0 0 1px #8ca68b}
+.nf-card-top{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;color:#6e7d68;font:400 10px/1.3 system-ui,sans-serif}
+.nf-card strong{font:500 19px/1.2 Georgia,serif;overflow-wrap:anywhere}.nf-card-body{font:400 12px/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nf-card-tags{font:500 11px/1.3 system-ui,sans-serif;color:#57774e;overflow-wrap:anywhere}.nf-card small{font-size:11px}
+.nf-empty{grid-column:1/-1;padding:18px 5px}.nf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.nf-link-panel,[data-nf-history]{border:1px solid #ded1b5;border-radius:9px;padding:10px;background:#fbf8ee}
+.nf-link-panel p{font-size:12px;margin:9px 0 4px}.nf-link-list,.nf-graph-list{display:flex;gap:5px;flex-wrap:wrap}
+.nf-attachment{border-top:1px solid #ded1b5;padding:8px 0;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.nf-attachment small{font-size:11px;color:#627362}.nf-attachment>div{display:flex;gap:5px;flex-wrap:wrap}
+.nf-graph-svg{width:100%;max-height:420px;background:#f8f6eb;border-radius:10px}.nf-graph-list{max-height:200px;overflow:auto}
+.nf-folder-dialog{max-width:90vw;padding:20px;border:1px solid #cfc4a9;border-radius:12px;background:#fffdf5;color:#294c38}.nf-folder-dialog form{display:grid;gap:12px}.nf-folder-dialog::backdrop{background:#20392b66}
+.nf-editor :focus-visible,.nf-library :focus-visible,.nf-folder-dialog :focus-visible{outline:2px solid #527b59;outline-offset:2px}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-fw :is(.nf-editor,.nf-library){color:#dae5d3}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-fw :is(.nf-heading h1,.nf-heading h2,.nf-editor-head h2,.nf-status,.nf-muted,.nf-empty,.nf-menu summary,.nf-search-help summary,.nf-link-panel summary){color:#d8e7d0}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-fw :is(.nf-card,.nf-editor textarea[name=body],.nf-preview,.nf-editor input:not([type=checkbox]),.nf-library input,.nf-editor select,.nf-library select,.nf-menu>div,.nf-link-panel,[data-nf-history],.nf-editor button:not(.ns-guide6-primary),.nf-library button:not(.nf-card),.nf-file){background:#2d4033;color:#e0ebd9;border-color:#5b7059}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-fw .nf-card.is-active{background:#3c5340}
+@media(max-width:1100px){.nf-notes{grid-template-columns:1fr}.nf-card strong{font-size:17px}}
+@media(max-width:760px){body.app-body.ns-shell-v1 #main .ns-fw :is(.nf-editor,.nf-library){min-height:0}.nf-notes{grid-template-columns:repeat(2,minmax(0,1fr));max-height:550px}body.app-body.ns-shell-v1 #main .ns-fw .nf-editor textarea[name=body],.nf-preview{min-height:360px}.nf-toolbar select{max-width:125px}}
+@media(max-width:430px){.nf-notes{grid-template-columns:1fr}.nf-start{font-size:11px}.nf-editor-head{align-items:start}}
