@@ -1,4 +1,5 @@
 import './ns-shell.mjs';
+import {notebookStartsFirst} from './ns-field-guide-notebook.mjs';
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
 let detachQuickUrge=()=>{};
@@ -1189,6 +1190,7 @@ try {
 }
 await accountReady;
 configureAccountHost({maps:renderMaps, tools:accountTools.map(x=>({...x,href:x.href||`#tool/${encodeURIComponent(x.id)}`})), posts});
+if((!location.hash||location.hash==="#home")&&notebookStartsFirst())history.replaceState(null,"","#guide");
 window.addEventListener("hashchange", route);
 route();
 if ("serviceWorker" in navigator)
