@@ -1,3 +1,4 @@
+import {notebookLeft,notebookRight,mountNotebook} from './ns-field-guide-notebook.mjs';
 import {
   WORKSPACE_KEY,DRAFT_KEY,TYPES,CAPTURES,CHAPTER_STATES,STAGES,SELF_GROUPS,PRACTICE_TYPES,
   readWorkspace,saveRecord,amendRecord,addEvent,deleteRecord,live,exportWorkspace
@@ -96,23 +97,7 @@ function sourcesPanel(storage) {
     '<div class="ns-fw-stat-grid"><span><b>'+p.completed+'</b> lessons</span><span><b>'+p.practices+'</b> practices</span><span><b>'+p.projects+'</b> plans</span><span><b>'+p.maps+'</b> maps</span></div>'+
     '<div class="ns-fw-actions">'+CATALOG.slice(0,5).map(([href,name])=>link(href,name)).join('')+'</div></section>';
 }
-function dashboard(data,quickToolsHTML,storage) {
-  const items=live(data),due=items.filter(r=>r.dueAt && r.dueAt<=today() && !['archived','done','completed'].includes(r.status));
-  const chapters=items.filter(r=>r.type==='chapter'&&!['archived','done','completed'].includes(r.status)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
-  const conversations=items.filter(r=>r.type==='conversation'&&!['archived','done','completed'].includes(r.status));
-  const pinned=items.filter(r=>r.pinned);
-  const left=hero(items.length)+quickCapture()+'<section class="ns-guide6-journal__collections">'+heading('YOUR LIVING PAGES','Choose where to go','All of this stays connected.')+
-    '<div class="ns-guide6-collections">'+VIEWS.slice(0,4).map(([id,title,desc,icon])=>tile(id,title,desc,icon,items.filter(r=>id==='inbox'?r.type==='note':id==='chapters'?r.type==='chapter':id==='self'?r.type==='self':r.type==='practice'||r.type==='conversation').length+' saved')).join('')+'</div></section>';
-  const right=heading('RIGHT NOW','Pick up where you left off')+
-    '<section class="ns-fw-panel"><h3>Currently working through</h3>'+cardSet(chapters.slice(0,3),'No open Chapters yet. Open one to give an ongoing struggle or goal a home.')+
-    link('#guide/workspace/chapters','All Chapters')+'</section>'+
-    '<section class="ns-fw-panel"><h3>Coming up</h3>'+cardSet(due.concat(conversations.filter(x=>!due.some(y=>y.id===x.id))).slice(0,3),'Nothing to review right now. You can choose a review date whenever you wish.')+'</section>'+
-    '<section class="ns-fw-panel"><h3>Something worth remembering</h3>'+cardSet(pinned.slice(0,2),'Pin a useful discovery to keep it here.')+
-    link('#guide/workspace/reference','Useful when… & reference cards')+'</section>'+
-    '<div class="ns-fw-actions">'+link('#guide/workspace/archive','Your Life Archive')+link('#guide/legacy','Original four collections')+link('#guide/workspace/search','Search everything')+'</div>'+
-    sourcesPanel(storage)+quickToolsHTML;
-  return book(left,right);
-}
+function dashboard(){return book(notebookLeft(),notebookRight());}
 function listPage(data,view,quickToolsHTML) {
   const all=live(data),config=VIEWS.find(x=>x[0]===view)||VIEWS[0];
   let chosen=all.filter(r=>view==='inbox'?['note','notebook'].includes(r.type):view==='chapters'?r.type==='chapter':view==='self'?r.type==='self':view==='practice'?['practice','conversation'].includes(r.type):view==='reference'?(r.type==='reference'||r.pinned||Boolean(r.usefulWhen)):true);
@@ -247,6 +232,7 @@ export function renderWorkspaceFieldGuide(main,parts=[],{quickToolsHTML=''}={}){
  else if(view==='record')screen=recordPage(data,parts[1],quickToolsHTML);
  else screen=book(heading('PAGE NOT FOUND','This section is not available'),quickToolsHTML);
  main.innerHTML=screen;
+ if(view==='home')return mountNotebook(main);
  const controller=new AbortController(),signal=controller.signal;
  let nestedCleanup=()=>{};
  const redraw=()=>{controller.abort();nestedCleanup=renderWorkspaceFieldGuide(main,parts,{quickToolsHTML});};
