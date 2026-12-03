@@ -8,6 +8,10 @@ test('Field Guide opens the notebook editor and saved notes instead of dashboard
  await expect(root.locator('.ns-guide6-journal__tab')).toHaveCount(6);
  await expect(root.locator('[data-nf-editor] textarea')).toBeVisible();
  await expect(root.locator('[data-nf-search]')).toBeVisible();
+ await expect(root.locator('[name=folder]')).toBeHidden();
+ await expect(root.locator('[data-nf-filter]')).toBeHidden();
+ await expect(root.locator('[data-nf-start]')).toBeHidden();
+ await expect(root.locator('[data-nf-action=graph]').first()).toBeHidden();
  await expect(root.locator('.ns-guide6-quick-card')).toHaveCount(0);
  await expect(root.getByText('Pick up where you left off',{exact:true})).toHaveCount(0);
  await expect(root.locator('[name=folder] option')).toHaveText(['Unfiled','Braindump','Vent','Refined thoughts']);
@@ -16,6 +20,7 @@ test('Save, search, reopen, edit, preview Markdown and restore earlier note text
  await page.goto('/index.html#guide');
  const editor=page.locator('[data-nf-editor]');
  await editor.locator('[name=title]').fill('Research notes');
+ await editor.locator('.nf-editor-options > summary').click();
  await editor.locator('[name=folder]').selectOption('folder-refined');
  await editor.locator('[name=body]').fill('# Initial finding\n- [ ] Check literature');
  await editor.locator('[name=tags]').fill('psychology dissertation');
@@ -26,10 +31,10 @@ test('Save, search, reopen, edit, preview Markdown and restore earlier note text
  await editor.getByRole('button',{name:'Preview',exact:true}).click();
  await expect(page.locator('[data-nf-preview] h2')).toContainText('Initial finding');
  await page.locator('[data-nf-preview] input[type=checkbox]').check();
- await editor.getByRole('button',{name:'Write',exact:true}).click();
+ await editor.locator('.nf-preview-return').click();
  await expect(editor.locator('[name=body]')).toHaveValue('# Initial finding\n- [x] Check literature');
  await editor.getByRole('button',{name:'Save note',exact:true}).click();
- await editor.getByRole('button',{name:'History',exact:true}).click();
+ await editor.getByRole('button',{name:'Note history',exact:true}).click();
  await expect(page.locator('[data-nf-history]')).toContainText('Revision 1');
 });
 test('Side tabs still navigate to structured Field Guide pages',async({page})=>{
@@ -44,9 +49,13 @@ test('Side tabs still navigate to structured Field Guide pages',async({page})=>{
 });
 test('Startup preference opens the notebook but explicit Home remains reachable',async({page})=>{
  await page.goto('/index.html#guide');
+ await page.locator('.nf-library-options > summary').click();
+ await page.locator('.nf-library-options .nf-search-help > summary').click();
  await page.locator('[data-nf-start]').check();
  await page.goto('/index.html#home');
  await expect(page).toHaveURL(/#guide$/);
+ await page.locator('.nf-library-options > summary').click();
+ await page.locator('.nf-library-options .nf-search-help > summary').click();
  await page.locator('[data-nf-start]').uncheck();
  await page.goto('/index.html#home');
  await expect(page.locator('.ns-home-refined')).toBeVisible();
