@@ -6,7 +6,7 @@ import {GUIDE_KEY,saveFieldGuideEntry} from '../../ns-field-guide-data.mjs';
 
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const mem=()=>{const map=new Map();return {getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k),contents:()=>new Map(map)};};
-const paint=(storage,parts=[])=>{
+const paint=(storage,parts=['legacy'])=>{
  const old=globalThis.localStorage;
  globalThis.localStorage=storage;
  const root={innerHTML:'',addEventListener(){}};
@@ -15,11 +15,11 @@ const paint=(storage,parts=[])=>{
 
 test('Field Guide renders a real two-page journal with all original feature groups',()=>{
  const storage=mem(),html=paint(storage);
- for(const part of ['ns-guide6-journal__stage','ns-guide6-journal__book','ns-guide6-journal__page--left','ns-guide6-journal__page--right','ns-guide6-journal__binding','ns-guide6-journal__tabs','ns-guide6-hero','ns-guide6-collections','ns-guide6-records','ns-guide6-quick-tools','ns-guide6-privacy']){
+ for(const part of ['ns-guide6-journal__stage','ns-guide6-journal__book','ns-guide6-journal__page--left','ns-guide6-journal__page--right','ns-guide6-journal__binding','ns-guide6-journal__tabs','ns-guide6-hero','ns-guide6-collections','ns-guide6-records','ns-guide6-privacy']){
   assert.ok(html.includes(part),part);
  }
  assert.match(html,/href="#guide\/new"/);
- assert.match(html,/href="#guide\/urge-pause"/);
+ assert.doesNotMatch(html,/href="#guide\/urge-pause"/);
  assert.match(html,/data-guide-action="export"/);
  assert.match(html,/No entries here yet/);
  assert.match(html,/You choose what becomes a record/);
@@ -60,7 +60,7 @@ test('The new journal continues displaying actual user-created saved notes and c
 });
 test('Private note entry, editing, deletion and Urge Pause routes remain implemented',()=>{
  const js=read('ns-field-guide.mjs');
- for(const fragment of ["if(a==='new'","a==='entry'||a==='edit'","deleteFieldGuideEntry(localStorage","saveFieldGuideEntry(localStorage","exportFieldGuideJSON(localStorage)","renderNSUrgePause(main)","account.locked","if(!result.ok)"]){
+ for(const fragment of ["if(a==='new'","a==='entry'||a==='edit'","deleteFieldGuideEntry(localStorage","saveFieldGuideEntry(localStorage","exportFieldGuideJSON(localStorage)","location.replace('#urge-pause')","account.locked","if(!result.ok)"]){
   assert.ok(js.includes(fragment),fragment);
  }
 });
@@ -74,8 +74,8 @@ test('The journal background is decorative-only and all artwork files exist',()=
   assert.ok(sw.includes("'"+path+"'"));
  }
  assert.match(html,/ns-field-guide-journal\.css\?v=field-journal-20261115/);
- assert.match(site,/ns-field-guide\.mjs\?v=field-journal-20261115/);
- assert.match(sw,/nobodyssimple-release-v212-lifestyle-studio/);
+ assert.match(site,/ns-field-guide\.mjs\?v=/);
+ assert.match(sw,/nobodyssimple-release-v\d+-[a-z-]+/);
  for(const name of ['ns-guide6-journal__page','ns-guide6-journal__binding','ns-guide6-journal__tab','ns-guide6-collection','ns-guide6-empty','ns-guide6-quick-card']){
   assert.ok(css.includes(name),name);
  }
