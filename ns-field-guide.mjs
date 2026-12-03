@@ -1,6 +1,5 @@
 /** Nobody's Simple — Living Field Guide. User-authored, explicit-save UI. */
 import {escapeHTML as esc} from './core.mjs';
-import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {renderWorkspaceFieldGuide,offerFieldGuideDraft} from './ns-field-guide-workspace-ui.mjs';
 import {GUIDE_CATEGORIES,GUIDE_TAGS,readFieldGuide,saveFieldGuideEntry,deleteFieldGuideEntry,exportFieldGuideJSON} from './ns-field-guide-data.mjs';
 
@@ -17,7 +16,7 @@ export function startFieldGuideDraft(input={}){
     sources:pendingDraft.sourceType!=='manual'?[{app:pendingDraft.sourceType,id:pendingDraft.sourceId,title:pendingDraft.title,href:pendingDraft.sourceType==='lab'?'#lab':'#learn'}]:[]});
 }
 const rootLink='#guide';
-const nav=()=>`<nav class="ns-guide6-back" aria-label="Field Guide navigation"><a href="#account">← Your space</a><a href="#lab">Life Lab ↗</a><a href="#account/privacy">Privacy &amp; sync ↗</a></nav>`;
+const nav=()=>`<nav class="ns-guide6-back" aria-label="Field Guide navigation"><a href="#account">← Your space</a><a href="#lab">Life Lab ↗</a></nav>`;
 const note=()=>`<p class="ns-guide6-small">This is your working notebook, not a fixed profile or diagnosis. An entry can be revised, contradicted or removed. Nothing here is shared publicly.</p>`;
 const statusLabel=id=>GUIDE_TAGS.find(t=>t.id===id)?.name||'Working note';
 const categoryLabel=id=>GUIDE_CATEGORIES.find(c=>c.id===id)?.name||'Your notes';
@@ -41,23 +40,6 @@ function collectionCards(entries,active){return `<div class="ns-guide6-collectio
  const n=entries.filter(e=>e.category===c.id).length,selected=c.id===active;
  const symbols=['✿','⌁','✧','↺'];return `<a class="ns-guide6-collection ns-guide6-collection--${c.tone} ${selected?'is-active':''}" href="#guide/${c.id}" ${selected?'aria-current="page"':''}><span class="ns-guide6-collection__head"><span class="ns-guide6-collection__symbol" aria-hidden="true">${symbols[i]}</span><span class="ns-guide6-collection__count">${n} ${n===1?'entry':'entries'}</span></span><strong>${esc(c.name)}</strong><span class="ns-guide6-collection__description">${esc(c.description)}</span><span class="ns-guide6-collection__cta">Open collection <span aria-hidden="true">→</span></span></a>`;
  }).join('')}</div>`;}
-
-function quickToolsSection(){
- return '<section class="ns-guide6-quick-tools" aria-labelledby="ns-guide6-quick-title">'+
-  '<div class="ns-guide6-quick-head"><div><p class="ns-guide6-kicker">IN THE MOMENT</p><h2 id="ns-guide6-quick-title">Quick Access Tools</h2></div>'+
-  '<p>Small guided exercises you can open when you need them. No writing or saved entries required.</p></div>'+
-  '<div class="ns-guide6-quick-grid"><a class="ns-guide6-quick-card" href="#guide/urge-pause">'+
-  '<span class="ns-guide6-quick-icon" aria-hidden="true">⌁</span><span class="ns-guide6-quick-copy"><strong>The Urge Pause</strong>'+
-  '<span>Notice an urge, step out of automatic pilot and choose what to do next. Works with your own situation.</span>'+
-  '<small>1–2 minute guided exercise · Private, not saved</small></span><span class="ns-guide6-quick-arrow" aria-hidden="true">→</span></a></div>'+
-  '</section>';
-}
-function quickToolsPage(){
- return '<div class="ns-guide6" data-guide="quick-tools">'+nav()+
-  '<div class="ns-guide6-inner ns-guide6-quick-landing"><p class="ns-guide6-kicker">YOUR FIELD GUIDE / PRACTICAL SKILLS</p>'+
-  '<h1>Quick Access Tools</h1><p>Open a small exercise when it matters. You do not need to save a note or sign in.</p>'+
-  quickToolsSection()+'</div></div>';
-}
 
 function entryCard(e){const short=e.text.length>160?e.text.slice(0,159)+'…':e.text;return `<a class="ns-guide6-entry" href="#guide/entry/${encodeURIComponent(e.id)}"><span class="ns-guide6-entry__top"><span class="ns-guide6-entry__tag">${esc(statusLabel(e.confidenceTag))}</span><span aria-hidden="true">↗</span></span><strong>${esc(e.title)}</strong><span class="ns-guide6-entry__text">${esc(short)}</span>${e.context?`<span class="ns-guide6-entry__context">In context: ${esc(e.context)}</span>`:''}<span class="ns-guide6-entry__date">Updated ${esc(new Date(e.editedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}))}</span></a>`;}
 function journalTabs(active){
@@ -99,7 +81,6 @@ function listScreen(entries,category=''){
     </div>
     <div class="ns-guide6-journal__page ns-guide6-journal__page--right">
       ${records}
-      ${quickToolsSection()}
       <div class="ns-guide6-journal__footer-art" aria-hidden="true"></div>
     </div>
     <span class="ns-guide6-journal__bookmark" aria-hidden="true"></span>
@@ -135,11 +116,11 @@ function attach(main){const controller=new AbortController();detach=()=>controll
 /** Called from the app's existing route. Does not read or write locked work. */
 export function renderNSFieldGuide(main,parts=[],account={}){
  cleanupNSFieldGuide();
- if(parts.length===1&&parts[0]==='urge-pause'){detach=renderNSUrgePause(main);return;}
- if(parts.length===1&&parts[0]==='quick-tools'){main.innerHTML=quickToolsPage();return;}
+ if(parts.length===1&&parts[0]==='urge-pause'){location.replace('#urge-pause');return;}
+ if(parts.length===1&&parts[0]==='quick-tools'){location.replace('#home');return;}
  if(account.locked){main.innerHTML=lockedPage();return;}
  if(!parts.length||parts[0]==='workspace'){
-   detach=renderWorkspaceFieldGuide(main,parts[0]==='workspace'?parts.slice(1):[],{quickToolsHTML:quickToolsSection()});
+   detach=renderWorkspaceFieldGuide(main,parts[0]==='workspace'?parts.slice(1):[],{quickToolsHTML:''});
    return;
  }
  const result=readFieldGuide(localStorage);if(!result.ok){main.innerHTML=errorPage(result.error);return;}
