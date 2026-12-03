@@ -2,7 +2,7 @@
   "name": "Nobody’s Simple",
   "short_name": "Nobody’s Simple",
   "description": "Psychology for choosing what to do next.",
-  "start_url": "./#home",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eef1e5",
