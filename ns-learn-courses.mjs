@@ -111,10 +111,7 @@ function detail(root,id){
  '<div class="ns-catalogue-detail-copy"><span class="ns-courses-kicker">'+esc(cat?.title||'Psychology')+' · COURSE '+String(LEARN_COURSES.indexOf(course)+1).padStart(2,'0')+'</span>'+
  '<h1>'+esc(bundle?.title||course.title)+'</h1><p>'+esc(bundle?.description||course.description)+'</p>'+
  (bundle?'<a class="ns-learn-detail-start" href="'+nextHref+'"><span aria-hidden="true">▶</span> '+(completed.done?'Continue learning':'Start learning')+' <span aria-hidden="true">→</span></a>':'<span class="ns-catalogue-development">'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'In development · No lessons published yet')+'</span>')+
- '<div class="ns-catalogue-tutor"><span class="ns-courses-kicker">YOUR COURSE COMPANION</span>'+
- '<strong>'+esc(course.companionName)+'</strong><span>“'+esc(course.companionQuote)+'”</span>'+
- '<small>Meet the course companion. Read alongside '+esc(course.companionName)+' as you explore how people reason through difficult situations.</small>'+
- '</div></div></div>'+
+ '</div></div>'+
  '<div class="ns-catalogue-detail-columns"><section class="ns-catalogue-outline"><span class="ns-courses-kicker">PLANNED LEARNING THEMES</span>'+
  '<h2>What you’ll explore</h2><p>'+(bundle?.authoredUnitCount?'Begin with the complete contingent self-worth unit. The other strategy lessons remain here whenever you want to explore a new process.':bundle?.strategyCurriculum?'Each strategy has its own reading lesson, organised by theme.':'The foundations are available to read. Later units build on these themes.')+'</p>'+
  '<div class="ns-catalogue-focus">'+course.focus.map((t,i)=>'<div><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(t)+'</strong></div>').join('')+'</div></section>'+
