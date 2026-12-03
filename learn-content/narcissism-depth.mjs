@@ -804,5 +804,969 @@ export const narcissismDepth = {
       ],
       "finish": "Keep your request about the conversation you want, not a label for the other person. If making the request is unsafe or regularly leads to ridicule, consider sharing with somebody else."
     }
+  },
+  "01-003": {
+    "headline": "When confidence depends on being the best",
+    "intro": "A person seems quite sure of themselves until somebody else is praised. Suddenly the achievement they were enjoying no longer seems good enough. Their confidence may depend on where they stand in relation to the people around them.",
+    "context": "Lyra and her cousin Sam have been cooking together for a family gathering. A relative compliments Lyra's dish. Later, another relative praises Sam's cooking, and Sam messages Lyra about it.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Your food went down really well yesterday."
+      ],
+      [
+        "Sam",
+        "Did it? Everyone kept talking about yours."
+      ],
+      [
+        "Lyra",
+        "Auntie asked me for the recipe. She liked yours too."
+      ],
+      [
+        "Sam",
+        "She said mine was nice. She said yours was amazing."
+      ],
+      [
+        "Lyra",
+        "I didn't notice that."
+      ],
+      [
+        "Sam",
+        "I usually make the best one. I don't know what happened this time."
+      ],
+      [
+        "Lyra",
+        "You made something really good. Why are you upset?"
+      ],
+      [
+        "Sam",
+        "I just feel like I've lost my thing now."
+      ],
+      [
+        "Lyra",
+        "You haven't lost the ability to cook."
+      ],
+      [
+        "Sam",
+        "It's embarrassing. People used to come to me for advice."
+      ],
+      [
+        "Lyra",
+        "They still can. I was hoping we could make something together again."
+      ],
+      [
+        "Sam",
+        "You probably don't need me now."
+      ],
+      [
+        "Lyra",
+        "I liked doing it with you. I don't need you to be better than me for that."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should stop talking about what I made."
+      ],
+      [
+        "Reflective mind",
+        "Would that make cooking together enjoyable for either of us?"
+      ],
+      [
+        "Worried mind",
+        "I don't want Sam to feel worse."
+      ],
+      [
+        "Reflective mind",
+        "I can appreciate what Sam made without pretending mine was bad."
+      ]
+    ],
+    "psychology": "Status is a person's relative standing in a group. People can care about status for ordinary reasons, such as wanting their contribution to be recognised. Status-dependent confidence describes a more specific problem: someone feels able to value themselves when they occupy a preferred position, and loses that confidence when the position changes. Sam is still capable of cooking the same dish. What feels lost is being the family member known for cooking better than everyone else.",
+    "moments": [
+      [
+        "The quality of the dish has not changed",
+        "She said mine was nice. She said yours was amazing.",
+        "Sam is attending to the difference between two compliments. Both are positive. A compliment can feel insufficient when the goal is to receive greater praise than somebody else. The meaning of the words depends on what Sam is comparing them with."
+      ],
+      [
+        "An identity that requires a ranking",
+        "I just feel like I've lost my thing now.",
+        "Cooking has become part of Sam's place in the family. When Lyra is recognised for doing it well, Sam experiences a possible change in that place. Being knowledgeable and being the most knowledgeable are different standards. The second can be disturbed by someone else's success, even if one's own skill remains intact."
+      ],
+      [
+        "What happens to collaboration",
+        "You probably don't need me now.",
+        "Sam assumes that being less exceptional reduces the reason Lyra would want their company. Lyra gives a different reason: she enjoys cooking with them. If Sam cannot take this reason seriously, a shared activity can become another test of who contributes more or who deserves to be there."
+      ],
+      [
+        "Lyra considers making herself smaller",
+        "Maybe I should stop talking about what I made.",
+        "Lyra may discover that minimising her own achievements prevents difficult exchanges. That would be understandable if she wants family gatherings to remain pleasant. Over time, though, it could leave her unable to share things she is proud of. Sam's ability to tolerate other people's recognition affects both of them."
+      ]
+    ],
+    "cycle": [
+      "Someone else receives recognition",
+      "Relative standing feels threatened",
+      "Confidence falls",
+      "Seek restoration of preferred rank",
+      "Others may start hiding their achievements"
+    ],
+    "evidence": [
+      [
+        "spin",
+        "Grapsas and colleagues propose that status cues can influence the choices made by people higher in narcissistic traits. Their model distinguishes opportunities for self-promotion from responses to perceived competition.",
+        "It is a theory of narcissistic status pursuit, not evidence that every person who worries about rank has narcissistic traits."
+      ],
+      [
+        "esteem",
+        "Brummelman and colleagues distinguish a positive evaluation of oneself from a view of oneself as superior. This separation helps explain why someone's sense of confidence can be affected by relative standing.",
+        "Self-esteem and narcissistic traits can coexist. We cannot infer either from Sam's comments."
+      ],
+      [
+        "narq",
+        "The admiration and rivalry model separates assertive efforts to gain recognition from antagonistic efforts to defend a desired self-image. The dimensions predict different interpersonal outcomes.",
+        "Sam's comments contain no direct aggression. A move towards rivalry would become more evident if they started undermining Lyra's contribution."
+      ]
+    ],
+    "synthesis": "The position someone wants in a family can be more fragile than the skill that earned them that position. This is why reassuring Sam about their cooking may not resolve the issue if what Sam needs is to remain the most admired cook.",
+    "alternatives": [
+      [
+        "A passing disappointment",
+        "Sam hoped for a stronger compliment and is disappointed. They may be able to enjoy Lyra's success once the feeling settles."
+      ],
+      [
+        "A history of being compared",
+        "Relatives may have made cooking into a contest for years. Their behaviour may contribute to the threat Sam experiences."
+      ],
+      [
+        "A narrow sense of identity",
+        "If cooking is one of the few activities Sam feels proud of, another person's success may feel unusually important."
+      ],
+      [
+        "Persistent status dependence",
+        "If confidence repeatedly rises and falls with comparative praise, and others must downplay themselves, a status-based explanation becomes more useful."
+      ]
+    ],
+    "strategies": [
+      [
+        "Acknowledge the disappointment without agreeing to the ranking",
+        "Lyra can say that she liked Sam's food. She need not tell Sam that it was better than hers."
+      ],
+      [
+        "Ask what they enjoyed about the shared activity",
+        "If both want to cook again, they can choose something that interests them without determining which person deserves greater recognition."
+      ],
+      [
+        "Decline the competition",
+        "If a relative asks who made the better dish, Lyra can say that they both made different things and she enjoyed both."
+      ],
+      [
+        "Keep celebrating your achievements",
+        "You do not have to withhold ordinary good news to maintain somebody else's confidence. Choose whom to share it with if responses become hurtful."
+      ],
+      [
+        "If you recognise yourself in Sam, examine the condition",
+        "Notice the difference between the quality of your contribution and how it ranked. Ask what you would value about it if nobody made a comparison."
+      ]
+    ],
+    "followContext": "Lyra asks Sam whether they would like to make food together again the next time the family meets.",
+    "follow": [
+      [
+        "Lyra",
+        "Do you still fancy cooking together next month?"
+      ],
+      [
+        "Sam",
+        "Maybe. I don't want it to turn into everyone comparing us."
+      ],
+      [
+        "Lyra",
+        "Neither do I. I wanted to try that recipe you showed me."
+      ],
+      [
+        "Sam",
+        "We could make it together, I suppose."
+      ],
+      [
+        "Lyra",
+        "Yeah. I'd like that."
+      ],
+      [
+        "Sam",
+        "I did enjoy it before everyone started talking about whose was better."
+      ]
+    ],
+    "followAnalysis": "Both have identified an aspect of the activity that they can enjoy without measuring their position in the family. Sam may continue to experience comparison as threatening. The shared plan gives them a chance to see whether they can participate without allowing the ranking to dominate.",
+    "transfer": [
+      [
+        "A sibling receives praise",
+        "Another sibling feels their own achievement has become less important.",
+        "Celebrate each separately."
+      ],
+      [
+        "A friend makes a new friend",
+        "Someone feels their place in the group has been lost.",
+        "Ask about the connection you want without demanding exclusivity."
+      ],
+      [
+        "A partner develops a skill",
+        "The other person interprets the improvement as being overtaken.",
+        "Identify what you enjoy sharing apart from relative ability."
+      ]
+    ],
+    "reflection": "Someone else's ability can change how we rank ourselves without taking anything away from what we know how to do.",
+    "reflectionNote": "When confidence depends on being ahead, other people's development can feel like a personal loss.",
+    "homework": {
+      "title": "Separate ability from rank",
+      "purpose": "Use this when somebody else's recognition changes your confidence, or when you feel pressure to minimise your achievements around someone.",
+      "prompts": [
+        [
+          "The comparison",
+          "What happened? Who was praised, and for what?"
+        ],
+        [
+          "What changed",
+          "Did my actual ability or contribution change? What changed about my perceived standing?"
+        ],
+        [
+          "What I value",
+          "What did I enjoy or contribute independently of who did it better?"
+        ],
+        [
+          "The relationship",
+          "Am I being asked to compete, or am I assuming competition is necessary?"
+        ],
+        [
+          "A choice",
+          "What would I do next if I did not have to establish a ranking?"
+        ]
+      ],
+      "finish": "Keep any useful information about your own performance. Leave the ranking out of your next decision if it is not needed."
+    }
+  },
+  "01-004": {
+    "headline": "When the story grows to protect an image",
+    "intro": "Some people tell stories with a little exaggeration because it makes a gathering entertaining. It becomes a different experience when you cannot correct their account without being accused of trying to embarrass them.",
+    "context": "Lyra and a close friend, Max, helped another friend move some furniture. Later, Max describes the evening in their group chat.",
+    "dialogue": [
+      [
+        "Max",
+        "Honestly I don't know what they'd have done without me. I pretty much moved the whole flat."
+      ],
+      [
+        "Lyra",
+        "It was a long afternoon. Glad we got it finished."
+      ],
+      [
+        "Max",
+        "I sorted the sofa by myself as well. Nobody else knew how to get it through the door."
+      ],
+      [
+        "Lyra",
+        "I held the other end. Remember when we turned it sideways?"
+      ],
+      [
+        "Max",
+        "Well yeah, but I worked out how to do it."
+      ],
+      [
+        "Lyra",
+        "We both did quite a bit."
+      ],
+      [
+        "Max",
+        "Why do you always have to correct me in front of everyone?"
+      ],
+      [
+        "Lyra",
+        "I didn't realise that would upset you."
+      ],
+      [
+        "Max",
+        "It's a story. You know what I meant."
+      ],
+      [
+        "Lyra",
+        "I thought you meant you did it yourself."
+      ],
+      [
+        "Max",
+        "Everyone knows I'm the one who gets things done."
+      ],
+      [
+        "Lyra",
+        "I don't mind you talking about what you did. I'd like you to leave room for what the rest of us did too."
+      ],
+      [
+        "Max",
+        "You're making it into a big deal."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I am being petty. It's just a story."
+      ],
+      [
+        "Reflective mind",
+        "What difference does the exaggeration make?"
+      ],
+      [
+        "Worried mind",
+        "It makes it sound as though I wasn't helping."
+      ],
+      [
+        "Reflective mind",
+        "That is why I wanted to correct it."
+      ]
+    ],
+    "psychology": "Grandiose self-presentation is an attempt to present oneself as unusually impressive, important or capable. The relevant part of this exchange is the distance between the shared event and Max's account. He uses the story to establish a particular image of himself in front of people he knows. Exaggeration can be playful. We can learn more by noticing what happens when an inaccurate detail is gently corrected.",
+    "moments": [
+      [
+        "Who is in the story?",
+        "I pretty much moved the whole flat.",
+        "Max describes a collective activity as a demonstration of his own indispensability. The account leaves other people in supporting roles. If this is repeated, he may gain recognition for a much larger contribution than he made."
+      ],
+      [
+        "A correction touches the audience",
+        "Why do you always have to correct me in front of everyone?",
+        "The objection is to being corrected publicly. That matters because the story was told publicly too. A private clarification would avoid some embarrassment, yet the other listeners would still have heard the original account. The desired audience and the possibility of losing face are relevant to the disagreement."
+      ],
+      [
+        "An image that has to survive a factual correction",
+        "Everyone knows I'm the one who gets things done.",
+        "Max invokes an existing reputation to defend the story. The fact that somebody usually helps does not establish that they moved the sofa alone. Lyra's correction threatens a claim about one event and perhaps, for Max, a more familiar view of himself."
+      ],
+      [
+        "A seemingly small cost for Lyra",
+        "Maybe I am being petty.",
+        "If correcting a story produces disproportionate conflict, Lyra may stop correcting it. That makes the account easier to maintain. The cost is that her contribution can repeatedly disappear from shared stories. Whether it is worth correcting on this occasion remains her choice."
+      ]
+    ],
+    "cycle": [
+      "A shared event",
+      "The story enlarges one person's contribution",
+      "A listener corrects the account",
+      "The correction feels embarrassing",
+      "Pressure to leave the story unchanged"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "Morf and Rhodewalt explain narcissism through ongoing efforts to regulate a preferred view of oneself, including through interactions with other people. A story can be one of those interactions.",
+        "The model is an interpretation of self-regulatory processes, not a way to read someone's intention from a statement."
+      ],
+      [
+        "spin",
+        "The status-pursuit account describes self-promotion as one possible way of gaining standing with other people. Max's public audience is relevant to this account.",
+        "The paper develops a model rather than establishing that every exaggerated story is motivated by status."
+      ],
+      [
+        "narq",
+        "The admiration dimension in Back and colleagues' model includes efforts to present a favourable image. Rivalry concerns protection of that image through more antagonistic responses.",
+        "A person can tell an embellished story without scoring highly on either dimension. Repeated behaviour and reactions to correction matter."
+      ]
+    ],
+    "synthesis": "There is a point at which an entertaining story may affect how other people understand what actually happened. It is reasonable to be concerned about that effect without having to establish whether Max consciously set out to mislead anybody.",
+    "alternatives": [
+      [
+        "Comic exaggeration",
+        "Everyone knows the story is embellished and can join in. Correcting a detail does not threaten anyone's position."
+      ],
+      [
+        "Memory and perspective",
+        "Max remembers the part he concentrated on and forgets another person's contribution. A factual reminder may help."
+      ],
+      [
+        "Protecting an impressive image",
+        "The account is repeatedly enlarged in ways that make Max central, and factual corrections are resisted."
+      ],
+      [
+        "A pattern of deliberate misrepresentation",
+        "If Max repeatedly makes false claims with material consequences despite knowing the facts, the problem becomes more serious than ordinary embellishment."
+      ]
+    ],
+    "strategies": [
+      [
+        "Correct what matters to you",
+        "You might say 'I remember the two of us moving the sofa together.' You need not challenge every flourish in a story."
+      ],
+      [
+        "Consider the audience",
+        "If others need accurate information, a calm correction in that same setting may matter. A private conversation may be preferable when the audience does not need to know."
+      ],
+      [
+        "Describe the effect",
+        "Explain that the story gives the impression nobody else helped. Avoid a broad argument about whether the person always lies."
+      ],
+      [
+        "Notice what happens after correction",
+        "Can they amend the account, laugh at the exaggeration or acknowledge the other contributors?"
+      ],
+      [
+        "Protect your involvement",
+        "If a person routinely claims your efforts, consider what you agree to do together and who knows about the arrangements."
+      ]
+    ],
+    "followContext": "Max tells the story again a few days later, this time while speaking with Lyra and another friend.",
+    "follow": [
+      [
+        "Max",
+        "That sofa was an absolute nightmare."
+      ],
+      [
+        "Lyra",
+        "It was. We nearly gave up trying to get it through."
+      ],
+      [
+        "Friend",
+        "How did you manage it?"
+      ],
+      [
+        "Max",
+        "Lyra figured we should turn it, and we got one end round."
+      ],
+      [
+        "Lyra",
+        "Yeah. Then you got the other end through."
+      ],
+      [
+        "Max",
+        "Took both of us in the end."
+      ]
+    ],
+    "followAnalysis": "The story is still entertaining and Max still receives recognition. The account now has space for what Lyra contributed. A correction has not required anyone to stop taking pride in their part of the event.",
+    "transfer": [
+      [
+        "A family holiday story",
+        "One relative claims to have solved every problem.",
+        "Add a specific detail about what somebody else did."
+      ],
+      [
+        "A shared favour",
+        "A friend describes themselves as the only person who helped.",
+        "State your contribution if the account matters."
+      ],
+      [
+        "A story about a past disagreement",
+        "One person presents themselves as the only reasonable participant.",
+        "Ask for specific events rather than a verdict on everyone's character."
+      ]
+    ],
+    "reflection": "Sometimes the most revealing part of an exaggerated story is what happens when another person remembers it differently.",
+    "reflectionNote": "A story can accommodate someone else's contribution without losing everything enjoyable about it.",
+    "homework": {
+      "title": "The shared story check",
+      "purpose": "Use this after an account of a shared experience leaves you feeling erased or misrepresented.",
+      "prompts": [
+        [
+          "What was said",
+          "Write the specific claim you heard."
+        ],
+        [
+          "What I remember",
+          "Which details can I describe or check?"
+        ],
+        [
+          "Why accuracy matters",
+          "Would the claim affect somebody's recognition, trust or choices?"
+        ],
+        [
+          "My correction",
+          "What short factual sentence could I use?"
+        ],
+        [
+          "My choice of audience",
+          "Is a private conversation enough, or do others need accurate information? Is raising it safe?"
+        ]
+      ],
+      "finish": "Decide whether the claim matters enough to address. You can leave a harmless flourish alone while protecting information that affects you."
+    }
+  },
+  "01-005": {
+    "headline": "When a small sign of disrespect feels hard to recover from",
+    "intro": "A comment that seems quite minor to one person can feel humiliating to another. Sometimes the person who feels hurt withdraws so quickly that everyone else is left wondering what happened.",
+    "context": "Lyra and her friend Robin are exchanging messages after an evening with their friends. Lyra made a joke about how long Robin takes to choose a film, and Robin went quiet.",
+    "dialogue": [
+      [
+        "Lyra",
+        "You went quiet earlier. Are you okay?"
+      ],
+      [
+        "Robin",
+        "I'm fine."
+      ],
+      [
+        "Lyra",
+        "Was it the thing I said about choosing the film?"
+      ],
+      [
+        "Robin",
+        "Everyone was laughing at me. What do you think?"
+      ],
+      [
+        "Lyra",
+        "I thought we were laughing about how we never decide what to watch. I'm sorry it came across like that."
+      ],
+      [
+        "Robin",
+        "You made me look stupid."
+      ],
+      [
+        "Lyra",
+        "I didn't want to do that."
+      ],
+      [
+        "Robin",
+        "It's fine. I just won't come next time."
+      ],
+      [
+        "Lyra",
+        "I would like you to come. Is there something I could do differently?"
+      ],
+      [
+        "Robin",
+        "Don't tell everyone I'm incapable of making a decision."
+      ],
+      [
+        "Lyra",
+        "Okay. I won't make that joke again."
+      ],
+      [
+        "Robin",
+        "I still feel embarrassed. I don't really want to talk right now."
+      ],
+      [
+        "Lyra",
+        "That's okay. We can talk later if you want."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I should never have joked about it."
+      ],
+      [
+        "Reflective mind",
+        "I can apologise for that joke. Am I responsible for preventing every feeling of embarrassment Robin has?"
+      ],
+      [
+        "Worried mind",
+        "What if they stop coming because of me?"
+      ],
+      [
+        "Reflective mind",
+        "I can give them room. I don't have to agree to things out of fear of losing them."
+      ]
+    ],
+    "psychology": "Vulnerable self-protection describes attempts to protect a self-image experienced as easily threatened. The person might become especially sensitive to criticism or withdraw after an uncomfortable encounter. In this example Robin identifies a real experience of embarrassment. The question is whether the size and course of the response reflect the particular joke, a history of being mocked, a more general difficulty with perceived disrespect, or some combination of these.",
+    "moments": [
+      [
+        "An actual social experience",
+        "Everyone was laughing at me.",
+        "Robin experienced the group's laughter as personally directed. Lyra remembers laughing about a shared habit. Both accounts can contain something useful. A person can intend a friendly joke that another person experiences as humiliating. The event can be discussed without deciding in advance that Robin's interpretation is irrational."
+      ],
+      [
+        "Withdrawal offers protection",
+        "I just won't come next time.",
+        "If attending another gathering feels like risking more humiliation, avoiding it may feel appealing. Robin can also choose not to attend because they dislike how they were treated. The meaning of the withdrawal depends partly on whether it is a choice to avoid distress or a way of pressuring Lyra to do something."
+      ],
+      [
+        "A specific request",
+        "Don't tell everyone I'm incapable of making a decision.",
+        "Robin tells Lyra which aspect of the joke felt hurtful. Lyra agrees to stop. This is more useful than an argument about whether Robin is too sensitive. It gives both a concrete way to reduce the likelihood of a repeat."
+      ],
+      [
+        "Time apart versus an imposed cost",
+        "I don't really want to talk right now.",
+        "Robin is still embarrassed after the apology. Feelings need not change on demand. A short break can allow them to settle. The situation would look different if Robin repeatedly refused contact until Lyra accepted unrelated demands, or if the break became a threat whenever she disagreed."
+      ]
+    ],
+    "cycle": [
+      "An interaction feels humiliating",
+      "A sense of threat or shame",
+      "Withdrawal reduces exposure",
+      "Opportunity for repair depends on what happens next"
+    ],
+    "evidence": [
+      [
+        "pincus",
+        "The clinical review argues for recognising both vulnerable and grandiose expressions of pathological narcissism. Sensitivity to criticism may appear in vulnerable presentations.",
+        "Sensitivity is shared by many experiences and conditions. It does not identify a disorder on its own."
+      ],
+      [
+        "rage",
+        "Across four studies, Krizan and Johar found a stronger relationship between narcissistic vulnerability and angry or hostile responses than between grandiosity and those outcomes.",
+        "The studies describe statistical relationships. They do not imply that embarrassment always becomes aggression, or that Robin's response is abusive."
+      ],
+      [
+        "morf",
+        "The self-regulatory model makes it possible to ask what a reaction protects. Withdrawal can remove a person from an experience that threatens their preferred self-image.",
+        "We need information about the person's experience and repeated behaviour to evaluate that account."
+      ]
+    ],
+    "synthesis": "We can take someone's embarrassment seriously and examine how they respond to it. A useful discussion concerns both the conditions in which the hurt arose and whether the person's response leaves room for others to retain their own preferences and boundaries.",
+    "alternatives": [
+      [
+        "A genuinely unkind joke",
+        "Robin has reason to object to something that exposed them to ridicule. A specific apology is appropriate."
+      ],
+      [
+        "Social anxiety or a history of humiliation",
+        "Laughter may be especially threatening because of past experiences or concern about being judged."
+      ],
+      [
+        "Vulnerable self-protection",
+        "Ordinary differences or corrections repeatedly feel like serious threats to the person's self-image."
+      ],
+      [
+        "Withdrawal used to obtain compliance",
+        "The person makes renewed contact conditional on unrelated concessions. The concern is the pressure and its effect, regardless of the person's diagnosis."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about the actual hurt",
+        "Try 'Which part of what I said felt embarrassing?' Listen to the answer."
+      ],
+      [
+        "Repair your part where appropriate",
+        "If you made a hurtful joke, acknowledge the effect and agree to stop. A specific apology can be enough."
+      ],
+      [
+        "Allow an agreed pause",
+        "Someone can decline conversation while distressed. If the issue needs revisiting, suggest a time that is acceptable to both."
+      ],
+      [
+        "Do not take on unlimited responsibility",
+        "You can care about Robin's feelings without accepting unrelated requests or making yourself responsible for their entire self-esteem."
+      ],
+      [
+        "Look at the group too",
+        "If friends routinely make jokes about one person, change the group's behaviour rather than focusing only on that person's sensitivity."
+      ],
+      [
+        "If you are the person withdrawing",
+        "Consider telling the friend which comment hurt and what would help. You can choose a break without threatening to end the friendship."
+      ]
+    ],
+    "followContext": "Robin contacts Lyra the following day.",
+    "follow": [
+      [
+        "Robin",
+        "I was quite embarrassed last night. I think I heard the joke differently to how you meant it."
+      ],
+      [
+        "Lyra",
+        "I'm glad you told me. I won't joke about that again."
+      ],
+      [
+        "Robin",
+        "Thanks. I don't actually want to stop coming."
+      ],
+      [
+        "Lyra",
+        "Good. I like having you there."
+      ],
+      [
+        "Robin",
+        "Can we just leave that topic alone next time?"
+      ],
+      [
+        "Lyra",
+        "Yeah, that's fine."
+      ]
+    ],
+    "followAnalysis": "Robin has described the hurt and asked for a feasible adjustment. Lyra can repair her contribution without taking on the task of preventing every future disagreement. If Robin's request had instead required other people to surrender ordinary choices, a different response would be necessary.",
+    "transfer": [
+      [
+        "A partner is corrected in front of friends",
+        "They become very quiet.",
+        "Ask privately what the correction meant to them."
+      ],
+      [
+        "A relative hears a joke as an insult",
+        "They leave the room.",
+        "Respect a pause and consider whether the joke was unkind."
+      ],
+      [
+        "A friend becomes upset when you disagree",
+        "You feel obliged to agree next time.",
+        "Keep disagreement separate from deliberate disrespect."
+      ]
+    ],
+    "reflection": "A person can feel genuinely humiliated by something without every part of their interpretation being certain.",
+    "reflectionNote": "Understanding the hurt can help us respond to it. We can still consider what each person is being asked to do.",
+    "homework": {
+      "title": "Understand the hurt without losing your choices",
+      "purpose": "Use this when someone withdraws after a comment or when you feel a strong urge to retreat after embarrassment.",
+      "prompts": [
+        [
+          "What happened",
+          "Describe the comment or event without guessing intention."
+        ],
+        [
+          "How it was experienced",
+          "What did it seem to say about me or the other person?"
+        ],
+        [
+          "What needs repair",
+          "Was something unkind said? What change would help?"
+        ],
+        [
+          "The pause",
+          "Would a break help? What would a safe return to the discussion look like?"
+        ],
+        [
+          "What remains mine to choose",
+          "Are any unrelated concessions being requested? What limit do I want to maintain?"
+        ]
+      ],
+      "finish": "Separate the action you can repair from feelings neither person can switch off immediately."
+    }
+  },
+  "01-006": {
+    "headline": "When ordinary give and take is treated as an insult",
+    "intro": "A request that seems reasonable between friends or relatives can suddenly become a dispute about whether one person should have to do it at all. The problem becomes especially visible when the same expectation applies differently depending on who is being asked.",
+    "context": "Lyra and her brother Jamie have invited their family to a meal at their shared home. They usually divide the clearing up between them.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could you wash the dishes while I put the food away?"
+      ],
+      [
+        "Jamie",
+        "Why are you asking me?"
+      ],
+      [
+        "Lyra",
+        "There are quite a lot. It'll be quicker if we both do it."
+      ],
+      [
+        "Jamie",
+        "You know I hate doing dishes."
+      ],
+      [
+        "Lyra",
+        "So do I. Do you want to put everything away instead?"
+      ],
+      [
+        "Jamie",
+        "I shouldn't have to do either. I've been talking to everyone all evening."
+      ],
+      [
+        "Lyra",
+        "I've been doing that too, and I cooked most of the meal."
+      ],
+      [
+        "Jamie",
+        "You're better at this stuff. Just do it."
+      ],
+      [
+        "Lyra",
+        "I don't want to be the person who always cleans up."
+      ],
+      [
+        "Jamie",
+        "I can't believe you're making me do this after I invited everyone."
+      ],
+      [
+        "Lyra",
+        "I'm asking us to share the clearing up. What can you take care of?"
+      ],
+      [
+        "Jamie",
+        "I don't know. Can I do the dishes later?"
+      ],
+      [
+        "Lyra",
+        "If you're going to do them tonight, that works."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "It would be easier to do the dishes myself."
+      ],
+      [
+        "Reflective mind",
+        "Probably tonight. What would that mean if we do this every week?"
+      ],
+      [
+        "Worried mind",
+        "I don't want everyone going home after an argument."
+      ],
+      [
+        "Reflective mind",
+        "I can offer a different arrangement without taking all of it on."
+      ]
+    ],
+    "psychology": "Psychological entitlement is a relatively broad expectation of deserving special treatment. It becomes relevant when Jamie regards his dislike of a shared task as sufficient reason for somebody else to do it. He appears to apply a different rule to himself and Lyra. There may be an actual difference in their abilities, health or contributions that warrants a different division. The issue is whether the arrangement recognises those differences fairly and whether both people have a say.",
+    "moments": [
+      [
+        "The request has a limited scope",
+        "Could you wash the dishes while I put the food away?",
+        "Lyra proposes two tasks to finish a shared activity. Jamie is free to suggest another division. There is no requirement that fairness means identical work, but some account of how the responsibilities are shared is needed."
+      ],
+      [
+        "A preference becomes a claimed exemption",
+        "You know I hate doing dishes.",
+        "Disliking a task is relevant to negotiation. Lyra offers to swap tasks. Jamie then claims he should not have to do either. The shift makes his preference look like an entitlement to other people's effort. It would be different if he explained a genuine barrier and offered an alternative contribution."
+      ],
+      [
+        "The role of ability",
+        "You're better at this stuff.",
+        "Someone who is more experienced may complete a task more quickly. That fact alone cannot decide who must do it every time. If Lyra always performs the task because she is better at it, Jamie loses opportunities to learn and she accumulates responsibility."
+      ],
+      [
+        "The short-term advantage of giving in",
+        "It would be easier to do the dishes myself.",
+        "Finishing the task would end tonight's argument. If Jamie repeatedly avoids tasks after protesting and Lyra completes them, both may learn a pattern that works in the short term while making the arrangement more unequal over time. This is a description of consequences, not a claim that Lyra is responsible for Jamie's conduct."
+      ],
+      [
+        "A negotiable alternative",
+        "Can I do the dishes later?",
+        "Jamie eventually proposes a different time. That opens a possibility for shared responsibility. The useful question is whether the dishes are actually done when he said they would be."
+      ]
+    ],
+    "cycle": [
+      "Shared responsibility is raised",
+      "One person claims an exemption",
+      "The other is pressured to take over",
+      "Giving in can end conflict temporarily",
+      "The unequal expectation may persist"
+    ],
+    "evidence": [
+      [
+        "entitle",
+        "Campbell and colleagues developed the Psychological Entitlement Scale over nine studies. Higher scores were related to competitive choices and selfish approaches to romantic relationships, as well as aggression following ego threat in one study.",
+        "The measure describes individual differences. It does not determine who should do the dishes in a particular household."
+      ],
+      [
+        "narq",
+        "Back and colleagues distinguish admiration from antagonistic rivalry. Entitlement-related conflict is more intelligible when we separate the wish to be recognised from the treatment of other people as subordinate.",
+        "The model does not imply that every unequal task arrangement reflects narcissistic rivalry."
+      ],
+      [
+        "pincus",
+        "The clinical review discusses grandiose and vulnerable features within pathological narcissism. Entitlement can occur within a wider pattern of difficulty with self and relationships.",
+        "The diagnosis requires much more than a refusal to complete a household task."
+      ]
+    ],
+    "synthesis": "The relevant evidence in a household is how expectations are justified, whether everybody can negotiate, and what happens when one person says no. An unequal division can be consensual and reasonable. An arrangement becomes harder to justify when only one person's preferences are allowed to carry weight.",
+    "alternatives": [
+      [
+        "A reasonable adjustment",
+        "Jamie has pain, a disability or another barrier that makes a particular task difficult. He can explain what alternative is possible."
+      ],
+      [
+        "An uneven but agreed division",
+        "One person does more clearing while another takes responsibility for other parts of the meal. Both consider the agreement fair."
+      ],
+      [
+        "A one-off lapse",
+        "Jamie is tired, behaves defensively, then contributes later."
+      ],
+      [
+        "An entitlement pattern",
+        "Jamie repeatedly treats ordinary responsibilities as beneath him and expects Lyra to take them over whenever he protests."
+      ]
+    ],
+    "strategies": [
+      [
+        "Offer a real choice",
+        "Ask whether the person would prefer one task or another, provided both options are feasible."
+      ],
+      [
+        "Make the total arrangement visible",
+        "If responsibilities have become hard to track, discuss what each person usually does across several occasions."
+      ],
+      [
+        "Ask for a commitment you can observe",
+        "Agree on the task and when it will happen. Avoid an argument about whether somebody deserves to be asked."
+      ],
+      [
+        "Decide what you can decline",
+        "You might organise fewer shared meals or choose a different division of responsibilities if the existing arrangement repeatedly fails."
+      ],
+      [
+        "Consider dependence and safety",
+        "Where refusal threatens housing, care or safety, seek trusted help and consider options privately. You do not have to settle the dispute immediately."
+      ]
+    ],
+    "followContext": "At the next family meal they discuss clearing up before the guests arrive.",
+    "follow": [
+      [
+        "Lyra",
+        "Can we agree who's clearing up afterwards now?"
+      ],
+      [
+        "Jamie",
+        "I'll wash the dishes if you put the leftovers away."
+      ],
+      [
+        "Lyra",
+        "That works. We can do it once everyone has gone."
+      ],
+      [
+        "Jamie",
+        "Can I leave the big pan to soak?"
+      ],
+      [
+        "Lyra",
+        "Of course. As long as it gets cleaned later."
+      ],
+      [
+        "Jamie",
+        "Okay. I'll do it."
+      ]
+    ],
+    "followAnalysis": "The arrangement recognises preferences about when the tasks happen without creating an automatic exemption for one person. If Jamie does not follow through, Lyra can reconsider future meals. Agreement is only useful when it affects the eventual division of effort.",
+    "transfer": [
+      [
+        "Friends share travel costs",
+        "One assumes others should always pay.",
+        "Discuss the agreed contribution and any actual financial barriers."
+      ],
+      [
+        "A partner expects constant availability",
+        "Their own need for time alone is treated as more important.",
+        "Discuss a rule that both can accept."
+      ],
+      [
+        "Relatives arrange a celebration",
+        "One expects everybody else to do the preparation.",
+        "Agree responsibilities before committing."
+      ]
+    ],
+    "reflection": "A person's preference can be part of an agreement without automatically becoming someone else's responsibility.",
+    "reflectionNote": "Fairness is easier to discuss when both people's circumstances and choices are allowed to count.",
+    "homework": {
+      "title": "Map a fair shared arrangement",
+      "purpose": "Use this when you are repeatedly asked to take responsibility for a task another person considers beneath them or unnecessary.",
+      "prompts": [
+        [
+          "The shared task",
+          "What needs doing? Who benefits from it?"
+        ],
+        [
+          "What each person does",
+          "What have we each contributed? Include relevant invisible effort."
+        ],
+        [
+          "Actual barriers",
+          "Are there differences in access, time, health or ability that warrant an adjustment?"
+        ],
+        [
+          "A reasonable offer",
+          "What arrangement would I be willing to agree to?"
+        ],
+        [
+          "If nothing changes",
+          "What participation can I choose, decline or renegotiate?"
+        ]
+      ],
+      "finish": "Choose a proposed arrangement that accounts for genuine barriers and your own limits. You can decline to continue an arrangement that repeatedly leaves you with more than you can manage."
+    }
   }
 };
