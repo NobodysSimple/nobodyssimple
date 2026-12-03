@@ -2,8 +2,10 @@ import {readWorkspace,live,saveRecord,amendRecord,deleteRecord,notebookFolders,e
 import {escapeNote as e,tagsOf,wikiLinks,resolveWiki,linksFor,backlinksFor,searchNotes,localDay,dateFromText,TEMPLATES,markdownHTML,sectionSlug} from './ns-notebook-helpers.mjs';
 import {allAttachments,addAttachment,removeAttachment,deleteNoteAttachments,setAttachmentText,downloadAttachment,extractAttachmentText} from './ns-notebook-attachments.mjs';
 const PREF='ns-notebook-preferences-v1';
-function prefs(){try{return JSON.parse(localStorage.getItem(PREF)||'{}')||{};}catch{return {};}}
-function preference(patch){localStorage.setItem(PREF,JSON.stringify({...prefs(),...patch}));}
+const scope=()=>globalThis.window?.nsAccountHistoryScope||'guest';
+function scopedStore(){return sessionStorage.getItem('ns-shared-device')==='yes'?sessionStorage:localStorage;}
+function prefs(){try{return {...(JSON.parse(scopedStore().getItem(PREF+':'+scope())||'{}')||{}),start:localStorage.getItem(PREF+':start')==='yes'};}catch{return {};}}
+function preference(patch){const {start,...rest}=patch;if(start!==undefined)localStorage.setItem(PREF+':start',start?'yes':'no');const {start:ignored,...old}=prefs();if(Object.keys(rest).length)scopedStore().setItem(PREF+':'+scope(),JSON.stringify({...old,...rest}));}
 export function notebookStartsFirst(){return prefs().start===true;}
 function getDrafts(){try{const v=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');return v?.type?{[v.type]:v.values||{}}:v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
 function setDraft(value){const all=getDrafts();if(value)all['notebook-editor']=value;else{delete all['notebook-editor'];delete all['quick-dashboard'];}if(Object.keys(all).length)localStorage.setItem(DRAFT_KEY,JSON.stringify(all));else localStorage.removeItem(DRAFT_KEY);}
@@ -82,8 +84,8 @@ export function mountNotebook(root){
   const nextTitle=title.value.trim().slice(0,140)||body.value.split('\n').find(x=>x.trim())?.replace(/^#+\s*/,'').slice(0,140)||'Untitled';
   let aliases=[];try{aliases=JSON.parse(old?.fields?.aliases||'[]');if(!Array.isArray(aliases))aliases=[];}catch{}
   if(old&&old.title!==nextTitle)aliases=[...new Set([...aliases,old.title])].slice(-20);
-  const refs={};for(const w of wikiLinks(body.value)){const match=resolveWiki(notes(),w.title,old);if(match)refs[w.title.normalize('NFKC').toLowerCase().trim()]=match.id;}
-  const fields={...(old?.fields||{}),tags:tags.value.slice(0,800),dailyDate:dailyDate||'',noteTime:dateOverride?.time||'',aliases:JSON.stringify(aliases),wikiRefs:JSON.stringify(refs).slice(0,8000)};
+  const refs=Object.create(null);for(const w of wikiLinks(body.value).slice(0,35)){const match=resolveWiki(notes(),w.title,old);if(match)refs[w.title.normalize('NFKC').toLowerCase().trim()]=match.id;}
+  const fields={...(old?.fields||{}),tags:tags.value.slice(0,800),dailyDate:dailyDate||'',noteTime:dateOverride?.time||'',aliases:JSON.stringify(aliases),wikiRefs:JSON.stringify(refs)};
   const patch={title:nextTitle,body:body.value,notebookId:cleanFolder(folder.value),fields,dueAt:dateOverride?.date||''};
   const r=old?amendRecord(localStorage,old.id,patch):saveRecord(localStorage,'note',patch);
   dirty=false;setDraft(null);reload();updateFolderMenus();loadNote(r,{focus:false});say('Saved · '+r.title);return r;
@@ -166,4 +168,22 @@ export function mountNotebook(root){
   }catch(err){if(!signal.aborted)say(err.message||'This action could not be completed.');}
  },{signal});
  return ()=>{persistDraft();controller.abort();clearTimeout(draftTimer);};
+}
+
+/** Explicit one-click clipping for published articles on this site. */
+export function attachPublishedClip(root,post,getAccount){
+ const h=root.querySelector('article h1');if(!h||getAccount()?.locked)return;
+ const control=document.createElement('button');control.type='button';control.className='button small secondary';control.textContent='＋ Clip to Field Guide';control.style.margin='6px 0';h.after(control);
+ control.addEventListener('click',()=>{
+  try{if(getAccount()?.locked)throw Error('Unlock your saved work first.');
+   const url=new URL(location.href);url.hash='#post/'+encodeURIComponent(post.id);
+   const article=root.querySelector('.article-body');
+   const content=(article?.innerText||post.excerpt||post.intro||'').trim();
+   const result=readWorkspace(localStorage);if(!result.ok)throw Error(result.error);
+   const duplicate=live(result.data).some(r=>r.sources?.some(s=>s.app==='blog'&&s.id===post.id));
+   if(duplicate){control.textContent='✓ Already clipped';return;}
+   saveRecord(localStorage,'note',{title:post.title,body:('[Original article]('+url.href+')\n\n'+content).slice(0,30000),fields:{tags:'article'},sources:[{app:'blog',id:post.id,title:post.title,href:'#post/'+post.id}]});
+   control.textContent='✓ Clipped to Field Guide';
+  }catch(err){control.textContent=err.message||'Could not clip this article.';}
+ });
 }
