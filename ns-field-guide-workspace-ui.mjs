@@ -223,7 +223,7 @@ export function renderWorkspaceFieldGuide(main,parts=[],{quickToolsHTML=''}={}){
  const data=result.data,view=parts[0]||'home';
  if(view!=='compose')queuedHandoff=null;
  let screen='';
- if(view==='home')screen=dashboard(data,quickToolsHTML,localStorage);
+ if(view==='home'||view==='inbox')screen=book(notebookLeft(),notebookRight(),view);
  else if(['inbox','chapters','self','practice','reference'].includes(view))screen=listPage(data,view,quickToolsHTML);
  else if(view==='archive')screen=archivePage(data,quickToolsHTML);
  else if(view==='search')screen=searchPage(data,quickToolsHTML);
@@ -232,7 +232,7 @@ export function renderWorkspaceFieldGuide(main,parts=[],{quickToolsHTML=''}={}){
  else if(view==='record')screen=recordPage(data,parts[1],quickToolsHTML);
  else screen=book(heading('PAGE NOT FOUND','This section is not available'),quickToolsHTML);
  main.innerHTML=screen;
- if(view==='home')return mountNotebook(main);
+ if(view==='home'||view==='inbox')return mountNotebook(main,{initialFolder:view==='inbox'?'__unfiled':''});
  const controller=new AbortController(),signal=controller.signal;
  let nestedCleanup=()=>{};
  const redraw=()=>{controller.abort();nestedCleanup=renderWorkspaceFieldGuide(main,parts,{quickToolsHTML});};
