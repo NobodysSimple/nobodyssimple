@@ -106,12 +106,47 @@ export function inferThreadMode(thread,context=''){
  if(/\b(?:internal (?:conversation|dialogue|monologue)|inner (?:conversation|dialogue|monologue)|parts of (?:the |my )?(?:mind|self))\b/i.test((thread?.title||'')+' '+context))return 'thoughts';
  return 'messages';
 }
+// The focal person is not always the first person to speak.
+const FOCAL_SPEAKERS=Object.freeze({
+ '02-X002':'Ellie','13-001':'Alex','13-002':'Alex','15-002':'Tavi',
+ 'csw-lesson-3':'Nina','csw-lesson-4':'Nina','csw-lesson-7':'Nina'
+});
+const INNER_NAMES=Object.freeze({'10-003':'Iris','csw-introduction':'Nina','csw-lesson-6':'Nina'});
+const regexEscape=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\export function readingMarkup(lesson,guide){');
+export function personaliseReading(reading,lesson,guide){
+ const name=clean(typeof guide==='string'?guide:guide?.companionName);
+ if(!name)return reading;
+ const id=lesson.atlasRecord?.id||lesson.id;
+ const modes=reading.threads.map(t=>inferThreadMode(t,reading.context));
+ const focal=FOCAL_SPEAKERS[id]||reading.threads.find((t,i)=>modes[i]==='messages')?.turns[0]?.speaker||INNER_NAMES[id]||'';
+ const others=[...new Set(reading.threads.flatMap((t,i)=>modes[i]==='messages'?t.turns.map(x=>x.speaker).filter(x=>x!==focal):[]))];
+ // Preserve supporting names unless they collide with the course companion.
+ const renames=new Map();
+ if(focal&&focal!==name)renames.set(focal,name);
+ for(const other of others)if(other===name)renames.set(other,'Friend');
+ const keys=[...renames.keys()].filter(Boolean).sort((a,b)=>b.length-a.length);
+ const pattern=keys.length?new RegExp('\\b(?:'+keys.map(regexEscape).join('|')+')\\b','g'):null;
+ const rename=s=>pattern?String(s??'').replace(pattern,x=>renames.get(x)):String(s??'');
+ const threads=reading.threads.map((t,i)=>({...t,mode:modes[i],title:rename(t.title),turns:t.turns.map(x=>{
+  const inner=modes[i]==='thoughts',main=inner||x.speaker===focal;
+  return {...x,role:main?'companion':'other',speaker:inner?name+' · '+x.speaker:main?name:rename(x.speaker),text:rename(x.text)};
+ })}));
+ return {...reading,companionName:name,context:rename(reading.context),threads,essay:reading.essay.map(b=>({...b,title:rename(b.title),paragraphs:b.paragraphs.map(rename)})),options:reading.options.map(rename)};
+}
+const genericHead='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path d="M7 29v-2c0-4 4-6 9-6s9 2 9 6v2" fill="#e9e4d7" stroke="#5b6d59" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="8.5" ry="9.5" fill="#fff8e9" stroke="#5b6d59" stroke-width="1.4"/><circle cx="13" cy="13" r="1" fill="#405743"/><circle cx="19" cy="13" r="1" fill="#405743"/></svg>';
+export function readingAvatar(role,guide){
+ if(role!=='companion'||!guide||typeof guide!=='object')return '<span class="ns-reading-avatar ns-reading-avatar--other" aria-hidden="true">'+genericHead+'</span>';
+ if(guide.companionPortrait&&guide.mascot==='learn-art/course-guides/neurodiversity-companion.webp')return '<span class="ns-reading-avatar ns-reading-avatar--companion" aria-hidden="true"><img src="'+esc(guide.mascot)+'" alt="" loading="lazy"></span>';
+ const x=Number(guide.companionX),y=Number(guide.companionY);
+ if(Number.isFinite(x)&&x>=0&&x<=100&&Number.isFinite(y)&&y>=0&&y<=100)return '<span class="ns-reading-avatar ns-reading-avatar--companion" aria-hidden="true"><span class="ns-reading-avatar-sprite" style="--cast-x:'+x+'%;--cast-y:'+y+'%"></span></span>';
+ return '<span class="ns-reading-avatar ns-reading-avatar--other" aria-hidden="true">'+genericHead+'</span>';
+}
 export function readingMarkup(lesson,guide){
- const r=readingForLesson(lesson,guide);
+ const r=personaliseReading(readingForLesson(lesson,guide),lesson,guide);
  const modes=r.threads.map(t=>inferThreadMode(t,r.context));
- const threads=r.threads.map((t,i)=>{const mode=modes[i];return '<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-reading-thread ns-reading-thread--'+mode+'" aria-label="'+(mode==='thoughts'?'Internal dialogue':'Text message conversation')+'">'+t.turns.map(x=>'<li class="ns-reading-bubble'+(mode==='messages'&&x.speaker!==t.turns[0].speaker?' is-other':'')+'"><span class="ns-reading-speaker">'+esc(x.speaker)+'</span><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>';}).join('');
- const heading=modes.every(m=>m==='thoughts')?'Inside someone’s mind':'A moment in someone’s life';
+ const threads=r.threads.map((t,i)=>{const mode=modes[i];return '<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-reading-thread ns-reading-thread--'+mode+'" aria-label="'+(mode==='thoughts'?'Internal dialogue':'Text message conversation')+'">'+t.turns.map(x=>'<li class="ns-reading-bubble'+(mode==='messages'&&(x.role?x.role==='other':x.speaker!==t.turns[0].speaker)?' is-other':'')+'"><div class="ns-reading-speaker-meta">'+readingAvatar(x.role,guide)+'<span class="ns-reading-speaker">'+esc(x.speaker)+'</span></div><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>';}).join('');
+ const heading=modes.every(m=>m==='thoughts')?(r.companionName?'Inside '+r.companionName+'’s mind':'Inside someone’s mind'):(r.companionName?'A moment in '+r.companionName+'’s life':'A moment in someone’s life');
  const label=modes.every(m=>m==='thoughts')?'THE INNER DIALOGUE':'THE CONVERSATION';
  const options='<section class="ns-reading-options"><p class="ns-courses-kicker">YOUR OPTIONS</p><h2>What could you do in this situation?</h2><p>Choose what fits your circumstances. You can also decide not to act immediately.</p><ul>'+r.options.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
- return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">'+label+'</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('') +options+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
+ return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">'+label+'</p><h2>'+esc(heading)+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('') +options+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
 }
