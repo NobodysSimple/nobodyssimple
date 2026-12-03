@@ -211,3 +211,39 @@ export function mergeWorkspace(localJSON,remoteJSON) {
     return combined.records.length<=MAX_RECORDS&&bytes(json)<=MAX_BYTES?json:null;
   }catch{return null;}
 }
+
+/** Folders are existing notebook records, so they participate in the same sync and export. */
+const START_FOLDERS=[['folder-braindump','Braindump'],['folder-vent','Vent'],['folder-refined','Refined thoughts']];
+export function notebookFolders(data){
+ const seen=new Set(data.records.map(r=>r.id));
+ return live(data).filter(r=>r.type==='notebook').concat(START_FOLDERS.filter(([id])=>!seen.has(id)).map(([id,title])=>({id,title,type:'notebook',notebookId:'',virtual:true})));
+}
+export function ensureNotebookFolders(storage){
+ const data=loaded(storage),seen=new Set(data.records.map(r=>r.id));
+ const additions=START_FOLDERS.filter(([id])=>!seen.has(id)).map(([id,title])=>({...base('notebook',{title}),id}));
+ if(additions.length)write(storage,{...data,records:data.records.concat(additions)});
+ return loaded(storage);
+}
+export function folderPath(folders,id){
+ const seen=new Set(),parts=[];
+ while(id&&!seen.has(id)){seen.add(id);const f=folders.find(x=>x.id===id);if(!f)break;parts.unshift(f.title);id=f.notebookId;}
+ return parts.join(' / ');
+}
+export function moveNotebookFolder(storage,id,parent){
+ const data=ensureNotebookFolders(storage),folders=notebookFolders(data);
+ if(!folders.some(x=>x.id===id)||parent&&!folders.some(x=>x.id===parent))throw Error('Folder not found.');
+ let at=parent;const seen=new Set();
+ while(at){if(at===id||seen.has(at))throw Error('A folder cannot be placed inside itself or its descendants.');seen.add(at);at=folders.find(f=>f.id===at)?.notebookId||'';}
+ return amendRecord(storage,id,{notebookId:parent});
+}
+export function removeNotebookFolder(storage,id){
+ const data=ensureNotebookFolders(storage),folder=data.records.find(r=>r.id===id&&r.type==='notebook'&&!r.deleted);
+ if(!folder)throw Error('Folder not found.');
+ const at=now();
+ const records=data.records.map(r=>{
+  if(r.id===id)return {...base('notebook',{title:'Deleted entry'},r.createdAt),id,deleted:true,revision:r.revision+1,updatedAt:at};
+  if(!r.deleted&&r.notebookId===id)return {...r,notebookId:folder.notebookId||'',revision:r.revision+1,updatedAt:at,history:r.history.concat([{revision:r.revision,snapshot:strip(r),at:r.updatedAt}]).slice(-MAX_HISTORY)};
+  return r;
+ });
+ write(storage,{...data,records});
+}
