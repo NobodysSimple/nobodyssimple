@@ -1,4 +1,7 @@
 import './ns-shell.mjs';
+import {renderNSUrgePause} from './ns-urge-pause.mjs';
+import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
+let detachQuickUrge=()=>{};
 import { renderLifestyle } from './lifestyle.mjs';
 import {installDailyCheckin,updateDailyCheckinButtons} from './ns-daily-checkin.mjs';
 import { renderNSFieldGuide, cleanupNSFieldGuide } from './ns-field-guide.mjs?v=living-workspace-20261116';
@@ -299,6 +302,7 @@ function homePage({learningView=null,scrollTo=null,wizardOnly=false}={}) {
   if(learningView !== null) { libraryState.view = ['crash','courses','videos','audios','blog','stories','debates'].includes(learningView) ? learningView : 'home'; libraryState.query = ''; }
   renderHome(main, posts, {wizardOnly});
   updateDailyCheckinButtons();
+  mountQuickToolsHome(main,accountState);
   if(scrollTo) requestAnimationFrame(() => {
     const section = main.querySelector(scrollTo); if(!section)return;
     section.scrollIntoView({block:'start'}); section.setAttribute('tabindex','-1'); section.focus({preventScroll:true});
@@ -900,11 +904,15 @@ function renderSystemsPage() {
   }
 }
 function route() {
+  cleanupQuickToolsPage();
+  detachQuickUrge();detachQuickUrge=()=>{};
   cleanupNSFieldGuide();
   cleanupCommunity();
   main.onclick = null;
   const routeParts = location.hash.slice(1).split("/");
   const [name,id] = routeParts;
+  if(name==='guide'&&id==='urge-pause'){location.replace('#urge-pause');return;}
+  if(name==='guide'&&id==='quick-tools'){location.replace('#home');return;}
   // Retired feature: old bookmarks and shared links do not reopen it.
   if(name==='hypothesis'){location.replace('#home');return;}
   if(name==='lab'||name==='journey'){location.replace('#home');return;}
@@ -939,6 +947,7 @@ function route() {
   (
     ({
       home: () => homePage({learningView:"home"}),
+      'urge-pause': () => {detachQuickUrge=renderNSUrgePause(main)||(()=>{});},
       guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState()),
       help: () => renderNeedsConsole(main),
       navigate: () => {
@@ -1067,6 +1076,7 @@ function route() {
   enhanceAccountRoute(main, currentName, safeRoutePart(id));
   if (name === 'problem' || name === 'workbook-topic') void mountPublishedTopicEditorial(main,safeRoutePart(name === 'problem'? id : routeParts[1]));
   window.scrollTo(0, 0);
+  attachQuickToolsPage(main,location.hash,accountState);
   const title =
     name === "learn" && (id === "lesson" || id === "path")
       ? (main.querySelector("h1")?.textContent?.trim() || "Learn")
