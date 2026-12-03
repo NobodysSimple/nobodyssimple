@@ -115,3 +115,37 @@ body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar img{display:
 body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar svg{display:block;width:30px;height:30px}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-avatar{background:#d8e3d0;border-color:#60765e}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-speaker-meta .ns-reading-speaker{color:#bad9bb}
+
+/* Long-form Learn readings */
+.ns-depth-intro{padding:12px 4px 20px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-section{padding:24px 0;border-bottom:1px solid #d9dfd0;scroll-margin-top:90px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-section:last-child{border-bottom:0}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-section>h2{margin:0 0 18px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-reading p{font:400 16px/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-reading .ns-courses-kicker{font-size:11px;letter-spacing:.1em;font-weight:700}
+.ns-depth-moment{margin:20px 0 28px}
+.ns-depth-moment blockquote,.ns-depth-reflection{margin:12px 0 16px;padding:16px 19px;border-left:3px solid #6b9470;background:#edf2e6;border-radius:0 10px 10px 0;font:500 19px/1.5 Georgia,serif;color:#2d523b}
+.ns-depth-cycle{margin:24px 0;padding:17px;border:1px solid #d3decf;border-radius:14px}
+.ns-depth-cycle figcaption{font-weight:650;margin-bottom:12px}
+.ns-depth-cycle ol{list-style:none;display:flex;flex-direction:column;align-items:center;padding:0;margin:0;gap:22px}
+.ns-depth-cycle li{position:relative;width:min(100%,340px);text-align:center;background:#e8efe1;padding:11px 15px;border:1px solid #d0dfca;border-radius:10px;box-sizing:border-box}
+.ns-depth-cycle li:not(:last-child)::after{position:absolute;content:"↓";bottom:-24px;left:50%;transform:translateX(-50%);color:#55775a}
+.ns-depth-evidence{border:1px solid #d5dfcf;border-radius:14px;padding:18px;margin:15px 0;background:#f9faf2}
+.ns-depth-evidence h3{margin-top:8px!important}
+.ns-depth-evidence h4{font-size:14px;margin:15px 0 5px;color:inherit}
+.ns-depth-evidence a{color:#315d43;text-decoration:underline;overflow-wrap:anywhere}
+.ns-depth-table{overflow-x:auto}
+.ns-depth-table table{width:100%;border-collapse:collapse;min-width:430px;font:400 14px/1.6 system-ui,sans-serif}
+.ns-depth-table :is(th,td){text-align:left;padding:12px 10px;border-bottom:1px solid #d5dfcf;vertical-align:top}
+.ns-depth-table th{background:#e8efe1;font-weight:650}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-homework{padding:22px 18px;background:#eef3e6;border:1px solid #ccdcca;border-radius:16px;margin-top:20px}
+.ns-depth-fields{display:flex;flex-direction:column;gap:18px;margin:22px 0}
+.ns-depth-fields label{display:flex;flex-direction:column;gap:6px;font:400 14px/1.5 system-ui,sans-serif}
+.ns-depth-fields label strong{font-size:15px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-fields textarea{box-sizing:border-box;width:100%;min-height:90px;padding:12px;border:1px solid #bacdb6;border-radius:10px;background:#fffdf7;color:#294332;font:400 16px/1.6 system-ui,sans-serif;resize:vertical}
+.ns-depth-reset{border:1px solid #b8cab4;background:transparent;color:inherit;border-radius:9px;padding:10px 13px;cursor:pointer}
+html[data-theme=dark] .ns-depth-moment blockquote,html[data-theme=dark] .ns-depth-reflection,html[data-theme=dark] .ns-depth-cycle li,html[data-theme=dark] .ns-depth-evidence,html[data-theme=dark] .ns-depth-table th{background:#344b39;color:#e1edd9;border-color:#5e755e}
+html[data-theme=dark] .ns-depth-evidence a{color:#cee3ca}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-homework{background:#304636;border-color:#536d55}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-fields textarea{background:#203427;color:#e1edd9;border-color:#60765e}
+@media(max-width:640px){body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-reading p{font-size:15px;line-height:1.75}.ns-depth-evidence{padding:13px}}
