@@ -128,6 +128,26 @@ export const literature = {
     "name": "Ross, Greene & House (1977)",
     "title": "The false consensus effect",
     "url": "https://doi.org/10.1016/0022-1031(77)90049-X"
+  },
+  "communal": {
+    "name": "Clark & Mills (1979)",
+    "title": "Interpersonal attraction in exchange and communal relationships",
+    "url": "https://doi.org/10.1037/0022-3514.37.1.12"
+  },
+  "gratitude": {
+    "name": "Algoe (2012)",
+    "title": "Find, remind, and bind: The functions of gratitude in everyday relationships",
+    "url": "https://doi.org/10.1111/j.1751-9004.2012.00439.x"
+  },
+  "power": {
+    "name": "Keltner, Gruenfeld & Anderson (2003)",
+    "title": "Power, approach, and inhibition",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12747524/"
+  },
+  "assimilation": {
+    "name": "Lord, Ross & Lepper (1979)",
+    "title": "Biased assimilation and attitude polarization",
+    "url": "https://doi.org/10.1037/0022-3514.37.11.2098"
   }
 };
 export const narcissismDepth = {
@@ -6637,6 +6657,1416 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Consider each action on its own. An explanation of why somebody was upset is useful without being a complete justification of what they did."
+    }
+  },
+  "01-027": {
+    "headline": "When telling someone you're hurting becomes a competition over who has it worse",
+    "intro": "It can be lonely to start talking about a difficult experience and finish the conversation comforting the person you had hoped would listen.",
+    "context": "Lyra visits her sister, Mara, after losing her job. Mara has been under considerable pressure at work herself.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I keep waking up and remembering that I don't have a job to go to."
+      ],
+      [
+        "Mara",
+        "Try working twelve-hour shifts. At least you've got a break."
+      ],
+      [
+        "Lyra",
+        "I'm worried about paying rent."
+      ],
+      [
+        "Mara",
+        "I'm paying a mortgage and looking after two kids."
+      ],
+      [
+        "Lyra",
+        "I know you've got a lot on. I just wanted to tell you how I'm feeling."
+      ],
+      [
+        "Mara",
+        "You wouldn't cope with half of what I deal with."
+      ],
+      [
+        "Lyra",
+        "I'm not saying I've got it worse than you."
+      ],
+      [
+        "Mara",
+        "It feels like nobody ever asks how I'm doing."
+      ],
+      [
+        "Lyra",
+        "I can ask you about that. Could you hear me out for a few minutes first?"
+      ],
+      [
+        "Mara",
+        "Fine. What happened?"
+      ],
+      [
+        "Lyra",
+        "They told me on Friday. I hadn't seen it coming."
+      ],
+      [
+        "Mara",
+        "That's horrible. I didn't realise it was that sudden."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I shouldn't be complaining."
+      ],
+      [
+        "Reflective mind",
+        "Her workload is difficult. My rent is still due."
+      ],
+      [
+        "Worried mind",
+        "I don't want to seem selfish."
+      ],
+      [
+        "Reflective mind",
+        "Listening to each other doesn't require a winner."
+      ]
+    ],
+    "psychology": "Competitive suffering describes a conversational pattern, not a diagnosis. A disclosure is evaluated against somebody else's suffering, as though the relative severity decides who deserves care. Comparing circumstances can sometimes offer useful perspective. Here it displaces the original disclosure. Mara may be trying to obtain recognition for a burden she has been carrying, rather than deliberately diminishing Lyra. The effect is that Lyra begins defending her right to speak before receiving any comfort.",
+    "moments": [
+      [
+        "A comparison replaces a question",
+        "At least you've got a break.",
+        "Mara identifies a potential benefit of unemployment without first learning about Lyra's loss. If the aim were perspective-taking, it would help to establish what Lyra fears. The comparison instead assumes that time off compensates for insecurity."
+      ],
+      [
+        "Ranking distress",
+        "You wouldn't cope with half of what I deal with.",
+        "This is an untestable judgement about Lyra's hypothetical ability. It turns the conversation from her present circumstances into a contest over toughness."
+      ],
+      [
+        "An unmet need appears",
+        "It feels like nobody ever asks how I'm doing.",
+        "Mara finally describes something that might explain why she keeps redirecting the conversation. Acknowledging that need does not make Lyra responsible for satisfying it immediately."
+      ],
+      [
+        "Making room for both disclosures",
+        "Could you hear me out for a few minutes first?",
+        "Lyra requests a limited period of attention. She is neither refusing her sister's concerns nor agreeing that those concerns supersede her own."
+      ]
+    ],
+    "cycle": [
+      "One person discloses distress",
+      "The listener compares it with their own hardship",
+      "The speaker defends the legitimacy of their feelings",
+      "The listener's hardship becomes the topic",
+      "The speaker may stop disclosing"
+    ],
+    "evidence": [
+      [
+        "intimacy",
+        "Laurenceau and colleagues studied interpersonal disclosure and perceived responsiveness. Feeling understood, validated and cared for was associated with experienced intimacy.",
+        "These findings do not identify the listener's motive or establish that every clumsy response damages a relationship."
+      ],
+      [
+        "comparison",
+        "Festinger proposed that people evaluate aspects of themselves through comparison with others, particularly when objective standards are unavailable.",
+        "His theory concerns social comparison broadly. Competitive suffering is a descriptive application, not a construct tested in that paper."
+      ],
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues distinguish different components of empathy in their review of narcissistic personality disorder. Empathic functioning may vary with motivation and circumstances.",
+        "The review is about clinical narcissism. A distressed sister redirecting one conversation is insufficient evidence of a disorder."
+      ]
+    ],
+    "synthesis": "What matters here is not whose circumstances are objectively hardest. It is whether both people can have their own experience heard without first establishing superiority in suffering.",
+    "alternatives": [
+      [
+        "An attempt at connection",
+        "Mara tells a similar story, then returns to Lyra's experience."
+      ],
+      [
+        "Temporary overload",
+        "Mara is too exhausted to listen well and could honestly arrange another time."
+      ],
+      [
+        "Habitual conversational competition",
+        "Every disclosure is followed by a stronger claim to hardship."
+      ],
+      [
+        "Dismissal of serious needs",
+        "A person consistently withholds help or recognition by insisting somebody else has suffered more."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask for listening explicitly",
+        "Could I tell you what happened before we compare experiences?"
+      ],
+      [
+        "Separate conversations",
+        "Offer another time to hear their concerns, if you have capacity."
+      ],
+      [
+        "Decline the ranking",
+        "You do not need to demonstrate that your circumstances are worse."
+      ],
+      [
+        "Seek appropriate support",
+        "For financial, medical or other practical concerns, pursue relevant help even if a relative minimises them."
+      ],
+      [
+        "Observe the pattern",
+        "Notice whether a reasonable request for listening changes subsequent interactions."
+      ]
+    ],
+    "followContext": "Lyra and Mara speak the next evening.",
+    "follow": [
+      [
+        "Mara",
+        "I was going on about my shifts yesterday. Sorry."
+      ],
+      [
+        "Lyra",
+        "I know you're exhausted."
+      ],
+      [
+        "Mara",
+        "How are you managing with the rent?"
+      ],
+      [
+        "Lyra",
+        "I've contacted the landlord and I'm working out a budget."
+      ],
+      [
+        "Mara",
+        "Would you like me to listen, or help with that?"
+      ],
+      [
+        "Lyra",
+        "Listening would be good. Then tell me how you're getting on."
+      ]
+    ],
+    "followAnalysis": "Mara asks what Lyra needs instead of measuring the situation against her own. Lyra offers reciprocity freely. Neither needs to win the comparison.",
+    "transfer": [
+      [
+        "A friend tells you about a breakup",
+        "You think of your own divorce.",
+        "Ask about their experience before sharing yours."
+      ],
+      [
+        "A colleague says they are overwhelmed",
+        "A manager says everyone is busy.",
+        "Clarify the workload and support needed."
+      ],
+      [
+        "A parent compares siblings' struggles",
+        "You feel obliged to prove you are struggling.",
+        "Ask for specific support without ranking hardship."
+      ]
+    ],
+    "reflection": "Somebody else's pain can be greater than ours without making ours less real.",
+    "reflectionNote": "Care does not need to be distributed according to a competition.",
+    "homework": {
+      "title": "Make room for the original concern",
+      "purpose": "Use after a disclosure has turned into a comparison of suffering.",
+      "prompts": [
+        [
+          "My disclosure",
+          "What had I wanted someone to hear?"
+        ],
+        [
+          "The comparison",
+          "What did they compare it with?"
+        ],
+        [
+          "What disappeared",
+          "Which part of my experience went unanswered?"
+        ],
+        [
+          "My request",
+          "What kind of support would help?"
+        ],
+        [
+          "Another route",
+          "Who else could I speak to if this person cannot listen?"
+        ]
+      ],
+      "finish": "Keep the support request specific. You can recognise their hardship without withdrawing yours."
+    }
+  },
+  "01-028": {
+    "headline": "When someone insists they know what you really meant",
+    "intro": "Being misunderstood is frustrating. A different difficulty arises when the person hearing you treats their interpretation as something you have no authority to correct.",
+    "context": "Lyra declines an invitation to a family lunch because she has an appointment. Her cousin Cal interprets the refusal as a deliberate rejection.",
+    "dialogue": [
+      [
+        "Cal",
+        "You could have come if you wanted to."
+      ],
+      [
+        "Lyra",
+        "I had a dentist appointment."
+      ],
+      [
+        "Cal",
+        "That's an excuse. You're annoyed with me."
+      ],
+      [
+        "Lyra",
+        "I'm not annoyed. I booked it weeks ago."
+      ],
+      [
+        "Cal",
+        "You always hide what you're really thinking."
+      ],
+      [
+        "Lyra",
+        "What makes you think I'm upset?"
+      ],
+      [
+        "Cal",
+        "The fact you're denying it."
+      ],
+      [
+        "Lyra",
+        "So what could I say that would change your mind?"
+      ],
+      [
+        "Cal",
+        "Just admit it."
+      ],
+      [
+        "Lyra",
+        "I can understand why it might have felt personal."
+      ],
+      [
+        "Cal",
+        "Then you know I'm right."
+      ],
+      [
+        "Lyra",
+        "No. I can understand your reaction without agreeing about my reason."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should keep explaining until he understands."
+      ],
+      [
+        "Reflective mind",
+        "Would any answer count against his explanation?"
+      ],
+      [
+        "Worried mind",
+        "He seems convinced."
+      ],
+      [
+        "Reflective mind",
+        "His certainty isn't the same as access to my intention."
+      ]
+    ],
+    "psychology": "An interpretation monopoly arises when one person claims exclusive authority over the meaning of another's conduct. In ordinary disagreements we can offer hypotheses about intentions. Those hypotheses remain open to correction. Cal's claim becomes difficult to disconfirm because the denial itself is treated as confirmation. Lyra is invited to demonstrate honesty by agreeing with an explanation she believes is false.",
+    "moments": [
+      [
+        "A possibility becomes a fact",
+        "You're annoyed with me.",
+        "Cal could ask whether Lyra is annoyed. Stating it as a certainty removes the opportunity for her account to inform his judgement."
+      ],
+      [
+        "The explanation is protected from correction",
+        "The fact you're denying it.",
+        "If agreement and disagreement both confirm a claim, the claim is insulated from contrary evidence. Repeating more detail may not resolve a dispute with that structure."
+      ],
+      [
+        "Testing whether discussion is possible",
+        "So what could I say that would change your mind?",
+        "This question tests whether the exchange is genuinely about understanding. It is useful only if asking it is safe."
+      ],
+      [
+        "Empathy without agreement",
+        "I can understand why it might have felt personal.",
+        "Lyra recognises Cal's experience of the refusal. Feeling rejected and having been deliberately rejected are distinct claims."
+      ]
+    ],
+    "cycle": [
+      "Ambiguous behaviour",
+      "A confident attribution of motive",
+      "The person's explanation is dismissed",
+      "Denial becomes alleged proof",
+      "Pressure to accept the imposed interpretation"
+    ],
+    "evidence": [
+      [
+        "motivated",
+        "Kunda reviews evidence that people may recruit reasoning to reach preferred conclusions while maintaining a sense of justification.",
+        "This does not establish that Cal consciously chooses a false conclusion."
+      ],
+      [
+        "assimilation",
+        "Lord and colleagues found that people with opposing prior attitudes evaluated mixed evidence about capital punishment differently.",
+        "This was an attitude experiment, not an interpersonal study. It illustrates how prior beliefs can affect evidence evaluation."
+      ],
+      [
+        "intimacy",
+        "Research on disclosure and responsiveness links feeling understood to intimacy in interaction.",
+        "A relationship may suffer when a person cannot communicate their own perspective, although the study did not examine interpretation monopoly specifically."
+      ]
+    ],
+    "synthesis": "The key is the availability of correction. Even a plausible interpretation becomes problematic when the other person is never allowed to clarify what they intended.",
+    "alternatives": [
+      [
+        "Reasonable inference",
+        "Cal notices behaviour that seems hostile and checks his impression."
+      ],
+      [
+        "A persistent misunderstanding",
+        "He struggles to trust Lyra's explanation but accepts new information eventually."
+      ],
+      [
+        "An unfalsifiable attribution",
+        "Every possible response is taken as confirmation."
+      ],
+      [
+        "Coercive interpretation",
+        "An imposed motive is used to punish, isolate or silence somebody."
+      ]
+    ],
+    "strategies": [
+      [
+        "State your account once clearly",
+        "Avoid turning a simple explanation into a lengthy defence."
+      ],
+      [
+        "Ask what evidence matters",
+        "If safe, ask whether anything would change the person's interpretation."
+      ],
+      [
+        "Distinguish impact from intent",
+        "You can apologise for an unintended effect without confessing to an invented motive."
+      ],
+      [
+        "Stop circular discussion",
+        "You can leave a conversation that demands agreement as its only acceptable outcome."
+      ],
+      [
+        "Use outside support",
+        "Where the pattern erodes your confidence or freedom, speak confidentially with someone you trust."
+      ]
+    ],
+    "followContext": "Cal later asks Lyra why she missed the lunch.",
+    "follow": [
+      [
+        "Cal",
+        "I felt like you were avoiding me."
+      ],
+      [
+        "Lyra",
+        "I can see why missing it might have felt that way."
+      ],
+      [
+        "Cal",
+        "Were you annoyed about last week?"
+      ],
+      [
+        "Lyra",
+        "No. I had that appointment."
+      ],
+      [
+        "Cal",
+        "Right. I shouldn't have decided for you."
+      ],
+      [
+        "Lyra",
+        "Thanks. Ask me if you're worried."
+      ]
+    ],
+    "followAnalysis": "Cal now offers his interpretation as something Lyra can confirm or correct. The conversation can address his hurt without requiring her to abandon her own account.",
+    "transfer": [
+      [
+        "A partner interprets silence as punishment",
+        "You were concentrating.",
+        "Explain your attention and discuss impact."
+      ],
+      [
+        "A supervisor attributes disagreement to jealousy",
+        "You raised a technical concern.",
+        "Return to the evidence for the concern."
+      ],
+      [
+        "You assume a friend cancelled because they dislike you",
+        "You feel certain.",
+        "Ask rather than treating the feeling as proof."
+      ]
+    ],
+    "reflection": "Understanding another person's reaction does not give either of us ownership of the other's mind.",
+    "reflectionNote": "An interpretation should be able to encounter an answer it did not expect.",
+    "homework": {
+      "title": "Open the interpretation to correction",
+      "purpose": "Use when an attribution about intentions feels difficult to challenge.",
+      "prompts": [
+        [
+          "Observed behaviour",
+          "What actually happened?"
+        ],
+        [
+          "Attributed motive",
+          "What explanation has been presented as fact?"
+        ],
+        [
+          "My account",
+          "What do I know about my own intention?"
+        ],
+        [
+          "Possible correction",
+          "What evidence or explanation would distinguish the accounts?"
+        ],
+        [
+          "Next step",
+          "Is clarification worthwhile, or would a boundary or outside support help?"
+        ]
+      ],
+      "finish": "Distinguish what you know from what you infer. You do not have to win an argument to retain your own account."
+    }
+  },
+  "01-029": {
+    "headline": "When somebody says everyone agrees with them",
+    "intro": "A disagreement can feel much harder to raise when you are suddenly told that an entire group has already judged you.",
+    "context": "Lyra has asked her friend Dan to stop making jokes about her appearance. Dan invokes the opinions of their friendship group.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Can you stop making comments about my clothes in front of people?"
+      ],
+      [
+        "Dan",
+        "Everyone thinks you're being oversensitive."
+      ],
+      [
+        "Lyra",
+        "Who has said that?"
+      ],
+      [
+        "Dan",
+        "Pretty much everyone."
+      ],
+      [
+        "Lyra",
+        "Has anyone actually spoken to you about it?"
+      ],
+      [
+        "Dan",
+        "They don't need to. You can tell."
+      ],
+      [
+        "Lyra",
+        "I can't tell what they think."
+      ],
+      [
+        "Dan",
+        "Nobody else has a problem with the jokes."
+      ],
+      [
+        "Lyra",
+        "They aren't about anybody else."
+      ],
+      [
+        "Dan",
+        "You're making it awkward for the group."
+      ],
+      [
+        "Lyra",
+        "I'm asking you to stop making jokes about me."
+      ],
+      [
+        "Dan",
+        "Okay. I'll leave your clothes alone."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "What if they all think I'm difficult?"
+      ],
+      [
+        "Reflective mind",
+        "I don't know who he asked."
+      ],
+      [
+        "Worried mind",
+        "Maybe I need to get them on my side."
+      ],
+      [
+        "Reflective mind",
+        "My request doesn't require a vote."
+      ]
+    ],
+    "psychology": "A claim of consensus can change the apparent social cost of disagreeing. It presents an individual position as the settled judgement of a group. Sometimes people sincerely overestimate how many others share their view. Sometimes they possess genuine information about others' views. Either way, a claimed majority does not settle whether a particular behaviour is acceptable to the person affected by it.",
+    "moments": [
+      [
+        "An unseen audience enters",
+        "Everyone thinks you're being oversensitive.",
+        "Dan introduces several people's supposed evaluations without identifying the basis for his claim."
+      ],
+      [
+        "Assumed agreement",
+        "They don't need to. You can tell.",
+        "Dan's observation may be sincere, but apparent agreement is not a survey of what people privately believe. Silence can have several meanings."
+      ],
+      [
+        "The group becomes the injured party",
+        "You're making it awkward for the group.",
+        "The cost of changing the behaviour is attributed to Lyra's request. This can make her feel responsible for group cohesion."
+      ],
+      [
+        "Returning to the relevant question",
+        "I'm asking you to stop making jokes about me.",
+        "Lyra separates a preference concerning her treatment from a contest over popularity. The group does not need to agree that her discomfort is reasonable before Dan can respect it."
+      ]
+    ],
+    "cycle": [
+      "A concern is raised",
+      "An alleged majority is invoked",
+      "The speaker fears social exclusion",
+      "Attention shifts to gaining allies",
+      "The behaviour remains unaddressed"
+    ],
+    "evidence": [
+      [
+        "consensus",
+        "Ross and colleagues' studies documented a false consensus effect: people tended to perceive their own choices as relatively common.",
+        "The effect is an average tendency, not proof that a particular consensus claim is false."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose that status pursuit can help explain some narcissistic interpersonal behaviour, including defensive responses to threats to standing.",
+        "This is a theoretical model. It cannot establish whether Dan seeks status, approval or simply agreement."
+      ],
+      [
+        "intimacy",
+        "Studies of perceived responsiveness support the importance of attending to the person making a disclosure.",
+        "The work does not establish a specific mechanism of group pressure in this dialogue."
+      ]
+    ],
+    "synthesis": "A claimed consensus is relevant only when it is supported and when the group's view actually matters to the decision. Other people's tolerance of a joke does not settle Lyra's request about jokes directed at her.",
+    "alternatives": [
+      [
+        "A sincere misreading",
+        "Dan assumes laughter means approval."
+      ],
+      [
+        "Genuine group disagreement",
+        "Others really do disagree with Lyra, but their opinion does not automatically override her personal boundary."
+      ],
+      [
+        "A rhetorical exaggeration",
+        "Everyone is used loosely to strengthen an argument."
+      ],
+      [
+        "Coordinated exclusion",
+        "Friends actually pressure or threaten Lyra for raising the concern."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask for the basis",
+        "Is that something people have told you, or your impression?"
+      ],
+      [
+        "Keep your boundary individual",
+        "Explain the treatment you are requesting rather than seeking unanimous approval."
+      ],
+      [
+        "Avoid an unnecessary popularity contest",
+        "You do not need to poll every friend."
+      ],
+      [
+        "Check with someone independently if useful",
+        "Choose a trustworthy person and ask an open question, without demanding allegiance."
+      ],
+      [
+        "Respond to actual exclusion",
+        "If the group repeatedly humiliates you, consider safer connections and practical support."
+      ]
+    ],
+    "followContext": "Dan speaks to Lyra after their next outing.",
+    "follow": [
+      [
+        "Dan",
+        "I haven't actually asked anybody what they think."
+      ],
+      [
+        "Lyra",
+        "Okay."
+      ],
+      [
+        "Dan",
+        "I just thought the jokes were normal."
+      ],
+      [
+        "Lyra",
+        "I understand. I don't enjoy them."
+      ],
+      [
+        "Dan",
+        "Fair enough. I won't do it."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ]
+    ],
+    "followAnalysis": "Dan corrects the claim and responds to Lyra's preference. Further evidence will come from whether his behaviour changes.",
+    "transfer": [
+      [
+        "A parent says the whole family thinks you are selfish",
+        "No one is named.",
+        "Ask about concrete concerns rather than defending yourself against an audience."
+      ],
+      [
+        "A coworker invokes unanimous approval",
+        "A decision needs scrutiny.",
+        "Request the actual feedback or decision record."
+      ],
+      [
+        "A partner says no one would tolerate you",
+        "You fear abandonment.",
+        "Speak privately with a trusted person."
+      ]
+    ],
+    "reflection": "A person can speak confidently on behalf of a room without knowing what everyone in it thinks.",
+    "reflectionNote": "You can address the actual concern without establishing a majority.",
+    "homework": {
+      "title": "Separate the claim from the crowd",
+      "purpose": "Use when an alleged majority makes you doubt your right to raise a concern.",
+      "prompts": [
+        [
+          "The claim",
+          "What was said about other people's opinions?"
+        ],
+        [
+          "The basis",
+          "Which views are directly known and which are assumed?"
+        ],
+        [
+          "The decision",
+          "Does group agreement actually decide this issue?"
+        ],
+        [
+          "My boundary",
+          "What treatment am I requesting?"
+        ],
+        [
+          "Support",
+          "Would one independent conversation help?"
+        ]
+      ],
+      "finish": "Return to the decision you need to make. Avoid pursuing reassurance from the whole group unless a collective decision genuinely requires it."
+    }
+  },
+  "01-030": {
+    "headline": "When a mistake is treated as evidence that you are incompetent",
+    "intro": "A specific correction can help us learn. When somebody uses it to explain what kind of person we are, it becomes harder to separate useful feedback from humiliation.",
+    "context": "Lyra helps her father prepare a family meal. She misreads a recipe and adds the wrong ingredient.",
+    "dialogue": [
+      [
+        "Dad",
+        "Why did you put that in?"
+      ],
+      [
+        "Lyra",
+        "I misread the recipe."
+      ],
+      [
+        "Dad",
+        "You're useless in a kitchen."
+      ],
+      [
+        "Lyra",
+        "I can start that part again."
+      ],
+      [
+        "Dad",
+        "I'll do it. You'd only mess up something else."
+      ],
+      [
+        "Lyra",
+        "I've made this before. I made one mistake."
+      ],
+      [
+        "Dad",
+        "You're always like this."
+      ],
+      [
+        "Lyra",
+        "Can you tell me what needs fixing instead?"
+      ],
+      [
+        "Dad",
+        "You're too sensitive."
+      ],
+      [
+        "Lyra",
+        "I don't mind you correcting the recipe."
+      ],
+      [
+        "Dad",
+        "Fine. It needs plain flour, not self-raising."
+      ],
+      [
+        "Lyra",
+        "Right. I'll get the plain flour."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I really can't do basic things."
+      ],
+      [
+        "Reflective mind",
+        "What did I actually get wrong?"
+      ],
+      [
+        "Worried mind",
+        "The ingredient."
+      ],
+      [
+        "Reflective mind",
+        "That is something I can correct."
+      ]
+    ],
+    "psychology": "Competence devaluation extends a judgement about a performance into a judgement about the person's overall ability. There are contexts where a pattern of errors genuinely calls for supervision or training. The issue here is how little evidence supports the sweeping assessment. Global criticism may also discourage practice, which removes opportunities to develop confidence and skill.",
+    "moments": [
+      [
+        "From error to identity",
+        "You're useless in a kitchen.",
+        "The statement supplies no additional information about correcting the ingredient. It generalises beyond the observed mistake."
+      ],
+      [
+        "Removing opportunities to learn",
+        "You'd only mess up something else.",
+        "Predicting further mistakes can justify taking over. If this happens repeatedly, the person's ability to practise may be restricted."
+      ],
+      [
+        "The unsupported generalisation",
+        "You're always like this.",
+        "Always converts one event into an alleged stable pattern. Evidence across occasions would be needed to support such a claim."
+      ],
+      [
+        "Restoring useful information",
+        "It needs plain flour, not self-raising.",
+        "The final correction identifies the problem precisely. It allows Lyra to learn without accepting a judgement about her whole ability."
+      ]
+    ],
+    "cycle": [
+      "An error occurs",
+      "A global judgement follows",
+      "The person loses confidence or access to practice",
+      "They may withdraw from the task",
+      "Reduced practice can appear to confirm the judgement"
+    ],
+    "evidence": [
+      [
+        "discrepancy",
+        "Higgins' self-discrepancy theory relates differences between actual and ideal or ought self-representations to emotional discomfort.",
+        "It does not establish that a single insult changes competence."
+      ],
+      [
+        "worth",
+        "Crocker and Wolfe describe self-worth that depends on success in personally important domains.",
+        "This helps explain why criticism of a valued skill may have a wider emotional impact; it does not identify the critic's motive."
+      ],
+      [
+        "power",
+        "Keltner and colleagues propose that social power alters approach and inhibition processes.",
+        "The review supports considering relational power. It does not show that taking over a kitchen task is necessarily an expression of domination."
+      ]
+    ],
+    "synthesis": "Useful feedback specifies the problem and, where possible, the route to improvement. A global insult is neither required for accurate feedback nor evidence that the person cannot improve.",
+    "alternatives": [
+      [
+        "Urgent task management",
+        "Someone takes over because of safety or time pressure, explains why and teaches later."
+      ],
+      [
+        "Poorly phrased feedback",
+        "An irritated remark is withdrawn and replaced with a useful correction."
+      ],
+      [
+        "Repeated devaluation",
+        "Errors reliably become evidence of worthlessness."
+      ],
+      [
+        "Actual learning need",
+        "The person needs training or reasonable adjustments, which can be discussed respectfully."
+      ]
+    ],
+    "strategies": [
+      [
+        "Request the exact correction",
+        "Which part did I get wrong?"
+      ],
+      [
+        "Record the evidence",
+        "Consider the particular error alongside occasions when you performed the task adequately."
+      ],
+      [
+        "Protect opportunities to learn",
+        "Practise in a supportive setting or seek instruction from someone else."
+      ],
+      [
+        "Set a limit on insults",
+        "You can accept feedback while declining name-calling."
+      ],
+      [
+        "Take legitimate risks seriously",
+        "For safety-sensitive tasks, follow appropriate supervision without equating a competence assessment with your worth."
+      ]
+    ],
+    "followContext": "The next weekend Lyra and her father cook together again.",
+    "follow": [
+      [
+        "Dad",
+        "That needs another five minutes."
+      ],
+      [
+        "Lyra",
+        "Okay. Can you show me what to look for?"
+      ],
+      [
+        "Dad",
+        "The middle should be firmer."
+      ],
+      [
+        "Lyra",
+        "Got it."
+      ],
+      [
+        "Dad",
+        "You can check it again in a bit."
+      ],
+      [
+        "Lyra",
+        "I will."
+      ]
+    ],
+    "followAnalysis": "The guidance is specific and leaves Lyra able to act. She can learn from the same person without accepting global devaluation.",
+    "transfer": [
+      [
+        "A supervisor criticises a report",
+        "They call you stupid.",
+        "Ask for actionable criteria and seek support if insults persist."
+      ],
+      [
+        "A partner mocks your driving",
+        "You avoid driving altogether.",
+        "Assess safety objectively and obtain supportive instruction."
+      ],
+      [
+        "You correct a child's mistake",
+        "You feel frustrated.",
+        "Identify the next action instead of labelling the child."
+      ]
+    ],
+    "reflection": "A mistake tells us something about what happened. It rarely tells us everything about what a person can do.",
+    "reflectionNote": "Precision in criticism makes improvement possible.",
+    "homework": {
+      "title": "Turn a global judgement into usable feedback",
+      "purpose": "Use after criticism has left you doubting an entire ability.",
+      "prompts": [
+        [
+          "The event",
+          "What exactly went wrong?"
+        ],
+        [
+          "The label",
+          "What broader judgement was made?"
+        ],
+        [
+          "The evidence",
+          "What supports or contradicts that judgement?"
+        ],
+        [
+          "The learning step",
+          "What specific change or instruction would help?"
+        ],
+        [
+          "The setting",
+          "Where can I practise without unnecessary humiliation?"
+        ]
+      ],
+      "finish": "Retain the information you can use. You do not need to retain the insult."
+    }
+  },
+  "01-031": {
+    "headline": "When the evidence changes but the accusation stays the same",
+    "intro": "Correcting an error usually makes a conversation easier. Sometimes providing the missing information merely produces another reason why the original accusation must still be true.",
+    "context": "Lyra's housemate Ben believes she has not paid her share of a utility bill. Lyra checks her bank statement.",
+    "dialogue": [
+      [
+        "Ben",
+        "You've left me to pay the whole bill again."
+      ],
+      [
+        "Lyra",
+        "I transferred my share on Monday."
+      ],
+      [
+        "Ben",
+        "No, you didn't."
+      ],
+      [
+        "Lyra",
+        "Here is the transfer confirmation."
+      ],
+      [
+        "Ben",
+        "That could be for something else."
+      ],
+      [
+        "Lyra",
+        "The reference says electricity and the date matches."
+      ],
+      [
+        "Ben",
+        "Well, you should have told me anyway."
+      ],
+      [
+        "Lyra",
+        "I did. Here's the message."
+      ],
+      [
+        "Ben",
+        "You shouldn't have made me chase you."
+      ],
+      [
+        "Lyra",
+        "I understand you were worried. Can we agree the payment arrived?"
+      ],
+      [
+        "Ben",
+        "Yes. I must have missed it."
+      ],
+      [
+        "Lyra",
+        "Let's mark payments as received in the shared record."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I need to prove I've done everything right."
+      ],
+      [
+        "Reflective mind",
+        "We've checked the payment."
+      ],
+      [
+        "Worried mind",
+        "What if he finds another fault?"
+      ],
+      [
+        "Reflective mind",
+        "A separate fault can be discussed separately."
+      ]
+    ],
+    "psychology": "Correction resistance describes a failure to revise a claim when relevant contrary evidence becomes available. It can occur because a person distrusts the evidence, misunderstands it, or is protecting an existing conclusion. In this conversation the objection shifts from payment to notification and then to the burden of checking. Some of those issues may deserve discussion, but they cannot substitute for deciding whether the initial claim was accurate.",
+    "moments": [
+      [
+        "A checkable claim",
+        "You've left me to pay the whole bill again.",
+        "The accusation contains a proposition that can be checked against a shared account."
+      ],
+      [
+        "A reasonable check becomes a new hurdle",
+        "That could be for something else.",
+        "Questioning a receipt is not necessarily unfair. The reference and matching date provide further relevant evidence."
+      ],
+      [
+        "The goal changes",
+        "You shouldn't have made me chase you.",
+        "Ben shifts to a communication concern before acknowledging the payment. The new concern could be genuine, but it does not determine the old one."
+      ],
+      [
+        "An explicit update",
+        "I must have missed it.",
+        "Ben finally changes his position. This matters more than whether he initially felt embarrassed or defensive."
+      ]
+    ],
+    "cycle": [
+      "A factual accusation",
+      "Contrary evidence",
+      "Evidence is discounted or the issue shifts",
+      "The accused gathers more proof",
+      "The original conclusion persists unless explicitly updated"
+    ],
+    "evidence": [
+      [
+        "motivated",
+        "Kunda's review describes how directional goals can influence the information people retrieve and the arguments they construct.",
+        "Motivated reasoning does not mean someone is knowingly lying."
+      ],
+      [
+        "assimilation",
+        "Lord and colleagues documented differing evaluations of mixed evidence depending on prior attitudes.",
+        "The study concerns political attitudes. Applying its reasoning to a household dispute is an analogy, not a direct finding."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review links between shame, anger, avoidance and blame, in contrast with some reparative functions of guilt.",
+        "These links offer possible context for defensiveness; Ben's emotions are unknown."
+      ]
+    ],
+    "synthesis": "Being willing to update a factual claim is a practical test of whether a discussion can resolve a misunderstanding. It remains possible to investigate a different concern after the first one has been settled.",
+    "alternatives": [
+      [
+        "Incomplete evidence",
+        "A transfer was sent but has not arrived. Both parties need to check."
+      ],
+      [
+        "An honest oversight",
+        "Ben missed the payment and corrects his account."
+      ],
+      [
+        "Embarrassed defensiveness",
+        "He changes the subject temporarily, then returns to the error."
+      ],
+      [
+        "Persistent evidence rejection",
+        "No reasonable evidence is allowed to settle recurring accusations."
+      ]
+    ],
+    "strategies": [
+      [
+        "Agree on the specific question",
+        "Are we checking the payment or discussing how we notify each other?"
+      ],
+      [
+        "Use proportionate records",
+        "Keep appropriate shared records for shared finances, without undertaking endless self-surveillance."
+      ],
+      [
+        "Separate unresolved concerns",
+        "Discuss communication expectations after confirming the financial facts."
+      ],
+      [
+        "Observe acknowledgement",
+        "Notice whether the person can revise the claim when evidence warrants it."
+      ],
+      [
+        "Protect yourself if money is controlled",
+        "If accusations restrict your access to money or safety, seek independent confidential advice."
+      ]
+    ],
+    "followContext": "Another payment is due the following month.",
+    "follow": [
+      [
+        "Lyra",
+        "I've paid my share and marked it in the sheet."
+      ],
+      [
+        "Ben",
+        "I can't see it yet."
+      ],
+      [
+        "Lyra",
+        "It may take a while to arrive."
+      ],
+      [
+        "Ben",
+        "I'll check tomorrow before assuming anything."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ],
+      [
+        "Ben",
+        "It's arrived now. Marked received."
+      ]
+    ],
+    "followAnalysis": "They have agreed a method for handling uncertainty. Ben waits for confirmation rather than converting missing information into an accusation.",
+    "transfer": [
+      [
+        "A colleague says you missed a deadline",
+        "The timestamp says otherwise.",
+        "Resolve the timeline before discussing performance."
+      ],
+      [
+        "A family member disputes a promise",
+        "A written message clarifies it.",
+        "Acknowledge the remaining disagreement separately."
+      ],
+      [
+        "You receive evidence against your own belief",
+        "You want to change the subject.",
+        "State what the evidence has changed before raising another issue."
+      ]
+    ],
+    "reflection": "Being mistaken need not be a threat to the relationship. Refusing to allow a mistake to be corrected can become one.",
+    "reflectionNote": "A change of mind can bring a conversation closer to reality.",
+    "homework": {
+      "title": "Check one claim at a time",
+      "purpose": "Use for disagreements where the factual question keeps shifting.",
+      "prompts": [
+        [
+          "Original proposition",
+          "What precise claim is being made?"
+        ],
+        [
+          "Evidence",
+          "What would reasonably settle it?"
+        ],
+        [
+          "The response",
+          "How was that evidence addressed?"
+        ],
+        [
+          "Separate questions",
+          "What new concern has appeared?"
+        ],
+        [
+          "My limit",
+          "When would further proof stop being useful?"
+        ]
+      ],
+      "finish": "Write down the currently supported conclusion. If another question deserves attention, give it its own space."
+    }
+  },
+  "01-032": {
+    "headline": "When a person uses past kindness to make a present concern off-limits",
+    "intro": "Someone may have helped you enormously and still do something that hurts you today. It can be difficult to raise that concern when gratitude is treated as a reason you should remain silent.",
+    "context": "Lyra's aunt Ruth helped her move house. A week later Ruth shares a private detail about Lyra's finances at a family gathering.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I'd rather you hadn't told everyone about my rent."
+      ],
+      [
+        "Ruth",
+        "After all I've done for you?"
+      ],
+      [
+        "Lyra",
+        "I'm grateful you helped me move."
+      ],
+      [
+        "Ruth",
+        "I spent my entire weekend helping you."
+      ],
+      [
+        "Lyra",
+        "I know. I'm talking about what I told you privately."
+      ],
+      [
+        "Ruth",
+        "You could show a bit more appreciation."
+      ],
+      [
+        "Lyra",
+        "Would you prefer I thanked you differently?"
+      ],
+      [
+        "Ruth",
+        "I shouldn't have to ask."
+      ],
+      [
+        "Lyra",
+        "I can thank you for helping. I still want you to keep that information private."
+      ],
+      [
+        "Ruth",
+        "I was only explaining why you needed help."
+      ],
+      [
+        "Lyra",
+        "Next time could you ask me before sharing something personal?"
+      ],
+      [
+        "Ruth",
+        "Okay. I hadn't thought of it like that."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "She gave up a whole weekend."
+      ],
+      [
+        "Reflective mind",
+        "I'm genuinely grateful."
+      ],
+      [
+        "Worried mind",
+        "Maybe I owe her more than an apology."
+      ],
+      [
+        "Reflective mind",
+        "We can discuss how to thank her without giving up privacy."
+      ]
+    ],
+    "psychology": "Reciprocity helps people sustain relationships through mutual care and assistance. Gratitude can recognise an act of kindness and strengthen connection. Problems arise when that earlier kindness is treated as an exemption from present accountability. Ruth may feel underappreciated. Her disappointment can be discussed without making the confidentiality request illegitimate.",
+    "moments": [
+      [
+        "Two events are merged",
+        "After all I've done for you?",
+        "Ruth's help is relevant to the history of the relationship. It does not answer whether Lyra agreed to the disclosure."
+      ],
+      [
+        "Gratitude becomes a precondition",
+        "You could show a bit more appreciation.",
+        "A request for thanks might be fair in its own right. As a condition for hearing the concern, it introduces a barrier that Lyra must clear first."
+      ],
+      [
+        "A separate question of appreciation",
+        "Would you prefer I thanked you differently?",
+        "Lyra shows willingness to hear a possible grievance. This preserves reciprocity without allowing it to erase her concern."
+      ],
+      [
+        "A concrete future request",
+        "Could you ask me before sharing something personal?",
+        "The request turns a conflict about loyalty into an actionable agreement concerning privacy."
+      ]
+    ],
+    "cycle": [
+      "A person offers help",
+      "A later concern arises",
+      "The earlier help is invoked as a debt",
+      "The recipient feels guilty for speaking",
+      "Accountability may be avoided"
+    ],
+    "evidence": [
+      [
+        "reciprocity",
+        "Gouldner's analysis of reciprocity describes social obligations to return benefits and avoid harming benefactors.",
+        "A sociological norm of reciprocity does not establish a moral entitlement to unlimited compliance."
+      ],
+      [
+        "communal",
+        "Clark and Mills contrasted exchange relationships, in which benefits are given in expectation of comparable return, with communal relationships organised around concern for the other's needs.",
+        "Real relationships may involve both forms. The distinction does not prove that a particular favour was calculated."
+      ],
+      [
+        "gratitude",
+        "Algoe's find-remind-bind account describes gratitude as a process that can help identify and strengthen responsive relationships.",
+        "The theory concerns gratitude's relational functions, not whether particular demands for gratitude are legitimate."
+      ]
+    ],
+    "synthesis": "A person can acknowledge a kindness fully while asking for a later harm to be repaired. Treating appreciation and accountability as separate questions protects both.",
+    "alternatives": [
+      [
+        "An unresolved imbalance",
+        "Ruth genuinely feels she contributes more than she receives."
+      ],
+      [
+        "A misunderstanding of privacy",
+        "She thought she was free to share the detail."
+      ],
+      [
+        "Conditional generosity",
+        "Help is repeatedly invoked to suppress unrelated concerns."
+      ],
+      [
+        "Coercive indebtedness",
+        "Essential support is threatened unless Lyra relinquishes privacy or autonomy."
+      ]
+    ],
+    "strategies": [
+      [
+        "Acknowledge the actual help",
+        "Express appreciation if it reflects what you feel."
+      ],
+      [
+        "Discuss the imbalance separately",
+        "Ask what expectations came with the help and whether they were mutually agreed."
+      ],
+      [
+        "State the present concern",
+        "Explain the specific disclosure and the future privacy request."
+      ],
+      [
+        "Reconsider future offers",
+        "If help regularly carries undisclosed conditions, explore alternative sources of support."
+      ],
+      [
+        "Prioritise safety and dependence",
+        "Where housing, money or care are threatened, seek independent assistance before confrontation."
+      ]
+    ],
+    "followContext": "Ruth calls Lyra after reflecting on their conversation.",
+    "follow": [
+      [
+        "Ruth",
+        "I was upset because I felt you hadn't noticed how much work the move was."
+      ],
+      [
+        "Lyra",
+        "I did notice. Could I take you out for lunch?"
+      ],
+      [
+        "Ruth",
+        "I'd like that. And I'm sorry I told them about the rent."
+      ],
+      [
+        "Lyra",
+        "Thank you. Please check with me next time."
+      ],
+      [
+        "Ruth",
+        "I will."
+      ],
+      [
+        "Lyra",
+        "Let's find a day for lunch."
+      ]
+    ],
+    "followAnalysis": "Ruth expresses her own grievance and responds to the confidentiality request. The lunch is an offered gesture of appreciation, rather than the price Lyra must pay for being heard.",
+    "transfer": [
+      [
+        "A partner paid for a holiday",
+        "They insist you cannot refuse intimacy.",
+        "Your consent remains necessary regardless of gifts."
+      ],
+      [
+        "A colleague covered a shift",
+        "They expect you to conceal an error.",
+        "Thank them without accepting an unsafe obligation."
+      ],
+      [
+        "A parent provided financial help",
+        "They claim access to all your decisions.",
+        "Clarify agreed conditions and seek independent options if needed."
+      ]
+    ],
+    "reflection": "Gratitude can deepen a relationship without becoming a debt that purchases another person's silence.",
+    "reflectionNote": "A kindness retains its value when we remain free to raise a concern.",
+    "homework": {
+      "title": "Separate the favour from the present concern",
+      "purpose": "Use when a past benefit makes it difficult to discuss a current problem.",
+      "prompts": [
+        [
+          "The favour",
+          "What was given? How did it help?"
+        ],
+        [
+          "The agreement",
+          "Were any return expectations clearly agreed?"
+        ],
+        [
+          "The concern now",
+          "What needs to be addressed independently?"
+        ],
+        [
+          "A fair response",
+          "How could I acknowledge the favour and express my concern?"
+        ],
+        [
+          "Dependence",
+          "Would speaking create a risk to my housing, finances, care or safety?"
+        ]
+      ],
+      "finish": "Choose a response that recognises the kindness without assuming it removes your autonomy. If dependence makes that unsafe, seek confidential support first."
     }
   }
 };
