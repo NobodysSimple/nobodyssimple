@@ -3,8 +3,9 @@ export const escapeNote=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 const norm=v=>String(v||'').normalize('NFKC').toLowerCase().trim();
 export const tagsOf=r=>[...new Set([...(String(r.fields?.tags||'').match(/[\p{L}\p{N}_-]+/gu)||[]),...[...String(r.body||'').matchAll(/(?:^|\s)#([\p{L}\p{N}_-]+)/gu)].map(m=>m[1])].map(norm))];
 export const wikiLinks=body=>[...String(body||'').matchAll(/\[\[([^\]\n]+)\]\]/g)].map(m=>{const [title,section]=m[1].split('#');return {title:title.trim(),section:(section||'').trim()};}).filter(x=>x.title);
-export function resolveWiki(records,title){const matches=records.filter(r=>r.type!=='notebook'&&norm(r.title)===norm(title));return matches.length===1?matches[0]:null;}
-export function linksFor(records,r){return [...new Set([...(r.links||[]),...wikiLinks(r.body).map(x=>resolveWiki(records,x.title)?.id).filter(Boolean)])].filter(id=>records.some(x=>x.id===id&&x.id!==r.id));}
+function jsonField(r,name,fallback){try{return JSON.parse(r?.fields?.[name]||'null')??fallback;}catch{return fallback;}}
+export function resolveWiki(records,title,source){const key=norm(title),ref=jsonField(source,'wikiRefs',{})[key];if(ref){const found=records.find(r=>r.id===ref&&r.type!=='notebook');if(found)return found;}const matches=records.filter(r=>r.type!=='notebook'&&norm(r.title)===key);if(matches.length)return matches.length===1?matches[0]:null;const aliases=records.filter(r=>r.type!=='notebook'&&Array.isArray(jsonField(r,'aliases',[]))&&jsonField(r,'aliases',[]).some(a=>norm(a)===key));return aliases.length===1?aliases[0]:null;}
+export function linksFor(records,r){return [...new Set([...(r.links||[]),...wikiLinks(r.body).map(x=>resolveWiki(records,x.title,r)?.id).filter(Boolean)])].filter(id=>records.some(x=>x.id===id&&x.id!==r.id));}
 export function backlinksFor(records,r){return records.filter(x=>x.id!==r.id&&linksFor(records,x).includes(r.id));}
 export function searchNotes(records,query,attachmentIndex={},folderNames={}){
  const tokens=(String(query||'').match(/(?:[^\s"]+:"[^"]*"|"[^"]*"|[^\s"]+)/g)||[]).filter(x=>x.toUpperCase()!=='AND');
