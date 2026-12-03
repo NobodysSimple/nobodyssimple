@@ -29,7 +29,7 @@ const VIEWS=[['inbox','The Inbox','Collect your thoughts without needing to orga
 ['archive','Life Archive','Look back at your own words and revisions.','↺'],
 ['reference','Useful When…','Retrieve helpful strategies when you need them.','★']];
 const CATALOG=[['#lab','Life Lab lessons'],['#learn','Learn'],['#navigate','Problem Navigation'],['#maps','My Maps'],['#lifestyle','Identity Practice'],['#tools','Tools'],['#wisbody','Wisbody']];
-function fieldNav(){return '<nav class="ns-guide6-back"><a href="#account">← Your space</a><a href="#lab">Life Lab ↗</a><a href="#account/saved">Privacy &amp; sync ↗</a></nav>';}
+function fieldNav(){return '<nav class="ns-guide6-back"><a href="#account">← Your space</a><a href="#lab">Life Lab ↗</a></nav>';}
 function tabs(active) {
   return '<nav class="ns-guide6-journal__tabs" aria-label="Field Guide pages">'+TABS.map(([id,title,icon])=>
     '<a href="'+(id==='home'?'#guide':'#guide/workspace/'+id)+'" class="ns-guide6-journal__tab ns-guide6-journal__tab--'+e(id)+(id===active?' is-active':'')+'" '+(id===active?'aria-current="page"':'')+'><span class="ns-guide6-journal__tab-symbol">'+icon+'</span>'+e(title)+'</a>').join('')+'</nav>';
