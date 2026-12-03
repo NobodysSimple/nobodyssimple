@@ -1,3 +1,5 @@
+import {interpersonalReadings} from './learn-content/reading-interpersonal.mjs';
+import {interpersonalDraft,practicalOptions} from './learn-content/interpersonal-adaptations.mjs';
 import {additionalReadings} from './learn-content/reading-additional.mjs';
 import {openingReadings} from './learn-content/reading-openings.mjs';
 // Read-only lessons: the editorial source remains intact; no quiz state or scoring.
@@ -26,13 +28,13 @@ function directDraft(r,guide){
  return {context:setting,turns:[turn(a,'I’ve been trying to work out what’s happening here.'),turn(b,'What have you noticed?'),turn(a,cue),turn(b,'That’s worth looking at. What would be useful to do about it?'),turn(a,response),turn(b,'We can start there without assuming we know the whole explanation.')]};
 }
 function atlasReading(lesson,guide){
- const r=lesson.atlasRecord, bespoke=additionalReadings[r.id]||openingReadings[r.id]||authored[r.id],feature=lesson.featuredCase;
- const original=feature?.turns?.length?{context:feature.intro.replace(/The characters and circumstances are fictional;[\s\S]*$/i,'').trim(),turns:feature.turns.map(t=>turn(t.speaker,t.text))}:null;
- const chat=bespoke?{context:bespoke.context,turns:bespoke.turns.map(t=>turn(...t))}:original||directDraft(r,guide);
+ const r=lesson.atlasRecord, previous=additionalReadings[r.id]||openingReadings[r.id]||authored[r.id], bespoke=interpersonalReadings[r.id]||previous,feature=lesson.featuredCase;
+ const chat=bespoke?{context:bespoke.context,turns:bespoke.turns.map(t=>turn(...t))}:interpersonalDraft(r);
  let essay;
  if(bespoke)essay=bespoke.essay.map(([title,...p])=>block(title,...p));
  else {
-  const distinction=near(r),contrast=r.contrast;
+  const rawDistinction=near(r),contrast=r.contrast;
+  const distinction=/\b(?:workplace|work|worker|school|college|university|student|teacher|lecturer|manager|employer|employee|shift|project|client|classroom|academic|legal|deadline|caseload|staff|office|professional)\b/i.test(rawDistinction)?'':rawDistinction;
   const readingLens={
    PROCESS:'The observation identifies a possible process, not a full explanation. To understand how it develops, notice what precedes the response and what changes immediately afterwards. If an action brings short-term relief or reward, it may become more likely to recur. That account requires evidence of the sequence; repetition alone is insufficient.',
    OBSERVE:'An observed action is a better starting point than an assumption about motive. Ask what the other person can now do, what options remain open to them and whether the speaker responds to a reasonable correction. A repeated action with a consistent effect provides different evidence from one disputed exchange.',
@@ -43,13 +45,13 @@ function atlasReading(lesson,guide){
    EXTENSION:'The setting matters here because similar outward behaviour can have different functions. The contrast below identifies an alternative account to consider before choosing a response.'
   };
   const limits=distinction?'A different explanation worth considering is '+lower(sentence(distinction)):contrast?'Compare this with '+contrast.title+': '+sentence(contrast.cue)+' These descriptions concern different observations. In practice, we would need to establish which, if either, applies.':'The example is illustrative. A single exchange cannot establish someone’s motives, history or diagnosis.';
-  const example=r.example?'The example phrase, “'+clean(r.example)+'”, is a cue to examine in its context. What came before it and how the person responds to clarification would affect the interpretation.':'';
+  const example=chat.example?'The example phrase, “'+clean(chat.example)+'”, is a cue to examine in its context. What came before it and how the person responds to clarification would affect the interpretation.':'';
   essay=[block('What to look for',sentence(r.cue),example),
    block('Understanding the process',readingLens[r.kind]||readingLens.DISCERN),
    block('A distinction that matters',limits),
    block('Considering a response',sentence(r.response),r.kind==='CARE'?'This is educational material about a family of clinical methods, not an individual treatment plan.':r.kind==='REASON'?'A sound response addresses the claim and its evidence.':'Consider whether the proposed response fits the actual circumstances, including what is safe and feasible.')];
  }
- return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:bespoke?.sources||[]};
+ return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':'draft',sources:bespoke?.sources||previous?.sources||[],options:bespoke?.options||practicalOptions(r)};
 }
 const cast=/^(Nina|Asha|Maya|Ishan|Friend|Leah|Sister|Malik|Jonah|Amir|Oliver|Person A|Person B|Therapist|Coach|Partner|Parent|Student|Colleague|One thinks|The other thinks):\s*(.+)$/i;
 const production=/^(?:On screen|Conversation|Explanation|Reveal|Feedback|Follow-up|Email card|Answer choices|Interaction(?: note)?|Button|Correct answer|Best(?:-supported)? answer|Best(?:-supported)? response|No question yet|Question|Learner|Screen|Teaching purpose|Correct order|Optional activity|Self-check|Answer:)(?:\s*:.*|$)/i;
@@ -78,7 +80,23 @@ function legacyReading(lesson){
  if(!threads.length)threads.push({turns:[turn('Alex','I’m trying to understand '+lower(lesson.title)+'.'),turn('Jo',lesson.teach||lesson.objective||'We can look at the specific situation.'),turn('Alex','What matters about that distinction?'),turn('Jo',lesson.takeaway||nodes.find(n=>n.explanation)?.explanation||'Consider what the available evidence supports.') ]});
  return {context:'An illustrative conversation about this lesson.',threads,essay:essays.length?essays:[block('Understanding the idea',lesson.teach,lesson.takeaway)],editorial:'adapted',sources};
 }
-export function readingForLesson(lesson,guide){return lesson.atlasRecord?atlasReading(lesson,guide):lesson.authoringType==='contingent-self-worth'?authoredReading(lesson):legacyReading(lesson);}
+const cswSources={
+ 'csw-introduction':['Crocker & Wolfe (2001), Contingencies of self-worth.'],
+ 'csw-lesson-1':['Crocker & Wolfe (2001), Contingencies of self-worth.'],
+ 'csw-lesson-2':['Crocker et al. (2003), Contingencies of self-worth in college students: Theory and measurement.'],
+ 'csw-lesson-3':['Crocker & Park (2004), The costly pursuit of self-esteem.'],
+ 'csw-lesson-4':['Assor, Roth & Deci (2004), The emotional costs of parents’ conditional regard.'],
+ 'csw-lesson-5':['Crocker & Park (2004), The costly pursuit of self-esteem.'],
+ 'csw-lesson-6':['Breines & Chen (2012), Self-compassion increases self-improvement motivation.'],
+ 'csw-lesson-7':['Crocker & Canevello (2008), Creating and undermining social support in communal relationships.']
+};
+export function readingForLesson(lesson,guide){
+ if(lesson.atlasRecord)return atlasReading(lesson,guide);
+ const edition=interpersonalReadings[lesson.id];
+ if(edition)return {context:edition.context,threads:[{mode:edition.mode,turns:edition.turns.map(t=>turn(...t))}],essay:edition.essay.map(([title,...p])=>block(title,...p)),editorial:'authored',sources:cswSources[lesson.id]||[],options:edition.options};
+ const reading=lesson.authoringType==='contingent-self-worth'?authoredReading(lesson):legacyReading(lesson);
+ return {...reading,options:practicalOptions(null)};
+}
 // Explicit mode wins; infer only from the actual thread, never the course subject.
 export function inferThreadMode(thread,context=''){
  if(['thoughts','messages'].includes(thread?.mode))return thread.mode;
@@ -94,5 +112,6 @@ export function readingMarkup(lesson,guide){
  const threads=r.threads.map((t,i)=>{const mode=modes[i];return '<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-reading-thread ns-reading-thread--'+mode+'" aria-label="'+(mode==='thoughts'?'Internal dialogue':'Text message conversation')+'">'+t.turns.map(x=>'<li class="ns-reading-bubble'+(mode==='messages'&&x.speaker!==t.turns[0].speaker?' is-other':'')+'"><span class="ns-reading-speaker">'+esc(x.speaker)+'</span><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>';}).join('');
  const heading=modes.every(m=>m==='thoughts')?'Inside someone’s mind':'A moment in someone’s life';
  const label=modes.every(m=>m==='thoughts')?'THE INNER DIALOGUE':'THE CONVERSATION';
- return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">'+label+'</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('')+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
+ const options='<section class="ns-reading-options"><p class="ns-courses-kicker">YOUR OPTIONS</p><h2>What could you do in this situation?</h2><p>Choose what fits your circumstances. You can also decide not to act immediately.</p><ul>'+r.options.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
+ return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">'+label+'</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('') +options+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
 }
