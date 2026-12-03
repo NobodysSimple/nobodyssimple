@@ -1,4 +1,4 @@
-// Interpersonal editions of existing bespoke lessons. Fictional examples; original curriculum remains intact.
+// Interpersonal editions of authored lessons; fictional examples.
 export const interpersonalReadings={
   "10-003": {
     "mode": "thoughts",
@@ -1213,6 +1213,584 @@ export const interpersonalReadings={
       "Ask what the other person needs in relation to the specific event.",
       "Take responsibility for your part without asking them to immediately restore your confidence.",
       "If approval is repeatedly withheld to secure compliance, examine whether the relationship allows ordinary mistakes and disagreement."
+    ]
+  },
+  "12-X001": {
+    "mode": "messages",
+    "context": "Two friends talk about feeling lonely even when surrounded by people.",
+    "turns": [
+      [
+        "Sora",
+        "I've seen loads of people lately and still feel lonely."
+      ],
+      [
+        "Bea",
+        "What sort of time have you spent with them?"
+      ],
+      [
+        "Sora",
+        "Family gatherings, group chats. I haven't really told anyone what's going on with me."
+      ],
+      [
+        "Bea",
+        "Do you want more people around or to feel closer to somebody?"
+      ],
+      [
+        "Sora",
+        "Closer, I think. Someone who actually knows me."
+      ],
+      [
+        "Bea",
+        "Would you like to have a proper catch-up just the two of us?"
+      ]
+    ],
+    "essay": [
+      [
+        "Contact and connection",
+        "Sora's social contact does not provide the particular closeness they want. Loneliness concerns a perceived gap between desired and experienced connection. A person can be surrounded by others and still feel unseen."
+      ],
+      [
+        "Choosing a response that fits the need",
+        "A large gathering may provide company without an opportunity for personal conversation. Bea offers a setting where mutual interest is easier to express. The connection still depends on reciprocity and trust."
+      ]
+    ],
+    "options": [
+      "Identify what kind of connection you miss rather than counting encounters.",
+      "Invite a trusted person to spend time together or share something you feel comfortable disclosing.",
+      "If the people around you cannot meet that need, consider widening your circle at a pace that suits you."
+    ]
+  },
+  "15-007": {
+    "mode": "messages",
+    "context": "Two family members are getting ready to leave for a visit to someone they love.",
+    "turns": [
+      [
+        "Tavi",
+        "Can we go in ten minutes? I haven't finished what I'm doing."
+      ],
+      [
+        "Ruth",
+        "We agreed we'd leave now."
+      ],
+      [
+        "Tavi",
+        "I need to save what I'm doing so I know where to start again later."
+      ],
+      [
+        "Ruth",
+        "I thought you were ignoring me."
+      ],
+      [
+        "Tavi",
+        "If I know we're leaving in fifteen minutes, I can get to a stopping point."
+      ],
+      [
+        "Ruth",
+        "Could you leave yourself a note now? Next time I'll give you a warning."
+      ]
+    ],
+    "essay": [
+      [
+        "The transition has a cost",
+        "Ruth sees someone who remains occupied when it is time to leave. Tavi describes a demand that is less visible: preserving their place in one activity while preparing for another. Some neurodivergent people experience task switching as particularly effortful; the barrier varies between individuals."
+      ],
+      [
+        "Changing the conditions",
+        "Advance notice can allow Tavi to reach a stopping point. Leaving a reminder can reduce the cost of interruption. Both adjustments can be assessed by whether they help the person transition rather than by whether they conform to a diagnostic stereotype."
+      ]
+    ],
+    "options": [
+      "Explain what makes stopping difficult and request advance notice.",
+      "Leave a marker for where to resume an unfinished activity.",
+      "Agree on realistic leaving times with the other person; consider their needs as well as your own."
+    ]
+  },
+  "csw-introduction": {
+    "mode": "thoughts",
+    "context": "Nina notices how much a loved one's disappointment changes her view of herself.",
+    "turns": [
+      [
+        "Critical voice",
+        "She sounded disappointed. I've been thinking about it all evening."
+      ],
+      [
+        "Reflective voice",
+        "What did she actually say?"
+      ],
+      [
+        "Critical voice",
+        "That I forgot our plans. It feels like I'm a bad friend."
+      ],
+      [
+        "Reflective voice",
+        "Forgetting matters. Why does it feel like a verdict on everything I am?"
+      ]
+    ],
+    "essay": [
+      [
+        "When worth depends on an outcome",
+        "Disappointment can concern a specific event. Contingent self-worth describes the additional dependence of a person's self-evaluation on meeting a condition, such as being approved of or never disappointing anyone. Nina can care about her friend's feelings while examining why their response has such authority over her view of herself."
+      ]
+    ],
+    "options": [
+      "Notice the difference between the event and what you conclude about yourself.",
+      "Ask what actually needs repair. You do not need to settle your whole worth before addressing it."
+    ]
+  },
+  "csw-lesson-1": {
+    "mode": "messages",
+    "context": "Nina has organised a small gathering for her friends, but several cannot come.",
+    "turns": [
+      [
+        "Nina",
+        "Only two people can make it."
+      ],
+      [
+        "Asha",
+        "We can still have a nice evening, or find another date."
+      ],
+      [
+        "Nina",
+        "I told everyone how much I was looking forward to it. I feel ridiculous now."
+      ],
+      [
+        "Asha",
+        "Did anybody say they didn't want to see you?"
+      ],
+      [
+        "Nina",
+        "No. It feels like I shouldn't have bothered."
+      ],
+      [
+        "Asha",
+        "I wanted to come. The date was difficult for some people."
+      ]
+    ],
+    "essay": [
+      [
+        "From an outcome to a verdict",
+        "The number of people available is a fact about the gathering. Nina interprets it as something about her desirability as a friend. The interpretation gives an ordinary disappointment much greater personal significance. It is possible that some friendships are unreliable; the cancellations alone do not establish that."
+      ],
+      [
+        "A condition for feeling acceptable",
+        "If Nina feels worthwhile only when others respond enthusiastically, organising an enjoyable evening can become a test of her own value. That makes it harder to decide what to do based on whether she actually wants to see her friends."
+      ]
+    ],
+    "options": [
+      "Ask whether another date would suit the people you want to see.",
+      "Consider how you would evaluate the same turnout if a friend had organised it.",
+      "If people repeatedly make no effort to meet, assess that relationship without generalising it to every friendship."
+    ]
+  },
+  "csw-lesson-2": {
+    "mode": "messages",
+    "context": "Nina and Asha discuss why disapproval feels so difficult.",
+    "turns": [
+      [
+        "Nina",
+        "I can handle being wrong about something. I can't handle people thinking badly of me."
+      ],
+      [
+        "Asha",
+        "What do you think you need to do for people to think well of you?"
+      ],
+      [
+        "Nina",
+        "Keep everyone happy, I suppose. If I say no, I spend the whole evening worrying."
+      ],
+      [
+        "Asha",
+        "Would you expect me to say yes to everything you ask?"
+      ],
+      [
+        "Nina",
+        "No. I'd want you to tell me if you couldn't."
+      ],
+      [
+        "Asha",
+        "Perhaps that rule is something you apply differently to yourself."
+      ]
+    ],
+    "essay": [
+      [
+        "The invisible rule",
+        "Nina has described a possible contingency of worth: she feels acceptable when other people are happy with her. Such conditions vary across individuals. Approval, appearance or achievement can matter to someone without being the sole basis of their self-evaluation."
+      ],
+      [
+        "Looking at the rule in ordinary situations",
+        "The comparison with Asha reveals that Nina may hold herself to a standard she would not expect of a friend. Rules like this can operate without being consciously chosen; noticing when they are applied creates an opportunity to reconsider them."
+      ]
+    ],
+    "options": [
+      "Notice what you believe you must do to feel acceptable in a relationship.",
+      "Compare that expectation with what you ask of people you care about.",
+      "Try a small, respectful refusal in a safe relationship and observe what happens."
+    ]
+  },
+  "csw-lesson-3": {
+    "mode": "messages",
+    "context": "Nina is considering arranging another gathering after the last one was poorly attended.",
+    "turns": [
+      [
+        "Asha",
+        "Have you picked a date for next time?"
+      ],
+      [
+        "Nina",
+        "Not yet. I'm rewriting the invite. It needs to sound like something everyone wants to come to."
+      ],
+      [
+        "Asha",
+        "Wouldn't checking when they're free be more useful?"
+      ],
+      [
+        "Nina",
+        "I keep thinking I need to prove I'm someone people want to spend time with."
+      ],
+      [
+        "Asha",
+        "How do you feel after rewriting it?"
+      ],
+      [
+        "Nina",
+        "Better for a bit. Then I find something else wrong with it."
+      ]
+    ],
+    "essay": [
+      [
+        "The self-worth loop",
+        "Nina's initial aim is to arrange time with friends. Once the gathering becomes a test of whether she is wanted, the invite takes on a new function: it must protect her from a negative verdict. Rewriting brings temporary relief, which may reinforce further checking."
+      ],
+      [
+        "Why success may fail to settle the rule",
+        "Even if everyone attends, Nina could learn that she feels acceptable only when she manages to obtain that outcome. The next gathering would then become another test. A more useful criterion is whether the plan is clear and fits the people involved."
+      ]
+    ],
+    "options": [
+      "Send a clear invite that reflects what you want to do.",
+      "Use availability and actual replies to guide the plan rather than trying to control every reaction.",
+      "Notice whether checking produces new information or merely brief relief."
+    ]
+  },
+  "csw-lesson-4": {
+    "mode": "messages",
+    "context": "Nina talks to her sister about a familiar fear of disappointing family.",
+    "turns": [
+      [
+        "Maya",
+        "Have you told Mum you can't come on Sunday?"
+      ],
+      [
+        "Nina",
+        "Not yet. I hate telling her I've said no."
+      ],
+      [
+        "Maya",
+        "What do you expect will happen?"
+      ],
+      [
+        "Nina",
+        "Growing up, I used to feel like I had to be useful before anyone was pleased with me."
+      ],
+      [
+        "Maya",
+        "Do you think that is still what happens now?"
+      ],
+      [
+        "Nina",
+        "Sometimes. I don't know how much is them and how much is what I expect."
+      ]
+    ],
+    "essay": [
+      [
+        "Where a condition may develop",
+        "Nina recalls an association between being useful and receiving approval. Conditional regard is a possible developmental influence on self-worth: approval may feel more available when expectations are met. The conversation supplies Nina's own recollection, not proof of a complete developmental explanation."
+      ],
+      [
+        "The present matters too",
+        "An inherited expectation may persist even when a relationship changes, or the relationship may continue to reinforce it. Both possibilities matter. Understanding why a rule feels familiar is different from deciding that it is fair or necessary now."
+      ]
+    ],
+    "options": [
+      "Consider which expectations were communicated explicitly and which you inferred.",
+      "Notice how people respond to a reasonable refusal today.",
+      "If refusal leads to punishment or threats, prioritise support and realistic safety planning over testing the relationship alone."
+    ]
+  },
+  "csw-lesson-5": {
+    "mode": "messages",
+    "context": "Nina has cancelled a catch-up because she is trying to make a family celebration perfect.",
+    "turns": [
+      [
+        "Nina",
+        "Sorry, I can't come. I need to redo the decorations."
+      ],
+      [
+        "Asha",
+        "I was looking forward to seeing you. Is something wrong with them?"
+      ],
+      [
+        "Nina",
+        "Not really. I just need everyone to be impressed this time."
+      ],
+      [
+        "Asha",
+        "You've been saying that all week."
+      ],
+      [
+        "Nina",
+        "I know. I don't feel like I've done enough yet."
+      ],
+      [
+        "Asha",
+        "I miss spending time with you."
+      ]
+    ],
+    "essay": [
+      [
+        "What proving yourself can cost",
+        "The celebration matters to Nina, yet the wish to secure approval begins to displace the relationships she wants to enjoy. If a task becomes evidence of personal worth, stopping at an adequate result can feel unsafe. Repeated effort may cost rest or shared time without adding much to the original goal."
+      ],
+      [
+        "The cost is visible in another person's experience",
+        "Asha is not asking Nina to stop caring about the celebration. She is describing the consequence of repeatedly cancelling their plans. That information can help Nina consider whether her effort still serves what she values."
+      ]
+    ],
+    "options": [
+      "Define what a satisfactory celebration would actually require.",
+      "Set aside time for the relationships that the event is meant to support.",
+      "Discuss the missed plans and repair them where possible."
+    ]
+  },
+  "csw-lesson-6": {
+    "mode": "thoughts",
+    "context": "Nina realises she forgot something she promised a loved one.",
+    "turns": [
+      [
+        "Critical voice",
+        "I've let them down again. I'm useless."
+      ],
+      [
+        "Reflective voice",
+        "What did I promise?"
+      ],
+      [
+        "Critical voice",
+        "I'd bring something they needed. I forgot."
+      ],
+      [
+        "Reflective voice",
+        "I can apologise and ask what would help now."
+      ],
+      [
+        "Critical voice",
+        "That doesn't make me a good person."
+      ],
+      [
+        "Reflective voice",
+        "The problem needs a response. I don't have to settle that question before I respond."
+      ]
+    ],
+    "essay": [
+      [
+        "Separate the result from the verdict",
+        "Nina has a specific responsibility. Calling herself useless changes the task from addressing an omission to defending her identity. A specific description gives her something she can repair."
+      ],
+      [
+        "Self-compassion and improvement",
+        "A less punitive response can make it easier to look directly at a mistake. It need not remove accountability. Nina can recognise the harm, consider why she forgot and choose a practical change."
+      ]
+    ],
+    "options": [
+      "Apologise for what happened without requiring the other person to comfort you.",
+      "Ask how you can help now and consider a reminder for the future.",
+      "If you need time to settle strong shame, take a brief pause and return to the conversation."
+    ]
+  },
+  "csw-lesson-7": {
+    "mode": "messages",
+    "context": "Asha tells Nina that repeated cancellations have hurt her.",
+    "turns": [
+      [
+        "Asha",
+        "Can I say something without you immediately apologising?"
+      ],
+      [
+        "Nina",
+        "That doesn't sound good."
+      ],
+      [
+        "Asha",
+        "You've cancelled on me three times. I feel like I only see you when you need something."
+      ],
+      [
+        "Nina",
+        "I'm a terrible friend."
+      ],
+      [
+        "Asha",
+        "That's not what I said. I wanted to tell you how it feels."
+      ],
+      [
+        "Nina",
+        "Okay. Can you tell me what you'd like to be different?"
+      ]
+    ],
+    "essay": [
+      [
+        "When a complaint becomes a verdict",
+        "Asha describes an effect of Nina's behaviour. Nina responds by evaluating her identity. That can make Asha feel obliged to reassure Nina rather than explain her own experience. The original relational concern remains unresolved."
+      ],
+      [
+        "Care for the relationship",
+        "Nina's final question returns attention to the shared problem. Listening to the impact does not require agreement with every interpretation. Both people can discuss what needs changing and whether a realistic agreement is possible."
+      ]
+    ],
+    "options": [
+      "Listen to the specific concern before defending your intentions.",
+      "Reflect back what you understood and offer a change you can actually keep.",
+      "If criticism becomes contempt or a demand for constant approval, consider boundaries and support."
+    ]
+  },
+  "csw-lesson-8": {
+    "mode": "messages",
+    "context": "Nina has another difficult conversation with Asha after a misunderstanding.",
+    "turns": [
+      [
+        "Nina",
+        "I thought you were annoyed because you didn't reply yesterday."
+      ],
+      [
+        "Asha",
+        "I wasn't. I needed some time alone."
+      ],
+      [
+        "Nina",
+        "I kept thinking I'd done something wrong."
+      ],
+      [
+        "Asha",
+        "You can ask me if something's wrong. I won't always be able to answer straight away."
+      ],
+      [
+        "Nina",
+        "I think I need to stop treating every quiet moment as evidence that I'm failing as a friend."
+      ],
+      [
+        "Asha",
+        "We can tell each other when something actually needs talking about."
+      ]
+    ],
+    "essay": [
+      [
+        "Putting the distinction into daily life",
+        "Nina notices an interpretation that previously felt automatic. The silence is ambiguous, but she has begun to recognise the rule she is applying to it. She can care about the friendship without requiring uninterrupted confirmation of her worth."
+      ],
+      [
+        "A shared agreement",
+        "Asha offers a way to communicate actual concerns. The arrangement gives Nina information without obliging Asha to be continuously available. Both people retain the right to raise issues and have time apart."
+      ]
+    ],
+    "options": [
+      "Identify the event, the feared meaning and the action that would actually help.",
+      "Make a mutually realistic communication agreement.",
+      "Review whether it improves the relationship over time; adjust if genuine concerns remain."
+    ]
+  },
+  "csw-review-1": {
+    "mode": "thoughts",
+    "context": "A friend says they were hurt by something the person said.",
+    "turns": [
+      [
+        "Critical voice",
+        "I've upset them. I'm a bad person."
+      ],
+      [
+        "Reflective voice",
+        "I said something that hurt them. What can I do about that?"
+      ],
+      [
+        "Critical voice",
+        "I want them to tell me I'm not awful."
+      ],
+      [
+        "Reflective voice",
+        "They may need to be heard before they can reassure me."
+      ]
+    ],
+    "essay": [
+      [
+        "The distinction worth remembering",
+        "A specific judgement about an action can guide repair. A global judgement about worth can redirect attention to the person's need for reassurance. Both feelings and the effect of the action deserve consideration."
+      ]
+    ],
+    "options": [
+      "Ask about the impact and take appropriate responsibility.",
+      "Find support for your shame separately if necessary."
+    ]
+  },
+  "csw-review-2": {
+    "mode": "messages",
+    "context": "A friend declines an invitation that the person had hoped they would accept.",
+    "turns": [
+      [
+        "Alex",
+        "They said no. I feel like I'm not worth spending time with."
+      ],
+      [
+        "Jo",
+        "Did they explain why they couldn't come?"
+      ],
+      [
+        "Alex",
+        "They've got other plans. I know that doesn't really say much about me."
+      ],
+      [
+        "Jo",
+        "It can still be disappointing. Maybe see whether you can arrange another time."
+      ]
+    ],
+    "essay": [
+      [
+        "An outcome has a limited meaning",
+        "Declining a plan establishes that the plan will not happen as proposed. It may have implications for the relationship if it is part of a repeated pattern. It does not establish the person's value. The interpretation should reflect what is known about the specific relationship."
+      ]
+    ],
+    "options": [
+      "Ask about another time if you want to meet.",
+      "Observe whether the relationship is reciprocal rather than making one refusal a verdict."
+    ]
+  },
+  "csw-review-3": {
+    "mode": "thoughts",
+    "context": "Someone reflects on a recurring fear of disappointing loved ones.",
+    "turns": [
+      [
+        "Reflective voice",
+        "What happens when their approval becomes a test of my worth?"
+      ],
+      [
+        "Critical voice",
+        "Every disagreement feels like something I have to fix immediately."
+      ],
+      [
+        "Reflective voice",
+        "Some disagreements need addressing. Some are just differences in what we want."
+      ],
+      [
+        "Critical voice",
+        "I could ask what's actually wrong before deciding I've failed."
+      ]
+    ],
+    "essay": [
+      [
+        "A rule to reconsider",
+        "Contingent worth can make normal disagreement feel disproportionately threatening. Distinguishing the specific problem from the feared judgement makes more options available. The person can listen, negotiate or maintain a limit depending on what the disagreement concerns."
+      ]
+    ],
+    "options": [
+      "Ask what the actual concern is and decide whether repair is needed.",
+      "Keep a reasonable boundary when agreement would require giving up something important to you."
     ]
   }
 };
