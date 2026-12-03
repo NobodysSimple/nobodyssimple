@@ -84,3 +84,13 @@ html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-readi
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-thread--thoughts>.ns-reading-bubble::before,
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-thread--thoughts>.ns-reading-bubble::after{border-color:#60765e}
 @media(max-width:640px){body.app-body.ns-shell-v1 #main .ns-reading-page ol.ns-reading-thread{padding:12px 9px}body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-thread>.ns-reading-bubble{max-width:92%;padding:11px 13px!important}body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-thread--thoughts>.ns-reading-bubble{max-width:88%;padding:13px 18px!important}}
+
+/* The practical choices follow the analysis, rather than interrupt the story. */
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options{
+ margin:28px 0 0;padding:20px 18px;border:1px solid #d3e0d0;border-radius:14px;background:#eef3e6;
+}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options h2{font-size:clamp(21px,2.5vw,27px);margin:8px 0 12px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options ul{display:block;list-style:disc;padding-left:22px;margin:12px 0 2px}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options li{display:list-item;font:400 15px/1.75 system-ui,sans-serif;color:#344e3c;margin:8px 0;padding:0;overflow-wrap:anywhere}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options{background:#304636;border-color:#536d55}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-reading-options li{color:#dce8d9}
