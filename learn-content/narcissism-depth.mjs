@@ -173,6 +173,21 @@ export const literature = {
     "name": "Guerrero et al. (1995)",
     "title": "Coping with the green-eyed monster",
     "url": "https://doi.org/10.1080/10570319509374523"
+  },
+  "withdraw": {
+    "name": "Schrodt, Witt & Shimkowski (2014)",
+    "title": "A meta-analytical review of the demand/withdraw pattern of interaction",
+    "url": "https://doi.org/10.1080/03637751.2013.813632"
+  },
+  "understanding": {
+    "name": "Gordon & Chen (2016)",
+    "title": "Do you get where I'm coming from? Perceived understanding buffers against the negative impact of conflict on relationship satisfaction",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26523997/"
+  },
+  "investment": {
+    "name": "Rusbult (1980)",
+    "title": "Commitment and satisfaction in romantic associations: A test of the investment model",
+    "url": "https://www.sciencedirect.com/science/article/pii/0022103180900074"
   }
 };
 export const narcissismDepth = {
@@ -9980,6 +9995,1886 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Keep the limit practical and within your control. You need not obtain agreement with every reason for it."
+    }
+  },
+  "01-041": {
+    "headline": "When you keep waiting for the person who used to be so attentive",
+    "intro": "Unpredictable affection can leave a person thinking more about a relationship than consistent affection ever did. They begin watching for small signs that the closeness has returned.",
+    "context": "Lyra's friend Jude sometimes messages her throughout the day, then disappears for weeks. Jude gets back in touch after a long absence.",
+    "dialogue": [
+      [
+        "Jude",
+        "Miss you. We need a whole weekend together."
+      ],
+      [
+        "Lyra",
+        "I missed you too. I hadn't heard from you for ages."
+      ],
+      [
+        "Jude",
+        "I've been busy. Can you come over tonight?"
+      ],
+      [
+        "Lyra",
+        "I have plans. Could we do Sunday?"
+      ],
+      [
+        "Jude",
+        "Don't worry then."
+      ],
+      [
+        "Lyra",
+        "Are you okay?"
+      ],
+      [
+        "Jude",
+        "It's fine."
+      ],
+      [
+        "Lyra",
+        "I find it hard to know when you actually want to see me."
+      ],
+      [
+        "Jude",
+        "Why do you need everything planned?"
+      ],
+      [
+        "Lyra",
+        "I don't need constant contact. I'd like to know if a plan is still happening."
+      ],
+      [
+        "Jude",
+        "I suppose I do go quiet sometimes."
+      ],
+      [
+        "Lyra",
+        "Would you be able to tell me when you need time alone?"
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "They're finally back. I should cancel tonight."
+      ],
+      [
+        "Reflective mind",
+        "Would I enjoy cancelling my other plans?"
+      ],
+      [
+        "Worried mind",
+        "I don't know when they'll ask again."
+      ],
+      [
+        "Reflective mind",
+        "That's the uncertainty I want to address."
+      ]
+    ],
+    "psychology": "Intermittent availability describes a pattern of unpredictable access to attention or contact. Behavioural learning offers one possible account of why pursuit may persist when contact is occasionally rewarding. However, a relationship cannot be reduced to a reinforcement schedule: attachment, mutual history, practical constraints and explicit agreements also shape the meaning of an absence. The pattern here leaves Lyra organising her life around uncertain opportunities for contact. That effect is important even if Jude never intended it.",
+    "moments": [
+      [
+        "The return carries unusual weight",
+        "Miss you. We need a whole weekend together.",
+        "The affection may be sincere. Its significance is intensified by the preceding absence, which left Lyra unsure when connection would next occur."
+      ],
+      [
+        "Availability is tested against urgency",
+        "Can you come over tonight?",
+        "The spontaneous invitation might be ordinary. Combined with a history of disappearing, it makes refusal feel as though another chance may not come."
+      ],
+      [
+        "The proposed alternative receives no uptake",
+        "Don't worry then.",
+        "Jude may be disappointed or unable to meet on Sunday. Lyra needs information about that, not another stretch of ambiguous silence."
+      ],
+      [
+        "A modest request for predictability",
+        "I'd like to know if a plan is still happening.",
+        "Lyra is asking for a reliable plan rather than constant access to Jude. Their preferred frequency of contact may legitimately differ."
+      ]
+    ],
+    "cycle": [
+      "Uncertain availability",
+      "Unexpected rewarding contact",
+      "Hope and renewed pursuit",
+      "Another period of absence",
+      "Increased attention to the next opportunity"
+    ],
+    "evidence": [
+      [
+        "relationshipworth",
+        "Knee and colleagues found that relationship-contingent self-esteem was associated with greater fluctuations around relationship events.",
+        "This does not establish an intermittent reinforcement mechanism in friendships."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review responsive interactions that can support security during relational threats.",
+        "Their review does not equate a need for predictable communication with an entitlement to unrestricted contact."
+      ],
+      [
+        "withdraw",
+        "Schrodt and colleagues synthesised 74 studies involving 14,255 participants and found moderate associations between demand-withdraw patterns and individual, relational and communication outcomes.",
+        "The studies examine conflict patterns rather than irregular availability alone; association is not a demonstration of intentional punishment."
+      ]
+    ],
+    "synthesis": "Lyra can take both the pleasure of reconnecting and the cost of uncertainty seriously. What she needs to know is whether a friendship with this degree of unpredictability meets her needs.",
+    "alternatives": [
+      [
+        "Irregular but genuine contact",
+        "Jude has variable capacity and communicates honestly about it."
+      ],
+      [
+        "Different preferences",
+        "Jude enjoys sporadic friendship; Lyra prefers planned contact."
+      ],
+      [
+        "Withdrawal during conflict",
+        "Jude disappears primarily after difficult conversations."
+      ],
+      [
+        "Conditional or coercive availability",
+        "Contact is repeatedly restored when Lyra gives something up or complies."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask for a specific commitment",
+        "Rather than demanding more messages, clarify how plans will be confirmed."
+      ],
+      [
+        "Keep other plans",
+        "Avoid holding every evening open for an uncertain invitation."
+      ],
+      [
+        "Notice the conditions of return",
+        "Consider whether contact resumes freely or only after concessions."
+      ],
+      [
+        "Evaluate compatibility",
+        "It is possible to care about a friend whose style of contact does not suit a close friendship."
+      ],
+      [
+        "Seek support if control is involved",
+        "If contact is used alongside threats or isolation, get confidential advice."
+      ]
+    ],
+    "followContext": "Jude and Lyra discuss how they want to stay in touch.",
+    "follow": [
+      [
+        "Jude",
+        "I'm not good at messaging every day."
+      ],
+      [
+        "Lyra",
+        "That's okay. I don't want you to."
+      ],
+      [
+        "Jude",
+        "Could we plan something every couple of weeks?"
+      ],
+      [
+        "Lyra",
+        "That would help. Let me know if you can't make it."
+      ],
+      [
+        "Jude",
+        "I can do that."
+      ],
+      [
+        "Lyra",
+        "Let's try it and see."
+      ]
+    ],
+    "followAnalysis": "They distinguish the quantity of contact from reliability. If the agreement is not kept, Lyra gains information about compatibility without having to pursue further promises.",
+    "transfer": [
+      [
+        "A partner disappears after disagreements",
+        "You spend days waiting for contact.",
+        "Check whether a return time can be agreed safely."
+      ],
+      [
+        "A friend only visits unexpectedly",
+        "You keep cancelling your own arrangements.",
+        "Maintain plans and offer another time."
+      ],
+      [
+        "You sometimes need solitude",
+        "You worry about explaining it.",
+        "State your availability rather than leaving someone guessing."
+      ]
+    ],
+    "reflection": "Missing somebody can make the next moment of closeness feel particularly valuable. It does not necessarily mean the relationship is giving us what we need.",
+    "reflectionNote": "Evaluate the whole pattern, including the time spent waiting.",
+    "homework": {
+      "title": "Map availability across the whole relationship",
+      "purpose": "Use when uncertain contact keeps occupying your attention.",
+      "prompts": [
+        [
+          "The contact pattern",
+          "When do we connect, and when do we lose contact?"
+        ],
+        [
+          "The cost",
+          "What do I postpone or give up while waiting?"
+        ],
+        [
+          "The circumstances",
+          "What explanations have been communicated?"
+        ],
+        [
+          "My preference",
+          "What amount and predictability of contact suits me?"
+        ],
+        [
+          "A practical choice",
+          "What agreement or change to my own availability would help?"
+        ]
+      ],
+      "finish": "Choose an action that is compatible with your own life, rather than waiting for the next rewarding interaction."
+    }
+  },
+  "01-042": {
+    "headline": "When you become responsible for everyone's emotions except your own",
+    "intro": "A relationship can contain a great deal of kindness and still be uneven. You might listen carefully to another person's worries, then discover that talking about your own distress makes them upset enough that you end up comforting them too.",
+    "context": "Lyra has had an upsetting conversation with a relative. She asks her partner Bea for support.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could we talk? I had a difficult afternoon with Mum."
+      ],
+      [
+        "Bea",
+        "Are you upset with me too?"
+      ],
+      [
+        "Lyra",
+        "No. I just feel sad."
+      ],
+      [
+        "Bea",
+        "I can't bear it when you're like this. I feel useless."
+      ],
+      [
+        "Lyra",
+        "You don't have to fix it. Could you listen?"
+      ],
+      [
+        "Bea",
+        "I always get everything wrong, don't I?"
+      ],
+      [
+        "Lyra",
+        "That's not what I said."
+      ],
+      [
+        "Bea",
+        "I feel terrible now."
+      ],
+      [
+        "Lyra",
+        "I'm sorry you feel that way. I'm still upset about Mum."
+      ],
+      [
+        "Bea",
+        "I suppose I've made it about me."
+      ],
+      [
+        "Lyra",
+        "Could we spend ten minutes on what happened first?"
+      ],
+      [
+        "Bea",
+        "Yes. Tell me."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I should make sure Bea feels better before continuing."
+      ],
+      [
+        "Reflective mind",
+        "I asked for support because I was distressed."
+      ],
+      [
+        "Worried mind",
+        "She does feel awful."
+      ],
+      [
+        "Reflective mind",
+        "Her feeling matters, and I need some room too."
+      ]
+    ],
+    "psychology": "Emotional labour originally described managing feelings as part of paid employment; in ordinary relationship talk the term is often used more broadly for emotional support and regulation. Here the relevant pattern is an asymmetry of emotional responsibility. Bea's discomfort at seeing Lyra distressed becomes something Lyra is expected to soothe. The difficulty is not that Bea experiences an emotion. It is that Lyra's original request repeatedly loses its place when that emotion appears.",
+    "moments": [
+      [
+        "A request for presence",
+        "Could we talk?",
+        "Lyra is seeking companionship and understanding, rather than assigning Bea responsibility for solving the problem."
+      ],
+      [
+        "The listener's self-evaluation takes over",
+        "I feel useless.",
+        "Bea interprets the distress as possible failure on her own part. This may reflect uncertainty about how to help."
+      ],
+      [
+        "The person needing care begins providing it",
+        "That's not what I said.",
+        "Lyra reassures Bea that she is not being criticised. If this exchange recurs, Lyra may avoid disclosure to prevent a second difficult conversation."
+      ],
+      [
+        "Making attention available",
+        "Could we spend ten minutes on what happened first?",
+        "A small, concrete request makes support easier to understand. It does not require Bea to suppress her own needs indefinitely."
+      ]
+    ],
+    "cycle": [
+      "One person needs emotional support",
+      "The listener becomes distressed by the disclosure",
+      "The original speaker reassures the listener",
+      "Their own distress remains unattended",
+      "They may stop asking for help"
+    ],
+    "evidence": [
+      [
+        "intimacy",
+        "Laurenceau and colleagues' diary studies link disclosure and perceived partner responsiveness to experienced intimacy.",
+        "They do not imply that partners must always be available or equally responsive in every interaction."
+      ],
+      [
+        "understanding",
+        "Gordon and Chen found across seven studies that perceived understanding buffered the adverse association between conflict and relationship satisfaction.",
+        "Feeling understood matters, but the results do not establish a duty to manage a partner's emotions at the expense of one's own."
+      ],
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues review the complex contributions of emotional and cognitive empathy in narcissistic personality disorder.",
+        "A listener's distress does not establish a lack of empathy or a personality disorder."
+      ]
+    ],
+    "synthesis": "Mutual support can be uneven on a given day. Over time, both people's needs deserve a place, including a way of saying when either person lacks the capacity to listen.",
+    "alternatives": [
+      [
+        "Temporary overload",
+        "Bea cannot listen well today and arranges a different time."
+      ],
+      [
+        "Uncertainty about helping",
+        "She believes support requires a solution and needs clearer guidance."
+      ],
+      [
+        "Recurring asymmetry",
+        "Lyra's distress reliably triggers a demand to comfort Bea."
+      ],
+      [
+        "Coercive caretaking",
+        "Lyra is threatened or blamed whenever she does not regulate Bea's feelings."
+      ]
+    ],
+    "strategies": [
+      [
+        "Specify the kind of support",
+        "Ask for listening, company or practical help rather than expecting mind-reading."
+      ],
+      [
+        "Protect the original topic",
+        "Offer to discuss Bea's feelings later if both want to."
+      ],
+      [
+        "Accept realistic limits",
+        "A person can decline a conversation honestly when overloaded."
+      ],
+      [
+        "Build multiple sources of support",
+        "Maintain trusted friendships and appropriate professional help."
+      ],
+      [
+        "Assess sustained imbalance",
+        "Notice whether your needs are heard when you make clear requests, and seek support if refusal brings retaliation."
+      ]
+    ],
+    "followContext": "Bea notices the same reaction during a later conversation.",
+    "follow": [
+      [
+        "Bea",
+        "I'm worried I won't know what to say."
+      ],
+      [
+        "Lyra",
+        "You don't need to know what to say."
+      ],
+      [
+        "Bea",
+        "Okay. I'll just listen."
+      ],
+      [
+        "Lyra",
+        "Mum made a comment about my appearance."
+      ],
+      [
+        "Bea",
+        "That sounds upsetting. What happened next?"
+      ],
+      [
+        "Lyra",
+        "Thanks. That's what I needed."
+      ]
+    ],
+    "followAnalysis": "Bea acknowledges her uncertainty without making Lyra resolve it. Lyra receives support in the form she requested.",
+    "transfer": [
+      [
+        "A friend panics when you share bad news",
+        "You end up reassuring them.",
+        "Ask whether they can listen now or later."
+      ],
+      [
+        "A relative says your distress embarrasses them",
+        "You hide your feelings.",
+        "Seek a person who can provide confidential support."
+      ],
+      [
+        "You feel responsible for a partner's every emotion",
+        "You neglect your own needs.",
+        "Distinguish voluntary support from responsibility for their entire emotional state."
+      ]
+    ],
+    "reflection": "Caring about somebody's feelings does not make yours disappear from the relationship.",
+    "reflectionNote": "Mutual care includes the possibility of being the person receiving it.",
+    "homework": {
+      "title": "Give each person's feelings their own space",
+      "purpose": "Use when a conversation about your needs turns into caring for the listener.",
+      "prompts": [
+        [
+          "My need",
+          "What support had I hoped for?"
+        ],
+        [
+          "Their feeling",
+          "What emotion or concern did the listener express?"
+        ],
+        [
+          "The shift",
+          "At what point did I become the person offering support?"
+        ],
+        [
+          "A concrete request",
+          "What manageable support could I ask for?"
+        ],
+        [
+          "Another source",
+          "Where else can I receive care if this person has limited capacity?"
+        ]
+      ],
+      "finish": "Choose support that is realistic and voluntary. You do not have to manage both people's feelings by yourself."
+    }
+  },
+  "01-043": {
+    "headline": "When something you shared in confidence later becomes a way of hurting you",
+    "intro": "Being open with somebody can be part of becoming close. It can feel especially destabilising when a private fear you trusted them with is brought back during a disagreement to discredit or embarrass you.",
+    "context": "Lyra previously told her friend Sasha about a difficult family experience. During a disagreement over an invitation, Sasha refers to that confidence in front of other friends.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I wanted to ask about what you said last night."
+      ],
+      [
+        "Sasha",
+        "What part?"
+      ],
+      [
+        "Lyra",
+        "You said I only get upset because of things that happened with my family."
+      ],
+      [
+        "Sasha",
+        "You told me that yourself."
+      ],
+      [
+        "Lyra",
+        "I told you privately. I didn't expect it to come up in front of everyone."
+      ],
+      [
+        "Sasha",
+        "I was explaining why you reacted like that."
+      ],
+      [
+        "Lyra",
+        "You could have asked me about my reaction."
+      ],
+      [
+        "Sasha",
+        "Well, it explains a lot."
+      ],
+      [
+        "Lyra",
+        "It doesn't explain everything, and it wasn't yours to share."
+      ],
+      [
+        "Sasha",
+        "I hadn't thought about it being private."
+      ],
+      [
+        "Lyra",
+        "I need you not to repeat it."
+      ],
+      [
+        "Sasha",
+        "Okay. I'm sorry."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I shouldn't have told her anything."
+      ],
+      [
+        "Reflective mind",
+        "I wanted to trust a friend. That was understandable."
+      ],
+      [
+        "Worried mind",
+        "What else might she repeat?"
+      ],
+      [
+        "Reflective mind",
+        "I can decide what I share now, based on what has happened."
+      ]
+    ],
+    "psychology": "Self-disclosure can contribute to intimacy when the listener responds in ways experienced as understanding and caring. A confidence becomes a source of vulnerability because the recipient has information that other people do not have. The issue in this lesson is the later use of that information. It would be unjustified to infer that Sasha originally asked questions in order to acquire leverage. We do know that she used the disclosure publicly to explain away Lyra's reaction without permission.",
+    "moments": [
+      [
+        "The disclosure is treated as permission",
+        "You told me that yourself.",
+        "Being told something does not automatically establish consent to repeat it. The original audience and context matter."
+      ],
+      [
+        "A private history substitutes for the person's current account",
+        "I was explaining why you reacted like that.",
+        "A person's history can be relevant to present responses. It cannot by itself establish the reason for every disagreement."
+      ],
+      [
+        "A limit on the use of information",
+        "It wasn't yours to share.",
+        "Lyra identifies the confidentiality issue separately from whether Sasha's explanation was plausible."
+      ],
+      [
+        "The next decision is about trust",
+        "I need you not to repeat it.",
+        "A promise helps establish an expectation. Future conduct provides information about whether more disclosure would be wise."
+      ]
+    ],
+    "cycle": [
+      "Personal disclosure develops closeness",
+      "The information becomes available to the listener",
+      "Conflict or social pressure arises",
+      "The information is used without permission",
+      "Future disclosure feels less safe"
+    ],
+    "evidence": [
+      [
+        "intimacy",
+        "Laurenceau and colleagues found that disclosure and perceived partner responsiveness contributed to intimacy during everyday interactions.",
+        "The studies do not imply that greater disclosure is always safer or more beneficial."
+      ],
+      [
+        "impression",
+        "Leary and Kowalski's model of impression management considers how people construct the impressions others form of them.",
+        "This offers a way to examine the public effect of Sasha's statement, but does not establish a calculated motive."
+      ],
+      [
+        "darvo",
+        "Harsey and colleagues report an association between exposure to denial, attack and reversal after confrontation and greater self-blame.",
+        "Their study did not examine weaponised confidences specifically. It helps contextualise attempts to discredit a complainant."
+      ]
+    ],
+    "synthesis": "Trust should be evaluated partly by how people handle information entrusted to them, especially during disagreement. A person's earlier choice to disclose does not make them responsible for a later misuse.",
+    "alternatives": [
+      [
+        "An innocent confidentiality misunderstanding",
+        "Sasha did not understand that the information was private and changes her conduct."
+      ],
+      [
+        "An attempt to explain",
+        "She thinks psychological context will help others understand, without considering consent."
+      ],
+      [
+        "Repeated discrediting",
+        "Private vulnerabilities reliably become arguments against Lyra's credibility."
+      ],
+      [
+        "A serious privacy or safety violation",
+        "Sensitive information is shared to threaten, expose or control someone."
+      ]
+    ],
+    "strategies": [
+      [
+        "Specify the confidentiality issue",
+        "Explain what was private and ask that it not be repeated, if safe."
+      ],
+      [
+        "Avoid defending your entire history",
+        "Return to the actual disagreement."
+      ],
+      [
+        "Choose future disclosures carefully",
+        "Share gradually and with people who have shown responsiveness and discretion."
+      ],
+      [
+        "Seek help for serious exposure",
+        "For threats involving private information, obtain independent confidential advice."
+      ],
+      [
+        "Do not blame yourself for trusting",
+        "Review the evidence available at the time without treating openness as a personal failure."
+      ]
+    ],
+    "followContext": "Sasha later talks privately with Lyra.",
+    "follow": [
+      [
+        "Sasha",
+        "I shouldn't have told the others what you'd shared."
+      ],
+      [
+        "Lyra",
+        "Thank you. I felt exposed."
+      ],
+      [
+        "Sasha",
+        "Would you like me to clarify to them that I was out of line?"
+      ],
+      [
+        "Lyra",
+        "Please don't repeat the details again. Just say it was private."
+      ],
+      [
+        "Sasha",
+        "Okay."
+      ],
+      [
+        "Lyra",
+        "I'll need a bit of time before I feel comfortable talking about it again."
+      ]
+    ],
+    "followAnalysis": "Lyra directs the repair of the privacy breach without agreeing to disclose more. Rebuilding trust may take longer than receiving an apology.",
+    "transfer": [
+      [
+        "A partner repeats something sensitive during an argument",
+        "You feel ashamed.",
+        "Discuss confidentiality if safe and reconsider what you share."
+      ],
+      [
+        "A family member uses your diagnosis to dismiss an opinion",
+        "The issue is not assessed.",
+        "Return to the actual reasons for your view."
+      ],
+      [
+        "A friend confides in you",
+        "You are tempted to explain their conduct to others.",
+        "Ask permission before sharing identifiable details."
+      ]
+    ],
+    "reflection": "The closeness created by a confidence depends in part on how that confidence is treated when the relationship becomes difficult.",
+    "reflectionNote": "Openness is valuable when accompanied by safety and choice.",
+    "homework": {
+      "title": "Review the safety of a confidence",
+      "purpose": "Use when a personal disclosure has been shared or used in a way you did not expect.",
+      "prompts": [
+        [
+          "The disclosure",
+          "What information was shared, and with whom?"
+        ],
+        [
+          "The expectation",
+          "What privacy was agreed or reasonably understood?"
+        ],
+        [
+          "The later use",
+          "How and in what setting was the information used?"
+        ],
+        [
+          "The repair",
+          "What would reduce the harm without repeating the information?"
+        ],
+        [
+          "My next disclosure",
+          "What level of openness feels safe now?"
+        ]
+      ],
+      "finish": "Avoid writing identifiable sensitive details on a device someone else can access. Decide what to share in future based on observed trustworthiness."
+    }
+  },
+  "01-044": {
+    "headline": "When receiving care seems to mean giving up your right to choose",
+    "intro": "Somebody may look after you during a difficult period, and that help can be deeply meaningful. It becomes complicated when they later treat your freedom as something they purchased through caring for you.",
+    "context": "Lyra's friend Mel helped her after a period of illness. Later, Mel wants Lyra to spend every Sunday with her instead of visiting other friends.",
+    "dialogue": [
+      [
+        "Mel",
+        "You're coming to mine on Sunday, right?"
+      ],
+      [
+        "Lyra",
+        "I'm seeing Asha this week."
+      ],
+      [
+        "Mel",
+        "I was there every day when you were ill."
+      ],
+      [
+        "Lyra",
+        "I really appreciated that."
+      ],
+      [
+        "Mel",
+        "And now you can't even give me one Sunday."
+      ],
+      [
+        "Lyra",
+        "We could meet next weekend."
+      ],
+      [
+        "Mel",
+        "I shouldn't need to ask. You owe me that much."
+      ],
+      [
+        "Lyra",
+        "Do you feel like I haven't made enough time for you?"
+      ],
+      [
+        "Mel",
+        "Of course. I did everything for you."
+      ],
+      [
+        "Lyra",
+        "I'm happy to discuss our friendship. I don't want every plan I make to be treated as a repayment."
+      ],
+      [
+        "Mel",
+        "I do miss seeing you."
+      ],
+      [
+        "Lyra",
+        "Let's arrange something we both want to do."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I do owe her every Sunday."
+      ],
+      [
+        "Reflective mind",
+        "I owe her gratitude. Did I agree to that arrangement?"
+      ],
+      [
+        "Worried mind",
+        "I don't want to take advantage."
+      ],
+      [
+        "Reflective mind",
+        "We can talk about balance without making my time permanently hers."
+      ]
+    ],
+    "psychology": "Receiving help may create a felt obligation to reciprocate. Reciprocity can be fair and valuable: someone who gives regularly may reasonably want a relationship that also supports them. The difficulty is when care becomes a claim to ongoing access, obedience or intimacy, without a clearly agreed arrangement. Mel's disappointment may be genuine. Lyra can explore whether the friendship has become one-sided while preserving her right to choose how she spends time.",
+    "moments": [
+      [
+        "A present choice is priced using the past",
+        "I was there every day when you were ill.",
+        "The earlier help is significant. It is invoked here as a reason Lyra should change an unrelated plan."
+      ],
+      [
+        "The expectation becomes explicit",
+        "You owe me that much.",
+        "Mel describes the visit as a repayment rather than an invitation. Lyra has not agreed to that particular obligation."
+      ],
+      [
+        "Checking the possible imbalance",
+        "Do you feel like I haven't made enough time for you?",
+        "Lyra does not dismiss the possibility that she has neglected the friendship. She asks about the actual need."
+      ],
+      [
+        "An invitation replaces the debt",
+        "I do miss seeing you.",
+        "This can be discussed in terms of time, interest and availability, rather than a balance that never reaches zero."
+      ]
+    ],
+    "cycle": [
+      "Care is received",
+      "A sense of indebtedness develops",
+      "Future requests invoke the earlier care",
+      "Refusal feels morally costly",
+      "Autonomy may narrow"
+    ],
+    "evidence": [
+      [
+        "communal",
+        "Clark and Mills distinguish relationships organised around exchange from those organised around responsiveness to needs.",
+        "A friendship can contain both. Their research does not establish that requesting reciprocity is exploitative."
+      ],
+      [
+        "reciprocity",
+        "Gouldner discusses reciprocity as a social norm, including obligations arising from benefits received.",
+        "A descriptive norm does not give a benefactor unlimited rights over a recipient."
+      ],
+      [
+        "gratitude",
+        "Algoe describes gratitude's role in identifying and strengthening responsive connections.",
+        "Gratitude can support closeness without establishing a specific debt of time or obedience."
+      ]
+    ],
+    "synthesis": "It is reasonable to discuss whether care is mutual. It is also reasonable to question an obligation that was never agreed and has become a restriction on one's life.",
+    "alternatives": [
+      [
+        "A real imbalance",
+        "Mel has supported Lyra repeatedly and rarely receives support in return."
+      ],
+      [
+        "An agreed exchange",
+        "They explicitly agreed to help one another in particular ways."
+      ],
+      [
+        "An unclear expectation",
+        "Mel believed closeness would increase after the illness and feels disappointed."
+      ],
+      [
+        "Indebtedness as control",
+        "Earlier care is repeatedly used to restrict Lyra's relationships or choices."
+      ]
+    ],
+    "strategies": [
+      [
+        "Acknowledge the contribution",
+        "Recognise the help without promising unlimited repayment."
+      ],
+      [
+        "Ask about unmet needs",
+        "What kind of time or care is missing?"
+      ],
+      [
+        "Agree on voluntary reciprocity",
+        "Make commitments you can realistically keep."
+      ],
+      [
+        "Keep outside relationships",
+        "Do not relinquish ordinary contact simply because you received help."
+      ],
+      [
+        "Address dependence safely",
+        "Where essential care or accommodation is involved, seek independent support before challenging the arrangement."
+      ]
+    ],
+    "followContext": "Mel and Lyra arrange a phone call.",
+    "follow": [
+      [
+        "Mel",
+        "I think I've been feeling left behind."
+      ],
+      [
+        "Lyra",
+        "I hadn't realised."
+      ],
+      [
+        "Mel",
+        "Could we do something together more often?"
+      ],
+      [
+        "Lyra",
+        "Yes. How about next Sunday?"
+      ],
+      [
+        "Mel",
+        "Okay. I know you're allowed to see other people."
+      ],
+      [
+        "Lyra",
+        "Thanks. I'd like our plans to be something we both enjoy."
+      ]
+    ],
+    "followAnalysis": "Mel identifies a wish for greater closeness rather than demanding an indefinite return on previous help. Lyra responds with a freely chosen plan.",
+    "transfer": [
+      [
+        "A relative helped pay a bill",
+        "They expect access to your personal decisions.",
+        "Clarify any agreed financial obligation separately."
+      ],
+      [
+        "A partner cared for you",
+        "They expect intimacy in return.",
+        "Care does not substitute for consent."
+      ],
+      [
+        "You feel underappreciated after helping someone",
+        "You want them to prove gratitude.",
+        "Discuss the future balance of support directly."
+      ]
+    ],
+    "reflection": "Receiving kindness can be a reason to feel closer to someone without being a reason to give them ownership of our future choices.",
+    "reflectionNote": "Reciprocity works best when people can discuss what they are offering and what they need.",
+    "homework": {
+      "title": "Identify what was given and what was agreed",
+      "purpose": "Use when previous care makes a current request feel compulsory.",
+      "prompts": [
+        [
+          "The care",
+          "What did the person provide?"
+        ],
+        [
+          "The agreement",
+          "What, if anything, did I agree to return?"
+        ],
+        [
+          "The current request",
+          "What do they now expect?"
+        ],
+        [
+          "Fair reciprocity",
+          "What would I willingly offer, considering both needs?"
+        ],
+        [
+          "My autonomy",
+          "Which choices remain mine? Is dependence making them difficult?"
+        ]
+      ],
+      "finish": "Do not interpret appreciation as an unlimited obligation. Seek independent assistance if essential care is being made conditional."
+    }
+  },
+  "01-045": {
+    "headline": "When loyalty means you are expected to keep quiet",
+    "intro": "A friend or family member may ask for privacy for an understandable reason. A more difficult situation arises when speaking about something that affects you is described as betrayal.",
+    "context": "Lyra tells her sister Nina that she wants advice about repeated arguments with their father. Nina worries about how the family will be perceived.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I think I'll talk to someone about what's been happening at home."
+      ],
+      [
+        "Nina",
+        "Why would you tell somebody outside the family?"
+      ],
+      [
+        "Lyra",
+        "I need another perspective."
+      ],
+      [
+        "Nina",
+        "Dad would be devastated if you talked about him."
+      ],
+      [
+        "Lyra",
+        "I'm not planning to tell everyone. I need confidential support."
+      ],
+      [
+        "Nina",
+        "We should deal with things ourselves."
+      ],
+      [
+        "Lyra",
+        "I've tried. I keep leaving the conversations feeling confused."
+      ],
+      [
+        "Nina",
+        "It makes us look awful."
+      ],
+      [
+        "Lyra",
+        "I can care about the family and need some help."
+      ],
+      [
+        "Nina",
+        "I just don't want everyone judging him."
+      ],
+      [
+        "Lyra",
+        "I'll choose someone trustworthy. I won't agree to keep my own experience secret."
+      ],
+      [
+        "Nina",
+        "I suppose I understand."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Am I being disloyal by talking?"
+      ],
+      [
+        "Reflective mind",
+        "What would happen if I kept everything to myself?"
+      ],
+      [
+        "Worried mind",
+        "Dad might be embarrassed."
+      ],
+      [
+        "Reflective mind",
+        "I can be discreet without being isolated."
+      ]
+    ],
+    "psychology": "Loyalty can support relationships through reliability, care and protection of genuine confidences. It can become a restrictive expectation when it means a person must withhold their own experiences from potential sources of support. Nina describes the possible social consequences for the family. Lyra's need is different: she wants to understand what has been happening and make informed choices. The two interests can be considered without treating family reputation as a reason she must remain alone.",
+    "moments": [
+      [
+        "The audience is restricted",
+        "Why would you tell somebody outside the family?",
+        "Privacy can be legitimate. The question is whether any independent confidential support remains permissible."
+      ],
+      [
+        "Anticipated distress becomes a reason for silence",
+        "Dad would be devastated.",
+        "His feelings may be real. They do not establish that Lyra is wrong to seek help."
+      ],
+      [
+        "Reputation displaces the problem",
+        "It makes us look awful.",
+        "Nina focuses on the image the disclosure may create. The experience that prompted the disclosure still requires attention."
+      ],
+      [
+        "Discretion without secrecy",
+        "I'll choose someone trustworthy.",
+        "Lyra distinguishes responsible sharing from public exposure. She retains access to advice about events that affect her."
+      ]
+    ],
+    "cycle": [
+      "A person experiences a troubling interaction",
+      "They consider seeking outside perspective",
+      "Disclosure is framed as disloyal",
+      "Fear of harming the relationship",
+      "Support and independent information become harder to access"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski distinguish motivation to manage impressions from the construction of particular impressions.",
+        "Family concern about public image may be relevant here, but the model does not establish why Nina wants privacy."
+      ],
+      [
+        "power",
+        "Keltner and colleagues examine how power can affect inhibition and action.",
+        "The theory supports considering whether a person with less power feels free to seek help; the dialogue cannot quantify that power."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues' research associates responsive disclosure with intimacy in everyday interaction.",
+        "This concerns relational connection rather than the safety of disclosing family conflict. It does not imply every disclosure should be made publicly."
+      ]
+    ],
+    "synthesis": "Loyalty and confidentiality can be valuable. Neither should be interpreted as a requirement to remain without independent support about experiences that affect one's own welfare.",
+    "alternatives": [
+      [
+        "A reasonable privacy request",
+        "Nina asks that identifiable private details not be posted publicly."
+      ],
+      [
+        "Fear of misunderstanding",
+        "She worries an outsider will hear an incomplete account."
+      ],
+      [
+        "Loyalty as silence",
+        "No form of outside support is considered acceptable."
+      ],
+      [
+        "Isolation or intimidation",
+        "Seeking help is met with threats, monitoring or retaliation."
+      ]
+    ],
+    "strategies": [
+      [
+        "Choose a safe audience",
+        "Consider a trusted person or confidential professional support rather than a public confrontation."
+      ],
+      [
+        "Describe your experience carefully",
+        "Separate what you observed from what you inferred."
+      ],
+      [
+        "Do not promise silence that removes support",
+        "You can be considerate about privacy and still seek help."
+      ],
+      [
+        "Consider digital safety",
+        "If messages or accounts are monitored, use a safer route to support."
+      ],
+      [
+        "Respect other people's confidences where possible",
+        "Share the detail needed for assistance rather than unrelated private information."
+      ]
+    ],
+    "followContext": "Nina speaks with Lyra again after considering the issue.",
+    "follow": [
+      [
+        "Nina",
+        "I don't like the idea of strangers hearing all of it."
+      ],
+      [
+        "Lyra",
+        "I understand. I'm going to speak confidentially."
+      ],
+      [
+        "Nina",
+        "You're not trying to turn everyone against Dad?"
+      ],
+      [
+        "Lyra",
+        "No. I need to work out what I can do."
+      ],
+      [
+        "Nina",
+        "Okay. I won't ask you not to get help."
+      ],
+      [
+        "Lyra",
+        "Thank you."
+      ]
+    ],
+    "followAnalysis": "Nina can retain a preference for discretion without controlling Lyra's access to support. In a coercive situation, Lyra need not disclose her plans to seek help.",
+    "transfer": [
+      [
+        "A partner says speaking about frightening arguments is betrayal",
+        "You feel isolated.",
+        "Seek confidential support using a safe channel."
+      ],
+      [
+        "A friend asks you not to share their medical information",
+        "The request concerns their privacy.",
+        "Respect it while seeking necessary advice about your own experience."
+      ],
+      [
+        "A relative asks you to keep a surprise secret",
+        "The secret is temporary and harmless.",
+        "Distinguish this from secrecy that prevents help."
+      ]
+    ],
+    "reflection": "Protecting a relationship's privacy need not mean protecting the relationship from every possibility of being questioned.",
+    "reflectionNote": "Independent understanding can be part of caring for yourself.",
+    "homework": {
+      "title": "Distinguish privacy from isolation",
+      "purpose": "Use when loyalty is invoked to discourage you from discussing something that affects you.",
+      "prompts": [
+        [
+          "The subject",
+          "What do I need help understanding?"
+        ],
+        [
+          "The restriction",
+          "Who am I being told I cannot speak to?"
+        ],
+        [
+          "The legitimate privacy concern",
+          "What detail can I omit or anonymise?"
+        ],
+        [
+          "A safe source",
+          "Who could offer a confidential perspective?"
+        ],
+        [
+          "The risk",
+          "Could seeking help expose me to monitoring or retaliation?"
+        ]
+      ],
+      "finish": "Use a safe method to seek assistance. You need not announce the conversation to someone who may prevent it."
+    }
+  },
+  "01-046": {
+    "headline": "When a compliment seems to carry an unexpected request",
+    "intro": "Praise can be a genuine expression of affection. Sometimes its timing makes you wonder whether you are being appreciated for yourself or encouraged to do something for the person praising you.",
+    "context": "Lyra's friend Ellis sends unusually enthusiastic messages shortly before asking to borrow something important.",
+    "dialogue": [
+      [
+        "Ellis",
+        "You're honestly the most generous person I know."
+      ],
+      [
+        "Lyra",
+        "That's nice of you."
+      ],
+      [
+        "Ellis",
+        "Nobody else ever helps like you do."
+      ],
+      [
+        "Lyra",
+        "Is everything okay?"
+      ],
+      [
+        "Ellis",
+        "Could I borrow your laptop for the weekend?"
+      ],
+      [
+        "Lyra",
+        "I need it. Sorry."
+      ],
+      [
+        "Ellis",
+        "Really? I thought you'd be the one person who'd understand."
+      ],
+      [
+        "Lyra",
+        "I hope you find something else. I can't lend mine."
+      ],
+      [
+        "Ellis",
+        "I guess I was wrong about you."
+      ],
+      [
+        "Lyra",
+        "I'd rather you asked directly. I don't want my answer to decide whether I'm generous."
+      ],
+      [
+        "Ellis",
+        "Okay. I was hoping you'd say yes."
+      ],
+      [
+        "Lyra",
+        "I understand. The answer is still no."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I don't want to disappoint someone who thinks well of me."
+      ],
+      [
+        "Reflective mind",
+        "Would lending it work for me?"
+      ],
+      [
+        "Worried mind",
+        "They might think I'm not generous."
+      ],
+      [
+        "Reflective mind",
+        "I can decide based on what I need and what I can offer."
+      ]
+    ],
+    "psychology": "Instrumental flattery is praise that may be used to influence another person's response. It is difficult to identify from a compliment alone because liking, gratitude and strategic self-presentation can coexist. The more informative evidence here is the connection between the favourable judgement and compliance. Ellis's view of Lyra changes when she refuses. Lyra is encouraged to preserve an identity as a generous person by lending something she needs.",
+    "moments": [
+      [
+        "A valued identity is offered",
+        "You're honestly the most generous person I know.",
+        "The compliment may be sincere. It identifies a trait Lyra may want to preserve."
+      ],
+      [
+        "The request follows",
+        "Could I borrow your laptop for the weekend?",
+        "A practical question can now be evaluated independently of the praise."
+      ],
+      [
+        "The identity becomes conditional",
+        "I guess I was wrong about you.",
+        "The refusal is treated as evidence against the compliment rather than as a decision about a particular possession."
+      ],
+      [
+        "Returning to practical information",
+        "I need it.",
+        "Lyra has provided a relevant reason. She need not prove her generosity through a loan that is inconvenient or unsafe."
+      ]
+    ],
+    "cycle": [
+      "Praise evokes a valued self-image",
+      "A request follows",
+      "Refusal threatens that image",
+      "Compliance may restore approval",
+      "Praise and obligation become linked"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski's two-component model describes impression motivation and the construction of impressions in social interaction.",
+        "The model does not identify which compliments are strategic."
+      ],
+      [
+        "worth",
+        "Crocker and Wolfe describe how self-evaluation can depend on success in personally valued domains.",
+        "This helps explain why a judgement of generosity could matter to Lyra; her actual contingencies are unknown."
+      ],
+      [
+        "reciprocity",
+        "Gouldner considers social expectations of reciprocity.",
+        "Compliments may create a feeling of obligation, but this theoretical work does not establish that accepting praise requires fulfilling a request."
+      ]
+    ],
+    "synthesis": "A compliment and a request can be considered separately. The clearest information about whether approval is conditional often comes from how a person responds to a respectful refusal.",
+    "alternatives": [
+      [
+        "Genuine appreciation",
+        "Ellis feels grateful and happens to need help."
+      ],
+      [
+        "An awkward request",
+        "Ellis is nervous about asking and uses compliments to make the conversation easier."
+      ],
+      [
+        "Conditional approval",
+        "Ellis praises a trait and withdraws the praise when Lyra declines."
+      ],
+      [
+        "Repeated pressure",
+        "Flattery, guilt and anger are regularly combined to obtain unwanted concessions."
+      ]
+    ],
+    "strategies": [
+      [
+        "Accept genuine praise without agreeing",
+        "Thank the person if you wish, then assess the request."
+      ],
+      [
+        "Take time",
+        "You can consider the costs before responding."
+      ],
+      [
+        "Give a direct answer",
+        "Explain what you are able to offer without defending your entire character."
+      ],
+      [
+        "Offer alternatives only if willing",
+        "Suggest other options if convenient, rather than assuming you must solve the problem."
+      ],
+      [
+        "Notice the response",
+        "Repeated retaliation after refusal is useful information about the relationship."
+      ]
+    ],
+    "followContext": "Ellis asks for a different favour the following week.",
+    "follow": [
+      [
+        "Ellis",
+        "Could you help me move a box on Sunday?"
+      ],
+      [
+        "Lyra",
+        "I can help for half an hour."
+      ],
+      [
+        "Ellis",
+        "That would be great."
+      ],
+      [
+        "Lyra",
+        "Then I need to head off."
+      ],
+      [
+        "Ellis",
+        "Of course. Thanks for offering."
+      ],
+      [
+        "Lyra",
+        "No problem."
+      ]
+    ],
+    "followAnalysis": "The request is clear and the offer reflects Lyra's available time. Ellis accepts a limit without changing his judgement of her.",
+    "transfer": [
+      [
+        "A relative calls you the sensible one",
+        "They ask you to mediate another argument.",
+        "Decide whether you want to take that role."
+      ],
+      [
+        "A partner says only you understand them",
+        "They demand you cancel plans.",
+        "Offer care without accepting exclusivity."
+      ],
+      [
+        "You praise a friend before asking a favour",
+        "You worry they might say no.",
+        "Ask directly and give them room to decline."
+      ]
+    ],
+    "reflection": "A person's appreciation can be genuine even when we cannot give them what they are asking for.",
+    "reflectionNote": "The ability to decline helps make generosity a choice.",
+    "homework": {
+      "title": "Assess the request separately from the praise",
+      "purpose": "Use when a compliment makes refusing a request feel like a threat to your identity.",
+      "prompts": [
+        [
+          "The compliment",
+          "What quality was praised?"
+        ],
+        [
+          "The request",
+          "What action is now wanted?"
+        ],
+        [
+          "My circumstances",
+          "What would agreeing cost me?"
+        ],
+        [
+          "My answer",
+          "What would I say if no compliment had been offered?"
+        ],
+        [
+          "The response",
+          "How did they respond to my actual choice?"
+        ]
+      ],
+      "finish": "Choose what you are willing to do. A single refusal does not determine whether you possess the quality someone praised."
+    }
+  },
+  "01-047": {
+    "headline": "When every relationship you have seems to compete with one person's place in your life",
+    "intro": "Being somebody's important person can feel special. It becomes restrictive when their sense of importance depends on you giving less attention to everyone else.",
+    "context": "Lyra has arranged to spend the afternoon with her sister. Her close friend Harper worries that their friendship is no longer as central.",
+    "dialogue": [
+      [
+        "Harper",
+        "I thought we were doing something today."
+      ],
+      [
+        "Lyra",
+        "We hadn't made a plan. I'm seeing my sister."
+      ],
+      [
+        "Harper",
+        "You never used to spend this much time with other people."
+      ],
+      [
+        "Lyra",
+        "I've always wanted time with my family."
+      ],
+      [
+        "Harper",
+        "Am I even your best friend anymore?"
+      ],
+      [
+        "Lyra",
+        "You're important to me."
+      ],
+      [
+        "Harper",
+        "I shouldn't have to compete with your sister."
+      ],
+      [
+        "Lyra",
+        "You're not competing for the same role."
+      ],
+      [
+        "Harper",
+        "I feel like I'm losing my place."
+      ],
+      [
+        "Lyra",
+        "Could we arrange something ourselves?"
+      ],
+      [
+        "Harper",
+        "I'd like that."
+      ],
+      [
+        "Lyra",
+        "Okay. I still want the afternoon with my sister."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Perhaps I need to make Harper feel first."
+      ],
+      [
+        "Reflective mind",
+        "Why must being close to one person reduce closeness to another?"
+      ],
+      [
+        "Worried mind",
+        "They're afraid of being replaced."
+      ],
+      [
+        "Reflective mind",
+        "I can offer connection without ranking everyone."
+      ]
+    ],
+    "psychology": "Competition for relational centrality describes a pattern in which another person's position in your social life becomes a source of threat. Close relationships naturally vary in intimacy, priority and commitments. Some exclusivity agreements are legitimate when mutually chosen. Harper's difficulty is that the sister's role is interpreted as competition for the same place. Lyra's ordinary family contact becomes evidence that the friendship may be declining. This may reflect insecurity or a strong need for status within relationships; neither can be diagnosed here.",
+    "moments": [
+      [
+        "Unspoken expectations",
+        "I thought we were doing something today.",
+        "There may be a genuine misunderstanding about plans. Establishing the agreement is the first task."
+      ],
+      [
+        "An expanding concern",
+        "You never used to spend this much time with other people.",
+        "The concern extends beyond the afternoon to Lyra's social world."
+      ],
+      [
+        "Importance becomes a comparative position",
+        "Am I even your best friend anymore?",
+        "Harper seeks information about rank, which may not answer the more specific question of desired closeness."
+      ],
+      [
+        "A possible need becomes discussable",
+        "I feel like I'm losing my place.",
+        "They identify their fear. Making plans can respond to a need for time without requiring Lyra to reduce family contact."
+      ]
+    ],
+    "cycle": [
+      "Attention is directed elsewhere",
+      "A valued position feels threatened",
+      "Pressure for prioritisation",
+      "Other relationships may be reduced",
+      "Dependence on the central relationship increases"
+    ],
+    "evidence": [
+      [
+        "jealousy",
+        "Guerrero and colleagues distinguish communicative responses to perceived romantic threats, including constructive discussion and restrictive behaviours.",
+        "Their work concerns romantic jealousy; application to competition within friendship is an analogy."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues model status as a goal that may organise narcissistic behaviour.",
+        "Being concerned about a friendship does not establish a desire for dominance or narcissistic traits."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review ways responsive partner behaviour may mitigate reactions to attachment insecurity.",
+        "Their account supports considering unmet needs without assuming others must abandon independent relationships."
+      ]
+    ],
+    "synthesis": "Importance within a relationship need not be measured by reducing the importance of other relationships. The specific wish for time or contact can be discussed directly.",
+    "alternatives": [
+      [
+        "An actual neglected commitment",
+        "Lyra repeatedly cancelled agreed plans and Harper wants reliability."
+      ],
+      [
+        "A normal adjustment",
+        "The friends have less time because of changing circumstances."
+      ],
+      [
+        "Insecurity about belonging",
+        "Harper fears replacement but accepts other relationships."
+      ],
+      [
+        "Restrictive centrality",
+        "Harper repeatedly pressures Lyra to abandon other relationships to maintain closeness."
+      ]
+    ],
+    "strategies": [
+      [
+        "Check the actual agreement",
+        "Acknowledge any promise you missed."
+      ],
+      [
+        "Offer specific time if wanted",
+        "A plan is easier to evaluate than a demand to be first."
+      ],
+      [
+        "Decline unnecessary rankings",
+        "Express affection without promising superiority over others."
+      ],
+      [
+        "Maintain independent connections",
+        "Keep access to trusted people and activities."
+      ],
+      [
+        "Seek confidential help if isolation develops",
+        "Where other relationships are actively prevented or punished, consider safety and independent support."
+      ]
+    ],
+    "followContext": "Harper asks Lyra about meeting the next week.",
+    "follow": [
+      [
+        "Harper",
+        "I think I just want us to spend more time together."
+      ],
+      [
+        "Lyra",
+        "I'd like that too."
+      ],
+      [
+        "Harper",
+        "Could we meet Wednesday?"
+      ],
+      [
+        "Lyra",
+        "Yes. I'm still seeing my sister at the weekend."
+      ],
+      [
+        "Harper",
+        "Okay. Wednesday's ours then."
+      ],
+      [
+        "Lyra",
+        "Looking forward to it."
+      ]
+    ],
+    "followAnalysis": "Time together is discussed as a concrete arrangement. The sister does not have to disappear from the conversation for the friendship to have value.",
+    "transfer": [
+      [
+        "A partner wants you to stop seeing friends",
+        "They interpret contact as rejection.",
+        "Discuss the actual concern without accepting isolation."
+      ],
+      [
+        "A parent resents time spent with another relative",
+        "You feel caught between them.",
+        "Avoid treating affection as a zero-sum obligation."
+      ],
+      [
+        "You fear a friend replacing you",
+        "You want to demand exclusivity.",
+        "Ask for time together and consider the evidence for replacement."
+      ]
+    ],
+    "reflection": "A place in somebody's life can be meaningful without being the only place that matters.",
+    "reflectionNote": "Connection is not always a contest for limited rank.",
+    "homework": {
+      "title": "Define the relationship you want without ranking others",
+      "purpose": "Use when someone else's contact is experienced as a threat to a relationship.",
+      "prompts": [
+        [
+          "The apparent threat",
+          "Which relationship or activity is being treated as competition?"
+        ],
+        [
+          "Actual commitments",
+          "What time or contact have we agreed?"
+        ],
+        [
+          "The unmet need",
+          "What would help this relationship feel more satisfying?"
+        ],
+        [
+          "My independence",
+          "Which other connections do I want to retain?"
+        ],
+        [
+          "A voluntary plan",
+          "What can I offer without reducing another relationship merely to prove loyalty?"
+        ]
+      ],
+      "finish": "Decide whether the requested change addresses an actual need or requires a person to become more isolated."
+    }
+  },
+  "01-048": {
+    "headline": "When somebody seems to stand beside you in public but disappears when you need them privately",
+    "intro": "Public support can be encouraging. Sometimes it creates an expectation of practical help that never materialises when the audience has gone.",
+    "context": "Lyra's friend Callum tells a group that he will support Lyra during a difficult family conversation. When she asks him privately what he meant, his response changes.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Thanks for saying you'd be there for me earlier."
+      ],
+      [
+        "Callum",
+        "Of course. I've always got your back."
+      ],
+      [
+        "Lyra",
+        "Could we talk on Saturday before I see my family?"
+      ],
+      [
+        "Callum",
+        "I'm busy."
+      ],
+      [
+        "Lyra",
+        "That's okay. Is there another time?"
+      ],
+      [
+        "Callum",
+        "I didn't mean I was going to get involved."
+      ],
+      [
+        "Lyra",
+        "You said I could call whenever I needed."
+      ],
+      [
+        "Callum",
+        "I was just being supportive."
+      ],
+      [
+        "Lyra",
+        "I'm not asking you to take sides. I wanted to talk."
+      ],
+      [
+        "Callum",
+        "I can't promise that."
+      ],
+      [
+        "Lyra",
+        "Okay. I'd rather know what you can offer than rely on something uncertain."
+      ],
+      [
+        "Callum",
+        "I can message on Sunday, but I don't have much time."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Everyone thinks he'll support me."
+      ],
+      [
+        "Reflective mind",
+        "What support has actually been agreed?"
+      ],
+      [
+        "Worried mind",
+        "Maybe asking for it was too much."
+      ],
+      [
+        "Reflective mind",
+        "I can accept his limit and arrange another source of help."
+      ]
+    ],
+    "psychology": "Public expressions of allegiance can communicate solidarity to both the recipient and an audience. Their practical value depends on what they mean and whether the promised action is feasible. Callum's words convey expansive availability in public; privately he describes a much narrower willingness. That difference could result from overpromising, social discomfort or a wish to be seen as supportive. The reader need not establish the motive to decide how much reliance is appropriate.",
+    "moments": [
+      [
+        "A broad promise",
+        "I've always got your back.",
+        "This communicates support but leaves the actual form unspecified. Different people may interpret it differently."
+      ],
+      [
+        "A specific request tests the promise",
+        "Could we talk on Saturday before I see my family?",
+        "Lyra requests a limited conversation, allowing Callum to say what he can manage."
+      ],
+      [
+        "The meaning is revised",
+        "I was just being supportive.",
+        "Callum distinguishes his public statement from a practical commitment. The distinction is important information for Lyra."
+      ],
+      [
+        "Reliability becomes possible",
+        "I can message on Sunday, but I don't have much time.",
+        "The narrower offer may be more trustworthy because it specifies actual availability. Lyra can decide whether it meets her needs."
+      ]
+    ],
+    "cycle": [
+      "Public support creates an expectation",
+      "A private need arises",
+      "The promised support is unavailable",
+      "The person must renegotiate or find help",
+      "Reliance changes with experience"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski review how concerns about social evaluation may motivate impression management.",
+        "Their theory cannot establish that a supportive statement is insincere."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues' daily interaction studies link perceived responsiveness with intimacy.",
+        "A public promise does not guarantee responsiveness during later interactions."
+      ],
+      [
+        "investment",
+        "Rusbult's investment model distinguishes satisfaction and commitment, examining how investments and alternatives relate to commitment.",
+        "The work concerns romantic relationships rather than this friendship; it encourages distinguishing what is said from the resources actually involved."
+      ]
+    ],
+    "synthesis": "Support can be expressed sincerely while still being unavailable in the form needed. Clear expectations protect the person relying on it and the person offering it.",
+    "alternatives": [
+      [
+        "Different meanings",
+        "Callum intended encouragement rather than availability for a long conversation."
+      ],
+      [
+        "Changed circumstances",
+        "He genuinely cannot meet because something new has happened."
+      ],
+      [
+        "Public overpromising",
+        "He routinely makes expansive offers around others but seldom follows through."
+      ],
+      [
+        "Reputation protection",
+        "He expects others to credit him for support he does not provide, and objects when that difference is discussed."
+      ]
+    ],
+    "strategies": [
+      [
+        "Clarify the actual offer",
+        "Ask what kind of help is available and when."
+      ],
+      [
+        "Accept an honest limit",
+        "Nobody has unlimited availability."
+      ],
+      [
+        "Make a backup plan",
+        "Arrange appropriate support independently rather than relying on vague promises."
+      ],
+      [
+        "Observe follow-through",
+        "Notice patterns of reliability across occasions."
+      ],
+      [
+        "Avoid performing gratitude for nonexistent help",
+        "Thank someone for what they actually offer, without pretending it met a need it did not."
+      ]
+    ],
+    "followContext": "Callum clarifies his availability before a later family gathering.",
+    "follow": [
+      [
+        "Callum",
+        "I won't be able to come, but could I call for ten minutes afterwards?"
+      ],
+      [
+        "Lyra",
+        "Yes, that would be helpful."
+      ],
+      [
+        "Callum",
+        "I don't want to promise more than I can manage."
+      ],
+      [
+        "Lyra",
+        "I appreciate you being clear."
+      ],
+      [
+        "Callum",
+        "Have you got someone to go with you?"
+      ],
+      [
+        "Lyra",
+        "Yes. I've arranged that separately."
+      ]
+    ],
+    "followAnalysis": "The offer is smaller but usable. Lyra can build an actual plan rather than interpret public allegiance as a guarantee of assistance.",
+    "transfer": [
+      [
+        "A relative promises to help after an argument",
+        "They later say they never meant practical help.",
+        "Clarify the offer and seek another route."
+      ],
+      [
+        "A friend publicly agrees with your concern",
+        "They avoid discussing it privately.",
+        "Do not assume public agreement creates an obligation to intervene."
+      ],
+      [
+        "You feel pressured to offer help in front of a group",
+        "You cannot actually provide it.",
+        "Make a modest offer or decline honestly."
+      ]
+    ],
+    "reflection": "The value of a promise is easier to understand when we know what it means in practice.",
+    "reflectionNote": "A modest commitment kept can provide more security than an impressive commitment left undefined.",
+    "homework": {
+      "title": "Turn expressions of support into usable arrangements",
+      "purpose": "Use when somebody's supportive words leave you unsure what help you can actually rely on.",
+      "prompts": [
+        [
+          "The statement",
+          "What exactly did they offer?"
+        ],
+        [
+          "My interpretation",
+          "What did I think that meant?"
+        ],
+        [
+          "Their available help",
+          "What have they confirmed they can do?"
+        ],
+        [
+          "The gap",
+          "What support do I still need?"
+        ],
+        [
+          "My backup",
+          "How can I arrange the missing help?"
+        ]
+      ],
+      "finish": "Build your plans around confirmed availability. Appreciate expressions of solidarity without treating them as guaranteed practical resources."
     }
   }
 };
