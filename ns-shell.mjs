@@ -23,7 +23,7 @@ const ICONS = Object.freeze({
 });
 const routeName = () => (location.hash.slice(1).split('/')[0]||'home').toLowerCase();
 const areaFor = name => {
-  if(['help','navigate','need','steady-tool','support','route','routes','compass','questions','navigator','investigate'].includes(name)) return 'home';
+  if(['urge-pause','help','navigate','need','steady-tool','support','route','routes','compass','questions','navigator','investigate'].includes(name)) return 'home';
   if(name==='guide') return 'guide';
   if(['lifestyle','simplyfocus'].includes(name)) return 'lifestyle';
   if(['play','tool','guided','stim-space','questionnaires','big-five','systems','personality'].includes(name)) return 'tools';
