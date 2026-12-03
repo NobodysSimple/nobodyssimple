@@ -188,6 +188,26 @@ export const literature = {
     "name": "Rusbult (1980)",
     "title": "Commitment and satisfaction in romantic associations: A test of the investment model",
     "url": "https://www.sciencedirect.com/science/article/pii/0022103180900074"
+  },
+  "gaslight": {
+    "name": "Sweet (2019)",
+    "title": "The sociology of gaslighting",
+    "url": "https://doi.org/10.1177/0003122419874843"
+  },
+  "double": {
+    "name": "Milton (2012)",
+    "title": "On the ontological status of autism: The double empathy problem",
+    "url": "https://doi.org/10.1080/09687599.2012.710008"
+  },
+  "transfer": {
+    "name": "Crompton et al. (2020)",
+    "title": "Autistic peer-to-peer information transfer is highly effective",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32431157/"
+  },
+  "culture": {
+    "name": "Heine et al. (1999)",
+    "title": "Is there a universal need for positive self-regard?",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10560328/"
   }
 };
 export const narcissismDepth = {
@@ -11875,6 +11895,1886 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Build your plans around confirmed availability. Appreciate expressions of solidarity without treating them as guaranteed practical resources."
+    }
+  },
+  "01-050": {
+    "headline": "When confidence and grandiosity seem difficult to tell apart",
+    "intro": "Someone can be proud of what they do, speak with conviction and enjoy being recognised. None of those things requires them to regard other people as less valuable.",
+    "context": "Lyra and two friends are discussing a shared creative project. Her friend Sam is proud of an idea he contributed, and they disagree about whether to use it.",
+    "dialogue": [
+      [
+        "Sam",
+        "I think my idea is really good. I'm proud of it."
+      ],
+      [
+        "Lyra",
+        "It is good. I wonder if we could change the ending."
+      ],
+      [
+        "Sam",
+        "What don't you like about it?"
+      ],
+      [
+        "Lyra",
+        "It doesn't quite fit what Priya suggested."
+      ],
+      [
+        "Sam",
+        "I hadn't thought of that."
+      ],
+      [
+        "Lyra",
+        "Could we try both versions?"
+      ],
+      [
+        "Sam",
+        "Yeah. I still prefer mine."
+      ],
+      [
+        "Lyra",
+        "That's fine. I might prefer yours once we see them."
+      ],
+      [
+        "Sam",
+        "Priya's opening is brilliant, actually."
+      ],
+      [
+        "Lyra",
+        "I thought so too."
+      ],
+      [
+        "Sam",
+        "Let's keep that bit either way."
+      ],
+      [
+        "Lyra",
+        "Good idea."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Sam speaks very confidently."
+      ],
+      [
+        "Reflective mind",
+        "How does he respond when people disagree?"
+      ],
+      [
+        "Curious mind",
+        "He still thinks his idea is best."
+      ],
+      [
+        "Reflective mind",
+        "He is willing to compare it and recognise Priya's work."
+      ]
+    ],
+    "psychology": "Grandiosity involves an elevated sense of one's importance, superiority or exceptional standing. Confidence involves believing in one's abilities or judgement. They can overlap in outward presentation: both may involve assertive speech and positive self-evaluation. The distinction is not simply how loudly somebody praises themselves. Sam's confidence leaves room for evidence, uncertainty and other people's achievements. A more grandiose pattern might depend on preserving a superior position regardless of new information or the contributions of others.",
+    "moments": [
+      [
+        "Pride is expressed directly",
+        "I'm proud of it.",
+        "Sam's statement describes a positive evaluation of his own work. It does not entail a claim that others are inferior."
+      ],
+      [
+        "Disagreement becomes information",
+        "What don't you like about it?",
+        "Sam asks for the reason. This allows the feedback to influence his judgement rather than treating it automatically as a status threat."
+      ],
+      [
+        "Confidence can coexist with preference",
+        "I still prefer mine.",
+        "Accepting another person's right to disagree does not require immediately adopting their view."
+      ],
+      [
+        "Recognition is shared",
+        "Priya's opening is brilliant, actually.",
+        "Sam recognises a contribution independent of his own. This does not prove an absence of narcissistic traits, but contradicts a simplistic interpretation of his assertiveness."
+      ]
+    ],
+    "cycle": [
+      "Positive evaluation of one's ability",
+      "Another person offers feedback",
+      "Feedback can be considered",
+      "Preferences and contributions remain distinct",
+      "Confidence need not depend on winning"
+    ],
+    "evidence": [
+      [
+        "esteem",
+        "Brummelman, Thomaes and Sedikides distinguish narcissism from self-esteem, particularly superiority from a sense of personal worth.",
+        "This conceptual distinction does not mean confident people never behave arrogantly."
+      ],
+      [
+        "narq",
+        "Back and colleagues distinguish admiration-related and rivalry-related strategies within grandiose narcissism.",
+        "Their measure does not permit diagnosing somebody from a confident remark."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose a model in which status pursuit shapes admiration and rivalry responses.",
+        "A status goal may coexist with other motives. The model does not make all ambition pathological."
+      ]
+    ],
+    "synthesis": "Observe how someone relates their positive self-view to other people's autonomy, contribution and feedback. Confidence is not established or disproven by whether a person speaks modestly.",
+    "alternatives": [
+      [
+        "Grounded confidence",
+        "The person appreciates their skills and revises judgements when warranted."
+      ],
+      [
+        "An enthusiastic moment",
+        "They are proud of an unusually successful outcome."
+      ],
+      [
+        "Self-promotion",
+        "They emphasise achievements to create a favourable impression."
+      ],
+      [
+        "Persistent superiority",
+        "They demand special standing and repeatedly diminish people who challenge it."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask what supports the claim",
+        "Focus on relevant evidence rather than tone alone."
+      ],
+      [
+        "Notice flexibility",
+        "Can they acknowledge uncertainty or change their mind?"
+      ],
+      [
+        "Allow pride",
+        "You do not need to discourage a person's enjoyment of an achievement."
+      ],
+      [
+        "Protect equal participation",
+        "Ask that everybody's contribution receive consideration."
+      ],
+      [
+        "Avoid diagnosis from presentation",
+        "Look for enduring patterns and their effects, not a single confident statement."
+      ]
+    ],
+    "followContext": "After comparing both versions, the group decides what to use.",
+    "follow": [
+      [
+        "Sam",
+        "Priya's ending works better."
+      ],
+      [
+        "Lyra",
+        "You think so?"
+      ],
+      [
+        "Sam",
+        "Yes. Mine was good on its own."
+      ],
+      [
+        "Lyra",
+        "We could keep part of it."
+      ],
+      [
+        "Sam",
+        "Let's do that. I'm pleased with what we've made."
+      ],
+      [
+        "Lyra",
+        "Me too."
+      ]
+    ],
+    "followAnalysis": "Sam revises a specific preference without abandoning his positive self-evaluation. His achievement and the group's achievement can both matter.",
+    "transfer": [
+      [
+        "A friend proudly shares a success",
+        "You wonder whether it is narcissistic.",
+        "Consider whether they also recognise others and tolerate ordinary feedback."
+      ],
+      [
+        "A relative is unusually outspoken",
+        "You mistake delivery for entitlement.",
+        "Ask whether they respect others' decisions."
+      ],
+      [
+        "You feel guilty for acknowledging a strength",
+        "You fear becoming arrogant.",
+        "Describe the strength without making a comparative claim."
+      ]
+    ],
+    "reflection": "We can think well of ourselves without needing somebody else to think less of themselves.",
+    "reflectionNote": "Confidence leaves room for other people's value.",
+    "homework": {
+      "title": "Separate confidence from superiority",
+      "purpose": "Use when you are unsure what to make of strong self-belief in yourself or someone else.",
+      "prompts": [
+        [
+          "The claim",
+          "What is being said about ability or achievement?"
+        ],
+        [
+          "Evidence",
+          "What supports it?"
+        ],
+        [
+          "Comparison",
+          "Does it require others to be inferior?"
+        ],
+        [
+          "Feedback",
+          "How is relevant disagreement handled?"
+        ],
+        [
+          "My judgement",
+          "What can I reasonably conclude, and what remains uncertain?"
+        ]
+      ],
+      "finish": "Evaluate the claim and its relational effects without treating confidence itself as a warning sign."
+    }
+  },
+  "01-051": {
+    "headline": "When someone's insecurity is real, but their treatment of you still matters",
+    "intro": "Understanding that somebody feels vulnerable can change how we see an argument. It need not change the fact that something they did was frightening or hurtful.",
+    "context": "Lyra's partner Morgan becomes upset after she spends time with another friend. Morgan later describes fear of abandonment.",
+    "dialogue": [
+      [
+        "Morgan",
+        "You didn't answer for hours. I thought you'd forgotten about me."
+      ],
+      [
+        "Lyra",
+        "I was with a friend. I didn't see the messages."
+      ],
+      [
+        "Morgan",
+        "I couldn't stop thinking you'd leave me."
+      ],
+      [
+        "Lyra",
+        "That sounds awful."
+      ],
+      [
+        "Morgan",
+        "That's why I called you selfish."
+      ],
+      [
+        "Lyra",
+        "I understand you were scared. It hurt to be insulted."
+      ],
+      [
+        "Morgan",
+        "You know I've been abandoned before."
+      ],
+      [
+        "Lyra",
+        "I know that matters to you."
+      ],
+      [
+        "Morgan",
+        "Then you should understand why I react."
+      ],
+      [
+        "Lyra",
+        "I want to understand. I also need you not to call me names."
+      ],
+      [
+        "Morgan",
+        "I suppose those are different things."
+      ],
+      [
+        "Lyra",
+        "We can discuss contact without making me responsible for every fear."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If their fear is real, maybe I should tolerate the insults."
+      ],
+      [
+        "Reflective mind",
+        "Fear can explain the urge to react."
+      ],
+      [
+        "Worried mind",
+        "What if my limit makes them feel abandoned again?"
+      ],
+      [
+        "Reflective mind",
+        "My limit concerns the way we communicate."
+      ]
+    ],
+    "psychology": "Vulnerability refers to susceptibility to distress, threat or injury. In narcissism research, vulnerable expressions can involve shame, hypersensitivity and unstable self-evaluation. These experiences do not by themselves constitute abuse. Abuse concerns harmful behaviour and, in some relationships, a sustained pattern of coercion. A person can experience genuine fear while responding in a way that restricts another person's autonomy. Both aspects deserve separate assessment. Lyra can empathise with Morgan's distress without accepting insults as the inevitable cost of closeness.",
+    "moments": [
+      [
+        "A genuine fear is described",
+        "I couldn't stop thinking you'd leave me.",
+        "Morgan communicates something about their experience. The account may help explain the intensity of the response."
+      ],
+      [
+        "The response is explained",
+        "That's why I called you selfish.",
+        "Fear preceded the insult. This gives a possible causal account without establishing that the insult was necessary or acceptable."
+      ],
+      [
+        "History is invoked",
+        "You know I've been abandoned before.",
+        "Earlier experiences may influence what ambiguous events mean. They do not make Lyra responsible for all subsequent reactions."
+      ],
+      [
+        "The distinction becomes explicit",
+        "I also need you not to call me names.",
+        "Lyra is addressing conduct rather than denying emotion. This permits compassion and a limit at the same time."
+      ]
+    ],
+    "cycle": [
+      "A perceived relational threat",
+      "Genuine vulnerability or distress",
+      "A harmful response",
+      "The other person feels obliged to tolerate it",
+      "The conduct may become normalised"
+    ],
+    "evidence": [
+      [
+        "pincus",
+        "Pincus and Lukowitsky review the grandiose and vulnerable expressions of pathological narcissism.",
+        "Vulnerability is not specific to narcissism, nor does the review equate it with abuse."
+      ],
+      [
+        "rage",
+        "Krizan and Johar report stronger links between vulnerable narcissistic characteristics and anger-related processes than between grandiosity and those outcomes.",
+        "An association does not predict that a particular vulnerable person will become abusive."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review how responsive interactions may help regulate insecurity in relationships.",
+        "Their findings should not be used to place responsibility for another person's harmful conduct on the person experiencing it."
+      ]
+    ],
+    "synthesis": "We do not need to doubt Morgan's fear to evaluate the insult. The relevant questions are whether the response changes, whether Lyra remains free to act, and whether either person needs additional support.",
+    "alternatives": [
+      [
+        "Vulnerability communicated safely",
+        "Morgan expresses fear and asks for realistic contact."
+      ],
+      [
+        "An isolated harmful reaction",
+        "They insult Lyra, acknowledge it and change their behaviour."
+      ],
+      [
+        "Recurring emotional harm",
+        "Insults repeatedly accompany ordinary independence."
+      ],
+      [
+        "Coercive abuse",
+        "Fear, threats or control make Lyra unable to refuse requests or seek help safely."
+      ]
+    ],
+    "strategies": [
+      [
+        "Separate the experience and action",
+        "Acknowledge the expressed feeling without endorsing the response."
+      ],
+      [
+        "Agree realistic contact",
+        "Discuss what communication both people can sustain."
+      ],
+      [
+        "Expect responsibility",
+        "A person's own work on distress may be part of repair."
+      ],
+      [
+        "Use independent support",
+        "Do not become the sole person responsible for regulating a partner's fear."
+      ],
+      [
+        "Prioritise safety",
+        "If there is intimidation, violence or coercive control, seek confidential specialist support rather than relying on a joint conversation."
+      ]
+    ],
+    "followContext": "In a relationship where it is safe to discuss the incident, Morgan returns to the subject.",
+    "follow": [
+      [
+        "Morgan",
+        "I called you selfish because I was frightened."
+      ],
+      [
+        "Lyra",
+        "I appreciate you telling me."
+      ],
+      [
+        "Morgan",
+        "It wasn't fair. I'm sorry."
+      ],
+      [
+        "Lyra",
+        "I'd like us to discuss contact when we're calm."
+      ],
+      [
+        "Morgan",
+        "And I need to find other ways to handle that fear."
+      ],
+      [
+        "Lyra",
+        "That would help."
+      ]
+    ],
+    "followAnalysis": "Morgan takes responsibility for the response and identifies a need for additional regulation strategies. Lyra is not required to abandon her independence. If Morgan continues to intimidate her, this hypothetical repair does not guarantee safety.",
+    "transfer": [
+      [
+        "A friend feels rejected and lashes out",
+        "You understand their loneliness.",
+        "You can discuss the loneliness and refuse name-calling."
+      ],
+      [
+        "A relative has a painful history",
+        "They demand control over your choices.",
+        "Consider their needs separately from your freedom."
+      ],
+      [
+        "You are afraid of abandonment",
+        "You want to accuse someone.",
+        "Name the fear, ask for information and consider appropriate support."
+      ]
+    ],
+    "reflection": "A painful experience can explain why somebody needs care without establishing that every way they seek it is acceptable.",
+    "reflectionNote": "Compassion and safety can be considered together.",
+    "homework": {
+      "title": "Hold the feeling and the behaviour separately",
+      "purpose": "Use when somebody's vulnerability makes it difficult to evaluate their response.",
+      "prompts": [
+        [
+          "Their experience",
+          "What feeling have they described?"
+        ],
+        [
+          "Their action",
+          "What actually happened?"
+        ],
+        [
+          "My experience",
+          "How did it affect me or my choices?"
+        ],
+        [
+          "Repair",
+          "What change would make this interaction safer?"
+        ],
+        [
+          "Support",
+          "What independent support would help either of us?"
+        ]
+      ],
+      "finish": "Decide what you need based on the conduct and its effects. If you are unsafe, do not feel obliged to complete the exercise together."
+    }
+  },
+  "01-052": {
+    "headline": "When praise feels good, and when feeling good depends on praise",
+    "intro": "Enjoying recognition is part of ordinary social life. It can become difficult when recognition determines whether you are allowed to feel worthwhile in the first place.",
+    "context": "Lyra has finished a drawing she enjoyed making. Her friend Mae does not respond enthusiastically when Lyra shows it.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I finally finished this."
+      ],
+      [
+        "Mae",
+        "Oh, nice. What are you making next?"
+      ],
+      [
+        "Lyra",
+        "Did you really like it?"
+      ],
+      [
+        "Mae",
+        "Yes. I like the colours."
+      ],
+      [
+        "Lyra",
+        "You didn't seem that impressed."
+      ],
+      [
+        "Mae",
+        "I'm a bit tired today."
+      ],
+      [
+        "Lyra",
+        "I thought it was good until you reacted like that."
+      ],
+      [
+        "Mae",
+        "What did you like about making it?"
+      ],
+      [
+        "Lyra",
+        "I worked out how to draw the hands."
+      ],
+      [
+        "Mae",
+        "That sounds worth being pleased about."
+      ],
+      [
+        "Lyra",
+        "I suppose her reaction shouldn't change what I learnt."
+      ],
+      [
+        "Mae",
+        "You can still want people to enjoy it."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If nobody is impressed, maybe it wasn't worth making."
+      ],
+      [
+        "Reflective mind",
+        "What did I value before showing anybody?"
+      ],
+      [
+        "Worried mind",
+        "I was pleased that I learnt something."
+      ],
+      [
+        "Reflective mind",
+        "That hasn't changed."
+      ]
+    ],
+    "psychology": "Pride can arise from recognising an achievement or acting consistently with a valued standard. Contingent self-worth refers to self-evaluation becoming dependent on success in particular domains. Approval is one possible contingency. The difference is not whether praise changes mood; it often does. It is the degree to which the absence of praise destabilises someone's wider judgement of themselves or their activity. Lyra initially enjoyed learning. Mae's subdued response begins to determine how Lyra evaluates that experience.",
+    "moments": [
+      [
+        "An achievement is offered for recognition",
+        "I finally finished this.",
+        "Sharing something can increase enjoyment through connection. There is no reason to assume seeking a response is unhealthy."
+      ],
+      [
+        "A muted response is ambiguous",
+        "I'm a bit tired today.",
+        "Mae offers a circumstance that could account for her expression. The visible level of excitement is not a reliable measure of the drawing's quality."
+      ],
+      [
+        "External evaluation overrides prior experience",
+        "I thought it was good until you reacted like that.",
+        "Lyra's original satisfaction changes despite receiving no substantial new information about her ability."
+      ],
+      [
+        "Recovering an independent criterion",
+        "I worked out how to draw the hands.",
+        "This identifies something that remains true whether or not the drawing receives admiration."
+      ]
+    ],
+    "cycle": [
+      "A valued activity",
+      "Anticipation of recognition",
+      "An ambiguous or disappointing response",
+      "Self-evaluation drops",
+      "Further approval is sought to recover it"
+    ],
+    "evidence": [
+      [
+        "worth",
+        "Crocker and Wolfe's model describes how successes and failures in valued domains can produce changes in self-esteem.",
+        "It does not suggest that all externally influenced self-esteem is pathological."
+      ],
+      [
+        "cost",
+        "Crocker and Park review costs that may arise when maintaining or enhancing self-esteem becomes a central goal.",
+        "Their analysis does not mean achievements and praise should be avoided."
+      ],
+      [
+        "fluctuation",
+        "Geukes and colleagues studied self-esteem levels and variability in relation to narcissistic admiration and rivalry across laboratory and field studies.",
+        "These results describe associations across people and occasions. They cannot identify Lyra's personality from one reaction."
+      ]
+    ],
+    "synthesis": "The practical aim is to allow praise to contribute to enjoyment without requiring it to authorise the enjoyment. Independent standards can coexist with seeking feedback.",
+    "alternatives": [
+      [
+        "Ordinary disappointment",
+        "Lyra hoped a friend would share her excitement."
+      ],
+      [
+        "A need for specific feedback",
+        "She wants to know whether a technique worked."
+      ],
+      [
+        "Approval-contingent self-worth",
+        "She feels unable to value her work unless someone admires it."
+      ],
+      [
+        "A broader relational problem",
+        "Mae regularly dismisses Lyra's interests, and the disappointment reflects that pattern."
+      ]
+    ],
+    "strategies": [
+      [
+        "Identify what you already know",
+        "What did you learn, make or enjoy before anyone reacted?"
+      ],
+      [
+        "Request specific feedback",
+        "Ask about a technique or detail rather than your overall worth."
+      ],
+      [
+        "Share with appropriate people",
+        "Some friends may not understand an interest or have energy at that moment."
+      ],
+      [
+        "Allow disappointment",
+        "Feeling let down is compatible with retaining pride."
+      ],
+      [
+        "Broaden sources of value",
+        "Consider relationships, interests and values that are not measured by the same approval standard."
+      ]
+    ],
+    "followContext": "Lyra shows another drawing to Mae several weeks later.",
+    "follow": [
+      [
+        "Lyra",
+        "I've finished another one. I'm pleased with the lighting."
+      ],
+      [
+        "Mae",
+        "I don't know much about drawing, but it's lovely."
+      ],
+      [
+        "Lyra",
+        "Thanks. The lighting took ages to get right."
+      ],
+      [
+        "Mae",
+        "What did you do differently?"
+      ],
+      [
+        "Lyra",
+        "I'll show you."
+      ],
+      [
+        "Mae",
+        "I'd like to see."
+      ]
+    ],
+    "followAnalysis": "Lyra describes the part she values and enjoys Mae's interest. Her independent evaluation remains available even if Mae's knowledge or enthusiasm is limited.",
+    "transfer": [
+      [
+        "A friend celebrates an accomplishment",
+        "You worry that enjoying praise is vain.",
+        "Notice whether praise adds enjoyment or determines all worth."
+      ],
+      [
+        "A partner gives little feedback on something important to you",
+        "You feel disappointed.",
+        "Ask for the sort of engagement you want."
+      ],
+      [
+        "You receive criticism",
+        "You want to discard the whole achievement.",
+        "Separate useful information from a global judgement."
+      ]
+    ],
+    "reflection": "Recognition can add something to an achievement without being the thing that makes it valuable.",
+    "reflectionNote": "An experience can matter before it has an audience.",
+    "homework": {
+      "title": "Build a value record before seeking feedback",
+      "purpose": "Use when another person's response seems to determine how you feel about something you did.",
+      "prompts": [
+        [
+          "My activity",
+          "What did I do?"
+        ],
+        [
+          "Before the response",
+          "What did I enjoy, learn or value?"
+        ],
+        [
+          "The feedback",
+          "What information did the other person actually provide?"
+        ],
+        [
+          "The contingency",
+          "What wider judgement of myself did I attach to it?"
+        ],
+        [
+          "A separate criterion",
+          "What standard could I use to assess the activity independently?"
+        ]
+      ],
+      "finish": "Keep the feedback that helps you learn. Return to the aspects of the experience that remain valuable regardless of its reception."
+    }
+  },
+  "01-053": {
+    "headline": "When a defensive response becomes a reversal of who is responsible",
+    "intro": "People sometimes react defensively when confronted. That does not automatically mean they are engaging in DARVO. Learning to distinguish the two can help you respond to the actual situation.",
+    "context": "Lyra asks her friend Drew to stop sharing her private messages with their group. He initially rejects the complaint and criticises her for making it.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Please don't screenshot my messages and send them to the group."
+      ],
+      [
+        "Drew",
+        "I didn't share anything important."
+      ],
+      [
+        "Lyra",
+        "You shared something I told you privately."
+      ],
+      [
+        "Drew",
+        "You're always looking for reasons to make me look bad."
+      ],
+      [
+        "Lyra",
+        "I'm asking about that screenshot."
+      ],
+      [
+        "Drew",
+        "Now everyone will think I'm a terrible friend because of you."
+      ],
+      [
+        "Lyra",
+        "I haven't told everyone. I came to you privately."
+      ],
+      [
+        "Drew",
+        "You're attacking me when I haven't done anything."
+      ],
+      [
+        "Lyra",
+        "Can we discuss whether it was okay to share the message?"
+      ],
+      [
+        "Drew",
+        "I suppose I shouldn't have sent it."
+      ],
+      [
+        "Lyra",
+        "I'd like you to ask them to delete it and not do it again."
+      ],
+      [
+        "Drew",
+        "Okay."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I've been unfair to bring it up."
+      ],
+      [
+        "Reflective mind",
+        "What happened before I raised it?"
+      ],
+      [
+        "Worried mind",
+        "He is worried about his reputation."
+      ],
+      [
+        "Reflective mind",
+        "We can consider that without losing the original concern."
+      ]
+    ],
+    "psychology": "DARVO stands for deny, attack, and reverse victim and offender. It describes a response to confrontation in which the conduct is denied or minimised, the complainant's credibility or character is attacked, and the person confronted presents themselves as the injured party. A defensive initial reply alone is insufficient to identify this pattern. Drew's responses contain several elements, but we should distinguish the words from any conclusion about intent or the wider relationship. His later acknowledgement is important evidence about the possibility of repair.",
+    "moments": [
+      [
+        "Denial or minimisation",
+        "I didn't share anything important.",
+        "The act is minimised rather than directly addressed. The disagreement about importance is separate from whether it was shared without permission."
+      ],
+      [
+        "Attack",
+        "You're always looking for reasons to make me look bad.",
+        "The focus moves towards Lyra's alleged motives. The screenshot remains unexamined."
+      ],
+      [
+        "Reversal",
+        "Now everyone will think I'm a terrible friend because of you.",
+        "Drew presents his feared reputational injury as the central wrong, although Lyra raised the concern privately."
+      ],
+      [
+        "A possible interruption of the pattern",
+        "I suppose I shouldn't have sent it.",
+        "This acknowledgement does not erase the preceding responses. It does allow the original concern to be addressed if it leads to meaningful action."
+      ]
+    ],
+    "cycle": [
+      "A specific concern is raised",
+      "Denial or minimisation",
+      "Attack on the complainant",
+      "The person confronted claims the injured position",
+      "The original concern may be abandoned"
+    ],
+    "evidence": [
+      [
+        "darvo",
+        "Harsey, Zurbriggen and Freyd studied 138 participants' recalled confrontations and found that reported exposure to DARVO was associated with greater self-blame.",
+        "Retrospective self-report cannot establish causality or identify motives in a particular confrontation."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review how shame can be associated with externalising blame and other responses, while guilt may support reparative conduct.",
+        "Shame is only one possible explanation for defensiveness. It neither defines nor excuses DARVO."
+      ],
+      [
+        "apology",
+        "Lewicki and colleagues examined how different components of apologies influence perceived effectiveness in scenarios involving trust violations.",
+        "Perceived effectiveness does not prove that a person will change their conduct."
+      ]
+    ],
+    "synthesis": "DARVO is a useful description of a particular structure of response, not a catch-all label for denial, distress or disagreement. Check the actual sequence and whether the original concern can be safely addressed.",
+    "alternatives": [
+      [
+        "Ordinary defence",
+        "The person disagrees with the allegation and offers relevant evidence."
+      ],
+      [
+        "A defensive moment",
+        "They react badly, then return to the specific issue and take responsibility."
+      ],
+      [
+        "DARVO-like response",
+        "The combination of minimisation, attack and reversal makes the complainant doubt their right to raise the issue."
+      ],
+      [
+        "A disputed allegation",
+        "There is genuine uncertainty about what occurred; independent assessment may be needed."
+      ]
+    ],
+    "strategies": [
+      [
+        "Keep the original question visible",
+        "Write it in one sentence for yourself if doing so is safe."
+      ],
+      [
+        "Check the evidence",
+        "Allow genuine factual disagreement and distinguish it from personal attacks."
+      ],
+      [
+        "Separate grievances",
+        "The other person's concerns can receive attention without displacing yours."
+      ],
+      [
+        "Look for repair rather than an admission of a label",
+        "The relevant change is in conduct."
+      ],
+      [
+        "Seek confidential help if there is risk",
+        "Do not try to win a confrontation about abuse where doing so could place you in danger."
+      ]
+    ],
+    "followContext": "Drew returns after asking the group to remove the screenshot.",
+    "follow": [
+      [
+        "Drew",
+        "I've asked them to delete it."
+      ],
+      [
+        "Lyra",
+        "Thanks. I'd prefer you didn't share private messages."
+      ],
+      [
+        "Drew",
+        "I understand. I got worried you'd think I was a bad person."
+      ],
+      [
+        "Lyra",
+        "I wanted the screenshot issue addressed."
+      ],
+      [
+        "Drew",
+        "I shouldn't have made it about your motives."
+      ],
+      [
+        "Lyra",
+        "I appreciate you saying that."
+      ]
+    ],
+    "followAnalysis": "Drew acknowledges the act and the deflection. Lyra can now evaluate actual follow-through. A person who continues attacking or threatening instead may require a very different response.",
+    "transfer": [
+      [
+        "A partner denies a hurtful remark",
+        "They later acknowledge it.",
+        "Consider the whole response before naming a pattern."
+      ],
+      [
+        "A relative attacks your credibility after you raise a concern",
+        "You lose track of the original issue.",
+        "Seek an independent perspective if safe."
+      ],
+      [
+        "You feel unfairly accused",
+        "You want to counterattack.",
+        "Offer relevant information and avoid discrediting the other person's right to ask."
+      ]
+    ],
+    "reflection": "A person's right to defend themselves can coexist with another person's right to raise a concern.",
+    "reflectionNote": "The difference lies partly in whether each account can be considered on its own evidence.",
+    "homework": {
+      "title": "Trace what happens to a concern after confrontation",
+      "purpose": "Use to distinguish a defensive reaction from denial, attack and reversal.",
+      "prompts": [
+        [
+          "Original issue",
+          "What conduct was raised?"
+        ],
+        [
+          "Denial",
+          "Was the conduct disputed or minimised? On what basis?"
+        ],
+        [
+          "Attack",
+          "Were motives, credibility or character questioned?"
+        ],
+        [
+          "Reversal",
+          "Whose injury became the focus, and how?"
+        ],
+        [
+          "Outcome and safety",
+          "Was the issue addressed? Is further contact or support safe?"
+        ]
+      ],
+      "finish": "You need not prove a technical label to decide that a response was hurtful or unsafe."
+    }
+  },
+  "01-054": {
+    "headline": "When two people remember something differently, and when your ability to know what happened is being undermined",
+    "intro": "Memory disagreements can make anyone uncertain. Gaslighting is a more specific concern than two people giving conflicting accounts of an event.",
+    "context": "Lyra and her partner Kit disagree about an arrangement to attend a family meal. Lyra has an earlier message confirming the arrangement.",
+    "dialogue": [
+      [
+        "Kit",
+        "We never agreed to go together."
+      ],
+      [
+        "Lyra",
+        "I remember you saying we'd leave at six."
+      ],
+      [
+        "Kit",
+        "You've imagined that."
+      ],
+      [
+        "Lyra",
+        "I have the message here."
+      ],
+      [
+        "Kit",
+        "You read things into messages."
+      ],
+      [
+        "Lyra",
+        "It says we'll leave together at six."
+      ],
+      [
+        "Kit",
+        "You always make things up and then act certain."
+      ],
+      [
+        "Lyra",
+        "Are you saying the arrangement changed, or that it never existed?"
+      ],
+      [
+        "Kit",
+        "I don't know. Maybe I forgot."
+      ],
+      [
+        "Lyra",
+        "That would be understandable."
+      ],
+      [
+        "Kit",
+        "I shouldn't have said you imagined it."
+      ],
+      [
+        "Lyra",
+        "I'd like us to check things before questioning each other's memory."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I can't trust my own memory."
+      ],
+      [
+        "Reflective mind",
+        "We've got an actual message about this event."
+      ],
+      [
+        "Worried mind",
+        "But Kit says I make things up generally."
+      ],
+      [
+        "Reflective mind",
+        "That is a much broader claim that needs its own evidence."
+      ]
+    ],
+    "psychology": "Memory is reconstructive and disagreement about an event is common. Gaslighting refers to a pattern in which somebody's confidence in their perception, memory or judgement is undermined, particularly in relationships involving power and control. The distinction is not whether someone's account turns out to be incorrect. It is whether corrections remain possible, and whether the disagreement expands into a sustained effort to portray the other person as incapable of knowing their own experience. One exchange cannot establish the full pattern or the speaker's intentions.",
+    "moments": [
+      [
+        "Conflicting recall",
+        "We never agreed to go together.",
+        "Kit may genuinely remember differently. The available evidence can clarify the arrangement."
+      ],
+      [
+        "A disagreement becomes a claim about perception",
+        "You've imagined that.",
+        "This is stronger than saying I remember it differently. It assigns an explanation to Lyra's memory without first checking."
+      ],
+      [
+        "A global attack follows evidence",
+        "You always make things up and then act certain.",
+        "The challenge now concerns Lyra's general credibility rather than the particular message. Repetition could affect her confidence beyond this event."
+      ],
+      [
+        "An honest correction",
+        "Maybe I forgot.",
+        "Kit allows an alternative explanation. This is useful because disagreement no longer requires Lyra to doubt her overall capacity to remember."
+      ]
+    ],
+    "cycle": [
+      "A disagreement about an event",
+      "One person's account is dismissed",
+      "Their ability to know is questioned",
+      "They may defer increasingly to the other person",
+      "Independent verification or support becomes harder"
+    ],
+    "evidence": [
+      [
+        "gaslight",
+        "Sweet's sociological analysis situates gaslighting within power-laden intimate relationships and examines how social inequalities can be mobilised to undermine credibility.",
+        "This is not a diagnostic checklist. An ordinary disagreement does not demonstrate the patterns described."
+      ],
+      [
+        "motivated",
+        "Kunda reviews how preferred conclusions may shape reasoning.",
+        "The review offers one explanation for biased interpretation; it does not establish deliberate manipulation."
+      ],
+      [
+        "darvo",
+        "Harsey and colleagues found an association between reports of blame-reversing responses and greater self-blame after confrontation.",
+        "This work concerns DARVO, which can overlap with credibility attacks but is not identical to gaslighting."
+      ]
+    ],
+    "synthesis": "The practical question is whether the relationship permits both people to check their accounts, be mistaken and revise conclusions without losing credibility as a person.",
+    "alternatives": [
+      [
+        "Honest memory disagreement",
+        "Both people recall differently and accept that either could be mistaken."
+      ],
+      [
+        "Poorly expressed certainty",
+        "Kit speaks too confidently and later corrects the claim."
+      ],
+      [
+        "Repeated undermining",
+        "Lyra's perceptions are consistently dismissed even when relevant evidence is available."
+      ],
+      [
+        "Coercive gaslighting",
+        "Credibility attacks operate alongside isolation, monitoring or other restrictions that make independent reality-checking difficult."
+      ]
+    ],
+    "strategies": [
+      [
+        "Clarify the factual question",
+        "Distinguish what happened from interpretations of why."
+      ],
+      [
+        "Use records proportionately",
+        "Check relevant evidence if safe; do not undertake constant documentation to prove your sanity."
+      ],
+      [
+        "Allow mutual uncertainty",
+        "You can acknowledge memory limitations without accepting a global judgement."
+      ],
+      [
+        "Maintain independent contact",
+        "Speak confidentially with trustworthy people if your confidence is being undermined."
+      ],
+      [
+        "Prioritise safety",
+        "Avoid confronting someone who may retaliate. Use a safe device or channel when seeking help."
+      ]
+    ],
+    "followContext": "The couple makes a new arrangement a few days later.",
+    "follow": [
+      [
+        "Kit",
+        "Did we say five or six?"
+      ],
+      [
+        "Lyra",
+        "I think six. Shall we check?"
+      ],
+      [
+        "Kit",
+        "Yes. Here it is. Six."
+      ],
+      [
+        "Lyra",
+        "Good."
+      ],
+      [
+        "Kit",
+        "I was wrong last time. Thanks for checking."
+      ],
+      [
+        "Lyra",
+        "Let's do that when we're unsure."
+      ]
+    ],
+    "followAnalysis": "Both people can express uncertainty and use evidence without treating an error as a failure of their general credibility. Where repeated coercive undermining is present, a record alone may not change the situation.",
+    "transfer": [
+      [
+        "A friend misremembers a plan",
+        "They accept your message showing the time.",
+        "Treat it as a corrected mistake."
+      ],
+      [
+        "A partner repeatedly tells you your perceptions are unreliable",
+        "You stop consulting other people.",
+        "Seek confidential independent support."
+      ],
+      [
+        "You strongly disagree with someone's recollection",
+        "You are tempted to say they're imagining it.",
+        "Describe your own memory and check what can be checked."
+      ]
+    ],
+    "reflection": "Being mistaken about one event need not remove somebody's right to be heard about the next.",
+    "reflectionNote": "Trust in our own judgement can include the ability to correct it.",
+    "homework": {
+      "title": "Distinguish a memory difference from a credibility attack",
+      "purpose": "Use when disagreement has left you doubting your ability to perceive or remember events.",
+      "prompts": [
+        [
+          "The specific event",
+          "What is disputed?"
+        ],
+        [
+          "Available evidence",
+          "What can be checked independently and safely?"
+        ],
+        [
+          "The wider claim",
+          "What was said about my general reliability?"
+        ],
+        [
+          "Response to correction",
+          "Could either person's account be revised?"
+        ],
+        [
+          "Safety and support",
+          "Do I feel free to check information or seek advice?"
+        ]
+      ],
+      "finish": "Do not record sensitive material where another person can access it. If uncertainty is accompanied by coercion or fear, seek independent specialist support."
+    }
+  },
+  "01-055": {
+    "headline": "When wanting recognition is fair, and when someone takes credit that belongs to others",
+    "intro": "A person may genuinely work hard and want their efforts recognised. The relevant issue is whether their account of the achievement remains accurate when other people have also contributed.",
+    "context": "Lyra and her cousins organise a surprise for their grandmother. Her cousin Theo describes the outcome to the family.",
+    "dialogue": [
+      [
+        "Theo",
+        "I'm pleased I managed to get everyone together."
+      ],
+      [
+        "Lyra",
+        "Me too. The surprise worked really well."
+      ],
+      [
+        "Theo",
+        "I arranged the whole thing."
+      ],
+      [
+        "Lyra",
+        "You booked the space. I invited everyone and Amina did the food."
+      ],
+      [
+        "Theo",
+        "Well, I had the original idea."
+      ],
+      [
+        "Lyra",
+        "That was a good idea."
+      ],
+      [
+        "Theo",
+        "I wanted Gran to know I'd put a lot into it."
+      ],
+      [
+        "Lyra",
+        "She can know that. Could we describe everyone's part accurately?"
+      ],
+      [
+        "Theo",
+        "I suppose I made it sound as though nobody else helped."
+      ],
+      [
+        "Lyra",
+        "Amina spent most of yesterday preparing."
+      ],
+      [
+        "Theo",
+        "I'll tell Gran what you both did."
+      ],
+      [
+        "Lyra",
+        "Thank you."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Theo wants credit for his idea."
+      ],
+      [
+        "Reflective mind",
+        "That seems fair."
+      ],
+      [
+        "Curious mind",
+        "He described arranging everything though."
+      ],
+      [
+        "Reflective mind",
+        "Recognition can be specific enough to include all the contributions."
+      ]
+    ],
+    "psychology": "Ambition and the wish for recognition are common. Credit appropriation involves representing somebody else's effort as one's own, or omitting contributions in a way that creates a materially misleading impression. The difference depends on what actually happened, not how much enthusiasm the person expresses. Theo's initial pride in convening the family is supported by his contribution; the broader account of organising the entire event requires correction.",
+    "moments": [
+      [
+        "A legitimate accomplishment",
+        "I'm pleased I managed to get everyone together.",
+        "Theo initiated the idea and arranged the space. Pride in those actions is appropriate."
+      ],
+      [
+        "An enlarged account",
+        "I arranged the whole thing.",
+        "The wording obscures work that Lyra and Amina performed. The concern is accuracy rather than Theo's desire to be recognised."
+      ],
+      [
+        "A personal wish becomes visible",
+        "I wanted Gran to know I'd put a lot into it.",
+        "Recognition from Gran matters to Theo. The group can address that wish without assigning other people's labour to him."
+      ],
+      [
+        "Making contributions visible",
+        "I'll tell Gran what you both did.",
+        "Theo offers a concrete correction. Whether he follows through provides better evidence than a judgement about his ambition."
+      ]
+    ],
+    "cycle": [
+      "A shared achievement",
+      "A wish for individual recognition",
+      "The account expands or omits others",
+      "The contributors feel unseen",
+      "Accurate attribution can preserve recognition for everyone"
+    ],
+    "evidence": [
+      [
+        "narq",
+        "Back and colleagues distinguish admiration-oriented self-promotion from rivalry-oriented interpersonal antagonism.",
+        "The research does not equate wanting recognition with taking somebody else's credit."
+      ],
+      [
+        "impression",
+        "Leary and Kowalski examine the motives and construction of self-presentation.",
+        "A favourable presentation can be accurate or misleading. The model does not resolve which is occurring."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues describe status pursuit as a possible organiser of narcissistic responses.",
+        "Status goals can be shared by people without a personality disorder, and motive is not established by one event."
+      ]
+    ],
+    "synthesis": "A fair account is capable of recognising multiple contributions. The reader need not discourage ambition to challenge a misleading claim about a shared achievement.",
+    "alternatives": [
+      [
+        "Legitimate credit",
+        "Theo describes the exact part he performed."
+      ],
+      [
+        "Unintentional shorthand",
+        "He says I arranged it, meaning he initiated the plan, and clarifies when asked."
+      ],
+      [
+        "Credit appropriation",
+        "He repeatedly presents others' work as his own."
+      ],
+      [
+        "A genuine disagreement over roles",
+        "Participants have different information about the contributions, which can be checked."
+      ]
+    ],
+    "strategies": [
+      [
+        "Name contributions specifically",
+        "Describe who did what without competing over overall worth."
+      ],
+      [
+        "Check what was agreed",
+        "Some roles may have been delegated, and the organiser may still deserve recognition."
+      ],
+      [
+        "Ask for correction",
+        "A clarification to the relevant audience may be enough."
+      ],
+      [
+        "Make expectations visible early",
+        "Agree how future shared projects will be acknowledged."
+      ],
+      [
+        "Respond to repeated appropriation",
+        "Consider limiting involvement or seeking appropriate support if accurate credit is repeatedly denied."
+      ]
+    ],
+    "followContext": "Gran thanks Theo for the surprise in the family group.",
+    "follow": [
+      [
+        "Gran",
+        "Thank you for organising everything."
+      ],
+      [
+        "Theo",
+        "I'm glad you liked it. I booked the room."
+      ],
+      [
+        "Theo",
+        "Lyra invited everyone, and Amina made the food."
+      ],
+      [
+        "Gran",
+        "Oh, thank you all!"
+      ],
+      [
+        "Lyra",
+        "We enjoyed doing it."
+      ],
+      [
+        "Theo",
+        "It came together really well."
+      ]
+    ],
+    "followAnalysis": "Theo retains credit for his contribution while correcting the impression that he did everything. Shared recognition does not diminish the accuracy of his own achievement.",
+    "transfer": [
+      [
+        "A friend leads a shared activity",
+        "They describe the group result as their own.",
+        "Clarify each person's role."
+      ],
+      [
+        "A sibling wants praise for a family task",
+        "They genuinely did most of it.",
+        "Recognise the contribution without inventing equality."
+      ],
+      [
+        "You are proud of an outcome",
+        "Others helped.",
+        "Name your contribution and acknowledge theirs."
+      ]
+    ],
+    "reflection": "There is room for more than one person to have achieved something when they achieved it together.",
+    "reflectionNote": "Accurate credit does not make individual effort invisible.",
+    "homework": {
+      "title": "Make an accurate contribution map",
+      "purpose": "Use when recognition for a shared result becomes contentious.",
+      "prompts": [
+        [
+          "The result",
+          "What was achieved?"
+        ],
+        [
+          "My contribution",
+          "What did I actually do?"
+        ],
+        [
+          "Other contributions",
+          "What did each other person provide?"
+        ],
+        [
+          "The public account",
+          "What has been said that is accurate or missing?"
+        ],
+        [
+          "A fair correction",
+          "How could the result be described without erasing anyone?"
+        ]
+      ],
+      "finish": "Keep claims proportionate to the evidence and the actual roles. You can request recognition without demanding sole ownership."
+    }
+  },
+  "01-056": {
+    "headline": "When a personal boundary is confused with a punishment",
+    "intro": "A person may need to end a conversation, decline a request or spend time alone. Those actions can look similar to withdrawal used to force someone to comply. Their purpose and conditions matter.",
+    "context": "Lyra and her friend Rob are having a heated disagreement. Lyra wants to pause the conversation.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I'm getting overwhelmed. Can we stop for a bit?"
+      ],
+      [
+        "Rob",
+        "So you're ignoring me now?"
+      ],
+      [
+        "Lyra",
+        "No. I need an hour to calm down."
+      ],
+      [
+        "Rob",
+        "You just want me to apologise first."
+      ],
+      [
+        "Lyra",
+        "I'm not asking you to agree with me."
+      ],
+      [
+        "Rob",
+        "How do I know you'll actually come back?"
+      ],
+      [
+        "Lyra",
+        "Could I call you at seven?"
+      ],
+      [
+        "Rob",
+        "Are we still going to talk about what upset me?"
+      ],
+      [
+        "Lyra",
+        "Yes. I want to be able to listen."
+      ],
+      [
+        "Rob",
+        "Okay. I'll give you the hour."
+      ],
+      [
+        "Lyra",
+        "Thank you."
+      ],
+      [
+        "Rob",
+        "Speak later."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe taking a break is unfair."
+      ],
+      [
+        "Reflective mind",
+        "What am I trying to achieve by leaving?"
+      ],
+      [
+        "Worried mind",
+        "I want the intensity to settle."
+      ],
+      [
+        "Reflective mind",
+        "I can return without requiring him to change his opinion."
+      ]
+    ],
+    "psychology": "A boundary defines one's own participation or access. Punishment, in the ordinary interpersonal sense used here, involves imposing an unpleasant consequence to influence somebody else's behaviour. The same outward action, such as ending contact, can serve different purposes. A time-limited pause with a reasonable expectation of return may help regulate distress. Withdrawal repeatedly used to force agreement has a different relational function. Intent is not always knowable, so the stated conditions, behaviour over time and freedom of both people are important.",
+    "moments": [
+      [
+        "A need is specified",
+        "I need an hour to calm down.",
+        "Lyra states what is happening for her and what action she wants to take. She does not require Rob to admit fault."
+      ],
+      [
+        "A concern about abandonment",
+        "How do I know you'll actually come back?",
+        "Rob's worry deserves a response where contact remains safe. He may have experienced unpredictable withdrawal before."
+      ],
+      [
+        "Predictability is offered",
+        "Could I call you at seven?",
+        "The proposed return time gives Rob information about what to expect. It is not a promise that every conflict will be solved."
+      ],
+      [
+        "The original concern remains available",
+        "I want to be able to listen.",
+        "The pause is not being used to remove Rob's right to raise his issue. The later conversation will test that."
+      ]
+    ],
+    "cycle": [
+      "Conflict becomes overwhelming",
+      "A pause is requested",
+      "Distress has time to settle",
+      "The conversation resumes if safe",
+      "Both concerns can still be considered"
+    ],
+    "evidence": [
+      [
+        "withdraw",
+        "Schrodt and colleagues' meta-analysis found associations between demand-withdraw interaction patterns and less favourable relational and communication outcomes.",
+        "The findings concern patterns, not every pause. They do not show that leaving a heated conversation is necessarily harmful."
+      ],
+      [
+        "ostracism",
+        "Williams reviews how exclusion can threaten belonging and control.",
+        "Experiencing distress during a pause does not establish that the other person intended to punish."
+      ],
+      [
+        "understanding",
+        "Gordon and Chen's seven studies found perceived understanding could buffer the relationship consequences of conflict.",
+        "Understanding is not an obligation to remain in an unsafe or intolerable interaction."
+      ]
+    ],
+    "synthesis": "A useful distinction is whether the limit protects one's participation and leaves the other person's choices intact, or whether contact is made conditional on submission. In unsafe circumstances, a person need not provide a return time or continue contact.",
+    "alternatives": [
+      [
+        "A regulating pause",
+        "Someone takes time and resumes when able."
+      ],
+      [
+        "A reasonable end to contact",
+        "They decide a relationship is unsafe or incompatible and leave."
+      ],
+      [
+        "Unclear withdrawal",
+        "They disappear without communication because they are overwhelmed."
+      ],
+      [
+        "Punitive withdrawal",
+        "They repeatedly refuse contact until the other person complies."
+      ]
+    ],
+    "strategies": [
+      [
+        "State what you need",
+        "Use a concrete description of the pause when safe."
+      ],
+      [
+        "Offer realistic information",
+        "If you intend to resume, provide a feasible return time or update."
+      ],
+      [
+        "Do not demand access",
+        "Respect another person's right to end contact."
+      ],
+      [
+        "Examine contingencies",
+        "Notice whether reconnection is offered only after a demanded concession."
+      ],
+      [
+        "Protect safety",
+        "If the situation is dangerous, leave or seek help without feeling obliged to negotiate a return."
+      ]
+    ],
+    "followContext": "At seven, Lyra calls Rob.",
+    "follow": [
+      [
+        "Lyra",
+        "I'm feeling calmer. Can we try again?"
+      ],
+      [
+        "Rob",
+        "Yes. I was upset about what you said earlier."
+      ],
+      [
+        "Lyra",
+        "Tell me which part."
+      ],
+      [
+        "Rob",
+        "I thought you dismissed what I wanted."
+      ],
+      [
+        "Lyra",
+        "I can see why it sounded that way. I still see the decision differently."
+      ],
+      [
+        "Rob",
+        "Okay. Let's talk about that."
+      ]
+    ],
+    "followAnalysis": "Lyra returns while maintaining her own view. Rob's concern is still discussed. The pause has helped make engagement possible without forcing agreement.",
+    "transfer": [
+      [
+        "A friend declines an invitation",
+        "You feel hurt.",
+        "Respect the refusal; discuss your disappointment without requiring attendance."
+      ],
+      [
+        "A partner blocks contact until you surrender a decision",
+        "You fear losing them.",
+        "Consider the conditional pattern and seek support if necessary."
+      ],
+      [
+        "You need to leave an argument",
+        "You feel guilty.",
+        "State the action you need, if it is safe to do so."
+      ]
+    ],
+    "reflection": "A person can protect their capacity to be in a conversation without trying to control the other person's conclusion.",
+    "reflectionNote": "A boundary and a demand may have similar words but different conditions.",
+    "homework": {
+      "title": "Check what a limit is meant to do",
+      "purpose": "Use when you are unsure whether withdrawal is a protective boundary or pressure.",
+      "prompts": [
+        [
+          "The action",
+          "What limit or withdrawal occurred?"
+        ],
+        [
+          "The purpose",
+          "What need or concern has been stated?"
+        ],
+        [
+          "The condition",
+          "What is required for contact to resume, if anything?"
+        ],
+        [
+          "Freedom",
+          "Can both people retain their views and decisions?"
+        ],
+        [
+          "Safety",
+          "Would returning or requesting contact be safe and appropriate?"
+        ]
+      ],
+      "finish": "Focus on the conditions and consequences, not on persuading someone to resume contact against their wishes."
+    }
+  },
+  "01-057": {
+    "headline": "When communication differences are mistaken for a lack of care",
+    "intro": "People may show empathy in different ways. A blunt answer, limited eye contact or a preference for practical help can be misread as selfishness, especially when we assume there is only one recognisable way to show care.",
+    "context": "Lyra tells her autistic friend Erin that she is upset after an argument. Erin initially responds by suggesting practical steps.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I had a horrible argument with my sister."
+      ],
+      [
+        "Erin",
+        "What did she actually say?"
+      ],
+      [
+        "Lyra",
+        "She said I never listen to her."
+      ],
+      [
+        "Erin",
+        "Could you ask her for an example?"
+      ],
+      [
+        "Lyra",
+        "I don't really want advice right now."
+      ],
+      [
+        "Erin",
+        "Oh. What would help?"
+      ],
+      [
+        "Lyra",
+        "Just let me talk about how it felt."
+      ],
+      [
+        "Erin",
+        "Okay. I thought you wanted me to help solve it."
+      ],
+      [
+        "Lyra",
+        "I wasn't sure you understood how upset I was."
+      ],
+      [
+        "Erin",
+        "I do care. I don't always know what response someone expects."
+      ],
+      [
+        "Lyra",
+        "Thanks for asking."
+      ],
+      [
+        "Erin",
+        "Would you like me to sit with you for a bit?"
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Erin went straight to solutions."
+      ],
+      [
+        "Reflective mind",
+        "Was that indifference, or her way of trying to help?"
+      ],
+      [
+        "Curious mind",
+        "She listened when I clarified."
+      ],
+      [
+        "Reflective mind",
+        "That is more informative than assuming I know how she feels."
+      ]
+    ],
+    "psychology": "Autism is a neurodevelopmental difference; narcissistic personality disorder is a distinct clinical construct. They cannot be inferred from one another. Difficulties interpreting another person's preferred communication style can occur across neurotypes. Cognitive empathy, emotional resonance and the expression of concern are also separable. Erin's initial response may reflect a preference for explicit information and practical assistance. Lyra wants emotional acknowledgement. Their mismatch can be addressed through clarification. This does not require treating autistic behaviour as evidence of narcissism or excusing actual harm when it occurs.",
+    "moments": [
+      [
+        "Information is requested",
+        "What did she actually say?",
+        "Erin asks for detail. A person may need explicit information to understand an ambiguous interpersonal event."
+      ],
+      [
+        "A response style differs",
+        "Could you ask her for an example?",
+        "Erin offers a solution. Lyra does not want one yet. The mismatch concerns the type of support requested and supplied."
+      ],
+      [
+        "Clarification changes the interaction",
+        "Oh. What would help?",
+        "Erin is willing to adapt when given clear information. That matters more than whether she guessed the preferred response immediately."
+      ],
+      [
+        "Care is expressed in another form",
+        "Would you like me to sit with you for a bit?",
+        "The offer gives Lyra a choice and communicates availability. Care need not take a single verbal or nonverbal form."
+      ]
+    ],
+    "cycle": [
+      "Two people expect different forms of communication",
+      "A response is misread",
+      "A negative motive may be attributed",
+      "An explicit request can clarify the mismatch",
+      "Both people can adapt if willing"
+    ],
+    "evidence": [
+      [
+        "double",
+        "Milton's double empathy account reframes misunderstandings across autistic and non-autistic people as a problem involving mutuality and reciprocity.",
+        "This is a theoretical critique, not a claim that every communication difficulty is symmetrical."
+      ],
+      [
+        "transfer",
+        "Crompton and colleagues found effective information transfer in autistic peer groups, with greater difficulty in mixed-neurotype chains in their experimental task.",
+        "The task concerns information transmission, not every form of empathy or emotional support."
+      ],
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues review distinct components and contextual influences on empathic functioning in narcissistic personality disorder.",
+        "This research does not establish a diagnostic overlap with autism; the constructs and evidence must be kept separate."
+      ]
+    ],
+    "synthesis": "Consider what the person actually does when their support preferences become clear. Communication differences should be explored without stereotyping, and harmful conduct should still be evaluated on its own merits.",
+    "alternatives": [
+      [
+        "A communication mismatch",
+        "The person cares and offers a different form of support."
+      ],
+      [
+        "Processing or sensory demands",
+        "They need more information, time or a quieter setting."
+      ],
+      [
+        "A genuine interpersonal problem",
+        "They repeatedly dismiss a clearly expressed need, regardless of neurotype."
+      ],
+      [
+        "Multiple factors",
+        "Neurodevelopmental differences can coexist with other difficulties; one label does not explain all behaviour."
+      ]
+    ],
+    "strategies": [
+      [
+        "State the support you want",
+        "Ask for listening, advice, space or practical help explicitly."
+      ],
+      [
+        "Ask about their preferences",
+        "Do not assume everybody experiences the same communication demands."
+      ],
+      [
+        "Avoid judging care by eye contact or facial expression",
+        "Look at responsiveness, respect and concrete actions."
+      ],
+      [
+        "Make adjustments mutually",
+        "Use clear wording, time or another communication channel if useful."
+      ],
+      [
+        "Keep safety and accountability",
+        "Neurodivergence neither establishes nor excuses abuse; assess harmful conduct directly."
+      ]
+    ],
+    "followContext": "On another day Lyra asks Erin for support.",
+    "follow": [
+      [
+        "Lyra",
+        "I've had a rough day. Could you listen, no solutions for now?"
+      ],
+      [
+        "Erin",
+        "Yes. Do you want questions or just listening?"
+      ],
+      [
+        "Lyra",
+        "A few questions would be nice."
+      ],
+      [
+        "Erin",
+        "Okay. What happened first?"
+      ],
+      [
+        "Lyra",
+        "I felt left out when everyone made plans."
+      ],
+      [
+        "Erin",
+        "That sounds upsetting. I'm here."
+      ]
+    ],
+    "followAnalysis": "Lyra states her preferred kind of support and Erin asks how to provide it. Both retain the ability to communicate needs. The exchange avoids treating intuitive social prediction as the sole measure of empathy.",
+    "transfer": [
+      [
+        "A friend avoids eye contact",
+        "You assume they are uninterested.",
+        "Ask about attention and communication preferences."
+      ],
+      [
+        "Someone responds literally to an indirect request",
+        "You think they are refusing help.",
+        "State what you want more explicitly."
+      ],
+      [
+        "An autistic person harms someone",
+        "A relative dismisses the impact as inevitable.",
+        "Consider adjustments and accountability separately."
+      ]
+    ],
+    "reflection": "We can misunderstand the way a person expresses care without knowing that care is absent.",
+    "reflectionNote": "Difference in expression deserves curiosity; disrespect still deserves attention.",
+    "homework": {
+      "title": "Clarify the kind of communication that helps",
+      "purpose": "Use when two people's responses to emotion or requests repeatedly miss each other.",
+      "prompts": [
+        [
+          "My intended meaning",
+          "What did I want the other person to understand?"
+        ],
+        [
+          "Their observable response",
+          "What did they actually say or do?"
+        ],
+        [
+          "Possible mismatch",
+          "Could we have expected different types of support?"
+        ],
+        [
+          "A clear request",
+          "What would I like, stated directly?"
+        ],
+        [
+          "Mutual adjustment",
+          "What conditions or preferences could help both of us?"
+        ]
+      ],
+      "finish": "Avoid treating a communication style as a diagnosis. Consider whether both people can express needs and respond to the other's limits."
     }
   }
 };
