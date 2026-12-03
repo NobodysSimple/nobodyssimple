@@ -3,13 +3,13 @@
  * static assets may be cached; Firebase requests and personal data never are.
  * New assets are cached when visited rather than forcing a large precache.
  */
-const CACHE = 'nobodyssimple-release-v247-quick-tools';
+const CACHE = 'nobodyssimple-release-v248-notebook';
 const OWN_CACHE_PREFIXES = ['nobodyssimple-v', 'nobodyssimple-release-v'];
 const SCOPE = self.registration.scope;
 const OFFLINE = new URL('offline.html', SCOPE).href;
 const INSTALL_ESSENTIAL = ['offline.html'];
 const INSTALL_OPTIONAL = [
-  'index.html', 'ns-quick-tools.mjs', 'ns-quick-tools.css', 'logo.png', 'manifest.webmanifest',
+  'index.html', 'ns-field-guide-notebook.mjs', 'ns-field-guide-notebook.css', 'ns-notebook-helpers.mjs', 'ns-notebook-attachments.mjs', 'ns-notebook-indexer.html', 'ns-quick-tools.mjs', 'ns-quick-tools.css', 'logo.png', 'manifest.webmanifest',
   'styles.css', 'account.css', 'strategy.css', 'community.css', 'ns-community-campfire.css', 'community-ui.mjs', 'community-art/campfire-reference-hero.svg', 'community-art/campfire-hero.svg', 'community-art/lantern-seat.svg', 'community-art/campfire-card.svg',
   'app-design.css', 'ns-shell.css', 'ns-home.css',
   'ns-tool-library.css', 'ns-learn.css', 'ns-learn-courses.css', 'ns-learn-catalog-v2.css', 'ns-learn-makeover.css', 'ns-strategy-player.css', 'ns-atlas-immersion.css', 'ns-psychology-language-player.css', 'ns-learn-immersive.css', 'ns-contingent-selfworth.css', 'ns-contingent-selfworth-player.mjs', 'learn-content/contingent-self-worth-unit.json', 'ns-learn-catalog-v2.mjs', 'ns-learn-content-v2.mjs', 'ns-learn-engine-v2.mjs', 'ns-learn-progress-v2.mjs', 'ns-learn-player-v2.mjs', 'ns-strategy-player.mjs', 'ns-strategy-curriculum.mjs', 'ns-learn-dialogue.mjs', 'ns-learn-cast.mjs',
@@ -87,6 +87,10 @@ self.addEventListener('fetch', event => {
         return await fetch(request); // Current pages, never an accidentally stale app shell.
       } catch {
         const cache = await caches.open(CACHE);
+        const rootURL=new URL('.',SCOPE).href, indexURL=new URL('index.html',SCOPE).href;
+        if((url.href===rootURL||url.href===indexURL)&&!url.search){
+          const shell=await cache.match(indexURL);if(shell)return shell;
+        }
         return await cache.match(OFFLINE) || new Response('You are offline. Reconnect and reload.', {
           status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
         });
