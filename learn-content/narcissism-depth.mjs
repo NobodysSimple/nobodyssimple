@@ -148,6 +148,31 @@ export const literature = {
     "name": "Lord, Ross & Lepper (1979)",
     "title": "Biased assimilation and attitude polarization",
     "url": "https://doi.org/10.1037/0022-3514.37.11.2098"
+  },
+  "conditional": {
+    "name": "Assor, Roth & Deci (2004)",
+    "title": "The emotional costs of parents' conditional regard",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14686884/"
+  },
+  "ostracism": {
+    "name": "Williams (2007)",
+    "title": "Ostracism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16968209/"
+  },
+  "dyadic": {
+    "name": "Overall & Simpson (2015)",
+    "title": "Attachment and dyadic regulation processes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341889/"
+  },
+  "relationshipworth": {
+    "name": "Knee et al. (2008)",
+    "title": "Relationship-contingent self-esteem and the ups and downs of romantic relationships",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18729698/"
+  },
+  "jealousy": {
+    "name": "Guerrero et al. (1995)",
+    "title": "Coping with the green-eyed monster",
+    "url": "https://doi.org/10.1080/10570319509374523"
   }
 };
 export const narcissismDepth = {
@@ -8067,6 +8092,1894 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Choose a response that recognises the kindness without assuming it removes your autonomy. If dependence makes that unsafe, seek confidential support first."
+    }
+  },
+  "01-033": {
+    "headline": "When you go from being somebody's favourite person to somebody they can hardly stand",
+    "intro": "It can feel as though a relationship has changed overnight. Yesterday you were admired for being unlike everybody else. Today the same person speaks as if they have discovered something fundamentally wrong with you.",
+    "context": "Lyra has grown close to her new friend Anya. After several weeks of spending almost every evening together, Lyra turns down one invitation.",
+    "dialogue": [
+      [
+        "Anya",
+        "You're honestly the only person who gets me."
+      ],
+      [
+        "Lyra",
+        "I'm glad we've become close."
+      ],
+      [
+        "Anya",
+        "Come round tomorrow? We could watch something."
+      ],
+      [
+        "Lyra",
+        "I've promised to see my sister tomorrow."
+      ],
+      [
+        "Anya",
+        "Seriously?"
+      ],
+      [
+        "Lyra",
+        "I could come Friday."
+      ],
+      [
+        "Anya",
+        "I thought you were different from my other friends."
+      ],
+      [
+        "Lyra",
+        "What do you mean?"
+      ],
+      [
+        "Anya",
+        "Turns out you're just as selfish as them."
+      ],
+      [
+        "Lyra",
+        "I'm still offering to see you."
+      ],
+      [
+        "Anya",
+        "Don't bother. I misjudged you."
+      ],
+      [
+        "Lyra",
+        "I'm sad you feel that way. I don't want our friendship to depend on me being available every night."
+      ],
+      [
+        "Anya",
+        "I just felt like you'd got bored of me."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "How did I go from being her best friend to being selfish?"
+      ],
+      [
+        "Reflective mind",
+        "My availability changed for one evening."
+      ],
+      [
+        "Worried mind",
+        "Maybe I need to be the person she first thought I was."
+      ],
+      [
+        "Reflective mind",
+        "A friendship has to include the parts of me she didn't know yet."
+      ]
+    ],
+    "psychology": "Idealisation is a tendency to see another person in an excessively favourable or unqualified way. Devaluation is the corresponding reduction of their worth, sometimes following disappointment. In this example Anya's judgement of Lyra changes far more dramatically than Lyra's conduct. One possible account is that Anya initially valued the friendship partly because Lyra satisfied a strong need for closeness. When Lyra acts independently, the image of the uniquely reliable friend becomes harder to maintain. This is a hypothesis about the shift, not an account of Anya's unconscious motives. Ordinary early enthusiasm, disillusionment and changes of feeling should not automatically be interpreted as narcissistic.",
+    "moments": [
+      [
+        "An unusually exclusive compliment",
+        "You're honestly the only person who gets me.",
+        "Anya may sincerely feel understood. The risk lies in making the friendship an answer to every previous disappointment. Lyra cannot realistically guarantee that she will always understand or be available."
+      ],
+      [
+        "A limit threatens the image",
+        "I thought you were different from my other friends.",
+        "Anya relates an ordinary scheduling decision to a wider history of relational disappointment. It is unclear whether she is responding mostly to this invitation or to what the refusal represents to her."
+      ],
+      [
+        "An entire judgement replaces one grievance",
+        "Turns out you're just as selfish as them.",
+        "Anya moves from disappointment about tomorrow to an assessment of Lyra's personality. No explanation is offered for why seeing a sister would warrant that wider judgement."
+      ],
+      [
+        "Recovering the specific feeling",
+        "I just felt like you'd got bored of me.",
+        "This admits a fear that can be explored. It does not undo the insult, but makes a conversation about the underlying concern possible."
+      ]
+    ],
+    "cycle": [
+      "High expectations of a new relationship",
+      "Ordinary difference or disappointment",
+      "The preferred image is threatened",
+      "Global negative judgement",
+      "Pressure to recover earlier approval"
+    ],
+    "evidence": [
+      [
+        "pincus",
+        "Pincus and Lukowitsky review pathological narcissism as involving difficulties regulating self-esteem, including grandiose and vulnerable expressions.",
+        "The review does not make an idealisation-devaluation shift specific to narcissistic personality disorder."
+      ],
+      [
+        "romance",
+        "Across seven studies, Wurst and colleagues found different associations of narcissistic admiration and rivalry with early romantic appeal and longer-term relationship difficulties.",
+        "Their studies concerned romantic relationships, not every friendship or a fixed sequence of idealisation and devaluation."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review how partners' responses may alter insecurity-related reactions during threatening relationship situations.",
+        "Attachment processes are one alternative account. Supportive responding is not an obligation to accept mistreatment."
+      ]
+    ],
+    "synthesis": "The useful distinction is between changing an opinion in response to substantial new information and treating one unmet expectation as a reason to reverse an entire judgement of somebody.",
+    "alternatives": [
+      [
+        "Ordinary discovery",
+        "Anya learns that Lyra has a genuinely incompatible value or habit."
+      ],
+      [
+        "Insecurity after a refusal",
+        "She fears abandonment and eventually recognises that the refusal was ordinary."
+      ],
+      [
+        "Unrealistic relational expectations",
+        "Lyra is valued while she fulfils a preferred role and criticised when she acts independently."
+      ],
+      [
+        "Coercive volatility",
+        "Repeated dramatic changes in treatment make Lyra afraid to exercise ordinary freedom."
+      ]
+    ],
+    "strategies": [
+      [
+        "Keep the original event in view",
+        "You were unavailable one evening. Consider the evidence for any wider accusation separately."
+      ],
+      [
+        "Do not chase the idealised role",
+        "Maintain other valued relationships and activities."
+      ],
+      [
+        "Discuss the fear if you want to",
+        "Ask what the refusal meant to the person rather than arguing that they must admire you again."
+      ],
+      [
+        "Look at recovery",
+        "Can they revise the insult, take responsibility and accept ordinary differences?"
+      ],
+      [
+        "Protect safety",
+        "If the reversals involve threats, stalking or violence, seek confidential support rather than negotiating approval."
+      ]
+    ],
+    "followContext": "Anya messages Lyra two days later.",
+    "follow": [
+      [
+        "Anya",
+        "I was upset when you said you couldn't come."
+      ],
+      [
+        "Lyra",
+        "I understand. I didn't like being called selfish."
+      ],
+      [
+        "Anya",
+        "I know. That was unfair."
+      ],
+      [
+        "Lyra",
+        "I still want to see you on Friday."
+      ],
+      [
+        "Anya",
+        "Okay. I'll try not to assume you've stopped caring."
+      ],
+      [
+        "Lyra",
+        "And I'll tell you if our plans change."
+      ]
+    ],
+    "followAnalysis": "The two people can now discuss an actual disappointment. Lyra remains free to see her sister. Whether this repair is meaningful depends on how Anya handles future differences.",
+    "transfer": [
+      [
+        "A new partner praises you constantly",
+        "They become hostile when you disagree.",
+        "Allow the relationship to develop at a pace that protects your independence."
+      ],
+      [
+        "A friend describes others as terrible",
+        "You fear becoming the next person rejected.",
+        "Notice how the friend responds to disagreement."
+      ],
+      [
+        "You suddenly dislike someone after a small disappointment",
+        "Your earlier admiration seems foolish.",
+        "Wait before making decisions and reconsider what actually changed."
+      ]
+    ],
+    "reflection": "A relationship can become more realistic without becoming less valuable.",
+    "reflectionNote": "Being known includes being allowed to disappoint somebody occasionally.",
+    "homework": {
+      "title": "Track the change in judgement",
+      "purpose": "Use when approval changes abruptly after a disappointment.",
+      "prompts": [
+        [
+          "The earlier judgement",
+          "How were you or they described before?"
+        ],
+        [
+          "The event",
+          "What changed immediately beforehand?"
+        ],
+        [
+          "The new judgement",
+          "Is it proportionate to what happened?"
+        ],
+        [
+          "Other explanations",
+          "Could insecurity, misunderstanding or a genuine incompatibility account for the shift?"
+        ],
+        [
+          "My independence",
+          "What ordinary choices do I want to preserve?"
+        ]
+      ],
+      "finish": "Do not measure your worth by either the earlier praise or the later condemnation. Consider the conduct and the relationship you want."
+    }
+  },
+  "01-034": {
+    "headline": "When warmth seems available only while you agree",
+    "intro": "A disagreement becomes much harder when it appears to cost you affection. You may find yourself choosing what to say according to whether the other person will still be warm afterwards.",
+    "context": "Lyra tells her partner Tessa that she disagrees with a family decision Tessa wants them to support.",
+    "dialogue": [
+      [
+        "Tessa",
+        "So you'll tell them you agree with me?"
+      ],
+      [
+        "Lyra",
+        "I understand your point, but I see it differently."
+      ],
+      [
+        "Tessa",
+        "Why can't you just be on my side?"
+      ],
+      [
+        "Lyra",
+        "I'm on your side as a person."
+      ],
+      [
+        "Tessa",
+        "Then back me up."
+      ],
+      [
+        "Lyra",
+        "I don't want to say something I don't believe."
+      ],
+      [
+        "Tessa",
+        "Don't expect me to be affectionate when you're acting like that."
+      ],
+      [
+        "Lyra",
+        "Are you saying I need to agree for us to be okay?"
+      ],
+      [
+        "Tessa",
+        "I want to feel supported."
+      ],
+      [
+        "Lyra",
+        "I can support you without lying about my view."
+      ],
+      [
+        "Tessa",
+        "I need some time."
+      ],
+      [
+        "Lyra",
+        "That's fine. We can talk again when you're ready."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "I could just agree and everything would be normal."
+      ],
+      [
+        "Reflective mind",
+        "Would I actually agree, or would I be trying to restore closeness?"
+      ],
+      [
+        "Worried mind",
+        "I don't want her to feel abandoned."
+      ],
+      [
+        "Reflective mind",
+        "She can be disappointed and I can retain my view."
+      ]
+    ],
+    "psychology": "Conditional regard describes approval or affection becoming contingent on meeting another person's expectations. In close relationships, people naturally react differently when pleased, hurt or upset. A temporary change in warmth is not by itself conditional regard. The more concerning pattern is that acceptance becomes something the other person must obtain through compliance. This changes the function of agreement. Lyra's answer may cease to communicate what she believes and become a strategy for retaining closeness.",
+    "moments": [
+      [
+        "Support is equated with agreement",
+        "Then back me up.",
+        "Tessa wants an ally. That is understandable, but she is asking Lyra to publicly endorse a view she does not hold."
+      ],
+      [
+        "Affection becomes a stated consequence",
+        "Don't expect me to be affectionate when you're acting like that.",
+        "No one owes affection or physical contact at a given moment. The concern is the explicit connection between agreement and continued warmth, particularly if repeated."
+      ],
+      [
+        "The wish underneath the demand",
+        "I want to feel supported.",
+        "This provides a possible starting point. Listening, companionship and acknowledgement are forms of support that do not require false agreement."
+      ],
+      [
+        "Distinguishing a pause",
+        "I need some time.",
+        "A request for time can be a legitimate way of regulating distress. Its meaning depends partly on what happens next: can they reconnect without Lyra surrendering her view?"
+      ]
+    ],
+    "cycle": [
+      "A difference of opinion",
+      "Approval or warmth becomes uncertain",
+      "Fear of disconnection",
+      "Agreement restores closeness",
+      "Honest disagreement may become harder"
+    ],
+    "evidence": [
+      [
+        "conditional",
+        "Assor, Roth and Deci linked perceived parental conditional regard with internal pressure, fluctuating self-esteem and resentment across their studies.",
+        "The study concerns parental socialisation; applying it to adult partners is an informed comparison, not a direct replication."
+      ],
+      [
+        "relationshipworth",
+        "Knee and colleagues examined how self-esteem contingent on a romantic relationship fluctuates with everyday relationship events.",
+        "Relationship-contingent self-esteem is not equivalent to experiencing a controlling partner."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review ways partners may respond to insecurity during relational difficulties.",
+        "Their work supports flexible responsiveness, not sacrificing one's own beliefs to regulate a partner's emotions."
+      ]
+    ],
+    "synthesis": "Both people may need emotional space during disagreement. The question is whether the relationship can recover while both are still permitted to hold their own views.",
+    "alternatives": [
+      [
+        "A short cooling-off period",
+        "Tessa is genuinely upset and returns without requiring agreement."
+      ],
+      [
+        "A serious value conflict",
+        "The disagreement affects whether the relationship remains compatible."
+      ],
+      [
+        "An approval contingency",
+        "Tessa repeatedly restores warmth only after Lyra submits."
+      ],
+      [
+        "Coercive control",
+        "Disagreement leads to punishment, threats or restrictions on Lyra's independence."
+      ]
+    ],
+    "strategies": [
+      [
+        "Offer truthful support",
+        "Ask whether listening or accompanying the person would help."
+      ],
+      [
+        "Name the difference",
+        "I care about you and I disagree with this decision."
+      ],
+      [
+        "Respect genuine space",
+        "Do not demand affection during distress."
+      ],
+      [
+        "Observe the conditions for reconnection",
+        "Notice whether the other person returns freely or only after compliance."
+      ],
+      [
+        "Consider safety and support",
+        "If expressing an opinion has dangerous consequences, plan confidentially with trusted help."
+      ]
+    ],
+    "followContext": "Tessa returns to the discussion the next day.",
+    "follow": [
+      [
+        "Tessa",
+        "I felt alone in that argument."
+      ],
+      [
+        "Lyra",
+        "I can see that."
+      ],
+      [
+        "Tessa",
+        "Could you listen while I tell you why it mattered?"
+      ],
+      [
+        "Lyra",
+        "Yes. I still might disagree."
+      ],
+      [
+        "Tessa",
+        "I know. I shouldn't have made affection a condition."
+      ],
+      [
+        "Lyra",
+        "Thank you. I want us to be able to have different views."
+      ]
+    ],
+    "followAnalysis": "Tessa identifies the emotional need and withdraws the demand for agreement. This makes support possible without requiring Lyra to falsify her opinion.",
+    "transfer": [
+      [
+        "A parent withdraws praise after an independent choice",
+        "You change your plans to restore approval.",
+        "Identify the decision that is yours to make."
+      ],
+      [
+        "A friend becomes cold if you have other friends",
+        "You begin declining invitations.",
+        "Maintain safe outside relationships."
+      ],
+      [
+        "You feel unable to be warm after disagreement",
+        "You need time to settle.",
+        "State the need for a pause without requiring the other person to agree."
+      ]
+    ],
+    "reflection": "The freedom to disagree tells us something important about the conditions of belonging.",
+    "reflectionNote": "Closeness need not require identical opinions.",
+    "homework": {
+      "title": "Separate connection from compliance",
+      "purpose": "Use when a disagreement seems to place affection at risk.",
+      "prompts": [
+        [
+          "My view",
+          "What would I say if closeness were not at stake?"
+        ],
+        [
+          "The contingency",
+          "What appears to happen when I disagree?"
+        ],
+        [
+          "Their need",
+          "What kind of support might the person be seeking?"
+        ],
+        [
+          "Truthful support",
+          "What can I offer without pretending to agree?"
+        ],
+        [
+          "Safety",
+          "Can I remain independent without retaliation? Who could help?"
+        ]
+      ],
+      "finish": "Choose a truthful and safe form of connection, rather than agreeing merely to restore warmth."
+    }
+  },
+  "01-035": {
+    "headline": "When reassurance becomes something you cannot give enough of",
+    "intro": "A person you love may repeatedly ask whether they are attractive, important or loved. Offering reassurance can feel kind. It becomes exhausting when each answer brings only a brief relief and another demand soon follows.",
+    "context": "Lyra's friend Nico has been comparing himself with another friend. He asks Lyra whether she prefers spending time with him.",
+    "dialogue": [
+      [
+        "Nico",
+        "You have more fun with me than with Owen, right?"
+      ],
+      [
+        "Lyra",
+        "I enjoy being with both of you."
+      ],
+      [
+        "Nico",
+        "But I'm your closest friend."
+      ],
+      [
+        "Lyra",
+        "You're very important to me."
+      ],
+      [
+        "Nico",
+        "You didn't answer."
+      ],
+      [
+        "Lyra",
+        "I don't really rank my friends."
+      ],
+      [
+        "Nico",
+        "Just tell me I'm the one you'd choose."
+      ],
+      [
+        "Lyra",
+        "I care about you. Why do you need me to choose?"
+      ],
+      [
+        "Nico",
+        "I feel like I'm being replaced."
+      ],
+      [
+        "Lyra",
+        "I can understand that feeling. I'm not replacing you."
+      ],
+      [
+        "Nico",
+        "Promise you'll never like him more."
+      ],
+      [
+        "Lyra",
+        "I can't make that sort of promise. We can arrange time together."
+      ],
+      [
+        "Nico",
+        "I suppose I've been worrying about this all day."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If I give him the exact answer, perhaps he'll settle."
+      ],
+      [
+        "Reflective mind",
+        "I already told him he matters."
+      ],
+      [
+        "Worried mind",
+        "I don't want to make his insecurity worse."
+      ],
+      [
+        "Reflective mind",
+        "I can offer connection without making my friendships into a ranking."
+      ]
+    ],
+    "psychology": "Reassurance seeking is a normal response to uncertainty. It can become repetitive when reassurance temporarily reduces distress without resolving the uncertainty or the rule that generates it. Nico asks not only whether Lyra cares, but whether he outranks Owen. The requested reassurance could therefore strengthen a condition on his sense of worth: being safe requires being preferred. This is a possible maintaining process, not an inference that he has narcissistic pathology. It is also important to investigate whether Lyra has actually been inconsistent or dismissive.",
+    "moments": [
+      [
+        "The comparative request",
+        "You have more fun with me than with Owen, right?",
+        "Nico asks for a relative position rather than information about his own friendship. A positive answer would leave him dependent on that position remaining true."
+      ],
+      [
+        "Reassurance fails to satisfy the rule",
+        "You didn't answer.",
+        "Lyra provides genuine affection, but it does not answer the comparative question. This helps identify what kind of certainty Nico is seeking."
+      ],
+      [
+        "The feared outcome appears",
+        "I feel like I'm being replaced.",
+        "The fear is now available for discussion. Feeling replaced does not establish that replacement is happening, though changes in contact may deserve attention."
+      ],
+      [
+        "A different form of care",
+        "We can arrange time together.",
+        "Lyra offers a concrete contribution to the friendship instead of promising control over all future feelings."
+      ]
+    ],
+    "cycle": [
+      "Comparison or relational uncertainty",
+      "Demand for a stronger reassurance",
+      "Brief relief or dissatisfaction",
+      "Doubt returns",
+      "Pressure on the other person to repeat or escalate reassurance"
+    ],
+    "evidence": [
+      [
+        "relationshipworth",
+        "Knee and colleagues used everyday-event diary methods to examine how relationship-contingent self-esteem responds to relational experiences.",
+        "The work concerns romantic self-esteem fluctuations; Nico's friendship is an illustrative extension."
+      ],
+      [
+        "worth",
+        "Crocker and Wolfe propose that self-worth can depend on meeting particular standards or obtaining valued outcomes.",
+        "The theory helps identify the contingency, but does not establish that reassurance causes it."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review evidence that responsive partners can reduce insecurity-related reactions in close relationships.",
+        "The review does not support unlimited reassurance or require somebody to provide competitive promises."
+      ]
+    ],
+    "synthesis": "Reassurance is most useful when it responds to a realistic concern and leaves both people free. If the requested certainty requires an impossible guarantee of superiority, another kind of conversation may be needed.",
+    "alternatives": [
+      [
+        "A reasonable request for clarity",
+        "Contact has recently changed and Nico wants to know where the friendship stands."
+      ],
+      [
+        "Anxiety-driven repetition",
+        "He recognises the reassurance does not last and wants help managing uncertainty."
+      ],
+      [
+        "Status-dependent security",
+        "He feels secure only if he is preferred to other friends."
+      ],
+      [
+        "Coercive demands",
+        "Reassurance is enforced through anger, monitoring or restrictions on Lyra's other relationships."
+      ]
+    ],
+    "strategies": [
+      [
+        "Answer honestly once",
+        "Say what you genuinely feel, without making promises you cannot keep."
+      ],
+      [
+        "Explore the underlying fear",
+        "Ask whether the person fears less time, rejection or being replaced."
+      ],
+      [
+        "Offer a specific connection",
+        "Arrange time together if you want to."
+      ],
+      [
+        "Limit repetitive ranking",
+        "Explain that you will not compare friends or keep repeating a guarantee."
+      ],
+      [
+        "Seek additional support",
+        "Persistent distress may benefit from appropriate psychological help; if demands restrict your freedom, seek your own support."
+      ]
+    ],
+    "followContext": "Nico notices the same worry the following week.",
+    "follow": [
+      [
+        "Nico",
+        "I'm doing that comparing thing again."
+      ],
+      [
+        "Lyra",
+        "Did something happen?"
+      ],
+      [
+        "Nico",
+        "I saw you and Owen together and felt left out."
+      ],
+      [
+        "Lyra",
+        "Would you like to make a plan for Saturday?"
+      ],
+      [
+        "Nico",
+        "Yes. I don't need you to say I'm better than him."
+      ],
+      [
+        "Lyra",
+        "Good. I want us to enjoy our time without that pressure."
+      ]
+    ],
+    "followAnalysis": "Nico communicates his feeling and requests something achievable. Lyra chooses to offer time without giving a comparative guarantee.",
+    "transfer": [
+      [
+        "A partner repeatedly asks whether they are the most attractive person",
+        "You feel pressured to exaggerate.",
+        "Offer affection without ranking people."
+      ],
+      [
+        "You repeatedly ask if a friend is angry",
+        "Nothing new has happened.",
+        "Consider whether a direct check has already provided the available information."
+      ],
+      [
+        "A relative demands constant declarations of loyalty",
+        "They criticise outside relationships.",
+        "Maintain your freedom and seek support if needed."
+      ]
+    ],
+    "reflection": "Reassurance can express care without becoming a promise that uncertainty will never return.",
+    "reflectionNote": "The aim is a relationship in which care can be experienced without endless proof.",
+    "homework": {
+      "title": "Identify the reassurance being sought",
+      "purpose": "Use when a request for reassurance keeps returning or becoming more demanding.",
+      "prompts": [
+        [
+          "The question",
+          "What exactly is being asked?"
+        ],
+        [
+          "The feared event",
+          "What is the person afraid would happen?"
+        ],
+        [
+          "The rule",
+          "Does feeling safe depend on being preferred, admired or always approved of?"
+        ],
+        [
+          "A truthful answer",
+          "What reassurance can I genuinely offer?"
+        ],
+        [
+          "A limit or alternative",
+          "What practical connection or boundary would help?"
+        ]
+      ],
+      "finish": "Choose an answer that reflects reality and your own willingness. You cannot guarantee another person's permanent sense of security."
+    }
+  },
+  "01-036": {
+    "headline": "When somebody uses comparison to make you feel replaceable",
+    "intro": "A partner can talk about another attractive person without intending harm. It feels different when the comparison is repeatedly introduced at moments of disagreement and seems to make you compete for their attention.",
+    "context": "Lyra tells her partner Rowan that she wants to spend an evening with her friends. Rowan mentions someone who has shown interest in them.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I'm going to see the girls on Saturday."
+      ],
+      [
+        "Rowan",
+        "Fine. Alex has been asking me to go out anyway."
+      ],
+      [
+        "Lyra",
+        "Are you planning to see Alex?"
+      ],
+      [
+        "Rowan",
+        "They actually make time for me."
+      ],
+      [
+        "Lyra",
+        "I make time for you too."
+      ],
+      [
+        "Rowan",
+        "They told me they'd never leave me on my own on a Saturday."
+      ],
+      [
+        "Lyra",
+        "Are you upset about my plans?"
+      ],
+      [
+        "Rowan",
+        "Maybe I should find someone who wants me more."
+      ],
+      [
+        "Lyra",
+        "I'd rather you tell me if you want more time together."
+      ],
+      [
+        "Rowan",
+        "I want to know you care."
+      ],
+      [
+        "Lyra",
+        "I do care. I won't compete with Alex for the right to see my friends."
+      ],
+      [
+        "Rowan",
+        "Okay. I was feeling left out."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Should I cancel to show Rowan I care?"
+      ],
+      [
+        "Reflective mind",
+        "Would that be my choice, or fear of being replaced?"
+      ],
+      [
+        "Worried mind",
+        "What if they really do want someone else?"
+      ],
+      [
+        "Reflective mind",
+        "That is a separate issue from whether I can see my friends."
+      ]
+    ],
+    "psychology": "Jealousy involves perceived threats to a valued relationship. Jealousy induction describes behaviour that appears to evoke jealousy in another person, sometimes to obtain reassurance, attention or influence. We cannot infer deliberate induction solely because somebody mentions a rival. In this exchange Rowan repeatedly uses Alex's supposed availability as a contrast to Lyra's independence. The effect is to make Lyra's plans feel linked to the survival of the relationship.",
+    "moments": [
+      [
+        "The timing of the comparison",
+        "Alex has been asking me to go out anyway.",
+        "Mentioning another person's invitation is not inherently problematic. Here it arrives immediately after Lyra describes a plan of her own, making its conversational function worth examining."
+      ],
+      [
+        "A rival becomes a standard",
+        "They actually make time for me.",
+        "Rowan implies Lyra falls short of another person. Instead of specifying a desired amount of time, Rowan invites comparison."
+      ],
+      [
+        "The threatened loss",
+        "Maybe I should find someone who wants me more.",
+        "The statement increases the perceived cost of Lyra maintaining her plans. It could express genuine doubt about compatibility or function as pressure."
+      ],
+      [
+        "Returning to the actual need",
+        "I'd rather you tell me if you want more time together.",
+        "Lyra invites a request that can be discussed without competing with a third person."
+      ]
+    ],
+    "cycle": [
+      "One partner acts independently",
+      "A rival is introduced",
+      "Fear of replacement increases",
+      "The independent plan may be surrendered",
+      "The comparison may become a recurring influence tactic"
+    ],
+    "evidence": [
+      [
+        "jealousy",
+        "Guerrero and colleagues developed measures of communicative responses to jealousy, including constructive interaction and more harmful approaches such as restriction or manipulative attempts.",
+        "The research distinguishes responses to jealousy. It does not establish the intention behind Rowan's comparison."
+      ],
+      [
+        "romance",
+        "Wurst and colleagues found that narcissistic rivalry was associated with longer-term romantic difficulties, distinct from admiration's early appeal.",
+        "This does not identify jealousy induction as a uniquely narcissistic behaviour."
+      ],
+      [
+        "relationshipworth",
+        "Knee and colleagues examined self-esteem fluctuations associated with daily romantic events among people whose self-worth depends on the relationship.",
+        "This helps explain why a threatened relationship can be especially distressing; it does not decide whether the threat is real."
+      ]
+    ],
+    "synthesis": "Jealousy becomes particularly relevant when it is used to change somebody else's choices. The alternative is to discuss the desired relationship directly, including genuine concerns about commitment.",
+    "alternatives": [
+      [
+        "Ordinary mention of another person",
+        "Rowan is simply making independent plans."
+      ],
+      [
+        "Poor expression of insecurity",
+        "They fear losing closeness and can communicate that directly after reflection."
+      ],
+      [
+        "Genuine dissatisfaction",
+        "The couple has incompatible preferences about shared time."
+      ],
+      [
+        "Repeated jealousy-based pressure",
+        "Comparisons or threats reliably appear when Lyra exercises independence."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about the desired connection",
+        "Would you like us to plan more time together?"
+      ],
+      [
+        "Keep the independent activity separate",
+        "Do not cancel merely to demonstrate superiority to a rival."
+      ],
+      [
+        "Clarify relationship expectations",
+        "Discuss actual agreements about exclusivity and honesty."
+      ],
+      [
+        "Decline competition",
+        "Avoid promises, surveillance or counter-jealousy tactics."
+      ],
+      [
+        "Seek support if threats persist",
+        "If jealousy is used to isolate, monitor or intimidate you, confidential support may be safer than a confrontation."
+      ]
+    ],
+    "followContext": "Rowan asks Lyra to talk the next day.",
+    "follow": [
+      [
+        "Rowan",
+        "I didn't really want you to cancel. I felt neglected."
+      ],
+      [
+        "Lyra",
+        "We can look at how much time we're spending together."
+      ],
+      [
+        "Rowan",
+        "I shouldn't have compared you with Alex."
+      ],
+      [
+        "Lyra",
+        "Thank you. I'll still see my friends on Saturday."
+      ],
+      [
+        "Rowan",
+        "Okay. Could we plan Sunday together?"
+      ],
+      [
+        "Lyra",
+        "I'd like that."
+      ]
+    ],
+    "followAnalysis": "The desired time becomes a request rather than a test of loyalty. Lyra retains her existing plans; Rowan can decide whether the arrangement meets their needs.",
+    "transfer": [
+      [
+        "A friend says another friend appreciates them more",
+        "You feel pressured to prioritise them.",
+        "Ask about the actual unmet need."
+      ],
+      [
+        "A parent compares you with a sibling",
+        "You try to earn back approval.",
+        "Separate the request from the ranking."
+      ],
+      [
+        "You want to make a partner jealous after feeling rejected",
+        "You hope they will pursue you.",
+        "Ask for closeness or discuss uncertainty directly."
+      ]
+    ],
+    "reflection": "Feeling chosen can be meaningful without requiring somebody else to feel threatened with replacement.",
+    "reflectionNote": "Care expressed freely is different from care obtained through competition.",
+    "homework": {
+      "title": "Step out of the comparison",
+      "purpose": "Use when a rival is introduced during an ordinary disagreement.",
+      "prompts": [
+        [
+          "What preceded it",
+          "What were we discussing?"
+        ],
+        [
+          "The comparison",
+          "What was said about the other person?"
+        ],
+        [
+          "My reaction",
+          "What choice am I now tempted to change?"
+        ],
+        [
+          "The actual need",
+          "What issue might require direct discussion?"
+        ],
+        [
+          "A safe response",
+          "What can I keep, change or decline without competing?"
+        ]
+      ],
+      "finish": "Decide whether your proposed action reflects your wishes or a fear of being replaced. Prioritise safety if pressure becomes coercive."
+    }
+  },
+  "01-037": {
+    "headline": "When somebody else's position is used to settle your disagreement",
+    "intro": "A person may invoke the opinion of a respected relative, professional or popular friend as though that person's standing automatically makes their own position right.",
+    "context": "Lyra and her brother Saul disagree about how to organise their mother's birthday. Saul says their cousin, who is admired in the family, thinks his plan is better.",
+    "dialogue": [
+      [
+        "Saul",
+        "We're doing the restaurant."
+      ],
+      [
+        "Lyra",
+        "Mum told me she'd rather have something quiet at home."
+      ],
+      [
+        "Saul",
+        "Cameron thinks the restaurant is the right choice."
+      ],
+      [
+        "Lyra",
+        "Did Cameron ask Mum?"
+      ],
+      [
+        "Saul",
+        "He organises all the big family events. He knows what works."
+      ],
+      [
+        "Lyra",
+        "I'm sure he's experienced. What did Mum say she wanted?"
+      ],
+      [
+        "Saul",
+        "You're really going to argue with him?"
+      ],
+      [
+        "Lyra",
+        "I'm not arguing with him. I'm trying to organise Mum's birthday."
+      ],
+      [
+        "Saul",
+        "Everyone listens to him for a reason."
+      ],
+      [
+        "Lyra",
+        "Could we ask Mum together?"
+      ],
+      [
+        "Saul",
+        "Fine. I suppose it's her decision."
+      ],
+      [
+        "Lyra",
+        "That's what I thought."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If I disagree with Cameron, the family might think I'm difficult."
+      ],
+      [
+        "Reflective mind",
+        "Cameron may have useful experience."
+      ],
+      [
+        "Worried mind",
+        "He is usually the person everyone follows."
+      ],
+      [
+        "Reflective mind",
+        "Mum's preference is still the relevant information."
+      ]
+    ],
+    "psychology": "Status leverage occurs when a person's influence, expertise or popularity is introduced to increase the weight of an argument. Reliance on experts is often rational when their knowledge is relevant. The distinction is whether the third party supplies information that bears on the question or is treated as a reason the question cannot be raised. Here Cameron may know how to plan events. That does not determine the birthday recipient's preference.",
+    "moments": [
+      [
+        "A respected name enters the discussion",
+        "Cameron thinks the restaurant is the right choice.",
+        "The view could offer useful advice. The next question is what it is based on."
+      ],
+      [
+        "Expertise is transferred to a different question",
+        "He organises all the big family events.",
+        "Planning experience may help determine feasibility. It is not direct evidence of what Mum wants."
+      ],
+      [
+        "Disagreement becomes social defiance",
+        "You're really going to argue with him?",
+        "Lyra's question is recast as challenging a respected family member. The social risk of dissent rises."
+      ],
+      [
+        "Returning authority to the appropriate person",
+        "Could we ask Mum together?",
+        "The person whose celebration it is can give information no amount of borrowed prestige supplies."
+      ]
+    ],
+    "cycle": [
+      "A disputed decision",
+      "An influential third party is invoked",
+      "Dissent becomes socially costly",
+      "Relevant evidence receives less attention",
+      "Authority substitutes for discussion"
+    ],
+    "evidence": [
+      [
+        "power",
+        "Keltner and colleagues' approach-inhibition account links power with differences in attention, behaviour and inhibition.",
+        "The model helps consider why somebody may hesitate to challenge status, but this dialogue has no direct measure of power."
+      ],
+      [
+        "birg",
+        "Cialdini and colleagues studied basking in reflected glory, including people's willingness to associate themselves with successful groups.",
+        "Their work concerns self-presentation, not the validity of authority claims. The connection here is conceptual."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues' status-pursuit model describes ways in which perceived rank and opportunities for status can shape narcissistic behaviour.",
+        "Not every appeal to an influential person is status-seeking or narcissistic."
+      ]
+    ],
+    "synthesis": "The relevant question is whether a third party's knowledge helps decide this particular issue. Respecting them does not require transferring all decision-making authority to them.",
+    "alternatives": [
+      [
+        "Relevant expertise",
+        "Cameron knows the restaurant is inaccessible to Mum and contributes important information."
+      ],
+      [
+        "A genuine delegation",
+        "Mum asked Cameron to decide."
+      ],
+      [
+        "Borrowed influence",
+        "Saul invokes Cameron to make dissent feel inappropriate."
+      ],
+      [
+        "Pressure through hierarchy",
+        "A powerful relative's name is used to silence people who bear the consequences."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask what the authority knows",
+        "What information is their opinion based on?"
+      ],
+      [
+        "Identify who should decide",
+        "Consider consent, preferences, responsibility and relevant expertise."
+      ],
+      [
+        "Check the claim independently",
+        "Ask the third party if clarification is useful, without recruiting opposing camps."
+      ],
+      [
+        "Respect actual knowledge",
+        "Do not reject a well-supported recommendation simply because someone influential supplied it."
+      ],
+      [
+        "Preserve your voice",
+        "If status is used to threaten you, consider a safer route for expressing concerns."
+      ]
+    ],
+    "followContext": "Saul and Lyra call their mother.",
+    "follow": [
+      [
+        "Saul",
+        "Would you prefer the restaurant or something at home?"
+      ],
+      [
+        "Mum",
+        "Home, please. I don't want a big event."
+      ],
+      [
+        "Lyra",
+        "We can arrange some food."
+      ],
+      [
+        "Saul",
+        "Cameron thought the restaurant would be easier."
+      ],
+      [
+        "Mum",
+        "I'm sure he meant well. I'd rather stay here."
+      ],
+      [
+        "Saul",
+        "Okay. Let's do that."
+      ]
+    ],
+    "followAnalysis": "The expertise and the preference are no longer confused. Cameron's suggestion may remain useful for logistics, while Mum determines the sort of celebration she wants.",
+    "transfer": [
+      [
+        "A friend says their therapist agrees with them",
+        "You cannot assess what the therapist actually heard.",
+        "Discuss the concrete issue; respect relevant expertise without treating it as a verdict on you."
+      ],
+      [
+        "A relative cites a famous person",
+        "They use fame to settle a factual question.",
+        "Ask for evidence relevant to the claim."
+      ],
+      [
+        "You use a respected friend's agreement",
+        "You hope it ends an argument.",
+        "Explain your own reasoning instead."
+      ]
+    ],
+    "reflection": "Authority is useful when it brings knowledge to a decision. Its usefulness has limits when it replaces the question itself.",
+    "reflectionNote": "The status of a person and the quality of their reasons are different considerations.",
+    "homework": {
+      "title": "Check what the authority contributes",
+      "purpose": "Use when a respected third party is invoked to make disagreement difficult.",
+      "prompts": [
+        [
+          "The decision",
+          "What are we actually trying to decide?"
+        ],
+        [
+          "The authority",
+          "Who has been invoked, and why?"
+        ],
+        [
+          "Relevant knowledge",
+          "What do they know about this question?"
+        ],
+        [
+          "Decision rights",
+          "Whose preference, consent or responsibility matters?"
+        ],
+        [
+          "My next step",
+          "What information or independent check would help?"
+        ]
+      ],
+      "finish": "Give the third party's contribution the weight its relevance warrants, not more."
+    }
+  },
+  "01-038": {
+    "headline": "When a relationship is threatened every time you say no",
+    "intro": "A person is free to leave a relationship. The difficulty comes when the prospect of leaving is repeatedly introduced as the consequence of ordinary disagreement, so you feel unable to refuse anything.",
+    "context": "Lyra's partner Eli wants her to cancel an overnight visit to her cousin. They have previously argued about how much time they spend together.",
+    "dialogue": [
+      [
+        "Eli",
+        "I'd rather you didn't go this weekend."
+      ],
+      [
+        "Lyra",
+        "I've been looking forward to seeing her."
+      ],
+      [
+        "Eli",
+        "If you go, I don't know if I want to be with you."
+      ],
+      [
+        "Lyra",
+        "Are you saying you're thinking about ending things?"
+      ],
+      [
+        "Eli",
+        "It's up to you. You know what I want."
+      ],
+      [
+        "Lyra",
+        "I need to be able to visit my family."
+      ],
+      [
+        "Eli",
+        "Then don't complain when I'm gone."
+      ],
+      [
+        "Lyra",
+        "I want us to discuss how we spend our time without threats."
+      ],
+      [
+        "Eli",
+        "I just don't want to feel like I'm second."
+      ],
+      [
+        "Lyra",
+        "We can make plans together too."
+      ],
+      [
+        "Eli",
+        "So you're still going?"
+      ],
+      [
+        "Lyra",
+        "Yes. I need to think about how we handle disagreements."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "What if going means losing the relationship?"
+      ],
+      [
+        "Reflective mind",
+        "I cannot control whether someone chooses to leave."
+      ],
+      [
+        "Worried mind",
+        "Cancelling would make the fear stop."
+      ],
+      [
+        "Reflective mind",
+        "Would it also make it harder to say no next time?"
+      ]
+    ],
+    "psychology": "Threatened withdrawal can create powerful pressure because a valued relationship provides connection, security and sometimes material support. There is a distinction between honestly expressing a serious incompatibility and repeatedly making continuation of the relationship contingent on compliance with ordinary requests. The latter may narrow the other person's choices. If Lyra cancels, the immediate fear may diminish, while the underlying rule that disagreement risks abandonment remains intact.",
+    "moments": [
+      [
+        "An ordinary preference",
+        "I'd rather you didn't go this weekend.",
+        "Eli can legitimately express wanting more time with Lyra."
+      ],
+      [
+        "The consequence changes the decision",
+        "If you go, I don't know if I want to be with you.",
+        "The issue shifts from allocating a weekend to protecting the relationship itself. This may express real doubts, or may exert pressure."
+      ],
+      [
+        "Responsibility is assigned to the person refusing",
+        "It's up to you. You know what I want.",
+        "Eli presents the potential withdrawal as an outcome Lyra chooses by visiting her cousin. Eli remains responsible for deciding whether to stay."
+      ],
+      [
+        "An identifiable emotional concern",
+        "I just don't want to feel like I'm second.",
+        "The conversation may now address time, insecurity and expectations. Lyra does not have to abandon outside relationships to discuss them."
+      ]
+    ],
+    "cycle": [
+      "A request conflicts with the other person's preference",
+      "Relationship withdrawal is threatened",
+      "Fear of loss",
+      "Compliance may restore temporary security",
+      "Future independent choices become harder"
+    ],
+    "evidence": [
+      [
+        "ostracism",
+        "Williams reviews social exclusion and its effects on needs including belonging and control.",
+        "Exclusion experiments and reviews help explain distress. They cannot establish intent in a particular relationship."
+      ],
+      [
+        "relationshipworth",
+        "Knee and colleagues found that people higher in relationship-contingent self-esteem experienced greater fluctuations associated with everyday relational events.",
+        "The person's susceptibility to distress does not make them responsible for another person's threats."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review how partners can respond to insecurity in ways that support more secure relationships.",
+        "Responsive support is different from surrendering ordinary independence. The review is not advice for negotiating in an unsafe relationship."
+      ]
+    ],
+    "synthesis": "A person can discuss whether a relationship meets their needs without repeatedly using its possible ending as a means of obtaining agreement.",
+    "alternatives": [
+      [
+        "A genuine incompatibility",
+        "The person has considered a fundamental mismatch and communicates a decision without demanding immediate compliance."
+      ],
+      [
+        "A poorly expressed fear",
+        "They are distressed, withdraw the threat and discuss needs."
+      ],
+      [
+        "A recurring pressure tactic",
+        "Breakup threats reliably follow ordinary refusals and disappear after submission."
+      ],
+      [
+        "Coercion or danger",
+        "Threats involve housing, financial dependence, violence or preventing contact with others."
+      ]
+    ],
+    "strategies": [
+      [
+        "Avoid deciding under immediate pressure",
+        "Take time if it is safe to do so."
+      ],
+      [
+        "Discuss the substantive issue",
+        "Clarify time together and other independent commitments."
+      ],
+      [
+        "Distinguish their decision from yours",
+        "They may decide whether to stay; you may decide which ordinary choices you retain."
+      ],
+      [
+        "Observe recurrence",
+        "Notice whether apologies lead to a changed pattern."
+      ],
+      [
+        "Plan safely",
+        "If refusing puts you at risk, speak confidentially with trusted support before changing plans or confronting them."
+      ]
+    ],
+    "followContext": "In a safer version of the relationship, Eli returns to talk after the threat.",
+    "follow": [
+      [
+        "Eli",
+        "I was afraid you didn't want to spend time with me."
+      ],
+      [
+        "Lyra",
+        "I do. I also want to see my cousin."
+      ],
+      [
+        "Eli",
+        "I shouldn't have threatened to leave."
+      ],
+      [
+        "Lyra",
+        "I need that not to be how we disagree."
+      ],
+      [
+        "Eli",
+        "Could we make plans for next weekend?"
+      ],
+      [
+        "Lyra",
+        "Yes. Let's see what works."
+      ]
+    ],
+    "followAnalysis": "Eli withdraws the threat and makes a specific request. If threats continue instead, Lyra should not treat the wording of this dialogue as a guaranteed way to stop them.",
+    "transfer": [
+      [
+        "A friend threatens to end the friendship if you attend an event",
+        "You fear losing them.",
+        "Consider whether the request is compatible with your freedom."
+      ],
+      [
+        "A relative threatens to cut off necessary help",
+        "You depend on them.",
+        "Seek confidential practical assistance."
+      ],
+      [
+        "You genuinely want to leave a relationship",
+        "You are tempted to raise it repeatedly during arguments.",
+        "Have a separate, honest conversation about your decision."
+      ]
+    ],
+    "reflection": "Staying in a relationship is a choice. That choice should not require one person to keep surrendering theirs.",
+    "reflectionNote": "Security includes room for ordinary disagreement.",
+    "homework": {
+      "title": "Make the decision outside the threat",
+      "purpose": "Use when a threat to withdraw contact or support makes an ordinary choice feel impossible.",
+      "prompts": [
+        [
+          "My original choice",
+          "What was I planning before the threat?"
+        ],
+        [
+          "Their stated consequence",
+          "What did they say would happen?"
+        ],
+        [
+          "The pattern",
+          "Has this happened before? What restores contact?"
+        ],
+        [
+          "My resources",
+          "What people, money, housing or practical help do I rely on?"
+        ],
+        [
+          "A safe decision",
+          "What support or time would help me make a choice safely?"
+        ]
+      ],
+      "finish": "Do not use the exercise as a reason to provoke a dangerous response. Where dependence or violence is involved, seek independent support."
+    }
+  },
+  "01-039": {
+    "headline": "When a person's disappointment is treated as a reason the rules should not apply to them",
+    "intro": "Making an exception for someone can be a generous act. It becomes difficult when the exception is assumed to be their right, even though someone else has to absorb the cost.",
+    "context": "Lyra and her friends have agreed to share the cost of a weekend meal. Her friend Devin expects everyone to cover his portion because he has helped organise it.",
+    "dialogue": [
+      [
+        "Lyra",
+        "It works out at eighteen pounds each."
+      ],
+      [
+        "Devin",
+        "I'm not paying that. I organised everything."
+      ],
+      [
+        "Lyra",
+        "Did we agree organisers wouldn't pay?"
+      ],
+      [
+        "Devin",
+        "Come on. You know how much I do for this group."
+      ],
+      [
+        "Lyra",
+        "I appreciate it. I hadn't budgeted to pay extra."
+      ],
+      [
+        "Devin",
+        "It's only a few pounds each for the rest of you."
+      ],
+      [
+        "Lyra",
+        "Could we have discussed it before ordering?"
+      ],
+      [
+        "Devin",
+        "I shouldn't have to ask."
+      ],
+      [
+        "Lyra",
+        "If you're struggling with the cost, we can talk about that."
+      ],
+      [
+        "Devin",
+        "I'm not struggling. I just deserve a bit of recognition."
+      ],
+      [
+        "Lyra",
+        "I can thank you for organising. I don't agree to cover your share without asking."
+      ],
+      [
+        "Devin",
+        "Okay. Maybe we can agree something for next time."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe everyone expects me to just pay it."
+      ],
+      [
+        "Reflective mind",
+        "Was there an agreement?"
+      ],
+      [
+        "Worried mind",
+        "He did spend time organising."
+      ],
+      [
+        "Reflective mind",
+        "We can appreciate that and decide future arrangements together."
+      ]
+    ],
+    "psychology": "Psychological entitlement concerns expectations of deserving preferential treatment. The expectation may be reasonable when it reflects a prior agreement, need or contribution. In this dialogue Devin asserts a unilateral exception after other people have committed to the meal. The consequence is not abstract: his portion becomes a cost borne by others. The issue is whether that redistribution has been mutually agreed, not whether organising deserves thanks.",
+    "moments": [
+      [
+        "A shared expectation",
+        "It works out at eighteen pounds each.",
+        "Lyra refers to an existing arrangement. The parties may legitimately revise it, but revision requires discussion."
+      ],
+      [
+        "A contribution becomes an assumed exemption",
+        "I organised everything.",
+        "Organising has value. The statement does not establish that the group agreed to pay Devin's share."
+      ],
+      [
+        "The cost is minimised",
+        "It's only a few pounds each for the rest of you.",
+        "Small individual costs can still matter. Other people's budgets and preferences are part of the decision."
+      ],
+      [
+        "The expectation is made explicit",
+        "I just deserve a bit of recognition.",
+        "Devin describes recognition as the reason for the exception. The group can now consider forms of appreciation and any future arrangement."
+      ]
+    ],
+    "cycle": [
+      "A shared agreement",
+      "A person claims a unilateral exception",
+      "Others absorb the cost or challenge it",
+      "Resistance is framed as ingratitude",
+      "The expectation may become normalised"
+    ],
+    "evidence": [
+      [
+        "entitle",
+        "Campbell and colleagues developed and validated a psychological entitlement measure and examined its interpersonal correlates across nine studies.",
+        "The measure assesses a broader tendency; an isolated request for an exception is not enough to establish it."
+      ],
+      [
+        "reciprocity",
+        "Gouldner describes the reciprocal obligations that can arise from receiving benefits.",
+        "Reciprocity is not a licence to assign an undisclosed price to a favour afterwards."
+      ],
+      [
+        "communal",
+        "Clark and Mills distinguish responding to another's needs from exchanging benefits in expectation of comparable return.",
+        "Both arrangements can be appropriate. Their work does not imply that asking to split costs fairly is unkind."
+      ]
+    ],
+    "synthesis": "A contribution can justify proposing a different arrangement. The fairness of that arrangement depends on the needs, costs and agreement of the people involved.",
+    "alternatives": [
+      [
+        "A forgotten agreement",
+        "Everyone had actually agreed to waive the organiser's share."
+      ],
+      [
+        "Financial difficulty",
+        "Devin cannot afford the meal and feels embarrassed to ask."
+      ],
+      [
+        "A reasonable proposal",
+        "He asks in advance whether the group will cover his portion."
+      ],
+      [
+        "Recurring entitlement",
+        "He repeatedly expects exemptions without consent and reacts badly when challenged."
+      ]
+    ],
+    "strategies": [
+      [
+        "Check the original agreement",
+        "Ask whether the exception was agreed and when."
+      ],
+      [
+        "Recognise the contribution",
+        "Offer genuine thanks without agreeing to an unexpected cost."
+      ],
+      [
+        "Discuss need directly",
+        "If someone is struggling, consider voluntary help."
+      ],
+      [
+        "Set future terms before committing",
+        "Agree how time, money or effort will be shared."
+      ],
+      [
+        "Observe the response to refusal",
+        "If requests are routinely enforced with intimidation, consider limiting exposure and obtaining support."
+      ]
+    ],
+    "followContext": "The group discusses the next gathering before making a booking.",
+    "follow": [
+      [
+        "Devin",
+        "Organising takes a while. Could someone else do it this time?"
+      ],
+      [
+        "Lyra",
+        "I can arrange it."
+      ],
+      [
+        "Devin",
+        "Thanks. Are we splitting everything equally?"
+      ],
+      [
+        "Lyra",
+        "Yes, unless anyone needs another arrangement."
+      ],
+      [
+        "Devin",
+        "That works."
+      ],
+      [
+        "Lyra",
+        "Let's confirm it in the group."
+      ]
+    ],
+    "followAnalysis": "The value of organising is acknowledged through sharing the labour. No one is assigned an unexpected expense.",
+    "transfer": [
+      [
+        "A relative expects you to run errands because they once helped you",
+        "The expectation was never agreed.",
+        "Discuss what help you can offer."
+      ],
+      [
+        "A friend asks for a discount",
+        "They expect you to absorb the difference.",
+        "State the actual costs and what you can afford."
+      ],
+      [
+        "You feel you deserve priority in a group",
+        "You are frustrated by waiting.",
+        "Ask whether there is a genuine reason for an exception."
+      ]
+    ],
+    "reflection": "Appreciating a contribution does not require other people to accept every cost attached to it afterwards.",
+    "reflectionNote": "A fair exception can be proposed, understood and freely agreed.",
+    "homework": {
+      "title": "Examine an exception before accepting it",
+      "purpose": "Use when somebody expects a special arrangement that affects you.",
+      "prompts": [
+        [
+          "The rule",
+          "What did we originally agree?"
+        ],
+        [
+          "The proposed exception",
+          "Who benefits, and who absorbs the cost?"
+        ],
+        [
+          "Relevant reasons",
+          "Is there a need, contribution or prior promise?"
+        ],
+        [
+          "My willingness",
+          "What am I actually willing and able to offer?"
+        ],
+        [
+          "Future agreement",
+          "What should be clarified before next time?"
+        ]
+      ],
+      "finish": "You can recognise a person's contribution and still ask them to negotiate the arrangement."
+    }
+  },
+  "01-040": {
+    "headline": "When saying what you can tolerate is treated as an insult",
+    "intro": "A request to stop discussing a private subject may be heard as rejection. Sometimes the person receiving it makes their feeling of disrespect the reason you should withdraw the limit.",
+    "context": "Lyra asks her uncle Ian to stop asking about a painful breakup at family gatherings.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could you not bring up my breakup in front of everyone?"
+      ],
+      [
+        "Ian",
+        "Since when can't I talk to you?"
+      ],
+      [
+        "Lyra",
+        "You can talk to me. I don't want to discuss that at dinner."
+      ],
+      [
+        "Ian",
+        "I'm your uncle. You don't get to tell me what to say."
+      ],
+      [
+        "Lyra",
+        "I'm telling you what I don't want to take part in."
+      ],
+      [
+        "Ian",
+        "That's disrespectful after everything we've done for you."
+      ],
+      [
+        "Lyra",
+        "I appreciate what you've done. I still want some privacy."
+      ],
+      [
+        "Ian",
+        "So you think I'm a bad uncle?"
+      ],
+      [
+        "Lyra",
+        "No. I'm asking for a particular subject to be left alone."
+      ],
+      [
+        "Ian",
+        "Everyone will wonder why you're so touchy."
+      ],
+      [
+        "Lyra",
+        "If it comes up again, I'll go somewhere quieter."
+      ],
+      [
+        "Ian",
+        "Fine. I'll leave it."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I have been disrespectful."
+      ],
+      [
+        "Reflective mind",
+        "What did I ask for?"
+      ],
+      [
+        "Worried mind",
+        "I asked him to stop bringing something up."
+      ],
+      [
+        "Reflective mind",
+        "I can consider my tone without abandoning my privacy."
+      ]
+    ],
+    "psychology": "A personal boundary describes the conditions under which somebody is willing to participate in an interaction. It can be accompanied by a request, such as asking that a private topic be avoided. Ian interprets Lyra's request as a judgement of his standing and character. This may reflect expectations about family hierarchy or a fear that closeness is being withdrawn. The practical question is whether Lyra can retain privacy without first obtaining Ian's approval of her reason.",
+    "moments": [
+      [
+        "The boundary is narrow",
+        "Could you not bring up my breakup in front of everyone?",
+        "Lyra specifies a subject and context. She has not demanded that Ian stop speaking to her altogether."
+      ],
+      [
+        "Hierarchy becomes relevant",
+        "I'm your uncle.",
+        "Ian's role may matter to how he understands respect. It does not automatically establish access to Lyra's personal information."
+      ],
+      [
+        "A request is personalised",
+        "So you think I'm a bad uncle?",
+        "The conversation shifts from a behaviour to a judgement of Ian's identity. Lyra can clarify that without endlessly reassuring him."
+      ],
+      [
+        "An action within her control",
+        "I'll go somewhere quieter.",
+        "Lyra identifies how she can respond if the topic continues. This is different from threatening to punish Ian until he agrees."
+      ]
+    ],
+    "cycle": [
+      "A personal limit is expressed",
+      "The limit is interpreted as disrespect",
+      "Pressure to justify or retract it",
+      "The person fears relational conflict",
+      "Privacy may be surrendered to restore harmony"
+    ],
+    "evidence": [
+      [
+        "entitle",
+        "Campbell and colleagues examine psychological entitlement and its interpersonal consequences.",
+        "Entitlement may be relevant to expectations of access or privilege, but this exchange is not an assessment of the trait."
+      ],
+      [
+        "power",
+        "Keltner and colleagues review ways social power may influence inhibition and approach behaviour.",
+        "This theoretical account helps consider why family hierarchy might alter the ease of expressing a limit."
+      ],
+      [
+        "conditional",
+        "Assor and colleagues' research on parental conditional regard links perceived conditional approval with affective costs.",
+        "Ian is an uncle, not a parent in the study. The analogy concerns pressure to preserve approval, not a direct finding about boundaries."
+      ]
+    ],
+    "synthesis": "A boundary can be communicated respectfully and still disappoint someone. Their disappointment is a separate consideration from whether the limit itself is legitimate.",
+    "alternatives": [
+      [
+        "A misunderstood request",
+        "Ian thought Lyra wanted to avoid all contact."
+      ],
+      [
+        "A cultural or family expectation",
+        "Older relatives expect deference and need a concrete discussion about privacy."
+      ],
+      [
+        "A recurring boundary reversal",
+        "Requests for privacy repeatedly become accusations of disrespect."
+      ],
+      [
+        "Unsafe enforcement of hierarchy",
+        "A family member threatens or punishes someone for maintaining a limit."
+      ]
+    ],
+    "strategies": [
+      [
+        "State the scope",
+        "Name the particular subject or behaviour."
+      ],
+      [
+        "Clarify once if useful",
+        "This is about discussing the breakup in public, not whether I value you."
+      ],
+      [
+        "Choose an action you control",
+        "Move away, end the conversation or decline an invitation if appropriate."
+      ],
+      [
+        "Consider tone without conflating it with consent",
+        "You may apologise for a harsh delivery without giving up the limit."
+      ],
+      [
+        "Plan for safety",
+        "Where leaving or refusing could create danger, seek trusted help and consider alternatives privately."
+      ]
+    ],
+    "followContext": "At the following family meal Ian starts to ask about the breakup.",
+    "follow": [
+      [
+        "Ian",
+        "How are things with your—"
+      ],
+      [
+        "Lyra",
+        "I'd rather leave that subject alone."
+      ],
+      [
+        "Ian",
+        "Right. Sorry."
+      ],
+      [
+        "Lyra",
+        "Thanks. How was your trip?"
+      ],
+      [
+        "Ian",
+        "Good, actually."
+      ],
+      [
+        "Lyra",
+        "Tell me about it."
+      ]
+    ],
+    "followAnalysis": "Ian accepts the request and conversation continues. The boundary does not require withdrawal of all connection. If Ian had continued, Lyra could act on her stated limit if safe.",
+    "transfer": [
+      [
+        "A friend wants to read your private messages",
+        "They describe refusal as distrust.",
+        "Clarify privacy expectations and retain control of access."
+      ],
+      [
+        "A partner demands immediate replies",
+        "You cannot always respond.",
+        "Explain what availability you can realistically offer."
+      ],
+      [
+        "You feel rejected when someone sets a limit",
+        "You want to persuade them to remove it.",
+        "Ask about its scope and respect their answer."
+      ]
+    ],
+    "reflection": "Respect can be shown in how we respond to a person's limits, even when we wish those limits were different.",
+    "reflectionNote": "A limit does not have to become a verdict on the relationship.",
+    "homework": {
+      "title": "Define the limit and the next action",
+      "purpose": "Use when your request is treated as disrespectful or rejecting.",
+      "prompts": [
+        [
+          "The behaviour",
+          "What specifically do I want to change or avoid?"
+        ],
+        [
+          "My request",
+          "How can I state it in a narrow, clear way?"
+        ],
+        [
+          "Their response",
+          "What concern or accusation did they express?"
+        ],
+        [
+          "My action",
+          "What can I do if the behaviour continues?"
+        ],
+        [
+          "Safety",
+          "Can I act on the limit safely? What support would help?"
+        ]
+      ],
+      "finish": "Keep the limit practical and within your control. You need not obtain agreement with every reason for it."
     }
   }
 };
