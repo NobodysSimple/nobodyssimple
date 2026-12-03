@@ -54,7 +54,7 @@ export function attachQuickToolsPage(root,route,getAccount){
  controller=new AbortController();const signal=controller.signal,active=()=>!getAccount()?.locked;
  const record=x=>{if(x&&active()){const d=read();if(d.track)save(recordQuickRecent(d,x));}};
  const make=(kind,target,title)=>normalizeShortcut({route,kind,target,label:title});
- const title=root.querySelector('h1,#interactive-title');
+ const title=root.querySelector('h1,#interactive-title')||root.querySelector('h2');
  const page=make('page','',route==='#urge-pause'?'Urge Pause':title?.textContent);
  function pin(x){
   const b=button('','ns-qt-pin',()=>{if(active()&&save(toggleQuickPin(read(),x)))refresh();else status(root,'Could not save shortcut.');});
@@ -62,7 +62,7 @@ export function attachQuickToolsPage(root,route,getAccount){
   b.dataset.qtPin=shortcutId(x);refresh();return b;
  }
  function add(el,x,inside=false){if(!x||!el?.parentElement)return;const parent=inside?el:el.parentElement;if([...parent.children].some(n=>n.dataset?.qtPin===shortcutId(x)))return;if(inside)el.append(pin(x));else el.after(pin(x));}
- if(page){add(title,page);if(!['problem','post','workbook','workbook-topic','route-topic','route-atlas','lifestyle'].includes(name))record(page);}
+ if(page){add(title,page);if(!['problem','workbook','workbook-topic','route-topic','route-atlas'].includes(name))record(page);}
  function item(el,kind){return make(kind,el.getAttribute(ATTR[kind]),kind==='widget'?getLabel(el.querySelector('.ns-wb-tool-head')||el):kind==='mount'?label(el.textContent).replace(/^Load the /,'').replace(/ tool here$/,''):getLabel(el));}
  function decorate(){
   if(signal.aborted||!active())return;
@@ -73,10 +73,10 @@ export function attachQuickToolsPage(root,route,getAccount){
   }
  }
  decorate();observer=new MutationObserver(decorate);observer.observe(root,{childList:true,subtree:true});
- root.addEventListener('click',ev=>{if(ev.target.closest('.ns-qt-pin'))return;for(const kind of ['mood','judge','mount','pick']){const el=ev.target.closest('['+ATTR[kind]+']');if(el){record(item(el,kind));break;}}},{signal,capture:true});
+ root.addEventListener('click',ev=>{if(ev.target.closest('.ns-qt-pin'))return;const chosen=ev.target.closest('[data-pick-choose]');if(chosen){const card=ev.target.closest('dialog')?.querySelector('h2');record(make('pick',chosen.dataset.pickChoose,card?.textContent));return;}for(const kind of ['mood','judge','mount']){const el=ev.target.closest('['+ATTR[kind]+']');if(el){record(item(el,kind));break;}}},{signal,capture:true});
  root.addEventListener('input',ev=>{const el=ev.target.closest('[data-wb-widget]');if(el&&el.getAttribute('data-wb-widget')!=='safety')record(item(el,'widget'));},{signal});
  if(desired&&desired.route===route&&desired.kind!=='page'){
-  if(desired.kind==='pick'){const surface=root.querySelector('.ns-pick');if(surface){surface.dispatchEvent(new CustomEvent('ns-quick-open-intervention',{detail:{id:desired.target}}));record(desired);return;}}
+  if(desired.kind==='pick'){const surface=root.querySelector('[data-workbook]');if(surface){surface.dispatchEvent(new CustomEvent('ns-quick-open-intervention',{detail:{id:desired.target}}));record(desired);return;}}
   const attr=ATTR[desired.kind];const el=[...root.querySelectorAll('['+attr+']')].find(n=>n.getAttribute(attr)===desired.target);
   if(el){if(desired.kind==='widget'){el.scrollIntoView({block:'start'});el.querySelector('textarea,input,select')?.focus({preventScroll:true});record(desired);}else{const details=el.closest('details');if(details)details.open=true;el.click();}}
   else status(root,'This exercise may have moved. You can still explore its guide.');
