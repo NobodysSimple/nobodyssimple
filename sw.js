@@ -3,13 +3,15 @@
  * static assets may be cached; Firebase requests and personal data never are.
  * New assets are cached when visited rather than forcing a large precache.
  */
-const CACHE = 'nobodyssimple-release-v248-notebook';
+const CACHE = 'nobodyssimple-release-v249-notebook-offline';
 const OWN_CACHE_PREFIXES = ['nobodyssimple-v', 'nobodyssimple-release-v'];
 const SCOPE = self.registration.scope;
 const OFFLINE = new URL('offline.html', SCOPE).href;
 const INSTALL_ESSENTIAL = ['offline.html'];
+// Static SDK code only; never cache Firebase authentication or database traffic.
+const SDK_FILES = ['firebase-app.js','firebase-auth.js','firebase-firestore.js','firebase-app-check.js'].map(x=>'https://www.gstatic.com/firebasejs/13.0.0/'+x);
 const INSTALL_OPTIONAL = [
-  'index.html', 'ns-field-guide-notebook.mjs', 'ns-field-guide-notebook.css', 'ns-notebook-helpers.mjs', 'ns-notebook-attachments.mjs', 'ns-notebook-indexer.html', 'ns-quick-tools.mjs', 'ns-quick-tools.css', 'logo.png', 'manifest.webmanifest',
+  'index.html', 'accounts.mjs', 'account-storage.mjs', 'account-policy.mjs', 'account-sync.mjs', 'account-config.mjs', 'account-i18n.mjs', 'account-free.mjs', 'core.mjs', 'ns-field-guide-notebook.mjs', 'ns-field-guide-notebook.css', 'ns-notebook-helpers.mjs', 'ns-notebook-attachments.mjs', 'ns-notebook-indexer.html', 'ns-quick-tools.mjs', 'ns-quick-tools.css', 'logo.png', 'manifest.webmanifest',
   'styles.css', 'account.css', 'strategy.css', 'community.css', 'ns-community-campfire.css', 'community-ui.mjs', 'community-art/campfire-reference-hero.svg', 'community-art/campfire-hero.svg', 'community-art/lantern-seat.svg', 'community-art/campfire-card.svg',
   'app-design.css', 'ns-shell.css', 'ns-home.css',
   'ns-tool-library.css', 'ns-learn.css', 'ns-learn-courses.css', 'ns-learn-catalog-v2.css', 'ns-learn-makeover.css', 'ns-strategy-player.css', 'ns-atlas-immersion.css', 'ns-psychology-language-player.css', 'ns-learn-immersive.css', 'ns-contingent-selfworth.css', 'ns-contingent-selfworth-player.mjs', 'learn-content/contingent-self-worth-unit.json', 'ns-learn-catalog-v2.mjs', 'ns-learn-content-v2.mjs', 'ns-learn-engine-v2.mjs', 'ns-learn-progress-v2.mjs', 'ns-learn-player-v2.mjs', 'ns-strategy-player.mjs', 'ns-strategy-curriculum.mjs', 'ns-learn-dialogue.mjs', 'ns-learn-cast.mjs',
@@ -47,6 +49,7 @@ const safePublicRequest = (request, url) => {
   if (!url.href.startsWith(SCOPE) || request.headers.has('authorization')) return false;
   if (EXCLUDED_PATH.test(url.pathname)) return false;
   if (url.search && !SAFE_QUERY.test(url.search)) return false;
+  if (url.pathname.endsWith('/ns-notebook-indexer.html')) return true;
   if (url.pathname.endsWith('/content.json')) return true; // Published site content only.
   if (ATLAS_PUBLIC_JSON.test(url.pathname)) return true; // Public learning data, cached after visit.
   return PUBLIC_EXTENSION.test(url.pathname);
@@ -63,7 +66,7 @@ self.addEventListener('install', event => {
     // The offline fallback is the one critical resource. Optional network
     // errors must not abort installing an otherwise functional update.
     for (const path of INSTALL_ESSENTIAL) await cache.add(new URL(path, SCOPE).href);
-    await Promise.allSettled(INSTALL_OPTIONAL.map(path => cache.add(new URL(path, SCOPE).href)));
+    await Promise.allSettled([...INSTALL_OPTIONAL.map(path => cache.add(new URL(path, SCOPE).href)),...SDK_FILES.map(url=>cache.add(new Request(url,{mode:'cors',credentials:'omit'})))]);
     await self.skipWaiting();
   })());
 });
@@ -79,6 +82,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
+  if(request.method==='GET'&&request.destination==='script'&&SDK_FILES.includes(url.href)&&!request.headers.has('authorization')){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      try{const response=await fetch(request);if(cacheable(response))event.waitUntil(cache.put(url.href,response.clone()).catch(()=>{}));return response;}
+      catch{return await cache.match(url.href)||new Response('Offline SDK unavailable',{status:503});}
+    })());return;
+  }
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;
 
   if (request.mode === 'navigate') {
