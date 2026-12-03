@@ -1,3 +1,4 @@
+import {additionalReadings} from './learn-content/reading-additional.mjs';
 import {openingReadings} from './learn-content/reading-openings.mjs';
 // Read-only lessons: the editorial source remains intact; no quiz state or scoring.
 const clean=x=>String(x??'').trim();
@@ -25,18 +26,28 @@ function directDraft(r,guide){
  return {context:setting,turns:[turn(a,'I’ve been trying to work out what’s happening here.'),turn(b,'What have you noticed?'),turn(a,cue),turn(b,'That’s worth looking at. What would be useful to do about it?'),turn(a,response),turn(b,'We can start there without assuming we know the whole explanation.')]};
 }
 function atlasReading(lesson,guide){
- const r=lesson.atlasRecord, bespoke=openingReadings[r.id]||authored[r.id],feature=lesson.featuredCase;
+ const r=lesson.atlasRecord, bespoke=additionalReadings[r.id]||openingReadings[r.id]||authored[r.id],feature=lesson.featuredCase;
  const original=feature?.turns?.length?{context:feature.intro.replace(/The characters and circumstances are fictional;[\s\S]*$/i,'').trim(),turns:feature.turns.map(t=>turn(t.speaker,t.text))}:null;
  const chat=bespoke?{context:bespoke.context,turns:bespoke.turns.map(t=>turn(...t))}:original||directDraft(r,guide);
  let essay;
  if(bespoke)essay=bespoke.essay.map(([title,...p])=>block(title,...p));
  else {
-  const mechanism=clean(lesson.teach).split(/\n\s*\n/).slice(1).join('\n\n');
   const distinction=near(r),contrast=r.contrast;
-  const limits=distinction?'A different explanation worth considering is '+lower(sentence(distinction)):contrast?'Compare this with '+contrast.title+': '+sentence(contrast.cue)+' Similar observations do not necessarily have the same explanation.':'The example is illustrative. A single exchange cannot establish someone’s motives, history or diagnosis.';
-  essay=[block('What is happening here',sentence(r.cue),'The focus of this lesson is '+lower(sentence(r.title))+' '+mechanism),
-   block('Understanding the distinction',limits),
-   block('What this changes in practice',sentence(r.response),r.kind==='CARE'?'This is educational material about a family of clinical methods, not an individual treatment plan.':r.kind==='REASON'?'The quality of an argument and the character of the person making it are separate questions.':'The response is a possible starting point, not a rule that fits every situation. Consider what is safe, feasible and relevant before using it.')];
+  const readingLens={
+   PROCESS:'The observation identifies a possible process, not a full explanation. To understand how it develops, notice what precedes the response and what changes immediately afterwards. If an action brings short-term relief or reward, it may become more likely to recur. That account requires evidence of the sequence; repetition alone is insufficient.',
+   OBSERVE:'An observed action is a better starting point than an assumption about motive. Ask what the other person can now do, what options remain open to them and whether the speaker responds to a reasonable correction. A repeated action with a consistent effect provides different evidence from one disputed exchange.',
+   DISCERN:'The same behaviour may fit different explanations. The useful question is what observation would distinguish them. If the available information fits both, uncertainty is a reasonable conclusion rather than a failure of understanding.',
+   REASON:'Separate the claim from the reasons offered for it. Consider whether those reasons would remain persuasive if the claim were made by somebody you disagreed with. The issue is the relationship between evidence and conclusion; an unsound argument is not in itself proof of dishonesty.',
+   PRACTISE:'Consider which difficulty the suggested technique would address. A response may help by making a request clearer, changing a demand or creating new information. Its usefulness should be judged by what happens in the actual situation rather than by whether the wording resembles a technique.',
+   CARE:'A clinical method addresses a proposed maintaining process. Its suitability depends on assessment and the person’s circumstances. Learning the rationale is different from selecting a treatment for a particular individual.',
+   EXTENSION:'The setting matters here because similar outward behaviour can have different functions. The contrast below identifies an alternative account to consider before choosing a response.'
+  };
+  const limits=distinction?'A different explanation worth considering is '+lower(sentence(distinction)):contrast?'Compare this with '+contrast.title+': '+sentence(contrast.cue)+' These descriptions concern different observations. In practice, we would need to establish which, if either, applies.':'The example is illustrative. A single exchange cannot establish someone’s motives, history or diagnosis.';
+  const example=r.example?'The example phrase, “'+clean(r.example)+'”, is a cue to examine in its context. What came before it and how the person responds to clarification would affect the interpretation.':'';
+  essay=[block('What to look for',sentence(r.cue),example),
+   block('Understanding the process',readingLens[r.kind]||readingLens.DISCERN),
+   block('A distinction that matters',limits),
+   block('Considering a response',sentence(r.response),r.kind==='CARE'?'This is educational material about a family of clinical methods, not an individual treatment plan.':r.kind==='REASON'?'A sound response addresses the claim and its evidence.':'Consider whether the proposed response fits the actual circumstances, including what is safe and feasible.')];
  }
  return {context:chat.context,threads:[{mode:bespoke?.mode||undefined,turns:chat.turns}],essay,editorial:bespoke?'authored':original?'adapted':'draft',sources:bespoke?.sources||[]};
 }
@@ -82,5 +93,6 @@ export function readingMarkup(lesson,guide){
  const modes=r.threads.map(t=>inferThreadMode(t,r.context));
  const threads=r.threads.map((t,i)=>{const mode=modes[i];return '<div class="ns-reading-exchange">'+(t.title?'<h3>'+esc(t.title)+'</h3>':'')+'<ol class="ns-reading-thread ns-reading-thread--'+mode+'" aria-label="'+(mode==='thoughts'?'Internal dialogue':'Text message conversation')+'">'+t.turns.map(x=>'<li class="ns-reading-bubble'+(mode==='messages'&&x.speaker!==t.turns[0].speaker?' is-other':'')+'"><span class="ns-reading-speaker">'+esc(x.speaker)+'</span><p>'+esc(x.text)+'</p></li>').join('')+'</ol></div>';}).join('');
  const heading=modes.every(m=>m==='thoughts')?'Inside someone’s mind':'A moment in someone’s life';
- return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">THE CONVERSATION</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('')+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
+ const label=modes.every(m=>m==='thoughts')?'THE INNER DIALOGUE':'THE CONVERSATION';
+ return '<section class="ns-reading-conversation"><p class="ns-courses-kicker">'+label+'</p><h2>'+heading+'</h2><p class="ns-reading-context">'+esc(r.context)+'</p>'+threads+'<p class="ns-reading-small">Illustrative fictional dialogue.'+(r.editorial==='draft'?' First-pass adaptation of the course notes; not yet individually edited.':'')+'</p></section><article class="ns-reading-essay"><p class="ns-courses-kicker">THE PSYCHOLOGY BEHIND IT</p><h2>Understanding '+esc(lower(lesson.title))+'</h2>'+r.essay.map(b=>'<section><h3>'+esc(b.title)+'</h3>'+b.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</section>').join('')+(r.sources.length?'<details><summary>Reading and sources</summary>'+r.sources.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+'</article>';
 }
