@@ -62,3 +62,13 @@ export function dueLearnReviews(bundle,records,today=now().slice(0,10)){
   return due<=today?[{lesson,due,attempts:attempts.length}]:[];
  });
 }
+
+/** Reading completion is separate from a scored assessment; never invent a score. */
+export function saveReadingCompletion(course,lesson,storage=globalThis.localStorage,at=now()){
+ if(!course?.id||!lesson?.id)return {ok:false,error:'Lesson unavailable.'};
+ return write(storage,records=>{
+  const key=completionKey(course.id,lesson.id);
+  if(!records[key]||Number(records[key].lessonVersion||1)<Number(lesson.version||1))records[key]={type:'learn-completion',mode:'reading',courseId:course.id,lessonId:lesson.id,version:course.version,lessonVersion:lesson.version||1,at};
+  return records[key];
+ });
+}
