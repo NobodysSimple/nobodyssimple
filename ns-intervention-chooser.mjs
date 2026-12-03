@@ -328,6 +328,7 @@ export function renderInterventionChooser(root,g,{locked=false}={}){
   remember();selected=card;
   paintCards();paintSheet();closeDialog();
  };
+ surface.addEventListener('ns-quick-open-intervention',event=>{const card=find(event.detail?.id);if(card){need='all';filter='all';refine='all';chooseCard(card);}});
  dialog.addEventListener('close',()=>{opener?.focus({preventScroll:true});opener=null;preview=null;});
  surface.addEventListener('click',event=>{
   const el=event.target.closest('button');if(!el)return;
