@@ -1,70 +1,78 @@
 import {test,expect} from '@playwright/test';
 
-test('My Field Guide is an actual interactive open journal, not a static screenshot',async({page})=>{
+test('Field Guide opens the notebook editor and saved notes instead of dashboard panels',async({page})=>{
  await page.goto('/index.html#guide');
- const root=page.locator('#main .ns-guide6[data-guide="list"]');
+ const root=page.locator('#main .ns-guide6[data-guide="workspace"]');
  await expect(root).toBeVisible();
  await expect(root.locator('.ns-guide6-journal__page')).toHaveCount(2);
- await expect(root.locator('.ns-guide6-journal__ring')).toHaveCount(8);
- await expect(root.locator('.ns-guide6-journal__tab')).toHaveCount(5);
- await expect(root.locator('.ns-guide6-collection')).toHaveCount(4);
- await expect(root.locator('.ns-guide6-records')).toBeVisible();
- await expect(root.locator('.ns-guide6-quick-card')).toHaveAttribute('href','#guide/urge-pause');
- await expect(root.locator('[data-guide-action="export"]')).toBeVisible();
- await expect(root.locator('.ns-guide6-primary').first()).toHaveAttribute('href','#guide/new');
- await expect(root.locator('.ns-guide6-empty')).toContainText('No entries here yet.');
- const panel=await root.locator('.ns-guide6-journal__book').evaluate(el=>getComputedStyle(el).display);
- expect(panel).toBe('grid');
- const sheet=await root.locator('.ns-guide6-journal__page--left').evaluate(el=>getComputedStyle(el).backgroundImage);
- expect(sheet).not.toBe('none');
+ await expect(root.locator('.ns-guide6-journal__tab')).toHaveCount(6);
+ await expect(root.locator('[data-nf-editor] textarea')).toBeVisible();
+ await expect(root.locator('[data-nf-search]')).toBeVisible();
+ await expect(root.locator('.ns-guide6-quick-card')).toHaveCount(0);
+ await expect(root.getByText('Pick up where you left off',{exact:true})).toHaveCount(0);
+ await expect(root.locator('[name=folder] option')).toHaveText(['Unfiled','Braindump','Vent','Refined thoughts']);
 });
-test('Journal tabs open live collections, not fake page graphics',async({page})=>{
+test('Save, search, reopen, edit, preview Markdown and restore earlier note text',async({page})=>{
  await page.goto('/index.html#guide');
- await page.locator('.ns-guide6-journal__tab--patterns').click();
- await expect(page).toHaveURL(/#guide\/patterns$/);
- await expect(page.locator('.ns-guide6-journal__tab--patterns')).toHaveAttribute('aria-current','page');
- await expect(page.locator('.ns-guide6-collection--forest')).toHaveAttribute('aria-current','page');
- await expect(page.locator('#ns-guide6-records-title')).toContainText('Patterns I’ve noticed');
- await page.locator('.ns-guide6-journal__tab--overview').click();
+ const editor=page.locator('[data-nf-editor]');
+ await editor.locator('[name=title]').fill('Research notes');
+ await editor.locator('[name=folder]').selectOption('folder-refined');
+ await editor.locator('[name=body]').fill('# Initial finding\n- [ ] Check literature');
+ await editor.locator('[name=tags]').fill('psychology dissertation');
+ await editor.getByRole('button',{name:'Save note',exact:true}).click();
+ await expect(page.locator('.nf-card')).toContainText('Research notes');
+ await page.locator('[data-nf-search]').fill('tag:psychology AND tag:dissertation');
+ await expect(page.locator('.nf-card')).toHaveCount(1);
+ await editor.getByRole('button',{name:'Preview',exact:true}).click();
+ await expect(page.locator('[data-nf-preview] h2')).toContainText('Initial finding');
+ await page.locator('[data-nf-preview] input[type=checkbox]').check();
+ await editor.getByRole('button',{name:'Write',exact:true}).click();
+ await expect(editor.locator('[name=body]')).toHaveValue('# Initial finding\n- [x] Check literature');
+ await editor.getByRole('button',{name:'Save note',exact:true}).click();
+ await editor.getByRole('button',{name:'History',exact:true}).click();
+ await expect(page.locator('[data-nf-history]')).toContainText('Revision 1');
+});
+test('Side tabs still navigate to structured Field Guide pages',async({page})=>{
+ await page.goto('/index.html#guide');
+ await page.locator('.ns-guide6-journal__tab--chapters').click();
+ await expect(page).toHaveURL(/#guide\/workspace\/chapters$/);
+ await expect(page.locator('.ns-guide6-journal__tab--chapters')).toHaveAttribute('aria-current','page');
+ await page.locator('.ns-guide6-journal__tab--inbox').click();
+ await expect(page.locator('[data-nf-filter]')).toHaveValue('__unfiled');
+ await page.locator('.ns-guide6-journal__tab--home').click();
+ await expect(page.locator('[data-nf-filter]')).toHaveValue('');
+});
+test('Startup preference opens the notebook but explicit Home remains reachable',async({page})=>{
+ await page.goto('/index.html#guide');
+ await page.locator('[data-nf-start]').check();
+ await page.goto('/index.html#home');
  await expect(page).toHaveURL(/#guide$/);
+ await page.locator('[data-nf-start]').uncheck();
+ await page.goto('/index.html#home');
+ await expect(page.locator('.ns-home-refined')).toBeVisible();
 });
-test('Writing and explicitly saving a note still drives real Field Guide content',async({page})=>{
- await page.goto('/index.html#guide');
- await page.locator('.ns-guide6-hero__actions a[href="#guide/new"]').click();
- await expect(page).toHaveURL(/#guide\/new$/);
- await page.locator('#ns-guide6-title').fill('A small helpful observation');
- await page.locator('#ns-guide6-category').selectOption('helps');
- await page.locator('#ns-guide6-text').fill('Going outside for a few minutes helped today.');
- await page.locator('button[type="submit"]').click();
- await expect(page).toHaveURL(/#guide\/entry\//);
- await expect(page.locator('.ns-guide6-notebook__text')).toContainText('Going outside for a few minutes helped today.');
- await page.goto('/index.html#guide');
- await expect(page.locator('.ns-guide6-count')).toContainText('1 entry');
- await expect(page.locator('.ns-guide6-entry')).toContainText('A small helpful observation');
- await expect(page.locator('.ns-guide6-collection--meadow')).toContainText('1 entry');
-});
-test('Mobile Field Guide shows readable stacked pages and horizontally scrollable section tabs',async({page})=>{
+test('Mobile editor and notes stay within viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/index.html#guide');
  const root=page.locator('.ns-guide6-journal');
  await expect(root.locator('.ns-guide6-journal__page')).toHaveCount(2);
  await expect(root.locator('.ns-guide6-journal__tabs')).toBeVisible();
  await expect(root.locator('.ns-guide6-journal__binding')).toBeHidden();
- await expect(root.locator('.ns-guide6-collection')).toHaveCount(4);
- await expect(root.locator('.ns-guide6-quick-card')).toBeVisible();
+ await expect(root.locator('[data-nf-editor] textarea')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(5);
 });
-test('Field Guide journal assets load and do not change the Learn or Blog page',async({page})=>{
+test('Original journal artwork and separate Learn and Blog pages remain accessible',async({page})=>{
  await page.goto('/index.html#guide');
  for(const name of ['paper-hills','mountain-stamp']){
   const res=await page.request.get('/field-guide-art/'+name+'.svg');
   expect(res.status(),name).toBe(200);
   expect(await res.text()).toContain('<svg');
  }
+ await page.goto('/index.html#guide/legacy');
+ await expect(page.locator('.ns-guide6-collections')).toBeVisible();
  await page.goto('/index.html#learn');
  await expect(page.locator('.ns-courses-hub')).toBeVisible();
- await expect(page.locator('.ns-guide6-journal')).toHaveCount(0);
  await page.goto('/index.html#post/c045368d-ce46-416f-8ce7-5245e0e30199');
  await expect(page.locator('.ns-blog-notebook')).toBeVisible();
- await expect(page.locator('.ns-guide6-journal')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'＋ Clip to Field Guide'})).toBeVisible();
 });
