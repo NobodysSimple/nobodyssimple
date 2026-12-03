@@ -2,7 +2,7 @@
 const KEY='ns-home-quick-tools-v1';
 const DEFAULT={route:'#urge-pause',kind:'page',target:'',label:'Urge Pause'};
 const ROUTES=new Set('urge-pause tool play guided steady-tool need route-tool route-activity route-topic route-atlas workbook workbook-topic problem post compass questions navigator stim-space wisbody personality big-five systems questionnaires lifestyle'.split(' '));
-const ATTR={mood:'data-mood-open',judge:'data-nj-open',widget:'data-wb-widget',mount:'data-wb-mount-lane',pick:'data-pick-card'};
+const ATTR={mood:'data-mood-open',judge:'data-nj-open',widget:'data-wb-widget',mount:'data-wb-mount-lane',pick:'data-pick-card',game:'data-game-open'};
 const label=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,110);
 export function normalizeShortcut(x){
  if(!x||typeof x.route!=='string'||!/^#[a-z0-9-]+(?:\/[a-z0-9_%.-]+)*$/i.test(x.route)||!ROUTES.has(x.route.slice(1).split('/')[0]))return null;
@@ -63,17 +63,23 @@ export function attachQuickToolsPage(root,route,getAccount){
  }
  function add(el,x,inside=false){if(!x||!el?.parentElement)return;const parent=inside?el:el.parentElement;if([...parent.children].some(n=>n.dataset?.qtPin===shortcutId(x)))return;if(inside)el.append(pin(x));else el.after(pin(x));}
  if(page){add(title,page);if(!['problem','workbook','workbook-topic','route-topic','route-atlas'].includes(name))record(page);}
- function item(el,kind){return make(kind,el.getAttribute(ATTR[kind]),kind==='widget'?getLabel(el.querySelector('.ns-wb-tool-head')||el):kind==='mount'?label(el.textContent).replace(/^Load the /,'').replace(/ tool here$/,''):getLabel(el));}
+ function item(el,kind){return make(kind,el.getAttribute(ATTR[kind]),kind==='widget'?getLabel(el.querySelector('.ns-wb-tool-head')||el):kind==='game'?getLabel(el.closest('[data-game-card]')||el):kind==='mount'?label(el.textContent).replace(/^Load the /,'').replace(/ tool here$/,''):getLabel(el));}
  function decorate(){
   if(signal.aborted||!active())return;
   for(const [kind,attr] of Object.entries(ATTR))for(const el of root.querySelectorAll('['+attr+']')){
    if(kind==='judge'&&!el.closest('.ns-judge-choices'))continue;
+   if(kind==='game'&&!el.closest('[data-game-card]'))continue;
    if(kind==='widget'&&el.getAttribute(attr)==='safety')continue;
    const x=item(el,kind);if(kind==='pick')add(el.querySelector('h3'),x);else if(kind==='widget')add(el.querySelector('.ns-wb-tool-head'),x,true);else add(el,x);
   }
+  for(const el of root.querySelectorAll('[data-pick-full-tool]')){
+   const id=el.getAttribute('data-pick-full-tool');
+   const title=label(id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()));
+   add(el,normalizeShortcut({route:'#tool/'+id,kind:'page',label:title}));
+  }
  }
  decorate();observer=new MutationObserver(decorate);observer.observe(root,{childList:true,subtree:true});
- root.addEventListener('click',ev=>{if(ev.target.closest('.ns-qt-pin'))return;const chosen=ev.target.closest('[data-pick-choose]');if(chosen){const card=ev.target.closest('dialog')?.querySelector('h2');record(make('pick',chosen.dataset.pickChoose,card?.textContent));return;}for(const kind of ['mood','judge','mount']){const el=ev.target.closest('['+ATTR[kind]+']');if(el){record(item(el,kind));break;}}},{signal,capture:true});
+ root.addEventListener('click',ev=>{if(ev.target.closest('.ns-qt-pin'))return;const chosen=ev.target.closest('[data-pick-choose]');if(chosen){const card=ev.target.closest('dialog')?.querySelector('h2');record(make('pick',chosen.dataset.pickChoose,card?.textContent));return;}const full=ev.target.closest('[data-pick-full-tool]');if(full&&!full.textContent.includes('Close')){const id=full.dataset.pickFullTool;record(normalizeShortcut({route:'#tool/'+id,label:id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())}));return;}for(const kind of ['mood','judge','mount','game']){const el=ev.target.closest('['+ATTR[kind]+']');if(el){record(item(el,kind));break;}}},{signal,capture:true});
  root.addEventListener('input',ev=>{const el=ev.target.closest('[data-wb-widget]');if(el&&el.getAttribute('data-wb-widget')!=='safety')record(item(el,'widget'));},{signal});
  if(desired&&desired.route===route&&desired.kind!=='page'){
   if(desired.kind==='pick'){const surface=root.querySelector('[data-workbook]');if(surface){surface.dispatchEvent(new CustomEvent('ns-quick-open-intervention',{detail:{id:desired.target}}));record(desired);return;}}
