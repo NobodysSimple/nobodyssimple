@@ -208,6 +208,16 @@ export const literature = {
     "name": "Heine et al. (1999)",
     "title": "Is there a universal need for positive self-regard?",
     "url": "https://pubmed.ncbi.nlm.nih.gov/10560328/"
+  },
+  "states": {
+    "name": "Fleeson (2001)",
+    "title": "Toward a structure- and process-integrated view of personality",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11414368/"
+  },
+  "coercion": {
+    "name": "Johnson et al. (2018)",
+    "title": "Coercive control in intimate partner violence: Relationship with women's experience of violence, use of violence, and danger",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30555730/"
   }
 };
 export const narcissismDepth = {
@@ -12414,7 +12424,7 @@ export const narcissismDepth = {
       ],
       [
         "Lyra",
-        "I suppose her reaction shouldn't change what I learnt."
+        "I suppose your reaction shouldn't change what I learnt."
       ],
       [
         "Mae",
@@ -12605,14 +12615,14 @@ export const narcissismDepth = {
   "01-053": {
     "headline": "When a defensive response becomes a reversal of who is responsible",
     "intro": "People sometimes react defensively when confronted. That does not automatically mean they are engaging in DARVO. Learning to distinguish the two can help you respond to the actual situation.",
-    "context": "Lyra asks her friend Drew to stop sharing her private messages with their group. He initially rejects the complaint and criticises her for making it.",
+    "context": "Lyra asks her friend Leon to stop sharing her private messages with their group. He initially rejects the complaint and criticises her for making it.",
     "dialogue": [
       [
         "Lyra",
         "Please don't screenshot my messages and send them to the group."
       ],
       [
-        "Drew",
+        "Leon",
         "I didn't share anything important."
       ],
       [
@@ -12620,7 +12630,7 @@ export const narcissismDepth = {
         "You shared something I told you privately."
       ],
       [
-        "Drew",
+        "Leon",
         "You're always looking for reasons to make me look bad."
       ],
       [
@@ -12628,7 +12638,7 @@ export const narcissismDepth = {
         "I'm asking about that screenshot."
       ],
       [
-        "Drew",
+        "Leon",
         "Now everyone will think I'm a terrible friend because of you."
       ],
       [
@@ -12636,7 +12646,7 @@ export const narcissismDepth = {
         "I haven't told everyone. I came to you privately."
       ],
       [
-        "Drew",
+        "Leon",
         "You're attacking me when I haven't done anything."
       ],
       [
@@ -12644,7 +12654,7 @@ export const narcissismDepth = {
         "Can we discuss whether it was okay to share the message?"
       ],
       [
-        "Drew",
+        "Leon",
         "I suppose I shouldn't have sent it."
       ],
       [
@@ -12652,7 +12662,7 @@ export const narcissismDepth = {
         "I'd like you to ask them to delete it and not do it again."
       ],
       [
-        "Drew",
+        "Leon",
         "Okay."
       ]
     ],
@@ -12674,7 +12684,7 @@ export const narcissismDepth = {
         "We can consider that without losing the original concern."
       ]
     ],
-    "psychology": "DARVO stands for deny, attack, and reverse victim and offender. It describes a response to confrontation in which the conduct is denied or minimised, the complainant's credibility or character is attacked, and the person confronted presents themselves as the injured party. A defensive initial reply alone is insufficient to identify this pattern. Drew's responses contain several elements, but we should distinguish the words from any conclusion about intent or the wider relationship. His later acknowledgement is important evidence about the possibility of repair.",
+    "psychology": "DARVO stands for deny, attack, and reverse victim and offender. It describes a response to confrontation in which the conduct is denied or minimised, the complainant's credibility or character is attacked, and the person confronted presents themselves as the injured party. A defensive initial reply alone is insufficient to identify this pattern. Leon's responses contain several elements, but we should distinguish the words from any conclusion about intent or the wider relationship. His later acknowledgement is important evidence about the possibility of repair.",
     "moments": [
       [
         "Denial or minimisation",
@@ -12689,7 +12699,7 @@ export const narcissismDepth = {
       [
         "Reversal",
         "Now everyone will think I'm a terrible friend because of you.",
-        "Drew presents his feared reputational injury as the central wrong, although Lyra raised the concern privately."
+        "Leon presents his feared reputational injury as the central wrong, although Lyra raised the concern privately."
       ],
       [
         "A possible interruption of the pattern",
@@ -12762,10 +12772,10 @@ export const narcissismDepth = {
         "Do not try to win a confrontation about abuse where doing so could place you in danger."
       ]
     ],
-    "followContext": "Drew returns after asking the group to remove the screenshot.",
+    "followContext": "Leon returns after asking the group to remove the screenshot.",
     "follow": [
       [
-        "Drew",
+        "Leon",
         "I've asked them to delete it."
       ],
       [
@@ -12773,7 +12783,7 @@ export const narcissismDepth = {
         "Thanks. I'd prefer you didn't share private messages."
       ],
       [
-        "Drew",
+        "Leon",
         "I understand. I got worried you'd think I was a bad person."
       ],
       [
@@ -12781,7 +12791,7 @@ export const narcissismDepth = {
         "I wanted the screenshot issue addressed."
       ],
       [
-        "Drew",
+        "Leon",
         "I shouldn't have made it about your motives."
       ],
       [
@@ -12789,7 +12799,7 @@ export const narcissismDepth = {
         "I appreciate you saying that."
       ]
     ],
-    "followAnalysis": "Drew acknowledges the act and the deflection. Lyra can now evaluate actual follow-through. A person who continues attacking or threatening instead may require a very different response.",
+    "followAnalysis": "Leon acknowledges the act and the deflection. Lyra can now evaluate actual follow-through. A person who continues attacking or threatening instead may require a very different response.",
     "transfer": [
       [
         "A partner denies a hurtful remark",
@@ -13775,6 +13785,1416 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Avoid treating a communication style as a diagnosis. Consider whether both people can express needs and respond to the other's limits."
+    }
+  },
+  "01-058": {
+    "headline": "When a difference in how people speak about themselves is read as narcissism",
+    "intro": "A person who talks openly about their achievements may seem boastful to someone accustomed to modesty. A person who downplays their achievements may seem insecure to someone accustomed to direct self-expression. Both interpretations can miss the person's actual meaning.",
+    "context": "Lyra introduces her friend Lina to her family. Lina talks proudly about something she achieved. Lyra's aunt interprets the conversation as arrogance.",
+    "dialogue": [
+      [
+        "Aunt",
+        "Your friend was very full of herself."
+      ],
+      [
+        "Lyra",
+        "What gave you that impression?"
+      ],
+      [
+        "Aunt",
+        "She kept saying how well she'd done."
+      ],
+      [
+        "Lyra",
+        "You asked her how the competition went."
+      ],
+      [
+        "Aunt",
+        "Most people would be a bit more modest."
+      ],
+      [
+        "Lyra",
+        "I think she's used to talking about achievements more openly."
+      ],
+      [
+        "Aunt",
+        "She didn't even try to play it down."
+      ],
+      [
+        "Lyra",
+        "Did you feel she was putting anybody else down?"
+      ],
+      [
+        "Aunt",
+        "No. She asked me quite a lot about my interests."
+      ],
+      [
+        "Lyra",
+        "Maybe the way we express pride is different."
+      ],
+      [
+        "Aunt",
+        "I suppose it could be."
+      ],
+      [
+        "Lyra",
+        "I'd like to get to know her beyond that first impression."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "My aunt values modesty."
+      ],
+      [
+        "Reflective mind",
+        "Lina might have learnt a different way to express pride."
+      ],
+      [
+        "Curious mind",
+        "What would tell me whether she respects other people?"
+      ],
+      [
+        "Reflective mind",
+        "How she listens, responds to disagreement and shares attention."
+      ]
+    ],
+    "psychology": "Self-presentation is shaped partly by the norms of the settings in which a person has learnt to communicate. The meaning of direct pride, modesty, eye contact or deference varies within and across cultures. Interpreting one style as a universal sign of personality can obscure that context. It is still possible to identify a pattern of entitlement, exploitation or disregard across cultural differences by examining specific conduct and its effects. Culture is relevant information, not a complete explanation of an individual.",
+    "moments": [
+      [
+        "An evaluation shaped by expectation",
+        "Your friend was very full of herself.",
+        "The aunt interprets behaviour relative to her own standard of modesty. We need to know what Lina actually said before evaluating the claim."
+      ],
+      [
+        "A context for the disclosure",
+        "You asked her how the competition went.",
+        "An achievement was described in response to a direct question. This is different from repeatedly redirecting unrelated conversations towards achievements."
+      ],
+      [
+        "A norm is stated",
+        "Most people would be a bit more modest.",
+        "The reference group is unclear. The aunt's experience may support a local expectation without establishing a universal one."
+      ],
+      [
+        "Looking for relevant conduct",
+        "She asked me quite a lot about my interests.",
+        "This observation complicates the idea that Lina disregarded others. It does not establish her whole personality, but improves the quality of the inference."
+      ]
+    ],
+    "cycle": [
+      "Different expressive norms meet",
+      "Behaviour is judged against one person's expectation",
+      "A personality explanation is assumed",
+      "Other information may be overlooked",
+      "Clarification can broaden interpretation"
+    ],
+    "evidence": [
+      [
+        "culture",
+        "Heine and colleagues questioned the universal applicability of North American models of positive self-regard, drawing on evidence about Japanese cultural contexts.",
+        "The review does not imply all members of a culture have the same preferences, nor establish a simple national ranking of narcissism."
+      ],
+      [
+        "esteem",
+        "Brummelman and colleagues distinguish self-esteem from narcissism conceptually, including the difference between worth and superiority.",
+        "A particular mode of expressing pride does not establish either construct."
+      ],
+      [
+        "impression",
+        "Leary and Kowalski's model examines how people construct impressions according to goals and situational constraints.",
+        "The model does not identify Lina's motive from the conversation."
+      ]
+    ],
+    "synthesis": "Before inferring a trait, ask whether the expressive style carries the same meaning for the people involved. Then examine respect, reciprocity and accountability as behaviours rather than cultural stereotypes.",
+    "alternatives": [
+      [
+        "A difference in norms",
+        "Lina expresses pride directly in a context where modesty is usually expected."
+      ],
+      [
+        "Individual enthusiasm",
+        "The achievement matters greatly to her."
+      ],
+      [
+        "Intentional self-promotion",
+        "She is trying to make a favourable impression, which may or may not involve misleading others."
+      ],
+      [
+        "An interpersonal concern",
+        "She consistently claims superiority or disregards others' needs; the behaviour deserves attention independently of cultural background."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about meaning",
+        "How does the person understand the expression?"
+      ],
+      [
+        "Check the context",
+        "Was the topic invited? Was there room for others?"
+      ],
+      [
+        "Avoid treating cultures as uniform",
+        "Learn about individual preferences and experience."
+      ],
+      [
+        "Discuss specific discomfort",
+        "If a remark was hurtful, describe its effect rather than assigning a cultural or diagnostic label."
+      ],
+      [
+        "Retain universal safety concerns",
+        "Cultural explanation does not require tolerating coercion or abuse."
+      ]
+    ],
+    "followContext": "Lina and Lyra's aunt talk again at another gathering.",
+    "follow": [
+      [
+        "Aunt",
+        "How did that competition go in the end?"
+      ],
+      [
+        "Lina",
+        "I came second. I was really proud of it."
+      ],
+      [
+        "Aunt",
+        "Congratulations."
+      ],
+      [
+        "Lina",
+        "Thank you. How's your gardening going?"
+      ],
+      [
+        "Aunt",
+        "Quite well, actually."
+      ],
+      [
+        "Lina",
+        "I'd love to see what you've grown."
+      ]
+    ],
+    "followAnalysis": "Both can express interest and appreciation without adopting identical standards of modesty. The aunt gains a fuller picture of Lina through further interaction.",
+    "transfer": [
+      [
+        "A friend speaks indirectly about achievements",
+        "You assume low confidence.",
+        "Ask how they feel rather than interpreting modesty automatically."
+      ],
+      [
+        "A relative expects deference to elders",
+        "You experience the request as controlling.",
+        "Consider the norm and whether autonomy remains available."
+      ],
+      [
+        "Someone uses cultural expectations to justify insults",
+        "You feel pressured to accept them.",
+        "Assess the harm and your right to safe treatment separately."
+      ]
+    ],
+    "reflection": "The meaning we give to a behaviour often contains something about the world in which we learnt to recognise it.",
+    "reflectionNote": "Curiosity about context can coexist with a clear response to harm.",
+    "homework": {
+      "title": "Check the meaning behind an expressive difference",
+      "purpose": "Use when an unfamiliar communication style prompts a quick personality judgement.",
+      "prompts": [
+        [
+          "The behaviour",
+          "What exactly did the person say or do?"
+        ],
+        [
+          "My expectation",
+          "What response would I normally consider appropriate?"
+        ],
+        [
+          "Their possible context",
+          "What other meanings could the behaviour have?"
+        ],
+        [
+          "Relational evidence",
+          "How did they respond to other people's needs and perspectives?"
+        ],
+        [
+          "A proportionate judgement",
+          "What can I conclude without stereotyping?"
+        ]
+      ],
+      "finish": "Keep the interpretation open where context is uncertain. Address specific harmful behaviour rather than assuming a group or individual trait."
+    }
+  },
+  "01-059": {
+    "headline": "When somebody acts differently for a while and you wonder if you are seeing their real personality",
+    "intro": "A person might become unusually self-focused, irritable or withdrawn during a difficult period. Those changes matter, but it is risky to assume that a brief change reveals everything about who they are.",
+    "context": "Lyra notices that her brother Finn has been short-tempered and distracted for several days. She asks him about a recent conversation.",
+    "dialogue": [
+      [
+        "Lyra",
+        "You seemed quite sharp with me yesterday."
+      ],
+      [
+        "Finn",
+        "I didn't realise."
+      ],
+      [
+        "Lyra",
+        "You kept interrupting and telling me my problem wasn't important."
+      ],
+      [
+        "Finn",
+        "I've barely slept for three nights."
+      ],
+      [
+        "Lyra",
+        "I thought something might be going on."
+      ],
+      [
+        "Finn",
+        "I can't concentrate on anything at the moment."
+      ],
+      [
+        "Lyra",
+        "Would you rather we talked another day?"
+      ],
+      [
+        "Finn",
+        "Yes. I'm sorry I dismissed what you said."
+      ],
+      [
+        "Lyra",
+        "Thanks. I don't want to be spoken to like that."
+      ],
+      [
+        "Finn",
+        "I understand."
+      ],
+      [
+        "Lyra",
+        "Let me know when you're feeling more able to talk."
+      ],
+      [
+        "Finn",
+        "I will."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I've finally seen what Finn is really like."
+      ],
+      [
+        "Reflective mind",
+        "How has he usually responded to me?"
+      ],
+      [
+        "Worried mind",
+        "This week has been different."
+      ],
+      [
+        "Reflective mind",
+        "The behaviour matters now. A longer-term judgement needs more information."
+      ]
+    ],
+    "psychology": "Personality traits describe relatively enduring tendencies, while states refer to experiences and behaviours at a particular time. People vary substantially across situations even when their average tendencies are stable. Stress, tiredness, illness or mood changes may alter interpersonal behaviour. A contextual explanation does not automatically make hurtful conduct acceptable, but it changes the kind of inference we can reasonably draw. Finn's recent change deserves attention both because of its effect on Lyra and because he may need support himself.",
+    "moments": [
+      [
+        "A concrete observation",
+        "You kept interrupting and telling me my problem wasn't important.",
+        "Lyra identifies the behaviour rather than beginning with a personality judgement."
+      ],
+      [
+        "A change in circumstances",
+        "I've barely slept for three nights.",
+        "Sleep loss is relevant contextual information. It is not proof of the sole cause, but it offers a reason to examine a temporary change."
+      ],
+      [
+        "A manageable adjustment",
+        "Would you rather we talked another day?",
+        "Lyra adjusts the timing while preserving the importance of her concern."
+      ],
+      [
+        "Acknowledgement remains possible",
+        "I'm sorry I dismissed what you said.",
+        "Finn recognises the effect. His later conduct will help clarify whether the change was transient or part of a broader pattern."
+      ]
+    ],
+    "cycle": [
+      "A change in context or state",
+      "Interpersonal behaviour changes",
+      "Others may infer a stable trait",
+      "Context is investigated",
+      "Patterns across time inform a more accurate judgement"
+    ],
+    "evidence": [
+      [
+        "states",
+        "Fleeson's three experience-sampling studies found considerable variation in people's everyday trait-related behaviour alongside relatively stable average tendencies.",
+        "The work concerns Big Five-related states over several weeks, not diagnosis of narcissistic personality disorder."
+      ],
+      [
+        "fluctuation",
+        "Geukes and colleagues examined self-esteem variability in relation to narcissistic admiration and rivalry across studies.",
+        "State fluctuations are not themselves diagnostic of narcissism."
+      ],
+      [
+        "pincus",
+        "Pincus and Lukowitsky review the complexity of pathological narcissism and its clinical conceptualisation.",
+        "A sustained clinical assessment is not interchangeable with an observer's interpretation of a brief change."
+      ]
+    ],
+    "synthesis": "You can act on the effect of behaviour immediately while leaving a judgement about the person's enduring tendencies open. Context and recurrence both matter.",
+    "alternatives": [
+      [
+        "Temporary strain",
+        "Finn is exhausted and returns to more responsive behaviour after rest."
+      ],
+      [
+        "A recurring situational problem",
+        "He behaves dismissively in particular circumstances and needs to address that pattern."
+      ],
+      [
+        "An enduring tendency",
+        "Similar conduct has been present across many relationships and occasions."
+      ],
+      [
+        "A clinically significant change",
+        "A sudden, marked change in sleep, energy, judgement or behaviour may warrant healthcare assessment rather than a personality label."
+      ]
+    ],
+    "strategies": [
+      [
+        "Compare across occasions",
+        "Ask what is unusual about the current interaction."
+      ],
+      [
+        "Discuss the immediate effect",
+        "Describe the conduct you need to stop."
+      ],
+      [
+        "Consider relevant changes",
+        "Stress, health, substances or medication changes can matter."
+      ],
+      [
+        "Allow recovery while maintaining limits",
+        "Postpone difficult conversations if appropriate; do not tolerate threats or violence."
+      ],
+      [
+        "Encourage appropriate help",
+        "Where there is a sudden or persistent concerning change, encourage assessment if safe and feasible."
+      ]
+    ],
+    "followContext": "Finn calls Lyra several days later.",
+    "follow": [
+      [
+        "Finn",
+        "I'm feeling much better. Could we talk about your problem?"
+      ],
+      [
+        "Lyra",
+        "Yes. Thanks for coming back to it."
+      ],
+      [
+        "Finn",
+        "I wasn't very patient last time."
+      ],
+      [
+        "Lyra",
+        "I noticed. I appreciate you saying that."
+      ],
+      [
+        "Finn",
+        "Tell me what happened."
+      ],
+      [
+        "Lyra",
+        "Okay."
+      ]
+    ],
+    "followAnalysis": "The original concern is addressed after the temporary strain settles. This gives Lyra more information than the difficult interaction alone, without requiring her to forget its impact.",
+    "transfer": [
+      [
+        "A partner becomes irritable during illness",
+        "You fear a personality change.",
+        "Consider context, duration and safety."
+      ],
+      [
+        "A friend repeatedly dismisses others whenever criticised",
+        "It is described as a bad day every time.",
+        "Consider the recurring context-dependent pattern."
+      ],
+      [
+        "You behave unusually when exhausted",
+        "You worry this reveals your character.",
+        "Repair the effect and investigate what helps you respond differently."
+      ]
+    ],
+    "reflection": "A moment can tell us something important about a person without telling us everything about their personality.",
+    "reflectionNote": "Take the behaviour seriously and keep the wider inference proportionate.",
+    "homework": {
+      "title": "Compare the moment with the longer pattern",
+      "purpose": "Use when a brief or abrupt change prompts a strong personality judgement.",
+      "prompts": [
+        [
+          "The change",
+          "What behaviour seems different?"
+        ],
+        [
+          "Previous experience",
+          "What have I observed across other occasions?"
+        ],
+        [
+          "Context",
+          "Has anything changed in their circumstances or health?"
+        ],
+        [
+          "The impact",
+          "What needs attention regardless of cause?"
+        ],
+        [
+          "Next evidence",
+          "What would help distinguish temporary change from a recurring pattern?"
+        ]
+      ],
+      "finish": "Respond to immediate harm or risk. Avoid waiting for a personality judgement before seeking appropriate help."
+    }
+  },
+  "01-060": {
+    "headline": "When understanding why somebody hurt you starts to feel like a reason to tolerate it",
+    "intro": "Learning psychology can make somebody's behaviour more understandable. The difficulty is that an explanation can gradually become an expectation that you should accept the same behaviour again.",
+    "context": "Lyra's friend Asha has been making hurtful comments whenever she feels criticised. After an argument Asha explains that criticism reminds her of her childhood.",
+    "dialogue": [
+      [
+        "Asha",
+        "I know I said something horrible."
+      ],
+      [
+        "Lyra",
+        "It hurt. I was only asking about the plan."
+      ],
+      [
+        "Asha",
+        "When I was younger, everything I did was criticised."
+      ],
+      [
+        "Lyra",
+        "I can see why that might make feedback difficult."
+      ],
+      [
+        "Asha",
+        "I go straight into defending myself."
+      ],
+      [
+        "Lyra",
+        "That helps me understand what happened."
+      ],
+      [
+        "Asha",
+        "So you know I didn't mean to upset you."
+      ],
+      [
+        "Lyra",
+        "I don't think you wanted to. I still need the insults to stop."
+      ],
+      [
+        "Asha",
+        "What if I get upset again?"
+      ],
+      [
+        "Lyra",
+        "You can ask for a break."
+      ],
+      [
+        "Asha",
+        "I could work on noticing when I'm doing it."
+      ],
+      [
+        "Lyra",
+        "That would mean a lot to me."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Knowing her history makes me feel cruel for objecting."
+      ],
+      [
+        "Reflective mind",
+        "Does the history explain the reaction, or make the insult acceptable?"
+      ],
+      [
+        "Worried mind",
+        "It explains why it might happen."
+      ],
+      [
+        "Reflective mind",
+        "Then it can help us identify a different response."
+      ]
+    ],
+    "psychology": "Psychological explanation concerns the conditions and processes that may produce behaviour. Justification concerns whether the action is appropriate or permissible. These are different questions. Asha's history might have contributed to sensitivity to criticism. We cannot establish the cause from her account alone, but it provides something to explore. If the explanation is accurate, its practical value is partly in identifying where change or support might be possible. It does not transfer responsibility for Asha's actions to Lyra.",
+    "moments": [
+      [
+        "The experience is acknowledged",
+        "When I was younger, everything I did was criticised.",
+        "Asha gives relevant personal history. Listening may help Lyra understand the meaning feedback has for her."
+      ],
+      [
+        "A possible mechanism",
+        "I go straight into defending myself.",
+        "The reaction may be rapid and familiar. Recognising it provides a possible target for change, such as noticing the early urge to retaliate."
+      ],
+      [
+        "Intent and effect diverge",
+        "You know I didn't mean to upset you.",
+        "A lack of harmful intent may matter. The insult still had an effect, and a person can take responsibility for unintended harm."
+      ],
+      [
+        "An explanation becomes useful",
+        "I could work on noticing when I'm doing it.",
+        "Asha connects the account to an action she can take. That makes the psychological insight more useful than repeatedly invoking history after incidents."
+      ]
+    ],
+    "cycle": [
+      "An interpersonal cue",
+      "A learned or current sensitivity is activated",
+      "A harmful response occurs",
+      "The response is explained",
+      "Repair and change are considered separately"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "Morf and Rhodewalt propose a dynamic self-regulatory account of narcissism involving interaction between self-processes and social responses.",
+        "The model is an explanation of possible mechanisms, not a justification of harmful conduct."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review different ways shame and guilt relate to behaviour, including externalisation and repair.",
+        "The findings do not establish that a painful emotion makes any particular harmful response unavoidable."
+      ],
+      [
+        "dyadic",
+        "Overall and Simpson review responsive interactions that may reduce insecure reactions during relational threats.",
+        "Support can help in willing, safe relationships. It does not make one person responsible for preventing another's mistreatment."
+      ]
+    ],
+    "synthesis": "An explanation is most helpful when it improves understanding and options. It should not be used to remove the person affected from consideration.",
+    "alternatives": [
+      [
+        "An explanation supporting repair",
+        "Asha identifies a trigger and changes her response."
+      ],
+      [
+        "An incomplete explanation",
+        "History is relevant but does not account for all the circumstances."
+      ],
+      [
+        "Explanation used as exemption",
+        "The same account is repeatedly offered instead of addressing harm."
+      ],
+      [
+        "A safety concern",
+        "The behaviour involves coercion or danger, and understanding motives is secondary to obtaining safety."
+      ]
+    ],
+    "strategies": [
+      [
+        "Acknowledge plausible context",
+        "You can listen without pretending to know the full causal account."
+      ],
+      [
+        "State the impact",
+        "What was the consequence for you?"
+      ],
+      [
+        "Identify a change",
+        "Ask what the person will do differently, if a discussion is safe."
+      ],
+      [
+        "Consider appropriate support",
+        "Psychological treatment or other support may help someone understand recurring reactions."
+      ],
+      [
+        "Retain your limits",
+        "You can reconsider contact or seek help even when you understand their difficulties."
+      ]
+    ],
+    "followContext": "Asha notices herself becoming defensive during another disagreement.",
+    "follow": [
+      [
+        "Asha",
+        "I'm starting to feel attacked, even though I know you're asking a question."
+      ],
+      [
+        "Lyra",
+        "Would a break help?"
+      ],
+      [
+        "Asha",
+        "Yes. Could we talk again later?"
+      ],
+      [
+        "Lyra",
+        "That's fine."
+      ],
+      [
+        "Asha",
+        "I'll call this evening."
+      ],
+      [
+        "Lyra",
+        "Okay."
+      ]
+    ],
+    "followAnalysis": "Asha uses the explanation to alter her conduct before insulting Lyra. The distinction between understanding and tolerating harm has produced a different practical response.",
+    "transfer": [
+      [
+        "A relative explains their anger through stress",
+        "The insults continue.",
+        "Consider stress and the need for changed conduct separately."
+      ],
+      [
+        "You react harshly because a subject is painful",
+        "You want the other person to understand.",
+        "Explain the sensitivity and acknowledge the effect."
+      ],
+      [
+        "A partner uses a diagnosis to excuse threats",
+        "You feel obliged to stay.",
+        "Prioritise safety and independent support."
+      ]
+    ],
+    "reflection": "Understanding what led to an action can help us decide what should change. It does not have to become an argument against changing it.",
+    "reflectionNote": "A psychological explanation can increase accountability by making the pattern easier to recognise.",
+    "homework": {
+      "title": "Turn an explanation into a practical next step",
+      "purpose": "Use when a plausible explanation for harmful conduct leaves you unsure how to respond.",
+      "prompts": [
+        [
+          "The action",
+          "What happened?"
+        ],
+        [
+          "The explanation",
+          "What process or history has been suggested?"
+        ],
+        [
+          "The evidence",
+          "What is known and what is still uncertain?"
+        ],
+        [
+          "The impact",
+          "What remains difficult regardless of cause?"
+        ],
+        [
+          "Change and safety",
+          "What repair, support or limit would address the problem?"
+        ]
+      ],
+      "finish": "Let the explanation inform your choices without treating it as proof that you must accept the conduct."
+    }
+  },
+  "01-061": {
+    "headline": "When you cannot tell whether somebody meant to hurt you",
+    "intro": "There are disagreements in which a person insists they meant well and you are left trying to prove something about their intention. Sometimes the more useful decision can be made without settling that question.",
+    "context": "Lyra's friend Imogen repeatedly jokes about a subject Lyra finds painful. Imogen insists it is affectionate teasing.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I'd like you not to joke about that anymore."
+      ],
+      [
+        "Imogen",
+        "I didn't mean anything by it."
+      ],
+      [
+        "Lyra",
+        "I understand that's what you're saying."
+      ],
+      [
+        "Imogen",
+        "So why are you upset with me?"
+      ],
+      [
+        "Lyra",
+        "Because it brings up something I don't want to discuss in front of people."
+      ],
+      [
+        "Imogen",
+        "You think I was trying to embarrass you."
+      ],
+      [
+        "Lyra",
+        "I don't know what you intended."
+      ],
+      [
+        "Imogen",
+        "I was just having a laugh."
+      ],
+      [
+        "Lyra",
+        "Okay. Could you stop now that you know how it affects me?"
+      ],
+      [
+        "Imogen",
+        "I suppose I can."
+      ],
+      [
+        "Lyra",
+        "Thank you. That's the change I wanted."
+      ],
+      [
+        "Imogen",
+        "I hadn't realised it bothered you that much."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Was she trying to embarrass me?"
+      ],
+      [
+        "Reflective mind",
+        "I don't have enough information to be sure."
+      ],
+      [
+        "Curious mind",
+        "What if she really meant it affectionately?"
+      ],
+      [
+        "Reflective mind",
+        "I can still ask her to stop."
+      ]
+    ],
+    "psychology": "Intent refers to the purpose or outcome a person means to produce. Impact refers to what the action does in the situation. Impact can be observable even when intention remains uncertain. This does not mean intention is irrelevant: accidental harm and deliberate intimidation may warrant different responses. It means we should not require certainty about a hidden mental state before taking proportionate action to address a known effect. Lyra knows the joke brings an unwanted private subject into public conversation. She can make a narrow request based on that.",
+    "moments": [
+      [
+        "A claim about intent",
+        "I didn't mean anything by it.",
+        "Imogen offers an account of her own purpose. It may be sincere, but does not answer the request about future conduct."
+      ],
+      [
+        "The effect is specified",
+        "It brings up something I don't want to discuss in front of people.",
+        "Lyra explains the concrete problem rather than trying to establish malice."
+      ],
+      [
+        "Uncertainty is retained",
+        "I don't know what you intended.",
+        "This makes the limits of Lyra's knowledge explicit. It avoids substituting certainty for evidence."
+      ],
+      [
+        "A new observation becomes possible",
+        "Could you stop now that you know how it affects me?",
+        "Imogen's response after learning the impact provides additional information about responsiveness. Continued repetition would be important even if motive remained disputed."
+      ]
+    ],
+    "cycle": [
+      "A behaviour has an effect",
+      "Intentions are disputed",
+      "The discussion may become unresolvable",
+      "The impact is specified",
+      "A practical request provides a new opportunity to observe"
+    ],
+    "evidence": [
+      [
+        "motivated",
+        "Kunda reviews how desired conclusions may influence reasoning.",
+        "Both parties may be susceptible to biased interpretation; this does not make all accounts equally supported."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues link perceived partner responsiveness to intimacy in everyday exchanges.",
+        "Responsiveness is relevant to how a concern is received. The study does not test intention judgments in teasing."
+      ],
+      [
+        "apology",
+        "Lewicki and colleagues examine components of apologies following trust violations.",
+        "Acknowledgement and offers of repair can help, though the study does not establish sincerity or actual future change."
+      ]
+    ],
+    "synthesis": "The amount of certainty needed depends on the decision. A serious accusation requires careful evidence. A request not to repeat a particular joke may need only a clear account of its effect.",
+    "alternatives": [
+      [
+        "Accidental harm",
+        "Imogen intended affection and changes when told."
+      ],
+      [
+        "Different preferences",
+        "They have incompatible ideas of acceptable teasing."
+      ],
+      [
+        "Reckless disregard",
+        "She continues after understanding the impact."
+      ],
+      [
+        "Deliberate intimidation",
+        "Further evidence indicates that the joke is part of a pattern of humiliation or control."
+      ]
+    ],
+    "strategies": [
+      [
+        "Name observable behaviour",
+        "Avoid inventing an intention to make the concern sound more legitimate."
+      ],
+      [
+        "Describe the impact",
+        "Be specific about what happens for you."
+      ],
+      [
+        "Ask for a concrete change",
+        "If safe, state what you would like to stop or happen instead."
+      ],
+      [
+        "Assess the response",
+        "Repeated conduct after clear feedback matters."
+      ],
+      [
+        "Escalate proportionately",
+        "Serious or coercive harm may require independent support, not another discussion of motives."
+      ]
+    ],
+    "followContext": "At the next gathering Imogen starts to tell a familiar story.",
+    "follow": [
+      [
+        "Imogen",
+        "Remember when you—"
+      ],
+      [
+        "Lyra",
+        "I'd rather not bring that up."
+      ],
+      [
+        "Imogen",
+        "Right. Sorry."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ],
+      [
+        "Imogen",
+        "Tell them about the trip instead."
+      ],
+      [
+        "Lyra",
+        "Okay. That was much funnier."
+      ]
+    ],
+    "followAnalysis": "Imogen stops when reminded. Lyra does not need to establish what Imogen originally intended to make this interaction more comfortable.",
+    "transfer": [
+      [
+        "A friend unintentionally shares an embarrassing detail",
+        "They apologise and correct it.",
+        "Evaluate repair without assuming malice."
+      ],
+      [
+        "A partner repeatedly dismisses a stated limit",
+        "They say they mean well.",
+        "Take the recurring conduct seriously."
+      ],
+      [
+        "You hurt a relative accidentally",
+        "You want them to understand your intent.",
+        "Explain it while addressing the actual impact."
+      ]
+    ],
+    "reflection": "We can be uncertain about why something happened and still be clear about what we need to happen differently.",
+    "reflectionNote": "The decision and the explanation do not always require the same amount of evidence.",
+    "homework": {
+      "title": "Make a decision without claiming to know a motive",
+      "purpose": "Use when an argument about intention prevents you from addressing a known consequence.",
+      "prompts": [
+        [
+          "The act",
+          "What happened that I can describe?"
+        ],
+        [
+          "Known impact",
+          "What effect can I identify?"
+        ],
+        [
+          "Possible intentions",
+          "What different explanations fit the available information?"
+        ],
+        [
+          "Uncertainty",
+          "What would I need to know before making a stronger claim?"
+        ],
+        [
+          "Proportionate action",
+          "What request, repair or safety decision can I make now?"
+        ]
+      ],
+      "finish": "Leave motives unresolved where evidence is limited. Do not postpone necessary protection while waiting for certainty."
+    }
+  },
+  "01-062": {
+    "headline": "When a convincing apology makes you hopeful but the behaviour keeps returning",
+    "intro": "A person can sound sincere, feel genuinely sorry and still repeat what hurt you. An apology may begin repair; it cannot complete every part of it.",
+    "context": "Lyra's brother Kian has repeatedly borrowed things without asking. He returns an item and apologises again.",
+    "dialogue": [
+      [
+        "Kian",
+        "I'm really sorry I took it. I feel terrible."
+      ],
+      [
+        "Lyra",
+        "This is the third time."
+      ],
+      [
+        "Kian",
+        "I promise I'd never want to upset you."
+      ],
+      [
+        "Lyra",
+        "I don't want my things taken without permission."
+      ],
+      [
+        "Kian",
+        "You know how much I care about you."
+      ],
+      [
+        "Lyra",
+        "I do. I'm trying to work out what will change."
+      ],
+      [
+        "Kian",
+        "I'll be more thoughtful."
+      ],
+      [
+        "Lyra",
+        "Could you ask each time and wait for my answer?"
+      ],
+      [
+        "Kian",
+        "Yes. That's fair."
+      ],
+      [
+        "Lyra",
+        "And if I say no?"
+      ],
+      [
+        "Kian",
+        "I'll leave it alone."
+      ],
+      [
+        "Lyra",
+        "That would help me trust the arrangement."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Hopeful mind",
+        "He sounded so upset. Maybe it won't happen again."
+      ],
+      [
+        "Reflective mind",
+        "He might genuinely regret it."
+      ],
+      [
+        "Hopeful mind",
+        "I want to trust him."
+      ],
+      [
+        "Reflective mind",
+        "I can see whether the new agreement is kept before relying on it."
+      ]
+    ],
+    "psychology": "An apology communicates recognition of a wrong and may express regret, accept responsibility or offer repair. These are meaningful interpersonal acts. Repair also concerns what happens to the consequence and the conditions that made the conduct possible. Kian's previous apologies may have been sincere, but sincerity did not prevent recurrence. Lyra asks for an observable change that can inform future trust. The aim is not to demand perfect certainty or to dismiss every apology as manipulation.",
+    "moments": [
+      [
+        "Regret is communicated",
+        "I feel terrible.",
+        "Kian's distress may be genuine. His emotional experience is not the same as restoring Lyra's control over her possessions."
+      ],
+      [
+        "The history supplies context",
+        "This is the third time.",
+        "Lyra has evidence beyond a single incident. It makes another general promise insufficient information for deciding how much to rely on it."
+      ],
+      [
+        "A broad commitment is narrowed",
+        "I'll be more thoughtful.",
+        "The intention is difficult to assess. Asking and waiting for permission translates it into a behaviour."
+      ],
+      [
+        "The freedom to refuse is included",
+        "And if I say no?",
+        "Permission only has practical value when refusal is accepted. Kian's response can be evaluated on future occasions."
+      ]
+    ],
+    "cycle": [
+      "A harm occurs",
+      "Regret and apology",
+      "Hope for change",
+      "A specific repair is or is not implemented",
+      "Future conduct informs trust"
+    ],
+    "evidence": [
+      [
+        "apology",
+        "Lewicki and colleagues' scenario studies investigated six apology components and found acknowledgement of responsibility and offers of repair particularly important to participants' evaluations.",
+        "The studies measure perceived apology effectiveness, not long-term behavioural change."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review reparative functions associated with guilt, alongside different responses associated with shame.",
+        "Regret does not guarantee repair, and an outside observer cannot determine emotion from a person's words alone."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues found perceived responsiveness relevant to intimacy in social interactions.",
+        "Responsiveness can contribute to closeness but does not remove the need for safety, evidence or consent."
+      ]
+    ],
+    "synthesis": "An apology is information about a response to harm. Subsequent conduct supplies information about whether the conditions that produced the harm have changed.",
+    "alternatives": [
+      [
+        "A genuine repair",
+        "Kian returns the item, acknowledges the wrong and consistently asks permission."
+      ],
+      [
+        "Regret without a workable plan",
+        "He feels bad but lacks an effective strategy to prevent repetition."
+      ],
+      [
+        "Persuasive reassurance",
+        "Affection and promises restore trust while the relevant behaviour remains unaddressed."
+      ],
+      [
+        "Repeated coercion",
+        "Apologies follow frightening or controlling behaviour; safety should not depend on assessing their sincerity."
+      ]
+    ],
+    "strategies": [
+      [
+        "Identify the harm requiring repair",
+        "What was lost, damaged or restricted?"
+      ],
+      [
+        "Ask for an observable change",
+        "Choose a request that can be understood and assessed."
+      ],
+      [
+        "Allow trust to develop gradually",
+        "You may accept an apology without immediately restoring all access."
+      ],
+      [
+        "Notice what follows",
+        "Look for consistency and acceptance of refusal, not repeated declarations alone."
+      ],
+      [
+        "Use independent support for serious harm",
+        "Where abuse or danger is present, an apology is not sufficient evidence of safety."
+      ]
+    ],
+    "followContext": "Kian wants to borrow something a week later.",
+    "follow": [
+      [
+        "Kian",
+        "Could I borrow your charger?"
+      ],
+      [
+        "Lyra",
+        "Not today. I need it."
+      ],
+      [
+        "Kian",
+        "Okay. I'll see if I can find another one."
+      ],
+      [
+        "Lyra",
+        "Thanks for asking."
+      ],
+      [
+        "Kian",
+        "I know I need to keep doing that."
+      ],
+      [
+        "Lyra",
+        "I appreciate it."
+      ]
+    ],
+    "followAnalysis": "Kian respects a refusal, giving Lyra a small but concrete instance of changed conduct. Trust can be reviewed across further occasions rather than settled by the emotional force of an apology.",
+    "transfer": [
+      [
+        "A friend repeatedly cancels at the last minute",
+        "They apologise warmly.",
+        "Agree how plans will be handled and observe reliability."
+      ],
+      [
+        "A partner promises to stop monitoring you",
+        "You feel unsafe.",
+        "Seek confidential specialist support; do not rely on promises alone."
+      ],
+      [
+        "You apologise for speaking harshly",
+        "You want forgiveness immediately.",
+        "Accept that repair and restored trust may take time."
+      ]
+    ],
+    "reflection": "An apology can change what we understand about the past. Changed behaviour helps us decide what to expect in the future.",
+    "reflectionNote": "Both can be valuable without being interchangeable.",
+    "homework": {
+      "title": "Identify evidence of repair beyond an apology",
+      "purpose": "Use after an apology for conduct that has affected your trust.",
+      "prompts": [
+        [
+          "The harm",
+          "What needs to be repaired or prevented?"
+        ],
+        [
+          "The acknowledgement",
+          "What responsibility has been accepted?"
+        ],
+        [
+          "The plan",
+          "What specific behaviour will change?"
+        ],
+        [
+          "Evidence over time",
+          "What would demonstrate the change, including respect for a refusal?"
+        ],
+        [
+          "My level of trust",
+          "What access or contact feels appropriate while I assess it?"
+        ]
+      ],
+      "finish": "Do not treat accepting an apology as a requirement to restore trust or contact immediately."
+    }
+  },
+  "01-063": {
+    "headline": "When both people have argued, but they do not have the same freedom in the relationship",
+    "intro": "Two people may both have raised their voices. That observation alone does not tell us who can safely refuse a demand, leave a conversation or ask somebody for help.",
+    "context": "Lyra speaks to her friend Ren after an argument with her partner. She had shouted back when her partner tried to prevent her leaving the house.",
+    "dialogue": [
+      [
+        "Lyra",
+        "We both shouted. I think that means we're both equally bad."
+      ],
+      [
+        "Ren",
+        "What happened before you shouted?"
+      ],
+      [
+        "Lyra",
+        "I said I was going to see my sister. They stood in front of the door."
+      ],
+      [
+        "Ren",
+        "Could you leave?"
+      ],
+      [
+        "Lyra",
+        "Not until they moved."
+      ],
+      [
+        "Ren",
+        "What were you trying to do when you shouted?"
+      ],
+      [
+        "Lyra",
+        "Get past them. I was frightened."
+      ],
+      [
+        "Ren",
+        "Do you feel able to refuse other requests?"
+      ],
+      [
+        "Lyra",
+        "I usually agree because I don't know what will happen if I don't."
+      ],
+      [
+        "Ren",
+        "That's important information."
+      ],
+      [
+        "Lyra",
+        "I still don't like that I shouted."
+      ],
+      [
+        "Ren",
+        "We can consider that and also take your safety seriously."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If I reacted badly too, maybe I can't ask for help."
+      ],
+      [
+        "Reflective mind",
+        "What choices were available to each of us?"
+      ],
+      [
+        "Worried mind",
+        "I was trying to leave."
+      ],
+      [
+        "Reflective mind",
+        "My safety matters whether or not I responded perfectly."
+      ]
+    ],
+    "psychology": "Conflict is disagreement or tension between people. Coercive control concerns a broader pattern of behaviour that restricts another person's autonomy and creates fear or dependence. Counting acts without their context can obscure that difference. Two people may both use harmful words or actions while having unequal freedom, resources and exposure to danger. This does not make all retaliatory behaviour appropriate; it means assessment must include the function, sequence, severity and pattern of conduct. Blocking someone from leaving is serious even if both people shouted.",
+    "moments": [
+      [
+        "An equal count becomes an equal judgement",
+        "We both shouted.",
+        "Lyra identifies a similarity in one behaviour. Equality in that count does not establish equality in control, danger or responsibility."
+      ],
+      [
+        "A restriction of movement",
+        "They stood in front of the door.",
+        "The ability to leave was limited. This changes the practical meaning of the argument and requires attention to immediate safety."
+      ],
+      [
+        "The action's context",
+        "Get past them. I was frightened.",
+        "Lyra describes her purpose and experience. Further assessment should consider what occurred, including risks posed by any use of force."
+      ],
+      [
+        "A recurring loss of choice",
+        "I usually agree because I don't know what will happen if I don't.",
+        "Anticipated consequences appear to shape everyday decisions. This is more informative about power than determining which person spoke loudest on one occasion."
+      ]
+    ],
+    "cycle": [
+      "A disagreement occurs",
+      "One person's choices are restricted",
+      "Fear or resistance follows",
+      "Both reactions may be counted as equivalent",
+      "The wider pattern of control can be missed"
+    ],
+    "evidence": [
+      [
+        "coercion",
+        "Research on coercive control and intimate partner violence found that women's own use of violence did not necessarily exclude exposure to dangerous violence and coercive control.",
+        "The sample and measures do not provide a complete assessment of every relationship. Context, risk and individual evidence remain essential."
+      ],
+      [
+        "gaslight",
+        "Sweet situates gaslighting within power-laden relationships and the social conditions that allow a person's credibility to be undermined.",
+        "Not every power imbalance or disagreement is gaslighting."
+      ],
+      [
+        "power",
+        "Keltner and colleagues review how power may shape inhibition and approach behaviour.",
+        "The theory provides context for unequal freedom but is not an intimate partner violence risk assessment."
+      ]
+    ],
+    "synthesis": "Assess what each person can actually do without fear. Shared conflict behaviour does not establish shared control. In this situation, access to safe support is more urgent than negotiating communication techniques.",
+    "alternatives": [
+      [
+        "Ordinary mutual conflict",
+        "Both can freely leave, disagree and seek help, and neither is using intimidation."
+      ],
+      [
+        "Harmful conflict without an established controlling pattern",
+        "A serious incident still requires attention and safety assessment."
+      ],
+      [
+        "Coercive control",
+        "One person repeatedly restricts the other's decisions, contact or movement."
+      ],
+      [
+        "Unclear or high-risk circumstances",
+        "Independent specialist assessment may be needed; no simple checklist resolves the risk."
+      ]
+    ],
+    "strategies": [
+      [
+        "Prioritise immediate safety",
+        "If someone is preventing you leaving or you are in immediate danger, contact local emergency services when safe."
+      ],
+      [
+        "Seek confidential specialist support",
+        "Use a safer device or location if you may be monitored."
+      ],
+      [
+        "Consider context before assigning equivalence",
+        "Review sequence, freedom, fear, severity and consequences rather than merely counting acts."
+      ],
+      [
+        "Avoid joint confrontation in unsafe conditions",
+        "A communication exercise is not a substitute for safety planning."
+      ],
+      [
+        "Retain access to help",
+        "You do not need a flawless account of your own conduct to deserve safety and support."
+      ]
+    ],
+    "followContext": "Lyra contacts Ren again from a safe location.",
+    "follow": [
+      [
+        "Lyra",
+        "I'm with my sister now."
+      ],
+      [
+        "Ren",
+        "Are you safe there?"
+      ],
+      [
+        "Lyra",
+        "Yes. I want to speak to someone who understands these situations."
+      ],
+      [
+        "Ren",
+        "Would you like help finding confidential support?"
+      ],
+      [
+        "Lyra",
+        "Yes, please. I don't want to go back just to settle the argument."
+      ],
+      [
+        "Ren",
+        "Okay. We can focus on what you need now."
+      ]
+    ],
+    "followAnalysis": "This is a safer alternative conversation with a trusted person, not a script for negotiating with the person restricting Lyra's movement. Her immediate needs take precedence.",
+    "transfer": [
+      [
+        "A parent controls a dependent adult's access to money",
+        "Both argue.",
+        "Consider autonomy and access to independent help."
+      ],
+      [
+        "A partner threatens you when you try to leave",
+        "You respond angrily.",
+        "Prioritise safety and obtain specialist support."
+      ],
+      [
+        "Two friends have a mutual disagreement",
+        "Both can decline contact safely.",
+        "Consider each person's conduct and possible repair."
+      ]
+    ],
+    "reflection": "The question of who has behaved badly cannot replace the question of who is free to act safely.",
+    "reflectionNote": "Accountability and safety both matter; equal counts are not a complete account of a relationship.",
+    "homework": {
+      "title": "Check freedom, fear and access to support",
+      "purpose": "Use privately when conflict has left you unsure whether your choices are being restricted. Skip this exercise if completing it is unsafe.",
+      "prompts": [
+        [
+          "The choices",
+          "Can I safely refuse, leave or seek help?"
+        ],
+        [
+          "The consequences",
+          "What happens when I do?"
+        ],
+        [
+          "The sequence",
+          "What occurred before each person's reaction?"
+        ],
+        [
+          "Independent resources",
+          "Who or what can I access without permission?"
+        ],
+        [
+          "Safety next",
+          "What confidential assistance would help me consider my options?"
+        ]
+      ],
+      "finish": "Do not save or write sensitive details where another person can access them. Seek specialist help for coercion or danger; use emergency services in immediate danger."
     }
   }
 };
