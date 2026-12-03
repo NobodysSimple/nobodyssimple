@@ -7,7 +7,7 @@ const safe = value => esc(String(value ?? ''));
 const clip = (value, max=120) => String(value ?? '').trim().replace(/\s+/g,' ').slice(0,max);
 const button = (label,action,secondary=false) =>
   '<button type="button" class="ns-urge-button'+(secondary?' ns-urge-button--quiet':'')+'" data-urge-action="'+action+'">'+label+'</button>';
-const backLink = '<a class="ns-urge-back" href="#guide/quick-tools">← Quick Access Tools</a>';
+const backLink = '<a class="ns-urge-back" href="#home">← Home · Quick tools</a>';
 
 function intro(demo) {
   return '<div class="ns-guide6 ns-urge"><div class="ns-urge-wrap">'+backLink+
