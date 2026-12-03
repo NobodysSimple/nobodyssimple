@@ -78,6 +78,31 @@ export const literature = {
     "name": "Harsey, Zurbriggen & Freyd (2017)",
     "title": "Perpetrator responses to victim confrontation: DARVO and victim self-blame",
     "url": "https://doi.org/10.1080/10926771.2017.1320777"
+  },
+  "comparison": {
+    "name": "Festinger (1954)",
+    "title": "A theory of social comparison processes",
+    "url": "https://doi.org/10.1177/001872675400700202"
+  },
+  "birg": {
+    "name": "Cialdini et al. (1976)",
+    "title": "Basking in reflected glory: Three (football) field studies",
+    "url": "https://doi.org/10.1037/0022-3514.34.3.366"
+  },
+  "impression": {
+    "name": "Leary & Kowalski (1990)",
+    "title": "Impression management: A literature review and two-component model",
+    "url": "https://scholars.duke.edu/publication/676864"
+  },
+  "fluctuation": {
+    "name": "Geukes et al. (2017)",
+    "title": "Puffed-up but shaky selves: State self-esteem level and variability in narcissists",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27854443/"
+  },
+  "threat": {
+    "name": "Bushman & Baumeister (1998)",
+    "title": "Threatened egotism, narcissism, self-esteem, and direct and displaced aggression",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9686460/"
   }
 };
 export const narcissismDepth = {
@@ -3230,6 +3255,1458 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Read the last answer without the first. You may find that your practical decision does not depend on settling a diagnosis."
+    }
+  },
+  "01-011": {
+    "headline": "When every conversation becomes a comparison",
+    "intro": "A relative asks how you are getting on, and before long you are comparing yourself with people you barely know. You may have been quite content with your own plans until that conversation began.",
+    "context": "Lyra has spent the afternoon with her aunt Val, who keeps asking about other people's lives. Lyra wants to share something she has been enjoying.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I've been seeing my friends a bit more lately. It's been really nice."
+      ],
+      [
+        "Val",
+        "How many of them are you still close to?"
+      ],
+      [
+        "Lyra",
+        "A few. We went for a walk last weekend."
+      ],
+      [
+        "Val",
+        "Your cousin knows absolutely everyone. She's always got somewhere to go."
+      ],
+      [
+        "Lyra",
+        "Good for her. I like our little group."
+      ],
+      [
+        "Val",
+        "You used to have more friends than she did."
+      ],
+      [
+        "Lyra",
+        "I don't really think about it like that."
+      ],
+      [
+        "Val",
+        "Don't you wonder whether you're doing as well as other people your age?"
+      ],
+      [
+        "Lyra",
+        "Sometimes. But I was telling you about enjoying the walk."
+      ],
+      [
+        "Val",
+        "I'm just trying to motivate you. I always compare myself to people who are doing better."
+      ],
+      [
+        "Lyra",
+        "Does that help you enjoy what you're doing?"
+      ],
+      [
+        "Val",
+        "Not always, no."
+      ],
+      [
+        "Lyra",
+        "I'd like to talk about my friends without trying to work out where I rank."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Doubting voice",
+        "Maybe I should be more sociable. Everyone else seems to be."
+      ],
+      [
+        "Reflective voice",
+        "Do I want more friends, or do I want not to feel behind?"
+      ],
+      [
+        "Doubting voice",
+        "I hadn't really felt behind before she said that."
+      ],
+      [
+        "Reflective voice",
+        "I can think about what I'd actually like to change."
+      ]
+    ],
+    "psychology": "Social comparison is a way of evaluating ourselves with reference to other people. It helps us find information when there is no simple independent standard. The difficulty in Lyra's exchange is the frequency with which a description of an experience becomes a ranking. Her aunt treats the number of friends as evidence of how well someone is doing, without asking whether those relationships meet Lyra's needs.",
+    "moments": [
+      [
+        "A different question replaces the first",
+        "How many of them are you still close to?",
+        "The question could have been ordinary curiosity. Val's subsequent comparison makes the number of friends a measure of achievement. Lyra had been describing the quality of a particular afternoon, which does not tell us much about the size of her social circle."
+      ],
+      [
+        "The comparison supplies the standard",
+        "You used to have more friends than she did.",
+        "Val introduces a relative position and a past position. The implied task becomes restoring the earlier ranking. Lyra's satisfaction may then seem like insufficient motivation because it does not depend on outperforming her cousin."
+      ],
+      [
+        "An intention and its consequence",
+        "I'm just trying to motivate you.",
+        "Comparisons can motivate people. They can also supply a goal that was not originally wanted. Whether the comparison helps depends on what is being evaluated and whether Lyra actually values the proposed outcome."
+      ],
+      [
+        "Recovering the original criterion",
+        "Does that help you enjoy what you're doing?",
+        "Lyra asks about an effect of the comparison rather than whether Val is a good person. This brings the discussion back to the difference between having many friends and experiencing satisfying friendships."
+      ]
+    ],
+    "cycle": [
+      "A description of an experience",
+      "Comparison with somebody else",
+      "A new standard is introduced",
+      "The original satisfaction is questioned",
+      "Reconsider what you actually value"
+    ],
+    "evidence": [
+      [
+        "comparison",
+        "Festinger's theory treats comparison with other people as a source of information about one's opinions and abilities.",
+        "His theory is much broader than narcissism and cannot make comparison a diagnostic sign."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues discuss attention to status-relevant opportunities as part of their proposed narcissistic status-pursuit model. A ranking may become unusually salient when relative standing is highly valued.",
+        "The model cannot establish that Val is seeking status for herself rather than passing on family expectations."
+      ],
+      [
+        "worth",
+        "The contingencies framework explains why the same information can have different implications for self-evaluation depending on what a person bases their worth on.",
+        "It is useful to ask Lyra which standard she endorses; we cannot infer her contingencies just from feeling unsettled."
+      ]
+    ],
+    "synthesis": "Comparison can provide useful information when it answers a question we actually have. Lyra was satisfied with her friendships. Before using her cousin's social life as a target, she could ask whether she wants the same thing and what it would cost to pursue it.",
+    "alternatives": [
+      [
+        "Ordinary curiosity",
+        "Val likes hearing how relatives are getting on and does not intend to rank them."
+      ],
+      [
+        "A practical comparison",
+        "Lyra wants more contact and her cousin's approach offers useful ideas."
+      ],
+      [
+        "Family ranking",
+        "Approval repeatedly depends on relative performance, creating a contest between people with different needs."
+      ],
+      [
+        "Status-oriented evaluation",
+        "Almost every topic becomes a question of who is doing better. The repeated shift may make it difficult to relate to people on other terms."
+      ]
+    ],
+    "strategies": [
+      [
+        "Bring the conversation back",
+        "You can say 'I was actually telling you how nice the walk was.'"
+      ],
+      [
+        "Ask what the comparison is supposed to help with",
+        "If there is a real difficulty, use information that fits it."
+      ],
+      [
+        "Choose a personal criterion",
+        "If you want more satisfying friendships, consider time spent together and whether you feel understood instead of simply counting contacts."
+      ],
+      [
+        "Decline a family competition",
+        "You need not discuss which relative is ahead. You can celebrate someone else's experience without using it as a benchmark."
+      ],
+      [
+        "If you recognise the habit in yourself",
+        "Try asking somebody what they enjoyed before asking how it compares with another person's experience."
+      ]
+    ],
+    "followContext": "Val asks about Lyra's social plans the next time they speak.",
+    "follow": [
+      [
+        "Val",
+        "Are you seeing that group again?"
+      ],
+      [
+        "Lyra",
+        "Yeah, we're thinking of meeting at someone's house."
+      ],
+      [
+        "Val",
+        "That sounds nice. Do you like that better than going out?"
+      ],
+      [
+        "Lyra",
+        "I do. It's easier to catch up."
+      ],
+      [
+        "Val",
+        "I always liked having a few friends I could properly talk to."
+      ],
+      [
+        "Lyra",
+        "That's what I've been enjoying."
+      ]
+    ],
+    "followAnalysis": "They can discuss preferences without deciding whose social life is more impressive. Lyra can still make changes if she wants more contact, but the reason comes from her own experience.",
+    "transfer": [
+      [
+        "A relative asks about your relationship",
+        "They compare it with a sibling's relationship.",
+        "Discuss what works for the people involved."
+      ],
+      [
+        "Friends compare hobbies",
+        "Enjoyment becomes a ranking of skill.",
+        "Return to what you want from the hobby."
+      ],
+      [
+        "A family compares appearances",
+        "You feel obliged to improve to remain ahead.",
+        "Choose whether you wish to engage in that discussion."
+      ]
+    ],
+    "reflection": "We can learn something from other people's lives without turning those lives into a measurement of our own.",
+    "reflectionNote": "Before a comparison becomes a goal, ask whether it gives you information you actually need.",
+    "homework": {
+      "title": "What is this comparison for?",
+      "purpose": "Use this when a conversation leaves you feeling behind.",
+      "prompts": [
+        [
+          "The comparison",
+          "Who or what am I being compared with?"
+        ],
+        [
+          "The implied standard",
+          "What is supposed to make somebody better off?"
+        ],
+        [
+          "My original view",
+          "How did I feel about my situation before the comparison?"
+        ],
+        [
+          "What I want",
+          "Is there a real change I would like to make for my own reasons?"
+        ],
+        [
+          "My response",
+          "What would I say or do if I declined the ranking?"
+        ]
+      ],
+      "finish": "Use comparisons that offer information relevant to your own aims. You can leave other rankings unanswered."
+    }
+  },
+  "01-012": {
+    "headline": "When knowing impressive people becomes part of how someone establishes their own worth",
+    "intro": "It is natural to be proud of people we love. Sometimes, though, their success begins to do a different job in a conversation: it becomes a reason why we should be regarded as more important ourselves.",
+    "context": "Lyra is arranging a small gathering with her friend Jules. Jules repeatedly mentions a well-known person they recently met through a relative.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Are you still coming on Saturday?"
+      ],
+      [
+        "Jules",
+        "Probably. Depends if that friend of my cousin's is around."
+      ],
+      [
+        "Lyra",
+        "Who?"
+      ],
+      [
+        "Jules",
+        "The musician I told you about. We've met a couple of times now."
+      ],
+      [
+        "Lyra",
+        "Oh yeah. I remember."
+      ],
+      [
+        "Jules",
+        "Everyone wants to meet them. I can actually get invited to these things now."
+      ],
+      [
+        "Lyra",
+        "That's nice. We were thinking of having dinner together."
+      ],
+      [
+        "Jules",
+        "I'll tell you about some of the people I know when I see you. You wouldn't believe it."
+      ],
+      [
+        "Lyra",
+        "I'd like to hear about how you're getting on, too."
+      ],
+      [
+        "Jules",
+        "This is how I'm getting on. I've got much better connections now."
+      ],
+      [
+        "Lyra",
+        "What do you like about spending time with them?"
+      ],
+      [
+        "Jules",
+        "I don't know them that well. I just feel like people take me more seriously since they know I've met them."
+      ],
+      [
+        "Lyra",
+        "I'd still want you at dinner if you'd never met them."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Reflective voice",
+        "Jules sounds pleased to have met someone interesting."
+      ],
+      [
+        "Doubting voice",
+        "Why does it feel as if our plans now matter less?"
+      ],
+      [
+        "Reflective voice",
+        "Maybe the association has become a way for Jules to feel important."
+      ],
+      [
+        "Doubting voice",
+        "I can ask what they want from our friendship rather than compete with somebody I don't know."
+      ]
+    ],
+    "psychology": "Prestige-by-association describes the use of another person's standing to support one's own social image. Social psychologists have studied a related phenomenon called basking in reflected glory: identifying oneself with a successful person or group, even when one had little to do with the success. Jules has met somebody admired by others. Their interest in the connection appears to include the change it produces in how other people regard them.",
+    "moments": [
+      [
+        "The connection is offered as information about Jules",
+        "We've met a couple of times now.",
+        "Meeting somebody can be an interesting experience in its own right. Jules soon describes it in terms of what the connection allows them to access and how others see them. The story becomes evidence about Jules's standing."
+      ],
+      [
+        "The audience enters the story",
+        "Everyone wants to meet them.",
+        "The appeal of the association may depend partly on the value that other people attach to it. If nobody knew the musician, the connection might carry a different meaning. That is distinct from actually enjoying the person's company."
+      ],
+      [
+        "The reason for wanting the association",
+        "People take me more seriously since they know I've met them.",
+        "Jules tells us something about the effect they value. A social association can change the way other people respond. If that becomes a way of feeling acceptable, losing the connection may feel more threatening than simply losing a casual acquaintance."
+      ],
+      [
+        "A relationship with a different basis",
+        "I'd still want you at dinner if you'd never met them.",
+        "Lyra identifies a reason for spending time together that does not depend on the other person's standing. Jules may still value their new experiences. Their friendship need not become an audience for establishing prestige."
+      ]
+    ],
+    "cycle": [
+      "Association with an admired person",
+      "Others respond differently",
+      "The association becomes useful for self-presentation",
+      "Greater attention to visible high-status connections",
+      "Ordinary relationships may feel less rewarding"
+    ],
+    "evidence": [
+      [
+        "birg",
+        "In three field studies involving more than 300 university students, Cialdini and colleagues found that people displayed or described affiliation with their university's football team differently after wins and losses.",
+        "Team affiliation is a group-level example. It is not evidence that every mention of an admired acquaintance is motivated by self-promotion."
+      ],
+      [
+        "impression",
+        "Leary and Kowalski distinguish the motivation to influence other people's impressions from the construction of a particular impression. Mentioning a socially valued connection can contribute to the latter.",
+        "Their model concerns ordinary interpersonal behaviour as well as problematic instances."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose that status opportunities help organise some narcissistic behaviour. The value placed on a connection may be linked to the recognition available through it.",
+        "This theoretical account requires evidence about the person's recurring priorities. It cannot establish Jules's personality."
+      ]
+    ],
+    "synthesis": "The closeness of a connection, its value to the people involved and the impression it creates for outsiders are different things. Lyra may be interested in the connection without accepting its supposed implications for her friend's worth.",
+    "alternatives": [
+      [
+        "Shared pride",
+        "Jules is excited about meeting someone whose work they admire and wants to tell a friend."
+      ],
+      [
+        "A useful connection",
+        "The person genuinely offers information or help relevant to a particular question."
+      ],
+      [
+        "Prestige-by-association",
+        "Jules repeatedly treats the association as proof of personal importance, even when the relationship itself is slight."
+      ],
+      [
+        "Using prestige as authority",
+        "The connection becomes a reason others should accept Jules's opinion or comply with a request. The evidence for that request still needs examination."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about the relationship itself",
+        "What do they enjoy about the person, beyond being able to say they know them?"
+      ],
+      [
+        "Keep shared plans independent",
+        "You can decide what kind of contact works for your friendship without waiting to see whether a more impressive invitation appears."
+      ],
+      [
+        "Assess claims on their merits",
+        "Knowing somebody admired does not establish expertise about an unrelated decision."
+      ],
+      [
+        "Avoid competing through your own connections",
+        "You can remain interested in someone without presenting your friendships as a collection of credentials."
+      ],
+      [
+        "If you notice the pattern in yourself",
+        "Consider which relationships would remain appealing if nobody else knew about them."
+      ]
+    ],
+    "followContext": "Jules confirms the dinner plans a few days later.",
+    "follow": [
+      [
+        "Jules",
+        "I'll be there Saturday. That other thing fell through anyway."
+      ],
+      [
+        "Lyra",
+        "Nice. We've missed having you round."
+      ],
+      [
+        "Jules",
+        "I feel like I haven't got much exciting to tell you now."
+      ],
+      [
+        "Lyra",
+        "That's fine. I wanted to spend time with you."
+      ],
+      [
+        "Jules",
+        "I suppose I was trying to sound interesting."
+      ],
+      [
+        "Lyra",
+        "You can tell me about an ordinary day too."
+      ]
+    ],
+    "followAnalysis": "Jules recognises one possible purpose of the earlier account. Whether they begin to invest more in the friendship will depend on what happens in future, including whether ordinary shared time is given the same consideration.",
+    "transfer": [
+      [
+        "A relative mentions an influential friend",
+        "They treat that connection as proof their advice is right.",
+        "Ask for the reasons behind the advice."
+      ],
+      [
+        "A friend shares photos with admired people",
+        "You begin to feel less interesting to them.",
+        "Discuss what you want from your own friendship."
+      ],
+      [
+        "You introduce a loved one",
+        "You emphasise their status over their qualities.",
+        "Consider what you appreciate about knowing them."
+      ]
+    ],
+    "reflection": "Who we know can influence how other people see us. It does not necessarily tell them much about what it is like to know us.",
+    "reflectionNote": "Relationships have their own value, including those that nobody else finds impressive.",
+    "homework": {
+      "title": "Separate the connection from its prestige",
+      "purpose": "Use this when somebody's connections are making you feel less important, or when you notice yourself relying on those connections for confidence.",
+      "prompts": [
+        [
+          "The connection",
+          "What association is being discussed?"
+        ],
+        [
+          "The actual relationship",
+          "What is known about the contact, and what is being assumed?"
+        ],
+        [
+          "The impression",
+          "What is the association being used to communicate?"
+        ],
+        [
+          "What matters to me",
+          "What do I want from this particular friendship or discussion?"
+        ],
+        [
+          "My decision",
+          "What choice would I make if the other person's standing were irrelevant?"
+        ]
+      ],
+      "finish": "A connection may be genuinely meaningful. Keep any real benefit separate from claims about someone's overall value or authority."
+    }
+  },
+  "01-013": {
+    "headline": "When a conversation feels as if someone else is always watching",
+    "intro": "There are times when it feels as though a person is responding to you for the benefit of an audience. Even when you are alone, their concern may seem to be how the conversation would look to other people.",
+    "context": "Lyra and her partner Tess have spent a relaxed afternoon together. Tess posted a cheerful photo of them. Later, Lyra wants to discuss an unresolved disagreement.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Can we talk about what happened yesterday?"
+      ],
+      [
+        "Tess",
+        "Why now? I've just put up that lovely picture of us."
+      ],
+      [
+        "Lyra",
+        "I liked today. I still wanted to talk about yesterday."
+      ],
+      [
+        "Tess",
+        "Everyone's saying how nice we look together."
+      ],
+      [
+        "Lyra",
+        "What does that have to do with the disagreement?"
+      ],
+      [
+        "Tess",
+        "I don't want us to be one of those couples that are always arguing."
+      ],
+      [
+        "Lyra",
+        "Neither do I. I thought talking about it might help."
+      ],
+      [
+        "Tess",
+        "If people knew we were still going on about it, they'd think something was wrong with us."
+      ],
+      [
+        "Lyra",
+        "We're having this conversation in private."
+      ],
+      [
+        "Tess",
+        "I just hate the idea of people thinking we're not doing well."
+      ],
+      [
+        "Lyra",
+        "I'm more concerned with how we're actually getting on."
+      ],
+      [
+        "Tess",
+        "I know. I just feel embarrassed admitting we didn't sort it."
+      ],
+      [
+        "Lyra",
+        "We can talk about it without telling anybody else."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe asking to talk makes our relationship look bad."
+      ],
+      [
+        "Reflective mind",
+        "Nobody else needs to know we're talking."
+      ],
+      [
+        "Worried mind",
+        "I still don't want Tess to feel embarrassed."
+      ],
+      [
+        "Reflective mind",
+        "I want us to be able to talk about things that matter, even if they don't make a nice story."
+      ]
+    ],
+    "psychology": "Impression management is the way we influence how other people see us. It is an ordinary part of social life. In this example Tess appears to use an imagined audience when evaluating a private exchange. The photograph represents a favourable view of the couple. Talking about an unresolved problem feels incompatible with that view, even though the people who saw the photograph are not present.",
+    "moments": [
+      [
+        "A happy image and an unresolved issue",
+        "I've just put up that lovely picture of us.",
+        "There is nothing inherently dishonest about posting a happy moment after a disagreement. A relationship can contain both experiences. Tess appears to treat the image as a reason not to discuss the problem, however, which gives public representation influence over a private decision."
+      ],
+      [
+        "Observers are brought into the conversation",
+        "If people knew we were still going on about it...",
+        "The hypothetical observers are not providing information about what happened. Tess is anticipating their judgement. An imagined audience can become influential because someone has learned to evaluate their conduct through what others might think."
+      ],
+      [
+        "The feared image",
+        "I hate the idea of people thinking we're not doing well.",
+        "Tess identifies a particular concern about social perception. It might be based on family expectations or earlier experiences of judgement. The prospect of being seen as a couple with difficulties may make admitting those difficulties especially uncomfortable."
+      ],
+      [
+        "The cost of prioritising appearance",
+        "I'm more concerned with how we're actually getting on.",
+        "Lyra wants information that the public image cannot supply. She can enjoy the photograph and ask for a conversation. If a relationship must always appear successful, discussing difficulties may become harder precisely when discussion would help."
+      ]
+    ],
+    "cycle": [
+      "An unresolved disagreement",
+      "A favourable public image",
+      "Imagined judgement of any difficulty",
+      "Pressure to maintain the image",
+      "The private problem remains"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski's two-part model distinguishes why people want to manage others' impressions and how they try to construct those impressions. It helps explain why a person might attend to the difference between a desired image and an actual one.",
+        "The model does not imply that a concern with appearances is pathological."
+      ],
+      [
+        "discrepancy",
+        "Higgins includes both a person's own standpoint and the perceived standpoint of significant others in accounts of self-standards.",
+        "This is a framework for understanding possible discrepancies. Tess's private experiences would need to be explored to establish which standards apply."
+      ],
+      [
+        "morf",
+        "Morf and Rhodewalt consider how regulating a preferred image of oneself can influence interpersonal behaviour. In Tess's situation, a feared impression may compete with the need to resolve a disagreement.",
+        "The model concerns narcissistic processes; the dialogue also fits more ordinary concerns about social judgement."
+      ]
+    ],
+    "synthesis": "Public presentation is necessarily selective. Lyra and Tess can decide what to keep private without allowing their chosen public image to determine whether they are permitted to discuss an actual problem.",
+    "alternatives": [
+      [
+        "A wish for privacy",
+        "Tess genuinely does not want personal disagreements shared outside the relationship. That is compatible with discussing them privately."
+      ],
+      [
+        "Temporary discomfort",
+        "The photograph made Tess happy and she wants to postpone a difficult conversation. A mutually agreed return time may be enough."
+      ],
+      [
+        "An audience-oriented rule",
+        "The couple's conduct repeatedly depends on how it might appear to observers, even when they are alone."
+      ],
+      [
+        "Concealing harmful conduct",
+        "If a person threatens a partner to stop them telling anyone about harm, privacy becomes a safety issue. Seeking confidential support remains an option."
+      ]
+    ],
+    "strategies": [
+      [
+        "Separate private discussion from public disclosure",
+        "You can agree that a personal conversation remains private while still raising the issue."
+      ],
+      [
+        "Ask what judgement the other person fears",
+        "If they are willing to explain, this might reveal an expectation neither of you needs to follow."
+      ],
+      [
+        "Keep the actual problem visible",
+        "Discuss what happened, what it affected and whether anything needs to change."
+      ],
+      [
+        "Review the relationship beyond its appearance",
+        "Consider how safe and enjoyable your private time is, rather than using reactions to photos as evidence."
+      ],
+      [
+        "Protect access to support",
+        "A request for privacy should not remove your freedom to seek confidential help when you are worried or unsafe."
+      ]
+    ],
+    "followContext": "Tess asks if they can revisit the disagreement later that evening.",
+    "follow": [
+      [
+        "Tess",
+        "I've been thinking about yesterday. Can we talk for a bit?"
+      ],
+      [
+        "Lyra",
+        "Yeah. I'm glad you brought it up."
+      ],
+      [
+        "Tess",
+        "I feel a bit silly. Nobody else needs to know what we're saying."
+      ],
+      [
+        "Lyra",
+        "We don't have to prove anything about the relationship tonight."
+      ],
+      [
+        "Tess",
+        "Okay. I want to understand why you were upset."
+      ],
+      [
+        "Lyra",
+        "Thanks. Can we start with what happened when we were making plans?"
+      ]
+    ],
+    "followAnalysis": "Tess is now willing to discuss the private experience without first determining how it would look to somebody else. That creates an opportunity for repair. It is the way they handle the disagreement, rather than how they present it, that will affect their relationship.",
+    "transfer": [
+      [
+        "A family gathering",
+        "Relatives insist nobody can disagree because guests are present.",
+        "Choose an appropriate private time to discuss the issue."
+      ],
+      [
+        "Friends share photos",
+        "Someone feels unable to admit they did not enjoy the event.",
+        "Describe your actual experience to somebody you trust."
+      ],
+      [
+        "A partner wants problems kept private",
+        "You fear being seen as disloyal if you seek help.",
+        "Consider whether privacy leaves room for independent support."
+      ]
+    ],
+    "reflection": "How a relationship looks to other people can become a very different question from how it feels to the people in it.",
+    "reflectionNote": "A happy photograph can be genuine without having to describe every part of the relationship.",
+    "homework": {
+      "title": "Who is this conversation for?",
+      "purpose": "Use this when an imagined audience or the fear of appearances seems to be deciding how you respond.",
+      "prompts": [
+        [
+          "The private issue",
+          "What do I actually want to discuss?"
+        ],
+        [
+          "The audience",
+          "Whose opinion is being considered? Are they present, or am I imagining it?"
+        ],
+        [
+          "The desired image",
+          "What do I fear the issue will make us look like?"
+        ],
+        [
+          "What would help",
+          "What could improve the actual situation?"
+        ],
+        [
+          "Privacy and support",
+          "What would I like to keep private, and who could I safely talk to if I need help?"
+        ]
+      ],
+      "finish": "Decide which audience genuinely needs information. Give the private issue a chance to be addressed on its own terms."
+    }
+  },
+  "01-014": {
+    "headline": "When feeling good about yourself requires never getting anything wrong",
+    "intro": "You can value doing something well and still find that your standards leave very little room for you to be pleased with yourself. Sometimes it is the condition for feeling acceptable that needs attention.",
+    "context": "Lyra has been helping a friend organise a surprise birthday meal. One part of the plan did not go as intended.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Did everyone enjoy the meal?"
+      ],
+      [
+        "Jo",
+        "Yeah, it was really nice."
+      ],
+      [
+        "Lyra",
+        "I got the timings wrong and the food was cold by the time we ate."
+      ],
+      [
+        "Jo",
+        "A couple of things were cold. We warmed them up."
+      ],
+      [
+        "Lyra",
+        "I shouldn't have got anything wrong. I wanted it to be really special."
+      ],
+      [
+        "Jo",
+        "It was special. She was delighted we were all there."
+      ],
+      [
+        "Lyra",
+        "If I'd done it properly I would have been happy with it."
+      ],
+      [
+        "Jo",
+        "What would properly have meant?"
+      ],
+      [
+        "Lyra",
+        "Nothing going wrong. Everyone impressed with everything."
+      ],
+      [
+        "Jo",
+        "Would you need all of that to be true if I'd organised it?"
+      ],
+      [
+        "Lyra",
+        "No. I'd probably thank you for making the effort."
+      ],
+      [
+        "Jo",
+        "Could that count for you too?"
+      ],
+      [
+        "Lyra",
+        "It should. I think I just feel like I have to be exceptional to deserve being proud of myself."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Critical voice",
+        "The food was cold, so I shouldn't be pleased."
+      ],
+      [
+        "Reflective voice",
+        "We were there to celebrate someone. They enjoyed it."
+      ],
+      [
+        "Critical voice",
+        "I still think I could have done better."
+      ],
+      [
+        "Reflective voice",
+        "I can improve the timings next time and appreciate what happened this time."
+      ]
+    ],
+    "psychology": "Conditional self-approval is the practice of withholding positive self-evaluation until a particular standard has been met. Lyra's condition is more demanding than improving the meal. She needs the absence of mistakes and a high level of approval before she can feel pleased with herself. That standard can make a valued act of care feel like an examination.",
+    "moments": [
+      [
+        "An ordinary imperfection",
+        "A couple of things were cold. We warmed them up.",
+        "Jo identifies both the problem and the action taken. The food being cold mattered for a little while. It is possible to learn from it. Lyra's judgement gives that problem authority over the whole event."
+      ],
+      [
+        "What the condition asks of her",
+        "Nothing going wrong. Everyone impressed with everything.",
+        "Some of these requirements are outside Lyra's control. She cannot guarantee every guest's response. A condition that depends on uncertain external outcomes leaves her with no dependable way of deciding that she has done enough."
+      ],
+      [
+        "A standard that differs for other people",
+        "Would you need all of that to be true if I'd organised it?",
+        "Jo's question reveals a difference between Lyra's expectations for herself and for a person she cares about. That is useful because Lyra can recognise an alternative standard that still values effort and care."
+      ],
+      [
+        "Learning without withholding approval",
+        "I can improve the timings next time.",
+        "Lyra identifies a particular skill to improve. There is no practical need to withhold appreciation of the entire meal until that future improvement occurs. The value of a past experience can coexist with knowing how to make a future one better."
+      ]
+    ],
+    "cycle": [
+      "A valued activity",
+      "A demanding condition for self-approval",
+      "One imperfection",
+      "Positive experience discounted",
+      "More effort to meet the same condition next time"
+    ],
+    "evidence": [
+      [
+        "worth",
+        "Crocker and Wolfe's model describes how success and failure in personally important domains can affect self-esteem.",
+        "The model provides an account of contingent self-worth; it does not establish that all high standards are narcissistic."
+      ],
+      [
+        "cost",
+        "Crocker and Park examine circumstances in which the pursuit of self-esteem becomes costly to learning and relationships. Protecting a favourable view of oneself can compete with other goals.",
+        "This broad review supports considering the function of Lyra's standard, rather than treating a single instance as proof of a stable difficulty."
+      ],
+      [
+        "discrepancy",
+        "Higgins's theory relates differences between one's present self and valued self-standards to emotional experience.",
+        "The theory gives a reason to ask which standard Lyra applies. It cannot specify her emotion without her account of it."
+      ]
+    ],
+    "synthesis": "A demanding standard may help someone prepare carefully. Lyra's difficulty is that she uses the same standard to decide whether she deserves any positive self-evaluation. The second judgement need not be required for improvement.",
+    "alternatives": [
+      [
+        "A practical quality standard",
+        "The meal needed to be served hot for a particular reason. Reviewing the timings can solve the problem."
+      ],
+      [
+        "Disappointment after effort",
+        "Lyra wanted the meal to go well and needs a little time to recover from disappointment."
+      ],
+      [
+        "Conditional self-approval",
+        "She routinely refuses to acknowledge any value in an outcome unless all the conditions have been met."
+      ],
+      [
+        "An externally imposed expectation",
+        "If relatives routinely criticise anything short of perfection, her standard may be responding to a genuine social pressure."
+      ]
+    ],
+    "strategies": [
+      [
+        "Define the purpose of the activity",
+        "What did you want the other person to experience? Ask whether that happened."
+      ],
+      [
+        "Identify the useful improvement",
+        "Choose the specific change that would help next time. You can stop reviewing once there is nothing further to learn."
+      ],
+      [
+        "Make the criterion attainable",
+        "Decide what would count as a caring effort even if some details go wrong."
+      ],
+      [
+        "Practise receiving appreciation",
+        "If someone thanks you, try accepting what they said without immediately listing every reason you think they are wrong."
+      ],
+      [
+        "Notice the people who set impossible conditions",
+        "If affection regularly depends on flawless performance, consider the actual relationship expectations and what you can change."
+      ]
+    ],
+    "followContext": "When Jo thanks her again for the meal, Lyra responds a little differently.",
+    "follow": [
+      [
+        "Jo",
+        "Thanks again for yesterday. She loved it."
+      ],
+      [
+        "Lyra",
+        "I'm glad. I really enjoyed getting everyone together."
+      ],
+      [
+        "Jo",
+        "You did a lot."
+      ],
+      [
+        "Lyra",
+        "Thanks. I'll probably start the food a bit later next time."
+      ],
+      [
+        "Jo",
+        "We can sort it together."
+      ],
+      [
+        "Lyra",
+        "That would be nice."
+      ]
+    ],
+    "followAnalysis": "Lyra can take in appreciation while retaining a specific idea for improving the meal. She has not had to lower the importance of caring about her friend. She has made the conditions for recognising her own effort more workable.",
+    "transfer": [
+      [
+        "A friend gives you a compliment",
+        "You immediately name every flaw.",
+        "Accept the specific compliment without deciding it covers everything."
+      ],
+      [
+        "A family plan goes wrong",
+        "You dismiss the entire day.",
+        "Identify what still mattered about the time together."
+      ],
+      [
+        "You fail to meet a promise perfectly",
+        "You feel unable to be proud of anything.",
+        "Repair the part that needs repair and retain other evidence about yourself."
+      ]
+    ],
+    "reflection": "A standard can help us improve something without being the condition on which we allow ourselves to appreciate it.",
+    "reflectionNote": "The fact that we can learn from an experience does not mean the experience had no value.",
+    "homework": {
+      "title": "Make your standard workable",
+      "purpose": "Use this when an imperfection prevents you from appreciating an otherwise worthwhile experience.",
+      "prompts": [
+        [
+          "The purpose",
+          "What did I want to give or experience?"
+        ],
+        [
+          "My condition",
+          "What had to happen before I would let myself feel pleased?"
+        ],
+        [
+          "What occurred",
+          "What went well, and what actually needs changing?"
+        ],
+        [
+          "A reasonable standard",
+          "What would I expect of somebody I love?"
+        ],
+        [
+          "One useful adjustment",
+          "What can I improve without withholding all appreciation?"
+        ]
+      ],
+      "finish": "Separate the improvement you intend to make from the appreciation you can allow now."
+    }
+  },
+  "01-015": {
+    "headline": "When someone's confidence seems to get louder after a setback",
+    "intro": "You might expect somebody to become less sure of themselves after making a mistake. Sometimes the opposite happens. They begin talking about how much better they are than everybody else, even when that has little to do with what happened.",
+    "context": "Lyra and her friend Kit tried making something together. The result did not turn out as Kit expected. Lyra suggests they try a simpler approach next time.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I think we might have missed a step earlier."
+      ],
+      [
+        "Kit",
+        "No, I know how to do this."
+      ],
+      [
+        "Lyra",
+        "I don't think either of us followed that bit of the instructions."
+      ],
+      [
+        "Kit",
+        "I've made things much more difficult than this."
+      ],
+      [
+        "Lyra",
+        "I know. We could just try again."
+      ],
+      [
+        "Kit",
+        "I'm usually the person people ask for help with stuff like this."
+      ],
+      [
+        "Lyra",
+        "Nobody's questioning whether you're good at it."
+      ],
+      [
+        "Kit",
+        "Most people wouldn't even know where to start."
+      ],
+      [
+        "Lyra",
+        "We don't need to compare ourselves to anyone else."
+      ],
+      [
+        "Kit",
+        "I just feel stupid that it didn't work."
+      ],
+      [
+        "Lyra",
+        "It was quite fiddly. We can look at what went wrong."
+      ],
+      [
+        "Kit",
+        "I hate getting things wrong when someone else is there."
+      ],
+      [
+        "Lyra",
+        "You can get something wrong with me. I get things wrong too."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Should I just tell Kit they're much better at this than me?"
+      ],
+      [
+        "Reflective mind",
+        "Would that help us understand the mistake?"
+      ],
+      [
+        "Worried mind",
+        "It might make them feel better."
+      ],
+      [
+        "Reflective mind",
+        "I could acknowledge the things they're good at without making a competition out of this."
+      ]
+    ],
+    "psychology": "Self-enhancement describes ways of maintaining or improving one's view of oneself. When a preferred self-image is threatened, people can attempt to restore it by drawing attention to favourable information. Kit's claims about previous skill become more emphatic after a mistake. This sequence could be a way of countering the embarrassment they subsequently describe.",
+    "moments": [
+      [
+        "A correctable difficulty",
+        "We might have missed a step earlier.",
+        "The problem can be investigated by checking the instructions. Lyra proposes an explanation that does not require a judgement about either person's general ability."
+      ],
+      [
+        "Moving to another kind of evidence",
+        "I've made things much more difficult than this.",
+        "Kit's previous achievements may establish real skill. They cannot explain which step was missed today. Their use here appears to be less about solving the problem and more about preventing an unfavourable impression."
+      ],
+      [
+        "Introducing a comparison",
+        "Most people wouldn't even know where to start.",
+        "Kit begins to evaluate their position relative to others. If the important goal is feeling superior, recalling a group of less experienced people can temporarily provide a more favourable comparison. It leaves the original difficulty unexplained."
+      ],
+      [
+        "Naming the vulnerable experience",
+        "I just feel stupid that it didn't work.",
+        "Kit identifies embarrassment directly. The preceding statements may have protected them from that feeling. This is more plausible because Kit has described the experience; a confident boast without this information would not establish hidden shame."
+      ],
+      [
+        "What Lyra is being asked to supply",
+        "Should I just tell Kit they're much better at this than me?",
+        "Reassuring somebody about a genuine skill can be kind. A repeated requirement that Lyra establish Kit's superiority would make her responsible for maintaining a ranking. She can respond to the embarrassment without treating inferiority as the only alternative."
+      ]
+    ],
+    "cycle": [
+      "A setback",
+      "A possible threat to a preferred self-image",
+      "Claims about previous success intensify",
+      "Comparative reassurance may briefly help",
+      "The original task is still unresolved"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "The dynamic self-regulatory model explains why narcissistic self-enhancement may vary in response to social information. A setback provides one context in which someone might try to restore a desired image.",
+        "The model offers a possible interpretation, not a universal rule that boasting conceals insecurity."
+      ],
+      [
+        "fluctuation",
+        "Geukes and colleagues examined self-esteem dynamics in one laboratory and two field studies with 596 participants. They distinguished the associations of narcissistic admiration and rivalry with self-esteem levels and variability.",
+        "The results caution against treating narcissism as a single kind of fragile self-esteem. They do not reveal Kit's internal state."
+      ],
+      [
+        "threat",
+        "Bushman and Baumeister studied aggression after praise or insult in two experiments, finding that the combination of narcissism and insult predicted greater aggression towards the person providing the insult.",
+        "The study concerns laboratory aggression. Kit's example involves self-praise without aggression, so the finding provides context for threat responses rather than direct evidence of this sequence."
+      ]
+    ],
+    "synthesis": "Confidence expressed immediately after a setback can have several purposes. We have some evidence in this case that Kit feels exposed by the mistake. The most useful conversation is one that gives both people access to the information needed to solve it.",
+    "alternatives": [
+      [
+        "Accurate reassurance about ability",
+        "Kit recalls previous experience to remind themselves that a difficult attempt need not discourage them."
+      ],
+      [
+        "Defensive self-enhancement",
+        "They repeatedly invoke unrelated success to avoid considering a present error."
+      ],
+      [
+        "A misunderstanding of the feedback",
+        "Kit hears Lyra's suggestion as a claim that they lack skill. Clarifying the request may help."
+      ],
+      [
+        "Escalating hostility",
+        "If corrections lead to insults or threats, attention needs to move to the effect of that behaviour and safety."
+      ]
+    ],
+    "strategies": [
+      [
+        "Return to the shared task",
+        "Ask which step you can check together. You need not settle who is more experienced."
+      ],
+      [
+        "Acknowledge the actual feeling",
+        "If the person says they are embarrassed, listen without agreeing that making a mistake establishes incompetence."
+      ],
+      [
+        "Do not get drawn into a comparison",
+        "You can say 'I don't think we need to work out who's better. I want us to finish this.'"
+      ],
+      [
+        "Allow a break if needed",
+        "If the person is too upset to continue, choose whether to resume later or complete your own part."
+      ],
+      [
+        "If you recognise this in yourself",
+        "Notice the urge to talk about unrelated achievements. Give yourself a little time and see whether you can discuss the particular setback."
+      ]
+    ],
+    "followContext": "Kit asks Lyra whether they can try again another day.",
+    "follow": [
+      [
+        "Kit",
+        "I found the bit we missed in the instructions."
+      ],
+      [
+        "Lyra",
+        "Oh, which bit?"
+      ],
+      [
+        "Kit",
+        "We were supposed to leave it longer before doing the next step."
+      ],
+      [
+        "Lyra",
+        "That makes sense."
+      ],
+      [
+        "Kit",
+        "I think I was embarrassed that I'd said I knew how to do it."
+      ],
+      [
+        "Lyra",
+        "We can just try it again if you want."
+      ],
+      [
+        "Kit",
+        "Yeah. Let's do that."
+      ]
+    ],
+    "followAnalysis": "The error is now possible to discuss. Kit's earlier confidence need not be disputed in its entirety. They can return to the activity with a more accurate understanding of what went wrong.",
+    "transfer": [
+      [
+        "A friend loses a game",
+        "They start recounting past victories.",
+        "Let them have their achievements while keeping the current outcome clear."
+      ],
+      [
+        "A relative gets a fact wrong",
+        "They mention unrelated qualifications.",
+        "Return to the particular fact if accuracy matters."
+      ],
+      [
+        "You struggle with something in front of a loved one",
+        "You feel the urge to prove you are better at something else.",
+        "Name the difficulty and ask for help if you want it."
+      ]
+    ],
+    "reflection": "Sometimes the confidence a person expresses after a mistake tells us more about what the mistake means to them than about their ability.",
+    "reflectionNote": "There is room for somebody to be capable and still need to check an instruction.",
+    "homework": {
+      "title": "The setback and the self-image",
+      "purpose": "Use this when a mistake has become a conversation about somebody's general superiority or competence.",
+      "prompts": [
+        [
+          "The specific setback",
+          "What happened that can actually be investigated?"
+        ],
+        [
+          "The image at stake",
+          "What favourable view of themselves or myself seems relevant? What is known versus inferred?"
+        ],
+        [
+          "The extra claims",
+          "Which achievements or comparisons were introduced? Are they relevant?"
+        ],
+        [
+          "The useful information",
+          "What fact, correction or skill would help with the problem?"
+        ],
+        [
+          "A response",
+          "How can I return to the issue without insulting anybody or proving a ranking?"
+        ]
+      ],
+      "finish": "Identify one action that addresses the setback. If you are facing threats or aggression, prioritise distance and support instead."
+    }
+  },
+  "01-016": {
+    "headline": "When compliments become necessary to feel steady again",
+    "intro": "A compliment can change a person's day. The difficulty begins when they feel unable to recover from an ordinary doubt unless somebody else supplies the particular kind of praise they need.",
+    "context": "Lyra's close friend Ren has shared a photo with her and is feeling unsure about how they look. Ren has received positive comments but continues asking Lyra what she thinks.",
+    "dialogue": [
+      [
+        "Ren",
+        "Do you think I look good in that photo?"
+      ],
+      [
+        "Lyra",
+        "Yeah, I like it."
+      ],
+      [
+        "Ren",
+        "Good compared with my other photos?"
+      ],
+      [
+        "Lyra",
+        "I like the expression in this one."
+      ],
+      [
+        "Ren",
+        "But do I actually look attractive?"
+      ],
+      [
+        "Lyra",
+        "Yes."
+      ],
+      [
+        "Ren",
+        "You'd tell me if I didn't, wouldn't you?"
+      ],
+      [
+        "Lyra",
+        "I would tell you if you wanted an opinion about the photo."
+      ],
+      [
+        "Ren",
+        "I felt better when you said I looked good. Now I'm wondering whether you just said it to be nice."
+      ],
+      [
+        "Lyra",
+        "What are you hoping I'd say?"
+      ],
+      [
+        "Ren",
+        "I don't know. I need to feel like I'm someone people would notice."
+      ],
+      [
+        "Lyra",
+        "I can tell you I like the photo. I don't think I can prove that to you every time you feel unsure."
+      ],
+      [
+        "Ren",
+        "I know. I just don't feel quite right until somebody says it."
+      ],
+      [
+        "Lyra",
+        "Do you want to talk about what made you feel unsure in the first place?"
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should give Ren a more convincing compliment."
+      ],
+      [
+        "Reflective mind",
+        "I've told them what I think. Would another answer provide any new information?"
+      ],
+      [
+        "Worried mind",
+        "I don't want them to feel rejected."
+      ],
+      [
+        "Reflective mind",
+        "I can offer company without trying to decide their worth for them."
+      ]
+    ],
+    "psychology": "Praise can provide information about how another person sees us. It can also change how we feel in the moment. Admiration as regulation concerns the second function when someone repeatedly depends on admiration to restore a preferred sense of themselves. Ren describes a brief improvement followed by renewed doubt. The question has expanded from the quality of the photo to whether Ren is the kind of person others will notice.",
+    "moments": [
+      [
+        "A question that can be answered",
+        "Do you think I look good in that photo?",
+        "Lyra can offer her own opinion. That is reasonable information to request. There is no reliable way for her to provide a verdict on how everybody would respond to Ren's appearance."
+      ],
+      [
+        "The answer becomes increasingly demanding",
+        "Good compared with my other photos?",
+        "Ren changes the question after receiving a positive answer. They may be looking for a degree of approval that establishes more than Lyra's initial response. If the desired conclusion changes each time, the source of uncertainty remains available."
+      ],
+      [
+        "The feeling temporarily changes",
+        "I felt better when you said I looked good.",
+        "Ren gives direct evidence about the function of the compliment. If requesting praise repeatedly reduces distress, there is a reason the behaviour might recur. The temporary benefit explains why Ren might keep asking even though the answer has little lasting effect."
+      ],
+      [
+        "A particular kind of self-evaluation",
+        "I need to feel like I'm someone people would notice.",
+        "There is a possible shift from wanting to feel accepted by a friend to wanting to feel exceptional or socially visible. That distinction matters in a narcissism course. Neither an interest in appearance nor insecurity alone establishes narcissism."
+      ],
+      [
+        "A different form of support",
+        "Do you want to talk about what made you feel unsure in the first place?",
+        "Lyra offers interest in Ren's experience rather than another verdict. Ren may want to accept that support or take some time. Lyra can retain her own choice about whether to continue providing repeated evaluations."
+      ]
+    ],
+    "cycle": [
+      "Doubt about self-image",
+      "Request for admiration",
+      "Temporary relief",
+      "The answer is questioned",
+      "A stronger compliment is sought"
+    ],
+    "evidence": [
+      [
+        "worth",
+        "Crocker and Wolfe examine how valued contingencies can influence fluctuations in self-esteem. Appearance and other sources of approval can become particularly important to someone's self-evaluation.",
+        "The model is applicable well beyond narcissism and does not make seeking appearance feedback pathological."
+      ],
+      [
+        "fluctuation",
+        "Geukes and colleagues distinguish admiration and rivalry in their analysis of momentary and longer-term self-esteem fluctuations. The research resists treating all narcissistic expressions as one form of instability.",
+        "Ren's pattern is one fictional example. A trait cannot be established from the fluctuation described here."
+      ],
+      [
+        "narq",
+        "Back and colleagues' model identifies an admiration-related route towards maintaining a favourable self-view. Social recognition may be important to that route.",
+        "The questionnaire-based construct differs from seeking reassurance about a photograph. More evidence would be needed to link the behaviour to this specific trait."
+      ]
+    ],
+    "synthesis": "Ren may be asking for praise because it changes a feeling that is difficult to tolerate. Lyra can distinguish her opinion of a photo from a much larger request to determine Ren's standing. This creates room for other kinds of support.",
+    "alternatives": [
+      [
+        "Ordinary feedback",
+        "Ren is choosing a photo and wants a friend's opinion. A specific answer is enough."
+      ],
+      [
+        "Body-image concerns or social anxiety",
+        "Ren fears scrutiny or rejection. The function may be reducing a fear of negative evaluation rather than seeking superiority."
+      ],
+      [
+        "A need for affection",
+        "They want to feel cared for by Lyra and are using compliments as an indirect way of requesting closeness."
+      ],
+      [
+        "Admiration-dependent regulation",
+        "They repeatedly need confirmation of exceptional desirability or importance to restore their self-image."
+      ]
+    ],
+    "strategies": [
+      [
+        "Provide a genuine response once",
+        "Give the opinion or affection you actually want to offer. You do not need to make each compliment stronger than the last."
+      ],
+      [
+        "Ask what sort of support is wanted",
+        "If the concern persists, offer to listen or spend time together instead of repeatedly rating the person's appearance."
+      ],
+      [
+        "Try a brief delay if you are the one asking",
+        "Notice whether the urge changes without another answer. If you want useful feedback later, ask the specific question."
+      ],
+      [
+        "Distinguish appreciation from exceptionalism",
+        "If you need to feel better than other people before a compliment counts, consider whether that condition is making praise harder to enjoy."
+      ],
+      [
+        "Look for persistent distress",
+        "If appearance concerns occupy much of someone's time or interfere with life, appropriate support may help identify the problem."
+      ]
+    ],
+    "followContext": "Ren sends Lyra a message after considering which photo to keep.",
+    "follow": [
+      [
+        "Ren",
+        "I think I'm keeping the one I liked before I started asking everyone."
+      ],
+      [
+        "Lyra",
+        "The one you sent me?"
+      ],
+      [
+        "Ren",
+        "Yeah. I still feel a bit unsure."
+      ],
+      [
+        "Lyra",
+        "Want to talk for a bit?"
+      ],
+      [
+        "Ren",
+        "That would be nice. I don't think I need another opinion on the photo."
+      ],
+      [
+        "Lyra",
+        "Okay. How was the rest of your day?"
+      ]
+    ],
+    "followAnalysis": "Ren can remain uncertain without requiring Lyra to remove every doubt through praise. Lyra offers a form of contact that does not depend on evaluating appearance. If Ren actually needs feedback on a practical choice, that option is still available.",
+    "transfer": [
+      [
+        "A partner asks repeatedly whether they are desirable",
+        "Each answer is dismissed as insufficient.",
+        "Ask whether they want affection, information or help with distress."
+      ],
+      [
+        "A friend doubts an achievement",
+        "They need others to say it was exceptional.",
+        "Discuss what they liked about it before the doubts arose."
+      ],
+      [
+        "You seek compliments after feeling criticised",
+        "Your confidence returns only briefly.",
+        "Notice the sequence and consider a different way to respond to the feeling."
+      ]
+    ],
+    "reflection": "A compliment can tell us what someone appreciates about us. It may be asking too much of it to make every uncertainty about ourselves disappear.",
+    "reflectionNote": "We can enjoy admiration and still develop other ways to respond when we feel unsure.",
+    "homework": {
+      "title": "What am I hoping the compliment will do?",
+      "purpose": "Use this when you want to ask for another compliment, or someone repeatedly asks you for one.",
+      "prompts": [
+        [
+          "The trigger",
+          "What brought the doubt or request on?"
+        ],
+        [
+          "The answer already received",
+          "What has actually been said?"
+        ],
+        [
+          "The hoped-for effect",
+          "Do I want information, affection, a sense of being noticed, or relief from doubt?"
+        ],
+        [
+          "Another response",
+          "What support or action might fit that need without another verdict?"
+        ],
+        [
+          "My next choice",
+          "What would I like to do now, and what would be a reasonable limit?"
+        ]
+      ],
+      "finish": "If the question has already been answered, try a short period of doing something else or asking for company. You can still ask a meaningful new question when you need information."
     }
   }
 };
