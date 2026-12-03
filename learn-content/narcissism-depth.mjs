@@ -215,9 +215,19 @@ export const literature = {
     "url": "https://pubmed.ncbi.nlm.nih.gov/11414368/"
   },
   "coercion": {
-    "name": "Johnson et al. (2018)",
+    "name": "Dichter et al. (2018)",
     "title": "Coercive control in intimate partner violence: Relationship with women's experience of violence, use of violence, and danger",
     "url": "https://pubmed.ncbi.nlm.nih.gov/30555730/"
+  },
+  "perspective": {
+    "name": "Hepper, Hart & Sedikides (2014)",
+    "title": "Moving Narcissus: Can narcissists be empathic?",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24878930/"
+  },
+  "envy": {
+    "name": "Krizan & Johar (2012)",
+    "title": "Envy divides the two faces of narcissism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22224975/"
   }
 };
 export const narcissismDepth = {
@@ -15195,6 +15205,1886 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Do not save or write sensitive details where another person can access them. Seek specialist help for coercion or danger; use emergency services in immediate danger."
+    }
+  },
+  "01-X001": {
+    "headline": "When losing a little status makes somebody insist they were above it all along",
+    "intro": "A friend loses a game they expected to win and suddenly tells you the game is beneath them. The result has not changed, but the meaning they give it has.",
+    "context": "Lyra and her friend Felix have been playing a board game. Felix loses to a friend who has only recently learnt the rules.",
+    "dialogue": [
+      [
+        "Felix",
+        "I thought I'd win that."
+      ],
+      [
+        "Lyra",
+        "It was close until the last round."
+      ],
+      [
+        "Felix",
+        "I wasn't really trying."
+      ],
+      [
+        "Lyra",
+        "You seemed quite invested."
+      ],
+      [
+        "Felix",
+        "It's a game for people who can't play anything complicated."
+      ],
+      [
+        "Lyra",
+        "Noah did well, though."
+      ],
+      [
+        "Felix",
+        "He got lucky. I'd beat him at anything that mattered."
+      ],
+      [
+        "Lyra",
+        "He made some good decisions."
+      ],
+      [
+        "Felix",
+        "I hate losing to somebody who hasn't played before."
+      ],
+      [
+        "Lyra",
+        "I get that it's disappointing."
+      ],
+      [
+        "Felix",
+        "I suppose I wanted everyone to see that I was good at it."
+      ],
+      [
+        "Lyra",
+        "You can be good at it and still lose today."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Was Felix really uninterested in winning?"
+      ],
+      [
+        "Reflective mind",
+        "His evaluation of the game changed after the result."
+      ],
+      [
+        "Curious mind",
+        "Maybe he is just disappointed."
+      ],
+      [
+        "Reflective mind",
+        "Can he acknowledge the disappointment without taking Noah's achievement away?"
+      ]
+    ],
+    "psychology": "Self-enhancement involves processes that favour a positive view of oneself. After a status loss, a person may restore their preferred self-evaluation by discounting the significance of the activity, attributing another's success to luck, or emphasising a different ability. These explanations may sometimes be factually warranted. The clue here is the timing of the changed standard and the absence of supporting evidence, rather than any single defensive remark. Felix's admission gives us a more plausible account of why the outcome mattered.",
+    "moments": [
+      [
+        "The standard changes after the outcome",
+        "I wasn't really trying.",
+        "Felix introduces an explanation that reduces what the loss says about his ability. We do not know how hard he tried; the explanation should be assessed rather than dismissed."
+      ],
+      [
+        "The activity is devalued",
+        "It's a game for people who can't play anything complicated.",
+        "The judgement of the game now protects Felix from being assessed by its result. Other participants' enjoyment is diminished in the process."
+      ],
+      [
+        "The winner's agency is removed",
+        "He got lucky.",
+        "Luck might contribute, but Lyra saw good decisions. A fair account can include both chance and skill."
+      ],
+      [
+        "A status concern is recognised",
+        "I wanted everyone to see that I was good at it.",
+        "This makes the personal meaning of losing clearer. It is possible to address embarrassment without revising everybody else's value."
+      ]
+    ],
+    "cycle": [
+      "Expected recognition",
+      "An unfavourable outcome",
+      "Threat to self-evaluation",
+      "The outcome or winner is discounted",
+      "Positive self-evaluation may recover at a relational cost"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "Morf and Rhodewalt model narcissism as dynamic self-regulation involving social feedback and self-evaluative processes.",
+        "The model proposes mechanisms; it cannot establish which one Felix uses."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose admiration and rivalry pathways by which people may pursue status and respond to threats to it.",
+        "A competitive reaction during a game is insufficient evidence of a stable status motive."
+      ],
+      [
+        "envy",
+        "Krizan and Johar found that vulnerable narcissism was related to envy and pleasure at others' misfortune more consistently than grandiosity across three studies.",
+        "The results caution against assuming that everybody who boasts after losing is envious."
+      ]
+    ],
+    "synthesis": "The question is whether Felix can let the result supply information without treating it as a permanent verdict on his standing. His friends' success need not disappear for his competence to remain intact.",
+    "alternatives": [
+      [
+        "Actual luck",
+        "The rules involve substantial chance and the outcome does not reliably measure skill."
+      ],
+      [
+        "Temporary frustration",
+        "Felix says something dismissive, then recognises Noah's contribution."
+      ],
+      [
+        "Defensive revaluation",
+        "He repeatedly changes the criteria for success after losing."
+      ],
+      [
+        "Persistent rivalry",
+        "Others are belittled whenever their performance threatens his standing."
+      ]
+    ],
+    "strategies": [
+      [
+        "Keep the result specific",
+        "Describe what happened in this game rather than who is generally superior."
+      ],
+      [
+        "Allow disappointment",
+        "There is no need to shame someone for wanting to win."
+      ],
+      [
+        "Retain accurate credit",
+        "Acknowledge another's skill even when luck is relevant."
+      ],
+      [
+        "Decline a ranking argument",
+        "You can enjoy the activity without deciding whose abilities matter most."
+      ],
+      [
+        "Examine repeated conduct",
+        "If shared activities routinely become occasions for humiliation, decide what participation suits you."
+      ]
+    ],
+    "followContext": "Felix mentions the game the following afternoon.",
+    "follow": [
+      [
+        "Felix",
+        "I was annoyed about losing yesterday."
+      ],
+      [
+        "Lyra",
+        "I noticed."
+      ],
+      [
+        "Felix",
+        "Noah did play well."
+      ],
+      [
+        "Lyra",
+        "He did. So did you in the early rounds."
+      ],
+      [
+        "Felix",
+        "I'd like another go. Maybe he'll beat me again."
+      ],
+      [
+        "Lyra",
+        "That sounds like a good game."
+      ]
+    ],
+    "followAnalysis": "Felix acknowledges disappointment and the winner's contribution. Another game can be an activity he enjoys rather than a compulsory opportunity to restore his standing.",
+    "transfer": [
+      [
+        "A friend loses an argument",
+        "They say the topic is trivial.",
+        "Consider whether the topic mattered before the disagreement."
+      ],
+      [
+        "A sibling is surpassed at a hobby",
+        "They call the other's achievement easy.",
+        "Recognise the actual work involved."
+      ],
+      [
+        "You receive less praise than expected",
+        "You decide the event was pointless.",
+        "Wait before revising your view of something you valued."
+      ]
+    ],
+    "reflection": "We sometimes change the value of a result because we do not like what we think it says about us.",
+    "reflectionNote": "It can help to keep the event and the wider evaluation of ourselves apart.",
+    "homework": {
+      "title": "Keep the success criterion stable",
+      "purpose": "Use when a disappointing outcome suddenly changes how you or somebody else values an activity.",
+      "prompts": [
+        [
+          "Before",
+          "What was considered a good outcome beforehand?"
+        ],
+        [
+          "Result",
+          "What happened?"
+        ],
+        [
+          "New explanation",
+          "How was the standard changed afterwards?"
+        ],
+        [
+          "Fair assessment",
+          "What information about skill, luck or circumstance actually supports the change?"
+        ],
+        [
+          "Next choice",
+          "How could I acknowledge the result without diminishing anyone?"
+        ]
+      ],
+      "finish": "Write a description of the outcome that would remain fair whoever had won."
+    }
+  },
+  "01-X002": {
+    "headline": "When two people share an experience but only one gets to decide its story",
+    "intro": "A family memory can mean something different to each person who lived through it. It becomes difficult when one person treats their own account as the version everybody must repeat.",
+    "context": "Lyra and her cousin Niamh helped their grandfather settle into a new home. At dinner Niamh tells the family how the move happened.",
+    "dialogue": [
+      [
+        "Niamh",
+        "I made sure Grandad felt at home straight away."
+      ],
+      [
+        "Lyra",
+        "We spent a lot of time with him that weekend."
+      ],
+      [
+        "Niamh",
+        "He would have been lost if I hadn't been there."
+      ],
+      [
+        "Lyra",
+        "He told me he liked the visits from everybody."
+      ],
+      [
+        "Niamh",
+        "That's not really how it was."
+      ],
+      [
+        "Lyra",
+        "How do you remember it?"
+      ],
+      [
+        "Niamh",
+        "I was the person who made the difference."
+      ],
+      [
+        "Lyra",
+        "You did a lot. I helped him unpack and we went for a walk."
+      ],
+      [
+        "Niamh",
+        "You always have to make yourself part of the story."
+      ],
+      [
+        "Lyra",
+        "I was part of it."
+      ],
+      [
+        "Niamh",
+        "Fine. We both did things."
+      ],
+      [
+        "Lyra",
+        "I'd like us to be able to remember it without competing."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe mentioning my part sounds like I'm asking for praise."
+      ],
+      [
+        "Reflective mind",
+        "I am describing something I actually did."
+      ],
+      [
+        "Worried mind",
+        "She remembers the weekend differently."
+      ],
+      [
+        "Reflective mind",
+        "Her experience can be included without removing mine."
+      ]
+    ],
+    "psychology": "Narrative ownership describes control over how an event is presented and whose contribution or experience is allowed into the account. It overlaps with credit appropriation, but the focus is wider: the story gives people particular roles. Niamh portrays herself as the indispensable helper and Lyra as an unnecessary addition. That may reflect a genuine difference in memory, a wish for recognition, or an effort to preserve an identity as the family caretaker. We can compare the specific roles without deciding whose private interpretation is correct.",
+    "moments": [
+      [
+        "A role is assigned",
+        "He would have been lost if I hadn't been there.",
+        "Niamh supplies a counterfactual in which only her assistance matters. The family has little access to what would actually have happened otherwise."
+      ],
+      [
+        "The account is challenged",
+        "He told me he liked the visits from everybody.",
+        "Lyra introduces Grandad's own experience rather than an alternative claim to sole importance."
+      ],
+      [
+        "A correction is recast as a motive",
+        "You always have to make yourself part of the story.",
+        "The discussion moves from whether Lyra contributed to whether she wants attention. She may want recognition, but that does not make her contribution imaginary."
+      ],
+      [
+        "More than one role is possible",
+        "We both did things.",
+        "This small acknowledgement allows the shared history to become more accurate without denying Niamh's care."
+      ]
+    ],
+    "cycle": [
+      "A shared event",
+      "One person's preferred account dominates",
+      "Other contributions are challenged",
+      "Disagreement becomes a motive accusation",
+      "The story may reinforce an unequal identity"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski distinguish the motivation to manage impressions from the selection of a particular impression to present.",
+        "Their model helps consider the audience's role but cannot determine Niamh's purpose."
+      ],
+      [
+        "morf",
+        "Morf and Rhodewalt describe how interpersonal encounters can contribute to self-regulatory processes in narcissism.",
+        "A repeated family story may be relevant to identity regulation; the theory did not test this particular narrative."
+      ],
+      [
+        "narq",
+        "Back and colleagues distinguish admiration and rivalry, with different implications for interpersonal behaviour.",
+        "The presence of a disputed story is not enough to assign either trait."
+      ]
+    ],
+    "synthesis": "Shared stories need not be perfectly identical. What matters is whether people can describe their actual participation and experience without one person's preferred identity determining everybody's account.",
+    "alternatives": [
+      [
+        "Different memories",
+        "Both cousins recall different parts of the weekend."
+      ],
+      [
+        "Shorthand storytelling",
+        "Niamh speaks about herself because she is describing her experience and clarifies when asked."
+      ],
+      [
+        "Exclusive narrative",
+        "She repeatedly claims the central role and rejects others' factual additions."
+      ],
+      [
+        "A family role expectation",
+        "The family already treats Niamh as the main caretaker, influencing how the event is interpreted."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe your own contribution",
+        "Use concrete details rather than claims about who mattered most."
+      ],
+      [
+        "Include the recipient's perspective",
+        "If appropriate, ask what Grandad experienced rather than speaking for him."
+      ],
+      [
+        "Leave room for memory differences",
+        "Do not demand agreement on every detail."
+      ],
+      [
+        "Correct material omissions",
+        "Where a story affects decisions or relationships, explain what is missing."
+      ],
+      [
+        "Choose whether to participate",
+        "You need not argue over every family story to retain your own account."
+      ]
+    ],
+    "followContext": "Grandad talks to them about the weekend.",
+    "follow": [
+      [
+        "Grandad",
+        "It was lovely having all of you there."
+      ],
+      [
+        "Niamh",
+        "I was glad I could arrange the furniture."
+      ],
+      [
+        "Lyra",
+        "I enjoyed the walk we went on."
+      ],
+      [
+        "Grandad",
+        "I remember that. We found the little garden."
+      ],
+      [
+        "Niamh",
+        "We could visit again on Saturday."
+      ],
+      [
+        "Lyra",
+        "I'd like that."
+      ]
+    ],
+    "followAnalysis": "The account has space for distinct contributions and experiences. Nobody has to erase their own role in order to recognise another person's.",
+    "transfer": [
+      [
+        "A friend retells a holiday story",
+        "Only their decisions are mentioned.",
+        "Add your own recollection without claiming the entire account."
+      ],
+      [
+        "A relative speaks for somebody receiving care",
+        "Their preferences are overlooked.",
+        "Ask the person directly where possible."
+      ],
+      [
+        "You feel proud of a shared success",
+        "You dominate the retelling.",
+        "Mention what others contributed as well as your own part."
+      ]
+    ],
+    "reflection": "A memory can belong to several people without having to mean exactly the same thing to all of them.",
+    "reflectionNote": "Shared history leaves room for more than one participant's voice.",
+    "homework": {
+      "title": "Reconstruct the story from multiple roles",
+      "purpose": "Use when a shared event is repeatedly narrated in a way that erases your experience.",
+      "prompts": [
+        [
+          "The event",
+          "What happened in observable terms?"
+        ],
+        [
+          "My role",
+          "What did I do or experience?"
+        ],
+        [
+          "Their role",
+          "What can I acknowledge about their participation?"
+        ],
+        [
+          "Missing perspectives",
+          "Whose account has not been heard?"
+        ],
+        [
+          "The correction",
+          "Which omission matters for my choices or relationships?"
+        ]
+      ],
+      "finish": "Keep a fair description for yourself. Correct the account when useful and safe, rather than trying to control everyone's recollection."
+    }
+  },
+  "01-X003": {
+    "headline": "When somebody else's praise feels like praise that has been taken away from you",
+    "intro": "Two people can be appreciated at the same time. Yet in some relationships one person's recognition is experienced as a loss of attention for another, even when no one has withdrawn their care.",
+    "context": "Lyra's sister Poppy receives warm congratulations for finishing a course. Their cousin Milo becomes unusually quiet and later speaks to Lyra.",
+    "dialogue": [
+      [
+        "Milo",
+        "Everyone was going on about Poppy tonight."
+      ],
+      [
+        "Lyra",
+        "She's been working towards this for a while."
+      ],
+      [
+        "Milo",
+        "You didn't make that much fuss when I finished mine."
+      ],
+      [
+        "Lyra",
+        "Did you feel we didn't celebrate yours?"
+      ],
+      [
+        "Milo",
+        "I just don't see why hers is such a big deal."
+      ],
+      [
+        "Lyra",
+        "We can talk about what you wanted from us."
+      ],
+      [
+        "Milo",
+        "It feels like she's the impressive one now."
+      ],
+      [
+        "Lyra",
+        "I don't think congratulations have to establish that."
+      ],
+      [
+        "Milo",
+        "I know. I wanted them to be proud of me too."
+      ],
+      [
+        "Lyra",
+        "I am. What did you wish had happened?"
+      ],
+      [
+        "Milo",
+        "Maybe a dinner like this."
+      ],
+      [
+        "Lyra",
+        "We could arrange something if you'd enjoy it. Poppy can have her evening too."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Milo may have been overlooked before."
+      ],
+      [
+        "Reflective mind",
+        "That deserves attention on its own."
+      ],
+      [
+        "Curious mind",
+        "Do we have to reduce Poppy's celebration to address it?"
+      ],
+      [
+        "Reflective mind",
+        "We can consider both."
+      ]
+    ],
+    "psychology": "Recognition scarcity framing treats approval or attention as a fixed resource: another person's praise supposedly reduces one's own value. Attention and time can genuinely be limited, so some disputes about distribution are legitimate. However, the judgement that someone is impressive need not mean somebody else is unimpressive. Milo's comments combine a possible history of insufficient recognition with a comparative interpretation of Poppy's celebration. Distinguishing those elements helps address the real grievance without devaluing her achievement.",
+    "moments": [
+      [
+        "A potentially valid comparison",
+        "You didn't make that much fuss when I finished mine.",
+        "Unequal celebration might be real. It is worth listening rather than immediately treating the remark as jealousy."
+      ],
+      [
+        "A shift towards devaluation",
+        "I don't see why hers is such a big deal.",
+        "The grievance now concerns whether Poppy deserves the attention. Reducing her recognition would not necessarily repair Milo's experience."
+      ],
+      [
+        "Praise is treated as rank",
+        "It feels like she's the impressive one now.",
+        "Milo describes a relative position. His own accomplishment has not changed, though the family's perceived allocation of attention may have."
+      ],
+      [
+        "The need is made independent",
+        "Maybe a dinner like this.",
+        "Milo identifies something he would have enjoyed. It can be considered without cancelling Poppy's celebration."
+      ]
+    ],
+    "cycle": [
+      "Another person receives praise",
+      "Recognition is interpreted as a comparative loss",
+      "Personal value feels threatened",
+      "The other's achievement is diminished or attention redirected",
+      "Competition may recur"
+    ],
+    "evidence": [
+      [
+        "comparison",
+        "Festinger's theory describes social comparison as a means of evaluating opinions and abilities.",
+        "It does not imply all comparisons are competitive or distortions."
+      ],
+      [
+        "envy",
+        "Krizan and Johar reported stronger associations of vulnerable narcissism with envy than grandiose narcissism in their studies.",
+        "Milo's disappointment does not establish envy, a particular trait or a diagnosis."
+      ],
+      [
+        "worth",
+        "Crocker and Wolfe describe self-evaluation tied to outcomes in valued domains.",
+        "This helps consider why comparative approval might matter without establishing Milo's contingency."
+      ]
+    ],
+    "synthesis": "There may be a real unmet need beneath a comparative complaint. It can be investigated without accepting the assumption that somebody else's recognition must be reduced.",
+    "alternatives": [
+      [
+        "Actual unequal treatment",
+        "Milo's similar achievement was genuinely neglected."
+      ],
+      [
+        "A fleeting feeling of envy",
+        "He feels disappointed and lets Poppy enjoy her evening."
+      ],
+      [
+        "Comparative self-worth",
+        "Feeling valued requires being recognised above others."
+      ],
+      [
+        "A recurring family hierarchy",
+        "Praise is routinely allocated through comparison, creating avoidable rivalry."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about the missing recognition",
+        "What did you want to happen when you achieved something?"
+      ],
+      [
+        "Acknowledge real unfairness",
+        "Do not dismiss genuine differences in treatment."
+      ],
+      [
+        "Avoid comparative reassurance",
+        "Praise each person's actual contribution without ranking them."
+      ],
+      [
+        "Protect the celebration",
+        "Do not turn another person's event into a referendum on somebody else's worth."
+      ],
+      [
+        "Review recurring family expectations",
+        "Encourage individual forms of recognition rather than a competition for the same role."
+      ]
+    ],
+    "followContext": "Milo speaks to Poppy the next day.",
+    "follow": [
+      [
+        "Milo",
+        "Congratulations. I didn't really say it last night."
+      ],
+      [
+        "Poppy",
+        "Thank you."
+      ],
+      [
+        "Milo",
+        "I think I was thinking about my own graduation."
+      ],
+      [
+        "Poppy",
+        "I remember that was a big thing for you."
+      ],
+      [
+        "Milo",
+        "It was. Anyway, I'm pleased for you."
+      ],
+      [
+        "Poppy",
+        "Thanks. That means a lot."
+      ]
+    ],
+    "followAnalysis": "Milo can acknowledge his own disappointment without withholding Poppy's recognition. He may still need to discuss his experience with the relevant family members separately.",
+    "transfer": [
+      [
+        "A friend is praised for being kind",
+        "You feel less appreciated.",
+        "Ask about your need for appreciation without diminishing theirs."
+      ],
+      [
+        "Siblings receive different celebrations",
+        "One feels neglected.",
+        "Investigate actual differences in treatment."
+      ],
+      [
+        "You admire one person's ability",
+        "Another demands a ranking.",
+        "Offer specific appreciation rather than a contest."
+      ]
+    ],
+    "reflection": "Somebody else's achievement can remind us of a need we have without being the cause of that need.",
+    "reflectionNote": "Both people's recognition can be considered on its own terms.",
+    "homework": {
+      "title": "Find the missing recognition without taking someone else's",
+      "purpose": "Use when another person's success brings up a sense of being overlooked.",
+      "prompts": [
+        [
+          "Trigger",
+          "Who received recognition, and for what?"
+        ],
+        [
+          "My feeling",
+          "What did that recognition seem to mean about me?"
+        ],
+        [
+          "Actual loss",
+          "Was something genuinely withdrawn or denied?"
+        ],
+        [
+          "Unmet need",
+          "What kind of appreciation or fairness would help?"
+        ],
+        [
+          "Independent response",
+          "What could I ask for while respecting the other person's achievement?"
+        ]
+      ],
+      "finish": "Make any request about your own experience rather than requiring a reduction in someone else's celebration."
+    }
+  },
+  "01-X004": {
+    "headline": "When somebody's understanding of others changes according to who is watching",
+    "intro": "You might see someone respond warmly to an influential friend, then dismiss the very same concern when it comes from somebody with less standing. It is worth asking what changed in the situation.",
+    "context": "Lyra sees her friend Joss comfort a popular member of their group after a difficult conversation. Later, Lyra raises a similar feeling privately.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I felt left out earlier when plans changed."
+      ],
+      [
+        "Joss",
+        "You're making too much of it."
+      ],
+      [
+        "Lyra",
+        "You listened to Aidan when he said the same thing."
+      ],
+      [
+        "Joss",
+        "That was different."
+      ],
+      [
+        "Lyra",
+        "How was it different?"
+      ],
+      [
+        "Joss",
+        "Everyone was there. I didn't want him to feel awkward."
+      ],
+      [
+        "Lyra",
+        "I feel awkward too."
+      ],
+      [
+        "Joss",
+        "I didn't realise you were that upset."
+      ],
+      [
+        "Lyra",
+        "Could you hear what happened before deciding it's minor?"
+      ],
+      [
+        "Joss",
+        "Okay. What were you expecting?"
+      ],
+      [
+        "Lyra",
+        "I thought we'd agreed to tell each other if plans changed."
+      ],
+      [
+        "Joss",
+        "I can understand why it bothered you."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Joss clearly knows how to offer reassurance."
+      ],
+      [
+        "Reflective mind",
+        "His response differed across situations."
+      ],
+      [
+        "Curious mind",
+        "Does that mean he only cares about status?"
+      ],
+      [
+        "Reflective mind",
+        "I need more information about the circumstances and the recurring pattern."
+      ]
+    ],
+    "psychology": "Empathy involves several distinguishable processes, including understanding another's perspective, experiencing concern and expressing that understanding. Capacity and motivation can vary independently. Someone may respond differently when their attention is divided, when the relationship is especially important to them, or when an audience influences their behaviour. Status-contingent empathy is a descriptive hypothesis about a pattern of responsiveness that changes with perceived standing or reputational value. Joss's remarks make the audience relevant but do not establish the full reason for the difference.",
+    "moments": [
+      [
+        "A concern is dismissed",
+        "You're making too much of it.",
+        "Joss assesses the seriousness before understanding what happened. That can leave Lyra unheard even if he means to reassure."
+      ],
+      [
+        "A comparison identifies variability",
+        "You listened to Aidan when he said the same thing.",
+        "Lyra observes a difference in behaviour. The experiences may not have been identical, so the comparison deserves clarification."
+      ],
+      [
+        "An audience consideration",
+        "Everyone was there.",
+        "Joss identifies the public setting as relevant. He may have wanted to avoid embarrassment for Aidan or himself."
+      ],
+      [
+        "Perspective-taking becomes possible",
+        "What were you expecting?",
+        "He asks about Lyra's experience. This helps distinguish a missing understanding from a fixed inability to care."
+      ]
+    ],
+    "cycle": [
+      "A person expresses distress",
+      "The responder evaluates the situation and social stakes",
+      "Responsiveness differs",
+      "Some people feel dismissed or less valued",
+      "Clarification and later conduct provide further evidence"
+    ],
+    "evidence": [
+      [
+        "perspective",
+        "Hepper, Hart and Sedikides examined narcissistic traits and empathy across three studies. Perspective-taking instructions reduced the negative relationship between maladaptive traits and empathic measures in their experiments.",
+        "The participants were not a clinical treatment sample, and brief experimental responses do not establish lasting changes in everyday relationships."
+      ],
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues review the complexity of empathic functioning in narcissistic personality disorder, including capacity and motivational influences.",
+        "Their clinical review does not permit assigning a motive to Joss."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose that perceived status opportunities and threats can influence social behaviour.",
+        "This is a conceptual connection; the paper does not establish that Joss's empathy is status-contingent."
+      ]
+    ],
+    "synthesis": "The capacity to respond with care on one occasion does not guarantee that someone will do so consistently. Examine what influences responsiveness and whether a clearly expressed concern receives respect.",
+    "alternatives": [
+      [
+        "Different circumstances",
+        "Joss understood Aidan's concern better because he had more information."
+      ],
+      [
+        "Limited capacity",
+        "He was tired or distracted when Lyra spoke."
+      ],
+      [
+        "Audience-dependent responsiveness",
+        "Care is offered especially when other people can see it."
+      ],
+      [
+        "A status-linked pattern",
+        "People with greater influence consistently receive consideration that others are denied."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe the mismatch",
+        "Use specific examples, allowing for relevant differences in circumstances."
+      ],
+      [
+        "Clarify what would help",
+        "Ask for listening or a practical response."
+      ],
+      [
+        "Avoid forcing an empathy display",
+        "The goal is meaningful treatment, not a performance of concern."
+      ],
+      [
+        "Observe responsiveness over time",
+        "Notice whether the person adapts when needs become clear."
+      ],
+      [
+        "Use other sources of support",
+        "If care is routinely unavailable, decide how much to rely on this relationship."
+      ]
+    ],
+    "followContext": "Joss contacts Lyra after reflecting on the changed plans.",
+    "follow": [
+      [
+        "Joss",
+        "I think I brushed you off yesterday."
+      ],
+      [
+        "Lyra",
+        "That's how it felt."
+      ],
+      [
+        "Joss",
+        "I was worried about Aidan feeling embarrassed in front of the group."
+      ],
+      [
+        "Lyra",
+        "I can see why. I'd like you to hear me privately too."
+      ],
+      [
+        "Joss",
+        "Fair. I can try to check before assuming."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ]
+    ],
+    "followAnalysis": "Joss acknowledges the difference and offers a change. Lyra can evaluate whether private responsiveness improves without needing to settle a diagnosis.",
+    "transfer": [
+      [
+        "A relative is considerate around guests",
+        "They dismiss family members privately.",
+        "Compare the actual conduct across situations."
+      ],
+      [
+        "A friend gives advice rather than comfort",
+        "They adapt when asked.",
+        "Consider a communication mismatch."
+      ],
+      [
+        "You respond more warmly to somebody you admire",
+        "You overlook another person with similar needs.",
+        "Ask what the second person is experiencing before judging it."
+      ]
+    ],
+    "reflection": "Care is experienced through what people receive, not only through what the person offering it is capable of showing.",
+    "reflectionNote": "Variations in responsiveness can be investigated without reducing people to a single motive.",
+    "homework": {
+      "title": "Compare responsiveness without guessing the motive",
+      "purpose": "Use when somebody appears to offer different levels of care across people or settings.",
+      "prompts": [
+        [
+          "First interaction",
+          "What support was offered, and in what circumstances?"
+        ],
+        [
+          "Second interaction",
+          "What happened when I expressed a similar concern?"
+        ],
+        [
+          "Relevant differences",
+          "What might have changed besides status or audience?"
+        ],
+        [
+          "A clear request",
+          "What kind of response would help me?"
+        ],
+        [
+          "Further evidence",
+          "How do they respond when the need is made explicit?"
+        ]
+      ],
+      "finish": "Retain alternative explanations while deciding what level of reliance is appropriate."
+    }
+  },
+  "01-X005": {
+    "headline": "When an apology seems designed for the people watching rather than the person who was hurt",
+    "intro": "An apology in front of others can be an important public correction. It can also leave the person affected feeling that the main concern was restoring the speaker's image.",
+    "context": "Lyra's friend Tali made an embarrassing remark about her in a group. Tali apologises at the next gathering.",
+    "dialogue": [
+      [
+        "Tali",
+        "I just want everyone to know I'm sorry about what happened."
+      ],
+      [
+        "Lyra",
+        "Thank you."
+      ],
+      [
+        "Tali",
+        "I would never want anyone to think I'm unkind."
+      ],
+      [
+        "Lyra",
+        "Could we talk privately about the comment?"
+      ],
+      [
+        "Tali",
+        "I've apologised in front of everybody."
+      ],
+      [
+        "Lyra",
+        "I appreciate that. I wanted to explain why it bothered me."
+      ],
+      [
+        "Tali",
+        "Can we put it behind us now?"
+      ],
+      [
+        "Lyra",
+        "I'd like to know it won't be repeated."
+      ],
+      [
+        "Tali",
+        "I didn't think it was a big thing."
+      ],
+      [
+        "Lyra",
+        "I don't need a bigger apology. I need that subject left alone."
+      ],
+      [
+        "Tali",
+        "Okay. We can talk after this."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Everyone heard the apology. Maybe I'm expected to be over it."
+      ],
+      [
+        "Reflective mind",
+        "What has the apology actually addressed?"
+      ],
+      [
+        "Worried mind",
+        "It made clear she was sorry."
+      ],
+      [
+        "Reflective mind",
+        "I still need privacy and a change in behaviour."
+      ]
+    ],
+    "psychology": "Image-management apology is a hypothesis about the function of an apology that appears oriented towards restoring social reputation. A public apology is not inherently performative: it can be necessary when a public action harmed somebody's standing. The issue is whether the apology also attends to the affected person's experience and the required repair. Tali speaks about how others might see her, then initially resists further discussion. These details raise a question about priorities but do not establish that her regret is insincere.",
+    "moments": [
+      [
+        "A public response",
+        "I just want everyone to know I'm sorry.",
+        "Tali corrects the public impression that she endorses the remark. That may have some value to Lyra."
+      ],
+      [
+        "The preferred image is stated",
+        "I would never want anyone to think I'm unkind.",
+        "This tells the audience about Tali's self-presentation. It supplies less information about the specific impact on Lyra."
+      ],
+      [
+        "The apology becomes an argument for closure",
+        "I've apologised in front of everybody.",
+        "Public visibility is treated as sufficient reason to stop discussing the issue. Lyra's remaining need is not answered."
+      ],
+      [
+        "The request is narrowed",
+        "I need that subject left alone.",
+        "Lyra clarifies that further declarations are unnecessary. The useful repair is an observable change."
+      ]
+    ],
+    "cycle": [
+      "A public harm occurs",
+      "Reputation may be threatened",
+      "An apology is displayed to the audience",
+      "The affected person is expected to accept closure",
+      "Practical repair may remain unresolved"
+    ],
+    "evidence": [
+      [
+        "apology",
+        "Lewicki and colleagues found that accepting responsibility and offering repair contributed to evaluations of apologies in scenario studies.",
+        "Their research concerns perceived effectiveness, not a test for insincerity in actual apologies."
+      ],
+      [
+        "impression",
+        "Leary and Kowalski's model distinguishes motivation to manage impressions from the behaviour used to construct them.",
+        "An apology may have several simultaneous motives, including regret and concern about reputation."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues discuss how self-focused shame and behaviour-focused guilt can relate differently to reparative responses.",
+        "An observer cannot reliably identify either emotion from the prominence of a public apology alone."
+      ]
+    ],
+    "synthesis": "Evaluate whether the apology corrects the relevant harm. Public acknowledgement and private repair can both be useful, and neither need become a demand for immediate forgiveness.",
+    "alternatives": [
+      [
+        "A necessary public correction",
+        "The apology explicitly counters a misleading impression created before the same audience."
+      ],
+      [
+        "Embarrassment and regret",
+        "Tali worries about being seen as unkind but also attends to Lyra's needs."
+      ],
+      [
+        "Image-oriented closure",
+        "She expects the visible apology to end all further discussion."
+      ],
+      [
+        "Repeated reputation repair",
+        "Public apologies restore approval while harmful behaviour continues privately."
+      ]
+    ],
+    "strategies": [
+      [
+        "Identify the useful part of the public apology",
+        "Has it corrected the public consequence?"
+      ],
+      [
+        "Request private clarification",
+        "Avoid disclosing further sensitive information to the group unnecessarily."
+      ],
+      [
+        "Specify the change",
+        "What should happen differently?"
+      ],
+      [
+        "Retain control of forgiveness",
+        "You need not announce that everything is fine to make the apology look successful."
+      ],
+      [
+        "Assess later behaviour",
+        "If repeated harm involves intimidation or abuse, seek independent support rather than relying on apologies."
+      ]
+    ],
+    "followContext": "Tali speaks to Lyra after the gathering.",
+    "follow": [
+      [
+        "Tali",
+        "I worried everyone thought I'd been awful."
+      ],
+      [
+        "Lyra",
+        "I understand. The subject itself was private."
+      ],
+      [
+        "Tali",
+        "I shouldn't have brought it up."
+      ],
+      [
+        "Lyra",
+        "Please don't mention it again."
+      ],
+      [
+        "Tali",
+        "I won't. I don't need you to tell the group we're fine."
+      ],
+      [
+        "Lyra",
+        "Thank you."
+      ]
+    ],
+    "followAnalysis": "The private conversation addresses the actual concern and removes the pressure to publicly validate the apology. Future respect for the limit is the relevant evidence.",
+    "transfer": [
+      [
+        "A relative apologises publicly after disclosing a confidence",
+        "They repeat the detail while apologising.",
+        "Request a correction that protects privacy."
+      ],
+      [
+        "A partner tells everyone they have changed",
+        "You still experience the same conduct.",
+        "Use private safety and behaviour as evidence."
+      ],
+      [
+        "You hurt someone in front of friends",
+        "You want to restore your image.",
+        "Ask what repair would help them and avoid demanding public forgiveness."
+      ]
+    ],
+    "reflection": "An apology may restore an impression before it restores the conditions that made trust possible.",
+    "reflectionNote": "Give the affected person's needs their own place in repair.",
+    "homework": {
+      "title": "Assess the audience and the repair",
+      "purpose": "Use when an apology seems more concerned with how someone is perceived than what happened.",
+      "prompts": [
+        [
+          "Audience",
+          "Who received the apology?"
+        ],
+        [
+          "Acknowledgement",
+          "What specific conduct was accepted?"
+        ],
+        [
+          "Impact",
+          "What consequence remains for the affected person?"
+        ],
+        [
+          "Repair",
+          "What observable change is offered?"
+        ],
+        [
+          "My freedom",
+          "Am I being asked to perform forgiveness or can I decide in my own time?"
+        ]
+      ],
+      "finish": "Evaluate the actual repair without assuming that public visibility proves either sincerity or manipulation."
+    }
+  },
+  "01-X006": {
+    "headline": "When somebody feels humiliated but you did not intend to humiliate them",
+    "intro": "An ordinary correction can feel painfully exposing to someone. Their feeling deserves consideration, but it does not automatically establish the purpose of the person who corrected them.",
+    "context": "Lyra corrects her friend Ivo about the time of a gathering in front of two other friends. Ivo later says she deliberately embarrassed him.",
+    "dialogue": [
+      [
+        "Ivo",
+        "Why did you make me look stupid earlier?"
+      ],
+      [
+        "Lyra",
+        "When I corrected the time?"
+      ],
+      [
+        "Ivo",
+        "Yes. Everybody heard you."
+      ],
+      [
+        "Lyra",
+        "I thought it was important that they got there at the right time."
+      ],
+      [
+        "Ivo",
+        "You could have waited until we were alone."
+      ],
+      [
+        "Lyra",
+        "I hadn't thought of that."
+      ],
+      [
+        "Ivo",
+        "You wanted them to see I was wrong."
+      ],
+      [
+        "Lyra",
+        "That wasn't my intention."
+      ],
+      [
+        "Ivo",
+        "It felt humiliating."
+      ],
+      [
+        "Lyra",
+        "I can understand that it felt exposing. We can consider how to correct things next time."
+      ],
+      [
+        "Ivo",
+        "Okay. I might have taken it personally."
+      ],
+      [
+        "Lyra",
+        "And I'll think about whether a private correction is possible."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should never correct him in front of anybody."
+      ],
+      [
+        "Reflective mind",
+        "Was there a reason to correct the information at that moment?"
+      ],
+      [
+        "Worried mind",
+        "He felt embarrassed."
+      ],
+      [
+        "Reflective mind",
+        "Can I consider that feeling without accepting an inaccurate account of my purpose?"
+      ]
+    ],
+    "psychology": "Humiliation sensitivity concerns how readily a person experiences social exposure or loss of standing as painful. Humiliation intent concerns whether another person actually sought to produce that experience. A situation can involve the first without the second. Ivo's experience may be sincere and significant. Lyra's correction may also have been necessary. The aim is to understand the social impact and assess whether a different method would work, without treating subjective certainty as direct evidence of another person's intentions.",
+    "moments": [
+      [
+        "Impact is expressed as accusation",
+        "Why did you make me look stupid earlier?",
+        "Ivo combines his feeling with a claim about Lyra's action. Asking which event he means helps distinguish the two."
+      ],
+      [
+        "The audience matters",
+        "Everybody heard you.",
+        "Public correction may be more exposing than private correction. That is relevant to the effect even if no humiliation was intended."
+      ],
+      [
+        "A purpose is attributed",
+        "You wanted them to see I was wrong.",
+        "Ivo goes beyond describing the effect. This interpretation requires evidence beyond his experience of embarrassment."
+      ],
+      [
+        "An adjustment can be discussed",
+        "I'll think about whether a private correction is possible.",
+        "Lyra considers an alternative delivery while retaining the ability to correct important information when needed."
+      ]
+    ],
+    "cycle": [
+      "A public correction",
+      "A feeling of exposure",
+      "Hostile intent may be inferred",
+      "The other person defends their purpose",
+      "Impact and practical alternatives may remain unexamined"
+    ],
+    "evidence": [
+      [
+        "rage",
+        "Krizan and Johar link narcissistic vulnerability with anger-related processes in their studies.",
+        "Sensitivity to shame and anger are not exclusive to narcissism and do not establish Ivo's personality."
+      ],
+      [
+        "threat",
+        "Bushman and Baumeister examined aggression after experimentally delivered insults and found interactions between narcissism and ego threat.",
+        "The experimentally delivered insult differs from an ordinary factual correction."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review shame's associations with avoidance and externalising blame, as well as other responses.",
+        "The experience of humiliation cannot be inferred solely from the way a person speaks."
+      ]
+    ],
+    "synthesis": "Both the necessity of the correction and the manner of delivery can be examined. A person can apologise for an avoidable impact without accepting a purpose they did not have.",
+    "alternatives": [
+      [
+        "Actual public ridicule",
+        "The correction was delivered with mockery or deliberately embarrassing detail."
+      ],
+      [
+        "A necessary correction",
+        "Other people needed accurate information immediately."
+      ],
+      [
+        "A preference for private feedback",
+        "Ivo experiences public correction as more difficult and communicates this."
+      ],
+      [
+        "Repeated hostile attribution",
+        "He consistently treats factual corrections as intentional attacks and responds with retaliation."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask about the actual moment",
+        "What specifically felt exposing?"
+      ],
+      [
+        "Consider timing and delivery",
+        "Where practical, offer feedback privately and without contempt."
+      ],
+      [
+        "Retain the right to correct important information",
+        "Accuracy can matter to other people."
+      ],
+      [
+        "Clarify intent without arguing indefinitely",
+        "You can acknowledge impact and disagree about motive."
+      ],
+      [
+        "Protect yourself from retaliation",
+        "If a correction results in threats or aggression, seek safe support and reconsider how to engage."
+      ]
+    ],
+    "followContext": "Later the friends plan another gathering.",
+    "follow": [
+      [
+        "Ivo",
+        "Did we say six?"
+      ],
+      [
+        "Lyra",
+        "I think seven. Shall we check the message?"
+      ],
+      [
+        "Ivo",
+        "Yes."
+      ],
+      [
+        "Lyra",
+        "Seven."
+      ],
+      [
+        "Ivo",
+        "Glad we checked."
+      ],
+      [
+        "Lyra",
+        "Me too."
+      ]
+    ],
+    "followAnalysis": "The correction is treated as a joint check rather than a statement of rank. Neither person must pretend to know everything to preserve dignity.",
+    "transfer": [
+      [
+        "A relative corrects your story",
+        "You feel exposed.",
+        "Ask whether the correction was necessary and how it was delivered."
+      ],
+      [
+        "A friend interprets disagreement as humiliation",
+        "You feel unable to speak.",
+        "Retain your ability to express a view respectfully."
+      ],
+      [
+        "You correct a minor detail to amuse an audience",
+        "Someone is hurt.",
+        "Consider whether the public correction served a useful purpose."
+      ]
+    ],
+    "reflection": "Feeling humiliated tells us something important about an experience. It does not, on its own, tell us what somebody else wanted to happen.",
+    "reflectionNote": "Both social impact and intention deserve their own evidence.",
+    "homework": {
+      "title": "Separate exposure from attributed intent",
+      "purpose": "Use after a correction or disagreement feels humiliating.",
+      "prompts": [
+        [
+          "The correction",
+          "What was actually said, and who was present?"
+        ],
+        [
+          "The impact",
+          "What felt exposing or painful?"
+        ],
+        [
+          "Attributed purpose",
+          "What do I think the person wanted to achieve?"
+        ],
+        [
+          "Evidence and alternatives",
+          "What supports that interpretation, and what else could explain it?"
+        ],
+        [
+          "Next time",
+          "What delivery or agreement could help without preventing necessary correction?"
+        ]
+      ],
+      "finish": "Address avoidable humiliation and retain the possibility of ordinary disagreement."
+    }
+  },
+  "01-X007": {
+    "headline": "When being treated like everybody else feels like being undervalued",
+    "intro": "A person may reasonably request an accommodation or exemption. The issue changes when ordinary rules are presented as insulting simply because they apply to that person too.",
+    "context": "Lyra and her friends take turns choosing what they do on a shared evening. Her friend Toby expects an additional turn because he considers his choices better.",
+    "dialogue": [
+      [
+        "Toby",
+        "We should do my suggestion again this week."
+      ],
+      [
+        "Lyra",
+        "I think it's Elise's turn."
+      ],
+      [
+        "Toby",
+        "Mine was the best evening we've had."
+      ],
+      [
+        "Lyra",
+        "It was fun. We agreed to take turns."
+      ],
+      [
+        "Toby",
+        "That rule makes sense for people who aren't good at organising things."
+      ],
+      [
+        "Lyra",
+        "Everyone gets to choose what they enjoy."
+      ],
+      [
+        "Toby",
+        "Why should I be treated exactly the same?"
+      ],
+      [
+        "Lyra",
+        "Is there something about Elise's plan you can't take part in?"
+      ],
+      [
+        "Toby",
+        "No. I just think I should have more say."
+      ],
+      [
+        "Lyra",
+        "You can make suggestions. The group agreed on turns."
+      ],
+      [
+        "Toby",
+        "Okay. I don't like her idea, though."
+      ],
+      [
+        "Lyra",
+        "You can decide whether you want to come."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Curious mind",
+        "Maybe his suggestions are often popular."
+      ],
+      [
+        "Reflective mind",
+        "That doesn't automatically entitle him to everybody's turns."
+      ],
+      [
+        "Curious mind",
+        "What if he has a relevant need?"
+      ],
+      [
+        "Reflective mind",
+        "Then we can discuss an adjustment that addresses it."
+      ]
+    ],
+    "psychology": "Specialness assertions concern a claim that ordinary expectations should be suspended because a person regards themselves as exceptional. Psychological entitlement may involve such expectations, although special arrangements also have legitimate bases in access needs, responsibility or prior agreement. Toby's argument relies on the supposed superiority of his choices, rather than a specific barrier to participation. His friends can consider the quality of his suggestions without accepting that this gives him permanent priority.",
+    "moments": [
+      [
+        "A real accomplishment",
+        "Mine was the best evening we've had.",
+        "Toby's evening may have been excellent. The claim can be acknowledged without revising the agreed procedure."
+      ],
+      [
+        "The exception is justified by status",
+        "That rule makes sense for people who aren't good at organising things.",
+        "Toby divides the group into people who require rules and people whose perceived competence makes them exempt."
+      ],
+      [
+        "A relevant need is checked",
+        "Is there something about Elise's plan you can't take part in?",
+        "Lyra leaves room for a genuine access issue. Equal participation sometimes requires different arrangements."
+      ],
+      [
+        "Freedom to decline",
+        "You can decide whether you want to come.",
+        "Toby is not compelled to enjoy or attend the event. His preference does not give him control over everyone else's choice."
+      ]
+    ],
+    "cycle": [
+      "An ordinary shared rule applies",
+      "The person experiences it as insufficient recognition",
+      "An exception is demanded",
+      "Others may give up their turns",
+      "The rule becomes unequal"
+    ],
+    "evidence": [
+      [
+        "entitle",
+        "Campbell and colleagues developed a measure of psychological entitlement and examined associated interpersonal tendencies across nine studies.",
+        "A single preference for another plan is not enough to identify entitlement."
+      ],
+      [
+        "esteem",
+        "Brummelman and colleagues distinguish superiority from a sense of worth.",
+        "Being proud of organisational skill does not establish a belief that others are inferior."
+      ],
+      [
+        "power",
+        "Keltner and colleagues consider how power relates to approach and inhibition.",
+        "A desire for more influence does not itself establish coercive power."
+      ]
+    ],
+    "synthesis": "The reasons for an exception matter more than the confidence with which it is demanded. A group can recognise different abilities and needs while maintaining fair participation.",
+    "alternatives": [
+      [
+        "A legitimate access need",
+        "Toby cannot participate in the proposed activity and asks for a workable adjustment."
+      ],
+      [
+        "A proposed rule change",
+        "He invites the group to consider a new arrangement before it is implemented."
+      ],
+      [
+        "A superiority-based exemption",
+        "He assumes his choices deserve priority without mutual agreement."
+      ],
+      [
+        "Repeated dominance",
+        "Others' opportunities are consistently removed when they conflict with his preferences."
+      ]
+    ],
+    "strategies": [
+      [
+        "Check the reason",
+        "Ask whether the exception addresses a genuine need."
+      ],
+      [
+        "Recognise relevant skills",
+        "A talented organiser can help without controlling all decisions."
+      ],
+      [
+        "Keep agreements visible",
+        "Review changes jointly rather than retrospectively."
+      ],
+      [
+        "Offer freedom to decline",
+        "Participation need not be compulsory."
+      ],
+      [
+        "Reassess repeated pressure",
+        "If others are intimidated into yielding, seek appropriate support or a safer group arrangement."
+      ]
+    ],
+    "followContext": "Toby speaks to Elise before her evening.",
+    "follow": [
+      [
+        "Toby",
+        "I wasn't keen on the plan, but it's your turn."
+      ],
+      [
+        "Elise",
+        "That's fine. You don't have to come."
+      ],
+      [
+        "Toby",
+        "I think I'll give it a go."
+      ],
+      [
+        "Elise",
+        "Great."
+      ],
+      [
+        "Toby",
+        "Next time I've got another idea."
+      ],
+      [
+        "Elise",
+        "Tell us when it's your turn."
+      ]
+    ],
+    "followAnalysis": "Toby can express a preference and choose whether to attend without claiming that his skill suspends the shared agreement.",
+    "transfer": [
+      [
+        "A sibling always expects the first choice",
+        "They cite being older.",
+        "Check whether age is relevant to the decision."
+      ],
+      [
+        "A friend needs a quieter setting due to sensory needs",
+        "The group adapts.",
+        "Distinguish accommodation from superiority."
+      ],
+      [
+        "You believe your idea is best",
+        "You want to skip the shared process.",
+        "Present your reasons and allow others to decide."
+      ]
+    ],
+    "reflection": "Being good at something can give us a contribution to make without giving us ownership of everybody else's choices.",
+    "reflectionNote": "Fairness can accommodate difference without assuming permanent rank.",
+    "homework": {
+      "title": "Evaluate the reason for an exception",
+      "purpose": "Use when ordinary rules are challenged on the basis that somebody deserves different treatment.",
+      "prompts": [
+        [
+          "Agreement",
+          "What was the shared expectation?"
+        ],
+        [
+          "Exception",
+          "What change is being claimed?"
+        ],
+        [
+          "Reason",
+          "Does it address access, responsibility, prior agreement or claimed superiority?"
+        ],
+        [
+          "Effects",
+          "Whose participation or resources change?"
+        ],
+        [
+          "A fair process",
+          "How could everyone affected take part in deciding?"
+        ]
+      ],
+      "finish": "Support reasonable accommodations. Consider superiority claims separately from genuine differences in need."
+    }
+  },
+  "01-X008": {
+    "headline": "When a correction is directed at the audience as much as at you",
+    "intro": "Someone may correct a mistake because the information matters. At other times the way the correction is delivered makes you wonder whether demonstrating their knowledge to other people has become part of its purpose.",
+    "context": "Lyra tells a story during a family gathering. Her cousin Ezra corrects a small detail, then turns to the other guests.",
+    "dialogue": [
+      [
+        "Lyra",
+        "We went there last summer."
+      ],
+      [
+        "Ezra",
+        "It was spring, actually."
+      ],
+      [
+        "Lyra",
+        "Oh, right. Spring."
+      ],
+      [
+        "Ezra",
+        "She always gets the details wrong."
+      ],
+      [
+        "Lyra",
+        "I mixed up the season."
+      ],
+      [
+        "Ezra",
+        "I remember everything properly. Ask anyone."
+      ],
+      [
+        "Lyra",
+        "Thanks for correcting it. Could I finish the story?"
+      ],
+      [
+        "Ezra",
+        "I'm just making sure everyone gets the facts."
+      ],
+      [
+        "Lyra",
+        "The season's clear now."
+      ],
+      [
+        "Ezra",
+        "Okay, go on."
+      ],
+      [
+        "Lyra",
+        "Anyway, we found this little café."
+      ],
+      [
+        "Ezra",
+        "I remember that. It was lovely."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe they all think I can't tell a story properly."
+      ],
+      [
+        "Reflective mind",
+        "One detail was wrong and I corrected it."
+      ],
+      [
+        "Worried mind",
+        "Ezra wanted everybody to notice."
+      ],
+      [
+        "Reflective mind",
+        "I don't know his intention. I can ask him not to generalise about me."
+      ]
+    ],
+    "psychology": "Bystander-directed correction is a description of an interaction in which correcting someone also addresses an audience. Public correction can be necessary for preventing misinformation or ensuring people have accurate instructions. The distinction is whether the additional remarks serve accuracy or shift attention towards the relative competence of the speakers. Ezra's initial correction supplies useful information. His later generalisation and praise of his own memory serve a different conversational purpose.",
+    "moments": [
+      [
+        "A legitimate correction",
+        "It was spring, actually.",
+        "The information may be correct. Lyra accepts it without needing to dispute Ezra's knowledge."
+      ],
+      [
+        "The correction expands into reputation",
+        "She always gets the details wrong.",
+        "This moves beyond the story to an unsupported claim about Lyra's general reliability. The audience now receives a judgement about her."
+      ],
+      [
+        "The speaker's own status enters",
+        "I remember everything properly.",
+        "Ezra contrasts his reliability with Lyra's error. The extra claim does not help establish the season."
+      ],
+      [
+        "The factual work is complete",
+        "The season's clear now.",
+        "Lyra points out that the original purpose of the correction has been achieved. There is no remaining need to repeat a comparison of abilities."
+      ]
+    ],
+    "cycle": [
+      "A factual error occurs",
+      "The error is corrected publicly",
+      "The correction expands into social comparison",
+      "The corrected person feels exposed",
+      "The original discussion may be displaced"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski examine how people use information and conduct to construct impressions in social settings.",
+        "Public correction may serve many purposes. An audience does not establish self-promotion."
+      ],
+      [
+        "spin",
+        "Grapsas and colleagues propose status pursuit as a framework for understanding some self-promoting and antagonistic behaviour.",
+        "The account does not identify Ezra's motive from a single story."
+      ],
+      [
+        "narq",
+        "Back and colleagues distinguish admiration-oriented and rivalry-oriented aspects of grandiose narcissism.",
+        "A correct factual statement is not evidence of rivalry merely because others hear it."
+      ]
+    ],
+    "synthesis": "Keep the accurate information and assess the additional social judgement separately. A person can acknowledge a mistake without accepting a public ranking of competence.",
+    "alternatives": [
+      [
+        "Necessary public accuracy",
+        "The audience needs the correct detail for a decision."
+      ],
+      [
+        "A habitual interruption",
+        "Ezra corrects readily without noticing the effect and adjusts after feedback."
+      ],
+      [
+        "Audience-oriented comparison",
+        "He repeatedly extends corrections into claims about his own superiority."
+      ],
+      [
+        "Public humiliation",
+        "Corrections are regularly accompanied by mockery or credibility attacks."
+      ]
+    ],
+    "strategies": [
+      [
+        "Accept accurate information",
+        "You need not reject a correction because you dislike its delivery."
+      ],
+      [
+        "Ask to return to the subject",
+        "Once the fact is settled, continue the original discussion."
+      ],
+      [
+        "Address the generalisation",
+        "If safe, say that one mistake does not establish a wider pattern."
+      ],
+      [
+        "Consider private feedback",
+        "A separate conversation may help if the person is receptive."
+      ],
+      [
+        "Protect participation",
+        "If public criticism routinely makes a setting unsafe or intolerable, choose another way of participating or seek support."
+      ]
+    ],
+    "followContext": "Ezra starts to correct a detail during another story.",
+    "follow": [
+      [
+        "Ezra",
+        "Wasn't it the other café?"
+      ],
+      [
+        "Lyra",
+        "Oh, yes. You're right."
+      ],
+      [
+        "Ezra",
+        "That's the one with the garden."
+      ],
+      [
+        "Lyra",
+        "Exactly."
+      ],
+      [
+        "Ezra",
+        "Sorry, carry on."
+      ],
+      [
+        "Lyra",
+        "Thanks."
+      ]
+    ],
+    "followAnalysis": "The correction provides information and the conversation returns to Lyra. Neither person has to lose standing for the account to be accurate.",
+    "transfer": [
+      [
+        "A relative publicly corrects a necessary appointment time",
+        "The information matters.",
+        "Accept the correction and consider delivery if needed."
+      ],
+      [
+        "A friend corrects every harmless detail",
+        "They use each to compare abilities.",
+        "Ask whether the additional commentary is useful."
+      ],
+      [
+        "You notice an error in a group",
+        "You are tempted to make a joke at the speaker's expense.",
+        "Correct the relevant fact without extending it into a judgement of character."
+      ]
+    ],
+    "reflection": "Correct information can be offered without turning the person who supplied it into the subject of the conversation.",
+    "reflectionNote": "The value of a correction is not measured by the embarrassment it produces.",
+    "homework": {
+      "title": "Separate the factual correction from the audience message",
+      "purpose": "Use after a public correction leaves you feeling devalued.",
+      "prompts": [
+        [
+          "The error",
+          "What information was inaccurate?"
+        ],
+        [
+          "Useful correction",
+          "What part of the response improved accuracy?"
+        ],
+        [
+          "Additional message",
+          "What was communicated about my competence or status?"
+        ],
+        [
+          "Audience need",
+          "What did the listeners actually need to know?"
+        ],
+        [
+          "A proportionate response",
+          "What could I acknowledge and what could I ask to stop?"
+        ]
+      ],
+      "finish": "Retain the useful fact without treating an unsupported audience-facing judgement as established."
     }
   }
 };
