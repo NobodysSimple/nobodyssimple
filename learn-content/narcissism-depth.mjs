@@ -103,6 +103,31 @@ export const literature = {
     "name": "Bushman & Baumeister (1998)",
     "title": "Threatened egotism, narcissism, self-esteem, and direct and displaced aggression",
     "url": "https://pubmed.ncbi.nlm.nih.gov/9686460/"
+  },
+  "motivated": {
+    "name": "Kunda (1990)",
+    "title": "The case for motivated reasoning",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2270237/"
+  },
+  "guilt": {
+    "name": "Baumeister, Stillwell & Heatherton (1994)",
+    "title": "Guilt: An interpersonal approach",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8165271/"
+  },
+  "intimacy": {
+    "name": "Laurenceau, Barrett & Pietromonaco (1998)",
+    "title": "Intimacy as an interpersonal process",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9599440/"
+  },
+  "reciprocity": {
+    "name": "Gouldner (1960)",
+    "title": "The norm of reciprocity: A preliminary statement",
+    "url": "https://www.jstor.org/stable/2092623"
+  },
+  "consensus": {
+    "name": "Ross, Greene & House (1977)",
+    "title": "The false consensus effect",
+    "url": "https://doi.org/10.1016/0022-1031(77)90049-X"
   }
 };
 export const narcissismDepth = {
@@ -4707,6 +4732,1911 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "If the question has already been answered, try a short period of doing something else or asking for company. You can still ask a meaningful new question when you need information."
+    }
+  },
+  "01-017": {
+    "headline": "When disagreement is treated as a failure of loyalty",
+    "intro": "It can be difficult to tell somebody you love that you disagree with them, especially if previous disagreements ended with you having to prove how much you care about them.",
+    "context": "Lyra tells her sister Nia that she thinks Nia's comment about a family member was unfair. They discuss it privately.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I wanted to mention something about what you said to Mum earlier."
+      ],
+      [
+        "Nia",
+        "What now?"
+      ],
+      [
+        "Lyra",
+        "I think calling her selfish was a bit unfair. She had already said she couldn't come."
+      ],
+      [
+        "Nia",
+        "You're taking her side then."
+      ],
+      [
+        "Lyra",
+        "I'm not picking a side. I'm telling you how I saw that bit."
+      ],
+      [
+        "Nia",
+        "You're my sister. I thought you would back me up."
+      ],
+      [
+        "Lyra",
+        "I care about you. I still think that comment was unfair."
+      ],
+      [
+        "Nia",
+        "I wouldn't do that to you."
+      ],
+      [
+        "Lyra",
+        "Would you tell me if I'd said something hurtful?"
+      ],
+      [
+        "Nia",
+        "Not if everyone else was already against you."
+      ],
+      [
+        "Lyra",
+        "I waited until we were alone."
+      ],
+      [
+        "Nia",
+        "It doesn't feel like you're on my side."
+      ],
+      [
+        "Lyra",
+        "I'd like us to be able to disagree and still be sisters."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe supporting Nia means keeping this to myself."
+      ],
+      [
+        "Reflective mind",
+        "What exactly am I being asked to agree with?"
+      ],
+      [
+        "Worried mind",
+        "I don't want her to feel abandoned."
+      ],
+      [
+        "Reflective mind",
+        "I can be there for her without telling her I agree with that comment."
+      ]
+    ],
+    "psychology": "Loyalty can mean continuing to care for somebody when things become difficult. Nia uses it to mean affirming her account of the disagreement. That makes Lyra's different interpretation feel like evidence that she has failed as a sister. Once disagreement threatens the relationship itself, the person raising feedback has more to lose by continuing.",
+    "moments": [
+      [
+        "A claim about one comment",
+        "I think calling her selfish was a bit unfair.",
+        "Lyra offers feedback about a particular description of Mum. Nia translates it into a claim about whose side Lyra occupies. That changes the choices Lyra seems to have."
+      ],
+      [
+        "Family membership becomes an argument",
+        "You're my sister. I thought you would back me up.",
+        "Being sisters supplies a reason to care about each other's welfare. It cannot by itself determine whether a particular comment was fair. If loyalty requires agreement regardless of the circumstances, the relationship becomes one in which some feedback is difficult to offer."
+      ],
+      [
+        "The setting matters",
+        "I waited until we were alone.",
+        "There are situations in which publicly correcting a loved one could unnecessarily embarrass them. Lyra has chosen a private setting. Nia may still feel hurt, but her concern cannot be resolved simply by changing the audience."
+      ],
+      [
+        "A wider cost",
+        "Maybe supporting Nia means keeping this to myself.",
+        "Lyra may begin anticipating the relational consequences of criticism. If avoiding criticism preserves closeness, she has a reason to stay silent even when she disagrees. The immediate reduction in conflict could maintain a pattern in which useful feedback is never discussed."
+      ]
+    ],
+    "cycle": [
+      "Feedback about an action",
+      "Feedback is interpreted as disloyalty",
+      "The relationship feels threatened",
+      "The critic may retreat",
+      "The original behaviour remains unexamined"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "Morf and Rhodewalt consider how a desired self-image can be sustained through interpersonal responses. A friend's agreement may become especially important when one's behaviour is questioned.",
+        "This is one possible account of Nia's reaction. It does not establish a narcissistic motive."
+      ],
+      [
+        "guilt",
+        "Baumeister and colleagues review guilt as an emotion shaped by interpersonal relationships. Guilt can influence another person's conduct as well as motivate repair.",
+        "Feeling guilty after disagreeing does not establish that the disagreement was wrong."
+      ],
+      [
+        "darvo",
+        "Harsey and colleagues found a relationship between exposure to blame-reversing responses and reported self-blame in 138 people recalling confrontations over wrongdoing.",
+        "The study concerns a more specific pattern of denial and role reversal. This example does not by itself demonstrate DARVO or abuse."
+      ]
+    ],
+    "synthesis": "The relationship may be part of why feedback feels threatening. Lyra can decide whether and how to give it while keeping her care for Nia separate from her judgement about the comment.",
+    "alternatives": [
+      [
+        "A wish for emotional support",
+        "Nia wanted somebody to listen before examining the disagreement. Asking what kind of support she needs may help."
+      ],
+      [
+        "Previous experiences of betrayal",
+        "If family members have publicly humiliated Nia, private feedback may carry that history for her."
+      ],
+      [
+        "A rule of unquestioned agreement",
+        "Disagreement repeatedly results in accusations of disloyalty, regardless of what is said or how privately it is raised."
+      ],
+      [
+        "Coercion",
+        "If expressing a different view brings threats, exclusion or loss of essential support, Lyra needs to consider safety and independence."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask what support means",
+        "Try 'Do you want me to listen, or do you want me to agree with what you said?'"
+      ],
+      [
+        "State your relationship and your view separately",
+        "You can care about someone while describing a particular action you thought was unfair."
+      ],
+      [
+        "Choose the time",
+        "If someone is very upset, it may help to discuss feedback privately later. Do not promise agreement in exchange for a calmer conversation."
+      ],
+      [
+        "Notice the recurring cost of honesty",
+        "If feedback consistently jeopardises closeness, decide what conversations you want to have and what support you need elsewhere."
+      ],
+      [
+        "Keep the right to disagree",
+        "If saying no or expressing a view is unsafe, seek help privately instead of trying to prove your loyalty."
+      ]
+    ],
+    "followContext": "Nia messages Lyra after speaking with Mum.",
+    "follow": [
+      [
+        "Nia",
+        "I think I was a bit harsh earlier."
+      ],
+      [
+        "Lyra",
+        "I appreciate you thinking about it."
+      ],
+      [
+        "Nia",
+        "I still don't like how Mum handled it."
+      ],
+      [
+        "Lyra",
+        "I understand. We can talk about that too."
+      ],
+      [
+        "Nia",
+        "I did feel like you were choosing her over me."
+      ],
+      [
+        "Lyra",
+        "I wasn't. I'll tell you what I think because I care about you."
+      ]
+    ],
+    "followAnalysis": "Nia can retain her own grievance and reconsider the particular comment. Lyra's feedback is no longer treated as a decision about whether to remain her sister. If the expectation of agreement returns, Lyra can reassess what she is willing to discuss.",
+    "transfer": [
+      [
+        "A friend argues with another friend",
+        "They insist you prove your loyalty by taking their side.",
+        "Listen and form your own view."
+      ],
+      [
+        "A partner dislikes your feedback",
+        "They say a loving partner would agree.",
+        "Describe the specific concern."
+      ],
+      [
+        "A relative asks you to conceal a disagreement",
+        "They frame speaking about it as betrayal.",
+        "Keep your access to confidential support."
+      ]
+    ],
+    "reflection": "Being close to somebody does not necessarily mean seeing every situation as they see it.",
+    "reflectionNote": "A relationship in which differences can be expressed has more information available when something goes wrong.",
+    "homework": {
+      "title": "Care without compulsory agreement",
+      "purpose": "Use this when disagreement leaves you feeling disloyal.",
+      "prompts": [
+        [
+          "My relationship",
+          "What do I care about in this person?"
+        ],
+        [
+          "The specific view",
+          "What exactly do I disagree with?"
+        ],
+        [
+          "The loyalty demand",
+          "What am I being told I must do to prove my care?"
+        ],
+        [
+          "A response I can stand by",
+          "How could I express care without pretending to agree?"
+        ],
+        [
+          "Safety and choice",
+          "What might happen if I disagree? Is a private discussion, distance or support safer?"
+        ]
+      ],
+      "finish": "Read your statement of care and your specific view together. Both can be true."
+    }
+  },
+  "01-018": {
+    "headline": "When a specific concern receives a personal attack",
+    "intro": "You raise a complaint about one thing that happened. Suddenly you're defending your intelligence, your history or your personality. This can make a relatively simple disagreement feel impossible to resolve.",
+    "context": "Lyra lent her friend Owen something she uses regularly. Owen has not returned it when they agreed he would.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could I get my headphones back tomorrow? You said you'd bring them round yesterday."
+      ],
+      [
+        "Owen",
+        "You've got such a problem with everything."
+      ],
+      [
+        "Lyra",
+        "I just need them back."
+      ],
+      [
+        "Owen",
+        "You always have to control what everybody does."
+      ],
+      [
+        "Lyra",
+        "We agreed I'd have them yesterday."
+      ],
+      [
+        "Owen",
+        "Remember when you forgot to reply to my message last month?"
+      ],
+      [
+        "Lyra",
+        "If that's still bothering you, we can discuss it. I need my headphones though."
+      ],
+      [
+        "Owen",
+        "You're so hypocritical."
+      ],
+      [
+        "Lyra",
+        "I don't want to keep talking if you're calling me names."
+      ],
+      [
+        "Owen",
+        "I wouldn't have to if you weren't making such a fuss."
+      ],
+      [
+        "Lyra",
+        "Can you tell me when you're going to return them?"
+      ],
+      [
+        "Owen",
+        "I'll bring them tomorrow."
+      ],
+      [
+        "Lyra",
+        "Okay. Let's leave the rest for another time."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I am controlling."
+      ],
+      [
+        "Reflective mind",
+        "I asked for something I lent him to be returned."
+      ],
+      [
+        "Worried mind",
+        "What about the message I forgot?"
+      ],
+      [
+        "Reflective mind",
+        "We can discuss that without it deciding whether he returns the headphones."
+      ]
+    ],
+    "psychology": "An accusatory counterattack shifts a conversation from the issue raised to a negative judgement about the person raising it. Owen might genuinely have concerns about Lyra's conduct. Bringing those concerns up at this moment changes the discussion. It asks Lyra to defend herself before she can obtain an answer about the headphones.",
+    "moments": [
+      [
+        "The question is answerable",
+        "Could I get my headphones back tomorrow?",
+        "There is a specific object and a previous arrangement. Owen could return it, ask for a different time or explain why he cannot do so. A judgement about Lyra's personality is unnecessary for any of those answers."
+      ],
+      [
+        "The scope widens",
+        "You always have to control what everybody does.",
+        "The word always makes the accusation difficult to evaluate. Lyra would need to review many unrelated experiences to dispute it. The original request is much narrower."
+      ],
+      [
+        "A separate complaint enters",
+        "Remember when you forgot to reply to my message last month?",
+        "The earlier complaint may deserve discussion. It does not cancel the arrangement about the headphones. Lyra can offer to discuss it separately, so that the two concerns need not compete for legitimacy."
+      ],
+      [
+        "A limit on the conversation",
+        "I don't want to keep talking if you're calling me names.",
+        "Lyra states what will affect her willingness to continue. She does not have to accept an insult in order to demonstrate that the original request was reasonable. If Owen's behaviour becomes threatening, leaving or seeking support may be more appropriate than trying to finish the discussion."
+      ]
+    ],
+    "cycle": [
+      "A concern is raised",
+      "A personal accusation replaces it",
+      "The critic defends themselves",
+      "The first question is delayed",
+      "A specific reply or action is still needed"
+    ],
+    "evidence": [
+      [
+        "darvo",
+        "Harsey and colleagues' research examined responses to confrontation that include attacks on the complainant. Exposure was associated with greater self-blame.",
+        "Attacking a critic can occur without the full pattern studied. We should not label every counterargument as DARVO."
+      ],
+      [
+        "rage",
+        "Krizan and Johar's four studies link narcissistic vulnerability to hostile responses and anger-related processes.",
+        "The research offers context for defensive anger but cannot establish Owen's motive."
+      ],
+      [
+        "threat",
+        "In two laboratory studies, Bushman and Baumeister found that narcissistic traits combined with insult were associated with greater aggression directed at the insulter.",
+        "Laboratory aggression is different from this exchange; it provides evidence about a potential response to perceived ego threat."
+      ]
+    ],
+    "synthesis": "One way to keep a disagreement manageable is to distinguish an answer to a request from a judgement about the person making it. Both people may have concerns. Each concern needs its own evidence and response.",
+    "alternatives": [
+      [
+        "A genuine additional grievance",
+        "Owen has been waiting to raise something important and brings it up at an inconvenient time."
+      ],
+      [
+        "A defensive reaction",
+        "He interprets the request as criticism, responds badly and later returns the item."
+      ],
+      [
+        "A repeated attack pattern",
+        "Personal accusations routinely appear whenever Lyra asks for something she is entitled to discuss."
+      ],
+      [
+        "Intimidation",
+        "If requests bring threats or fear, the appropriate response may involve distance or help retrieving the item safely."
+      ]
+    ],
+    "strategies": [
+      [
+        "Return once to the concrete question",
+        "Ask when the headphones will be returned, rather than responding to every accusation."
+      ],
+      [
+        "Separate other concerns",
+        "Offer to discuss the forgotten message later, if you want to and it is safe."
+      ],
+      [
+        "Stop an insulting exchange",
+        "You can end a discussion when it is no longer possible to have it respectfully."
+      ],
+      [
+        "Choose a practical alternative",
+        "Arrange safe collection or ask a trusted person to help if you cannot resolve the return directly."
+      ],
+      [
+        "Review future trust",
+        "Repeated broken arrangements give you information about whether lending things is a good choice."
+      ]
+    ],
+    "followContext": "Owen messages the following morning.",
+    "follow": [
+      [
+        "Owen",
+        "I'll bring them round this afternoon."
+      ],
+      [
+        "Lyra",
+        "Thanks. Can you let me know before you come?"
+      ],
+      [
+        "Owen",
+        "Yeah. Sorry I got annoyed yesterday."
+      ],
+      [
+        "Lyra",
+        "I appreciate that. We can talk about the message if it still bothers you."
+      ],
+      [
+        "Owen",
+        "Maybe another time."
+      ],
+      [
+        "Lyra",
+        "Okay."
+      ]
+    ],
+    "followAnalysis": "The practical issue is resolved without requiring a judgement about who is the better person. Lyra can consider the later concern if Owen wants to raise it in its own right. If insults continue each time she makes a request, the pattern deserves attention beyond one returned item.",
+    "transfer": [
+      [
+        "A partner misses an agreed call",
+        "They criticise your emotional needs when you ask.",
+        "Discuss the agreement separately."
+      ],
+      [
+        "A relative borrows money",
+        "They bring up your unrelated past mistake.",
+        "Return to the agreed repayment."
+      ],
+      [
+        "A friend shares a secret",
+        "They accuse you of being a bad friend.",
+        "Protect your privacy and decide whether further discussion is useful."
+      ]
+    ],
+    "reflection": "A person may have something valid to tell us about ourselves, even when that information does not answer the question we asked.",
+    "reflectionNote": "We can give each concern its own place instead of allowing them to cancel one another.",
+    "homework": {
+      "title": "Keep the questions separate",
+      "purpose": "Use this when you find yourself defending unrelated parts of your character during a disagreement.",
+      "prompts": [
+        [
+          "Question A",
+          "What was the original request?"
+        ],
+        [
+          "Question B",
+          "What new accusation or concern entered the discussion?"
+        ],
+        [
+          "Separate answers",
+          "What would address A? What evidence or discussion would address B?"
+        ],
+        [
+          "A reply",
+          "How can I return to A without denying a potentially valid B?"
+        ],
+        [
+          "When to stop",
+          "What limit will I use if the discussion becomes insulting or unsafe?"
+        ]
+      ],
+      "finish": "You can decide that one issue is worth discussing later. That decision need not remove the other issue."
+    }
+  },
+  "01-019": {
+    "headline": "When somebody else's account makes your help disappear",
+    "intro": "Sometimes people remember a shared experience differently. A more difficult problem arises when a contribution you know you made repeatedly disappears from somebody else's account, especially when that account affects what other people believe about you.",
+    "context": "Lyra helped her brother Eli prepare a gift for their father. Eli collected the gift and tells their father that he made it himself.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Dad said you told him you made the whole gift."
+      ],
+      [
+        "Eli",
+        "I made it, yeah."
+      ],
+      [
+        "Lyra",
+        "I wrote the letters and put them together. You made the box."
+      ],
+      [
+        "Eli",
+        "I gave you the idea."
+      ],
+      [
+        "Lyra",
+        "That doesn't mean I didn't make part of it."
+      ],
+      [
+        "Eli",
+        "I don't see why Dad needs to know all the details."
+      ],
+      [
+        "Lyra",
+        "Because he thinks the letters came from you."
+      ],
+      [
+        "Eli",
+        "He was happy. Why ruin it?"
+      ],
+      [
+        "Lyra",
+        "I'm not trying to ruin it. I want him to know I wrote them."
+      ],
+      [
+        "Eli",
+        "You can tell him if you really care that much."
+      ],
+      [
+        "Lyra",
+        "I do care. I wrote them for him."
+      ],
+      [
+        "Eli",
+        "Fine."
+      ],
+      [
+        "Lyra",
+        "I'll tell him. Next time let's agree how we're presenting a gift together."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe caring about the credit makes me selfish."
+      ],
+      [
+        "Reflective mind",
+        "I wanted Dad to know those words came from me."
+      ],
+      [
+        "Worried mind",
+        "He might think I'm just trying to compete."
+      ],
+      [
+        "Reflective mind",
+        "I can explain the letters without trying to take the box away from Eli."
+      ]
+    ],
+    "psychology": "Credit appropriation concerns an inaccurate claim about who contributed to an outcome. The important distinction is between wanting admiration and acquiring it through a claim that obscures somebody else's contribution. Eli can genuinely value his idea and the box he made. Lyra's letters have a personal meaning that is lost when her father believes they were written by somebody else.",
+    "moments": [
+      [
+        "The claim concerns authorship",
+        "I made it, yeah.",
+        "A joint gift can have several authors. Eli's statement gives an incomplete impression about the result. This can affect the recipient's understanding of the relationship, not merely how much applause each sibling receives."
+      ],
+      [
+        "One role is used to claim another",
+        "I gave you the idea.",
+        "An idea can be essential to a shared result. It does not transfer authorship of the letters. Keeping the contributions distinct makes it easier to see which claim is inaccurate."
+      ],
+      [
+        "Why correction can seem costly",
+        "He was happy. Why ruin it?",
+        "Eli describes correcting the account as though it would spoil the gift. Lyra wants her father to understand who expressed the sentiments. The correction might even add meaning to it. The emotional cost proposed by Eli is not a necessary consequence of the facts."
+      ],
+      [
+        "Taking an available route",
+        "You can tell him if you really care that much.",
+        "Lyra has an option that does not require Eli's agreement. She can explain her own part of the gift. Whether she chooses that option depends on family dynamics and whether doing so would bring retaliation."
+      ]
+    ],
+    "cycle": [
+      "Separate contributions",
+      "An inaccurate ownership claim",
+      "A recipient forms the wrong impression",
+      "Pressure to leave the claim intact",
+      "A factual correction can restore authorship"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski's model explains how people may construct impressions using information about themselves. Accounts of authorship can affect what others believe about the speaker.",
+        "Impression management is common. The specific problem here is an inaccurate account, independent of the speaker's motive."
+      ],
+      [
+        "narq",
+        "Back and colleagues distinguish social self-promotion from more antagonistic forms of maintaining an image. Claiming another person's work may combine those functions in some cases.",
+        "The research does not establish that credit appropriation is exclusive to narcissistic traits."
+      ],
+      [
+        "motivated",
+        "Kunda reviews ways that a preferred conclusion can affect which information people consider and how they evaluate it.",
+        "Selective recollection is possible, but deliberate misrepresentation is also possible. The story alone does not tell us which occurred."
+      ]
+    ],
+    "synthesis": "The reader does not need to prove that Eli wanted admiration. The missing authorship is an identifiable problem. Correcting it can be useful regardless of why it was omitted.",
+    "alternatives": [
+      [
+        "A shorthand account",
+        "Eli assumes everyone knows the gift was joint. A reminder prompts him to clarify."
+      ],
+      [
+        "A disagreement about what was contributed",
+        "Each remembers the preparation differently. A specific description of the parts may resolve it."
+      ],
+      [
+        "Repeated appropriation",
+        "Eli regularly claims ownership of what other people made and resists corrections."
+      ],
+      [
+        "Material dependence",
+        "If recognition affects important resources or family standing, Lyra may need help protecting her contributions."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe each contribution",
+        "Use ordinary facts: 'Eli made the box; I wrote the letters.'"
+      ],
+      [
+        "Correct the audience if needed",
+        "You can give the recipient accurate information without requiring the other contributor to endorse it first."
+      ],
+      [
+        "Keep evidence only if it is useful and safe",
+        "Where a repeated dispute affects important decisions, records of agreed responsibilities can help. Avoid storing sensitive notes where somebody unsafe can access them."
+      ],
+      [
+        "Agree authorship before collaborating",
+        "Put the contributors' names on the next gift or agree how it will be described."
+      ],
+      [
+        "Choose a different arrangement",
+        "You can decline joint projects if the same problem keeps occurring."
+      ]
+    ],
+    "followContext": "Lyra speaks to her father after he mentions the gift.",
+    "follow": [
+      [
+        "Dad",
+        "Eli did a lovely job with those letters."
+      ],
+      [
+        "Lyra",
+        "He made the box. I wrote the letters for you."
+      ],
+      [
+        "Dad",
+        "Oh, really? I hadn't realised. Thank you."
+      ],
+      [
+        "Lyra",
+        "I wanted you to know those were from me."
+      ],
+      [
+        "Dad",
+        "That makes them even nicer. I'll thank Eli for the box too."
+      ]
+    ],
+    "followAnalysis": "The recipient can now appreciate both contributions. Lyra has not had to persuade him that Eli is selfish or dishonest. If a correction were likely to cause retaliation, it would be reasonable to choose another way of responding.",
+    "transfer": [
+      [
+        "A friend takes credit for an idea",
+        "The group thinks you had no involvement.",
+        "Clarify your contribution if it affects you."
+      ],
+      [
+        "A sibling claims to have provided all the care",
+        "Relatives form an inaccurate account of who helps.",
+        "Discuss the actual division of responsibility."
+      ],
+      [
+        "You forget to credit someone's help",
+        "They ask you to correct it.",
+        "Acknowledge their specific part."
+      ]
+    ],
+    "reflection": "We can want somebody to know what we gave them without needing them to value it more than what anybody else gave.",
+    "reflectionNote": "An accurate account makes room for different forms of contribution.",
+    "homework": {
+      "title": "Clarify who contributed what",
+      "purpose": "Use this when a shared outcome is being attributed inaccurately.",
+      "prompts": [
+        [
+          "The claim",
+          "What did someone say they had done?"
+        ],
+        [
+          "Their actual contribution",
+          "Which parts were genuinely theirs?"
+        ],
+        [
+          "My actual contribution",
+          "Which parts were mine?"
+        ],
+        [
+          "Who needs the information",
+          "Would correcting the account change something meaningful?"
+        ],
+        [
+          "My next arrangement",
+          "How can I protect accurate attribution next time?"
+        ]
+      ],
+      "finish": "Make a factual account that includes everyone. Decide whether to share it, taking possible consequences into account."
+    }
+  },
+  "01-020": {
+    "headline": "When the person raising a concern ends up being treated as the wrongdoer",
+    "intro": "Imagine finally asking somebody about a hurtful thing they did. By the end of the conversation, you are the one apologising, and you have lost track of whether your concern was answered at all.",
+    "context": "Lyra's partner Jamie read a private conversation on her phone without permission. Lyra raises it after finding out.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Did you read my messages with Jo yesterday?"
+      ],
+      [
+        "Jamie",
+        "I barely looked. You're making it sound awful."
+      ],
+      [
+        "Lyra",
+        "You mentioned something I'd only said in that chat."
+      ],
+      [
+        "Jamie",
+        "If you were more honest with me, I wouldn't need to wonder what you're saying."
+      ],
+      [
+        "Lyra",
+        "You didn't ask me if you could read them."
+      ],
+      [
+        "Jamie",
+        "I can't believe you're treating me like the bad one here."
+      ],
+      [
+        "Lyra",
+        "I'm asking about my private messages."
+      ],
+      [
+        "Jamie",
+        "I've spent all day feeling like you don't care about me. Now you're accusing me of spying."
+      ],
+      [
+        "Lyra",
+        "We can talk about how you feel. I still didn't give you permission."
+      ],
+      [
+        "Jamie",
+        "You've really hurt me by making this into a big thing."
+      ],
+      [
+        "Lyra",
+        "I don't want to hurt you."
+      ],
+      [
+        "Jamie",
+        "Then stop accusing me."
+      ],
+      [
+        "Lyra",
+        "I need some time to think about this."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I'm the one who should apologise."
+      ],
+      [
+        "Reflective mind",
+        "What did I actually ask about?"
+      ],
+      [
+        "Worried mind",
+        "They feel hurt. I feel guilty now."
+      ],
+      [
+        "Reflective mind",
+        "Their hurt does not tell me whether reading my messages was agreed to."
+      ]
+    ],
+    "psychology": "Moral reversal describes a change in who is treated as responsible for harm during a confrontation. Jamie responds to Lyra's concern by presenting themselves as the injured person. There can be several legitimate grievances in a relationship. Here the change of focus prevents the original question about permission from being addressed. In more serious cases a related pattern is called DARVO: denial, attack and reversal of victim and offender.",
+    "moments": [
+      [
+        "The original act is minimised",
+        "I barely looked.",
+        "The amount of reading could matter when evaluating its impact. Permission remains a separate issue. Describing the action as small makes it easier to move on before the boundary has been discussed."
+      ],
+      [
+        "Responsibility moves to Lyra",
+        "If you were more honest with me, I wouldn't need to wonder...",
+        "Jamie describes their conduct as a response to Lyra's supposed lack of honesty. Concern about what somebody is saying could justify asking a question. It does not establish permission to inspect private messages."
+      ],
+      [
+        "Hurt becomes the argument",
+        "You've really hurt me by making this into a big thing.",
+        "Jamie may genuinely feel hurt by the accusation. That feeling does not resolve whether their action was fair. Lyra begins reassuring Jamie while her concern about privacy remains unanswered."
+      ],
+      [
+        "The internal consequence",
+        "Maybe I'm the one who should apologise.",
+        "Feeling guilty supplies a reason to stop raising the issue. If this happens repeatedly, the person whose privacy was violated may begin questioning whether they have a right to object at all. This effect matters even when the other person's private intentions are unknown."
+      ],
+      [
+        "Leaving the discussion open",
+        "I need some time to think about this.",
+        "Lyra does not have to finish an emotionally demanding argument immediately. Where monitoring or controlling conduct occurs, it may be important to seek support using a safe device or safe place."
+      ]
+    ],
+    "cycle": [
+      "A boundary violation is raised",
+      "Denial or minimisation",
+      "Blame is redirected",
+      "The person raising the issue feels guilty",
+      "The original concern may remain unresolved"
+    ],
+    "evidence": [
+      [
+        "darvo",
+        "Harsey, Zurbriggen and Freyd studied 138 people who recalled confronting somebody over wrongdoing. Greater exposure to denial, attack and reversal was associated with greater self-blame.",
+        "The study used retrospective self-report. It supports a possible effect of the pattern without proving the intent behind a particular response."
+      ],
+      [
+        "guilt",
+        "Baumeister and colleagues discuss guilt as an interpersonal emotion that can influence people's choices within relationships.",
+        "Guilt may motivate appropriate repair or arise in response to pressure. Its presence alone cannot decide which person was responsible."
+      ],
+      [
+        "entitle",
+        "Campbell and colleagues link entitlement scores with some self-serving interpersonal choices. A claimed right to another person's privacy could be examined in relation to entitlement.",
+        "The research does not establish that looking at a phone without permission is specifically narcissistic. The privacy boundary can be assessed independently."
+      ]
+    ],
+    "synthesis": "There is enough information in Lyra's exchange to consider the privacy violation seriously. She does not need to establish a personality disorder or prove that the reversal was calculated. Her freedom to protect her privacy matters now.",
+    "alternatives": [
+      [
+        "An actual dispute about permission",
+        "Perhaps the couple had previously agreed to share devices. Clarifying the agreement matters; consent to use a device is not automatically consent to read every conversation."
+      ],
+      [
+        "A defensive first response",
+        "Jamie initially minimises their conduct, then acknowledges the lack of permission and changes it."
+      ],
+      [
+        "Moral reversal",
+        "The person repeatedly substitutes their own hurt for the original concern and makes the complainant responsible."
+      ],
+      [
+        "Coercive monitoring",
+        "Repeated inspection, demands for access or threats around privacy can be part of controlling behaviour. Safety and independent help take priority."
+      ]
+    ],
+    "strategies": [
+      [
+        "Name the boundary if it is safe",
+        "Say what you did and did not agree to. You do not need to prove that privacy is important to every other couple."
+      ],
+      [
+        "Separate another grievance",
+        "Jamie's concerns about honesty can be considered on their own merits. They cannot retrospectively supply consent."
+      ],
+      [
+        "Avoid an endless defence of your character",
+        "You can stop a discussion that repeatedly returns to blame without addressing the boundary."
+      ],
+      [
+        "Protect access to independent support",
+        "If you suspect monitoring, seek help using a device or setting you believe is safe. Avoid storing private exercise answers on a device someone else can access."
+      ],
+      [
+        "Consider the relationship beyond this incident",
+        "If privacy violations or intimidation persist, a trusted person or domestic abuse support service can help you consider options. In immediate danger, seek emergency help."
+      ]
+    ],
+    "followContext": "Lyra speaks with Jo in a setting where Jamie cannot read or overhear the conversation. The example does not require her to confront Jamie again.",
+    "follow": [
+      [
+        "Lyra",
+        "I'm confused about yesterday. I asked Jamie why they read my messages and ended up apologising for upsetting them."
+      ],
+      [
+        "Jo",
+        "Did you agree they could read them?"
+      ],
+      [
+        "Lyra",
+        "No. They say I made them feel they had to."
+      ],
+      [
+        "Jo",
+        "How would you feel about keeping your messages private?"
+      ],
+      [
+        "Lyra",
+        "I'd like that. I'm worried about how they'll react."
+      ],
+      [
+        "Jo",
+        "We can think about what would be safe before you decide anything."
+      ],
+      [
+        "Lyra",
+        "Thanks. I think I need some time."
+      ]
+    ],
+    "followAnalysis": "Lyra has access to another perspective without having to win the argument. A safe response depends on the relationship and her available options. The aim is to support her choices, not prescribe a confrontation or a decision to stay or leave.",
+    "transfer": [
+      [
+        "A relative shares your information",
+        "They say you hurt them by objecting.",
+        "Keep the original permission question in view."
+      ],
+      [
+        "A friend takes something without asking",
+        "They focus on being accused.",
+        "Consider what return or repair is needed."
+      ],
+      [
+        "A partner threatens you after a complaint",
+        "You feel responsible for their reaction.",
+        "Seek safe independent support rather than trying to settle blame alone."
+      ]
+    ],
+    "reflection": "The fact that a person is upset with us for raising a concern does not tell us whether the concern was justified.",
+    "reflectionNote": "Their feelings may be real. The original action and its consequences still deserve consideration.",
+    "homework": {
+      "title": "Find the original concern again",
+      "purpose": "Use only in a safe, private setting after a conversation in which you ended up feeling responsible for the other person's conduct.",
+      "prompts": [
+        [
+          "Original event",
+          "What happened before the confrontation?"
+        ],
+        [
+          "Permission or agreement",
+          "What had I agreed to? What had I not agreed to?"
+        ],
+        [
+          "Where responsibility moved",
+          "What did I end up being blamed for?"
+        ],
+        [
+          "My feeling and the evidence",
+          "What do I feel guilty about? What information supports that conclusion?"
+        ],
+        [
+          "A safe choice",
+          "What independent help or practical boundary could I consider?"
+        ]
+      ],
+      "finish": "You can stop here if recording the event is unsafe. You do not have to obtain an admission before deciding how to protect yourself."
+    }
+  },
+  "01-021": {
+    "headline": "When the person others admire treats you very differently in private",
+    "intro": "It can feel particularly confusing to be hurt by somebody who is warm and considerate around other people. When you tell a friend what happened, their experience of that person may be so different that you begin doubting your own.",
+    "context": "Lyra's relative Kit offered to help her with a difficult family arrangement in front of other relatives. Later, Lyra asks privately about the help they discussed.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Thanks for offering to help earlier. Are you free on Sunday?"
+      ],
+      [
+        "Kit",
+        "I'm not doing all that for you."
+      ],
+      [
+        "Lyra",
+        "You said you'd help me sort it out."
+      ],
+      [
+        "Kit",
+        "I was being nice in front of everyone. Don't make it into a commitment."
+      ],
+      [
+        "Lyra",
+        "I thought you meant it."
+      ],
+      [
+        "Kit",
+        "You're so needy sometimes."
+      ],
+      [
+        "Lyra",
+        "I only asked because you offered."
+      ],
+      [
+        "Kit",
+        "Can you not tell the family I've said no? They'll make a big thing of it."
+      ],
+      [
+        "Lyra",
+        "I need to ask somebody else then."
+      ],
+      [
+        "Kit",
+        "Just say you changed your plans."
+      ],
+      [
+        "Lyra",
+        "I don't want to say that if it isn't what happened."
+      ],
+      [
+        "Kit",
+        "You're making me look bad over nothing."
+      ],
+      [
+        "Lyra",
+        "I'll sort it out another way."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Everyone thinks Kit is really generous."
+      ],
+      [
+        "Reflective mind",
+        "They have seen Kit offer help. They haven't seen this conversation."
+      ],
+      [
+        "Worried mind",
+        "Maybe nobody will believe me."
+      ],
+      [
+        "Reflective mind",
+        "I can decide how much I rely on the offer based on what actually happened."
+      ]
+    ],
+    "psychology": "People adjust their behaviour to different social settings. Being friendly in public and quieter in private is ordinary. The more specific concern here is that Kit offers support in front of an audience, disowns the offer in private and asks Lyra to conceal the difference. The public conduct creates an impression of reliability that the private exchange does not support.",
+    "moments": [
+      [
+        "An offer creates an expectation",
+        "You said you'd help me sort it out.",
+        "Lyra relies on the offer as information about what she can plan. It was made in front of other people. The fact that the audience heard it does not make the offer more reliable, although it may make the impression more widespread."
+      ],
+      [
+        "Different behaviour is explicitly acknowledged",
+        "I was being nice in front of everyone.",
+        "Kit describes the public setting as part of the reason for the offer. That gives more direct evidence of audience-oriented behaviour than a reader would have if the two interactions simply seemed different."
+      ],
+      [
+        "A request to protect the account",
+        "Just say you changed your plans.",
+        "Kit asks Lyra to provide information that would make the withdrawal appear to be her choice. Complying could preserve the favourable impression while making it harder for others to understand why Lyra needs help."
+      ],
+      [
+        "A different information base",
+        "They haven't seen this conversation.",
+        "Other relatives' positive experiences may be real. They cannot give them complete information about Kit's private behaviour. Lyra can use her own experience when deciding whether to rely on another offer."
+      ]
+    ],
+    "cycle": [
+      "Public offer of support",
+      "Favourable impression forms",
+      "Private withdrawal or contempt",
+      "Pressure to conceal the difference",
+      "Others may have incomplete information"
+    ],
+    "evidence": [
+      [
+        "impression",
+        "Leary and Kowalski examine how social goals and audiences influence efforts to construct an impression. The account is useful for understanding why an offer may have different functions in different settings.",
+        "Ordinary differences in public and private behaviour do not establish deception."
+      ],
+      [
+        "narq",
+        "Back and colleagues show why a person can make favourable impressions through admiration-oriented behaviour and experience different problems through rivalry-related behaviour.",
+        "These associations concern trait dimensions. The example cannot tell us Kit's scores or diagnose a disorder."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues examine the relationship between feeling understood or cared for and intimacy during interactions.",
+        "A favourable public reputation supplies little information about whether a particular private interaction feels responsive. The study does not specifically examine public-private discrepancies."
+      ]
+    ],
+    "synthesis": "The discrepancy has practical importance because it affects what Lyra can rely on. The insult and request to misrepresent the withdrawal are separate concerns. She can respond to those without deciding that every public act of kindness was false.",
+    "alternatives": [
+      [
+        "A misunderstanding of the offer",
+        "Kit intended a small amount of help; Lyra expected something larger. Clarifying the agreement might resolve it."
+      ],
+      [
+        "A changed circumstance",
+        "Something has changed since the offer was made. Kit can explain that without insulting Lyra or demanding secrecy."
+      ],
+      [
+        "Public approval without private follow-through",
+        "The favourable impression is repeatedly maintained while commitments are withdrawn when others are not present."
+      ],
+      [
+        "A harmful private pattern",
+        "If private interactions involve threats, humiliation or coercion, trusted independent support can help Lyra consider her options."
+      ]
+    ],
+    "strategies": [
+      [
+        "Clarify commitments before depending on them",
+        "Ask what help is actually available and when, especially if the arrangement matters."
+      ],
+      [
+        "Make alternative plans",
+        "Do not treat another person's public offer as guaranteed support when their past behaviour gives reason for doubt."
+      ],
+      [
+        "Use accurate information",
+        "If someone else needs to know why plans changed, you can describe the relevant facts without making a sweeping claim about Kit."
+      ],
+      [
+        "Choose what you disclose",
+        "Someone can deserve politeness without being somebody you trust with private needs."
+      ],
+      [
+        "Seek support safely",
+        "If telling others about the private conduct could bring retaliation, consider confidential support before disclosing it more widely."
+      ]
+    ],
+    "followContext": "Lyra asks another relative for the help she needs.",
+    "follow": [
+      [
+        "Lyra",
+        "Would you be able to help on Sunday? The arrangement with Kit hasn't worked out."
+      ],
+      [
+        "Relative",
+        "I thought Kit offered earlier."
+      ],
+      [
+        "Lyra",
+        "Yeah, but they're not available to do it. I need to make another plan."
+      ],
+      [
+        "Relative",
+        "I can help for an hour."
+      ],
+      [
+        "Lyra",
+        "That would be great. Let's agree what we can get done."
+      ]
+    ],
+    "followAnalysis": "Lyra can make a plan based on available support. She has not had to persuade everyone that their experience of Kit is wrong. If the private conduct itself needs discussing, she can choose a person and setting where that is safer.",
+    "transfer": [
+      [
+        "A friend offers help in a group",
+        "They refuse privately and insult you for asking.",
+        "Make a plan based on their actual availability."
+      ],
+      [
+        "A partner is kind to others",
+        "They repeatedly belittle you in private.",
+        "Take the private behaviour seriously and seek safe support."
+      ],
+      [
+        "A relative promises to defend you",
+        "They later ask you to hide their refusal.",
+        "Decide what information is necessary for your own next step."
+      ]
+    ],
+    "reflection": "Other people's positive experiences of somebody can be genuine without making our own experiences of them less real.",
+    "reflectionNote": "Trust can be based on what happens in the relationship we actually have with that person.",
+    "homework": {
+      "title": "Compare the promise with the private behaviour",
+      "purpose": "Use this when somebody's reputation leaves you unsure how to evaluate your experience.",
+      "prompts": [
+        [
+          "What others saw",
+          "What did the person say or do in public?"
+        ],
+        [
+          "What I experienced",
+          "What happened in private?"
+        ],
+        [
+          "The practical effect",
+          "What did I rely on, and what changed?"
+        ],
+        [
+          "The available explanation",
+          "Is there a genuine reason the two accounts differ? What remains unknown?"
+        ],
+        [
+          "A safe decision",
+          "What help, privacy or distance do I need now?"
+        ]
+      ],
+      "finish": "If the exercise involves someone who monitors your devices, avoid leaving notes they can access. You can think through the questions with trusted support instead."
+    }
+  },
+  "01-023": {
+    "headline": "When somebody decides your hurt is too small to discuss",
+    "intro": "You might be able to accept that somebody did not intend to upset you. It can still be painful when they insist that what happened should not have affected you at all.",
+    "context": "Lyra tells a friend, Ash, that a joke about a personal matter made her uncomfortable at a gathering.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could you not make that joke about me again?"
+      ],
+      [
+        "Ash",
+        "What joke?"
+      ],
+      [
+        "Lyra",
+        "The thing about my family that you said in front of everyone."
+      ],
+      [
+        "Ash",
+        "It was nothing. Nobody even thought about it."
+      ],
+      [
+        "Lyra",
+        "I did. I didn't really want people to know about that."
+      ],
+      [
+        "Ash",
+        "You're making a big deal out of a little joke."
+      ],
+      [
+        "Lyra",
+        "I know you probably didn't mean it badly. It was private though."
+      ],
+      [
+        "Ash",
+        "Everyone says things like that."
+      ],
+      [
+        "Lyra",
+        "I'd still like you not to say it about me."
+      ],
+      [
+        "Ash",
+        "Fine. I didn't realise it bothered you that much."
+      ],
+      [
+        "Lyra",
+        "Thanks. I wanted to tell you before it happened again."
+      ],
+      [
+        "Ash",
+        "Okay. I won't bring it up."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If nobody else cared, maybe I shouldn't either."
+      ],
+      [
+        "Reflective mind",
+        "It was information about my family. I care who hears it."
+      ],
+      [
+        "Worried mind",
+        "I don't want to make Ash feel accused."
+      ],
+      [
+        "Reflective mind",
+        "I can explain what I want to be different."
+      ]
+    ],
+    "psychology": "Minimising impact occurs when a person's account of an event's consequences is dismissed or reduced without adequate consideration. Ash focuses on how little significance the joke had for the other people present. Lyra's concern is about control over private information. The effect on her cannot be determined solely by how the audience reacted.",
+    "moments": [
+      [
+        "Who can report the effect?",
+        "Nobody even thought about it.",
+        "Ash may have observed that the group did not react strongly. That information is relevant to how the joke was received by them. It does not establish what the disclosure meant to Lyra."
+      ],
+      [
+        "Size depends on the issue",
+        "You're making a big deal out of a little joke.",
+        "A short remark can have a larger effect when it contains information someone wanted to keep private. Describing the remark as little does not address the content of the concern."
+      ],
+      [
+        "Intent and consequence",
+        "I know you probably didn't mean it badly.",
+        "Lyra leaves room for the possibility that the joke was not intended to hurt. She can still ask Ash to stop. Understanding what happened requires attention to both the circumstances and the effect."
+      ],
+      [
+        "A future limit",
+        "I won't bring it up.",
+        "Ash eventually agrees to a specific change. Lyra can see whether the agreement is followed. She does not need to establish a universally acceptable amount of hurt before asking for it."
+      ]
+    ],
+    "cycle": [
+      "A person describes an impact",
+      "The listener assesses the event as small",
+      "The person's experience is dismissed",
+      "They may hesitate to raise it again",
+      "A specific adjustment can address the actual concern"
+    ],
+    "evidence": [
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues examine how empathic functioning in NPD may vary according to motivation and emotion. Understanding another person's experience is more complicated than having or lacking empathy as a fixed quality.",
+        "This clinical review does not establish that minimising a joke indicates NPD."
+      ],
+      [
+        "intimacy",
+        "Laurenceau and colleagues found that perceived responsiveness was relevant to experiences of intimacy alongside disclosure. Feeling heard matters during personal conversations.",
+        "Their interaction studies do not establish how much a single dismissive reply will affect a particular friendship."
+      ],
+      [
+        "apology",
+        "Research by Lewicki and colleagues examines the perceived effectiveness of different apology components. Acknowledging responsibility and offering repair were useful elements.",
+        "The work concerns apology judgements. Here the practical outcome is whether the joke stops."
+      ]
+    ],
+    "synthesis": "Both people can understand the event differently. A request to stop disclosing private information can be reasonable even if the other person does not share the same emotional response.",
+    "alternatives": [
+      [
+        "A genuine difference in understanding",
+        "Ash did not realise the subject was private and stops when told."
+      ],
+      [
+        "A disagreement about consequences",
+        "Ash believes nobody noticed, while Lyra is concerned about the possibility of future disclosure."
+      ],
+      [
+        "Persistent minimisation",
+        "Whenever Lyra describes hurt, Ash dismisses it and continues the behaviour."
+      ],
+      [
+        "A demand to validate every interpretation",
+        "Someone can acknowledge that a feeling is real without agreeing with every claim about why it arose."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe the specific effect",
+        "Explain which information became available or which part of the remark affected you."
+      ],
+      [
+        "Make a manageable request",
+        "Ask for a change that addresses the event, such as not repeating the joke."
+      ],
+      [
+        "Do not litigate how hurt you are allowed to feel",
+        "You can state a preference or boundary even when the other person experienced the event differently."
+      ],
+      [
+        "Watch for changed conduct",
+        "If they stop, the request has had a useful effect. If they repeat it, consider what you share or whether to join future gatherings."
+      ],
+      [
+        "If you are listening to a complaint",
+        "Ask what the remark meant to the person before deciding it was too minor to matter."
+      ]
+    ],
+    "followContext": "A few days later Ash wants to check something before telling a story.",
+    "follow": [
+      [
+        "Ash",
+        "Is it okay if I mention that thing about your family? It's part of another story."
+      ],
+      [
+        "Lyra",
+        "I'd rather you left it out."
+      ],
+      [
+        "Ash",
+        "Okay. I'll tell the other bit."
+      ],
+      [
+        "Lyra",
+        "Thanks for asking."
+      ],
+      [
+        "Ash",
+        "I didn't realise it was private before."
+      ]
+    ],
+    "followAnalysis": "Ash does not have to experience the same embarrassment as Lyra to respect her request. The new behaviour gives Lyra information about whether her preference is being taken seriously.",
+    "transfer": [
+      [
+        "A partner jokes about your appearance",
+        "They say nobody meant harm.",
+        "Ask them to stop the specific joke."
+      ],
+      [
+        "A friend breaks a small promise",
+        "They say it doesn't count because it was minor.",
+        "Explain what relying on the promise meant to you."
+      ],
+      [
+        "A relative tells a private story",
+        "They say everyone already knows.",
+        "Clarify what you are comfortable sharing."
+      ]
+    ],
+    "reflection": "How small an event seems to somebody else does not necessarily tell us how much it affects the person living through it.",
+    "reflectionNote": "We can take the person's account seriously while still asking questions about the event.",
+    "homework": {
+      "title": "Name the impact and the change",
+      "purpose": "Use this when somebody dismisses a concern as insignificant.",
+      "prompts": [
+        [
+          "The event",
+          "What was actually said or done?"
+        ],
+        [
+          "The effect",
+          "What changed for me? What information or preference was affected?"
+        ],
+        [
+          "Their account",
+          "What do they think made it unimportant?"
+        ],
+        [
+          "A request",
+          "What change would address the actual issue?"
+        ],
+        [
+          "My option if dismissed",
+          "What can I decide about my own participation or what I share?"
+        ]
+      ],
+      "finish": "Your request can be specific even if the other person does not agree about how large the effect was."
+    }
+  },
+  "01-024": {
+    "headline": "When a rule applies to you but not to the person who made it",
+    "intro": "Some disagreements are really about who gets to decide what is acceptable. A person may demand a standard from somebody close to them, then object when the same standard is applied to their own behaviour.",
+    "context": "Lyra and her partner Morgan have been discussing expectations around letting each other know when evening plans change.",
+    "dialogue": [
+      [
+        "Lyra",
+        "You said you'd message if you were going to be late."
+      ],
+      [
+        "Morgan",
+        "I was out with friends. I forgot."
+      ],
+      [
+        "Lyra",
+        "Okay. Yesterday you were quite upset when I didn't message you."
+      ],
+      [
+        "Morgan",
+        "That's different."
+      ],
+      [
+        "Lyra",
+        "How?"
+      ],
+      [
+        "Morgan",
+        "I need to know what's happening with you. You don't need to know every little thing I do."
+      ],
+      [
+        "Lyra",
+        "I don't want to know every little thing. We agreed we'd let each other know if plans changed."
+      ],
+      [
+        "Morgan",
+        "I shouldn't have to report back to you."
+      ],
+      [
+        "Lyra",
+        "Neither should I. Can we agree what information actually helps both of us?"
+      ],
+      [
+        "Morgan",
+        "I still want you to tell me."
+      ],
+      [
+        "Lyra",
+        "I'm happy to discuss an expectation we can both agree to."
+      ],
+      [
+        "Morgan",
+        "I don't want it to apply to me in the same way."
+      ],
+      [
+        "Lyra",
+        "Then I need to think about whether that arrangement is fair to me."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should keep doing it so Morgan doesn't worry."
+      ],
+      [
+        "Reflective mind",
+        "Is the difference based on a real need or simply on whose preference matters?"
+      ],
+      [
+        "Worried mind",
+        "I don't want to be controlling either."
+      ],
+      [
+        "Reflective mind",
+        "We can agree on less reporting for both of us."
+      ]
+    ],
+    "psychology": "Unilateral rule exemption occurs when one person imposes a standard on another and claims they do not need to meet it themselves. Equal treatment does not always require identical arrangements. Different access needs or responsibilities can warrant different expectations. In this conversation Morgan has not identified a reason the difference is necessary. They describe their own wish for information as more important than Lyra's corresponding choice.",
+    "moments": [
+      [
+        "The agreement has two parties",
+        "We agreed we'd let each other know if plans changed.",
+        "A shared agreement gives both people information they can use. Each person's responsibilities and the purpose of the arrangement should be sufficiently clear to discuss."
+      ],
+      [
+        "Different rules need a reason",
+        "That's different.",
+        "The difference could be justified. Perhaps one person needs information for a specific practical reason. Lyra asks what makes it different instead of assuming that identical arrangements must always be fair."
+      ],
+      [
+        "Freedom is described unequally",
+        "I shouldn't have to report back to you.",
+        "Morgan identifies a legitimate interest in privacy and independence. Lyra has that interest too. If an expectation feels intrusive when applied to one person, examining whether it is intrusive for the other can reveal a problem with the rule itself."
+      ],
+      [
+        "There are more than two choices",
+        "We can agree on less reporting for both of us.",
+        "Lyra does not need to demand equal surveillance to establish fairness. They could reduce the expectation, specify when an update is actually useful or decide they have incompatible needs."
+      ]
+    ],
+    "cycle": [
+      "A rule is expected of one person",
+      "The other person does not follow it",
+      "An exemption is claimed",
+      "The first person faces unequal expectations",
+      "Negotiate or reconsider the agreement"
+    ],
+    "evidence": [
+      [
+        "entitle",
+        "Campbell and colleagues' studies examine expectations of special treatment and some consequences for interpersonal choices. The concept is relevant when one person's preferences are treated as sufficient grounds for an exemption.",
+        "Their scale does not determine whether a particular asymmetric arrangement is fair."
+      ],
+      [
+        "reciprocity",
+        "Gouldner's account of reciprocity considers how mutual obligations can organise social relationships.",
+        "A general expectation of reciprocity does not require equal disclosure or identical behaviour in every relationship."
+      ],
+      [
+        "guilt",
+        "Baumeister and colleagues review how guilt can influence behaviour in close relationships. Pressure may make it hard to decline an expectation even when a person does not agree to it.",
+        "Guilt is not evidence that a rule is justified. The actual purpose and effects must be considered."
+      ]
+    ],
+    "synthesis": "The relevant question is whether both people can freely agree to the expectations, and whether any differences reflect real needs. Lyra need not accept a rule that Morgan rejects for themselves without a convincing reason.",
+    "alternatives": [
+      [
+        "A practical asymmetry",
+        "One person needs an update because they are waiting to provide transport, care or another form of help."
+      ],
+      [
+        "A preference both accept",
+        "They have different communication habits and freely agree on an arrangement that suits each."
+      ],
+      [
+        "An unexamined double standard",
+        "One person has applied a rule to the other without considering their corresponding freedom."
+      ],
+      [
+        "Controlling behaviour",
+        "A rule requires monitoring, permission or constant reporting and brings punishment when not followed. That is a safety concern."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask what problem the rule solves",
+        "Knowing whether somebody will be home for a shared plan is different from needing to know their location all evening."
+      ],
+      [
+        "Consider a less restrictive option",
+        "An update when a shared arrangement changes may be enough."
+      ],
+      [
+        "Keep consent visible",
+        "Each person can say whether they agree, and discuss genuine differences in needs."
+      ],
+      [
+        "Review the consequences of refusal",
+        "If declining an expectation brings threats, consider independent support rather than negotiating under pressure."
+      ],
+      [
+        "Decide what fits you",
+        "You can decline a relationship agreement that demands a level of access or reporting you do not freely want."
+      ]
+    ],
+    "followContext": "Lyra suggests discussing the purpose of the expectation rather than copying the stricter rule.",
+    "follow": [
+      [
+        "Lyra",
+        "What if we only message when we're changing a plan that affects the other person?"
+      ],
+      [
+        "Morgan",
+        "So we don't need to say where we are all the time?"
+      ],
+      [
+        "Lyra",
+        "No. I don't want either of us to have to do that."
+      ],
+      [
+        "Morgan",
+        "That sounds easier."
+      ],
+      [
+        "Lyra",
+        "If we have something planned and I'll be late, I'll tell you. I'd like you to do the same."
+      ],
+      [
+        "Morgan",
+        "Okay."
+      ]
+    ],
+    "followAnalysis": "The proposed arrangement reduces the demands on both people. It may not fit every situation. If Morgan instead insists that Lyra's movements require monitoring, Lyra can consider support and whether the arrangement is acceptable or safe.",
+    "transfer": [
+      [
+        "A friend demands prompt replies",
+        "They ignore your messages for days.",
+        "Agree realistic expectations or stop assuming immediate replies."
+      ],
+      [
+        "A relative expects private access",
+        "They insist their own information is private.",
+        "Consider what consent you have given."
+      ],
+      [
+        "A partner sets a social rule",
+        "They claim an exemption without reason.",
+        "Discuss the purpose and your freedom to decline."
+      ]
+    ],
+    "reflection": "Fairness does not require us to impose every restriction equally. Sometimes it means asking why the restriction exists at all.",
+    "reflectionNote": "A shared agreement should be possible to discuss from both people's positions.",
+    "homework": {
+      "title": "Check the purpose of the rule",
+      "purpose": "Use this when an expectation seems to apply differently to you and another person.",
+      "prompts": [
+        [
+          "The rule",
+          "What am I expected to do?"
+        ],
+        [
+          "The purpose",
+          "What real problem is the rule meant to solve?"
+        ],
+        [
+          "The exemption",
+          "How does it apply to the other person? Is there a relevant reason for a difference?"
+        ],
+        [
+          "A less restrictive option",
+          "What agreement would meet the actual need while respecting both people?"
+        ],
+        [
+          "Freedom to refuse",
+          "What happens if I decline? What support would help me decide safely?"
+        ]
+      ],
+      "finish": "Consider whether the rule is necessary in the first place. Do not replace an unfair restriction with a more universal restriction just to make it equal."
+    }
+  },
+  "01-026": {
+    "headline": "When somebody says your complaint caused the very behaviour you're complaining about",
+    "intro": "When someone explains why they hurt us, we may want to understand the circumstances. The conversation becomes harder when their explanation makes us responsible for a choice they made.",
+    "context": "Lyra's friend Jess sent a hurtful message in a group chat after Lyra declined an invitation. Lyra asks her about it privately.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I was upset by what you wrote about me in the group yesterday."
+      ],
+      [
+        "Jess",
+        "I was upset you didn't come."
+      ],
+      [
+        "Lyra",
+        "I understand. I had already told you I wasn't free."
+      ],
+      [
+        "Jess",
+        "I wouldn't have said it if you'd bothered to come."
+      ],
+      [
+        "Lyra",
+        "You called me a terrible friend in front of everyone."
+      ],
+      [
+        "Jess",
+        "You made me feel like one first."
+      ],
+      [
+        "Lyra",
+        "We can talk about that. I didn't ask you to post about me."
+      ],
+      [
+        "Jess",
+        "You know how I get when people cancel."
+      ],
+      [
+        "Lyra",
+        "I don't want to be insulted whenever I can't make a plan."
+      ],
+      [
+        "Jess",
+        "Well, maybe stop upsetting me then."
+      ],
+      [
+        "Lyra",
+        "I can't promise never to disappoint you. I can be clear about my plans."
+      ],
+      [
+        "Jess",
+        "Fine. I shouldn't have posted it."
+      ],
+      [
+        "Lyra",
+        "Can you remove it and talk to me privately next time?"
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If I'd gone, none of this would have happened."
+      ],
+      [
+        "Reflective mind",
+        "That might be true. Does it mean I made her post it?"
+      ],
+      [
+        "Worried mind",
+        "She was genuinely hurt."
+      ],
+      [
+        "Reflective mind",
+        "We can discuss that without making me responsible for the insult."
+      ]
+    ],
+    "psychology": "Events can influence one another without making responsibility disappear. Lyra's refusal influenced Jess's feelings. Jess then chose how to respond. Blame is exported when that choice is described as something the other person caused in a way that removes the speaker's responsibility. If Jess needs Lyra never to disappoint her before she can communicate respectfully, Lyra's freedom to make ordinary choices becomes restricted.",
+    "moments": [
+      [
+        "A real disappointment",
+        "I was upset you didn't come.",
+        "The disappointment is a relevant part of the situation. Jess may have hoped for time with Lyra. There is a possible relational need to discuss."
+      ],
+      [
+        "Influence becomes justification",
+        "I wouldn't have said it if you'd bothered to come.",
+        "This conditional statement identifies something that preceded the post. It does not establish that posting an insult was necessary. Many other responses to the same disappointment were available."
+      ],
+      [
+        "The demand is extended into the future",
+        "Maybe stop upsetting me then.",
+        "Lyra is implicitly asked to prevent Jess from becoming distressed. No person can guarantee that a loved one will never feel disappointed. The requirement could make ordinary refusals feel unsafe or morally wrong."
+      ],
+      [
+        "The actual choice becomes discussable",
+        "I shouldn't have posted it.",
+        "Jess identifies her conduct as something she could have handled differently. That gives both people a chance to agree on how to address future disappointments without requiring Lyra to attend every invitation."
+      ]
+    ],
+    "cycle": [
+      "A request is declined",
+      "The other person feels distressed",
+      "They respond hurtfully",
+      "They blame the person who declined",
+      "The first person may feel unable to refuse in future"
+    ],
+    "evidence": [
+      [
+        "shame",
+        "Tangney and colleagues review connections between global negative self-evaluation, blame and anger, alongside the role of guilt in repair.",
+        "Jess may or may not feel shame. The research helps distinguish possible emotional processes from the question of responsibility."
+      ],
+      [
+        "guilt",
+        "Baumeister and colleagues describe how guilt can affect interpersonal obligations and behaviour. It can motivate repair or be used to influence a loved one's decisions.",
+        "Feeling responsible for another person's disappointment does not establish responsibility for their response."
+      ],
+      [
+        "darvo",
+        "Harsey and colleagues link blame-reversing confrontation responses with self-blame in the people who raised a concern.",
+        "Their study focuses on a specific pattern. The present example illustrates shifting blame, which may occur with or without the complete DARVO sequence."
+      ]
+    ],
+    "synthesis": "Lyra can recognise that Jess is disappointed while keeping a separate account of the choice to insult her. This makes room for an honest discussion about their friendship without treating all refusals as wrongdoing.",
+    "alternatives": [
+      [
+        "An explanation that accepts responsibility",
+        "Jess explains that she was disappointed and acknowledges that posting the message was her own choice."
+      ],
+      [
+        "A misunderstanding of the plan",
+        "Jess thought Lyra had agreed to attend. They can clarify that while discussing the later insult."
+      ],
+      [
+        "Repeated blame export",
+        "Jess treats hurtful reactions as unavoidable consequences of Lyra's choices."
+      ],
+      [
+        "A coercive pattern",
+        "If ordinary refusals lead to intimidation, threats or public humiliation, Lyra may need to consider safer ways of maintaining her independence."
+      ]
+    ],
+    "strategies": [
+      [
+        "Separate the two actions",
+        "Consider whether you acted fairly, and consider the other person's response as a separate choice."
+      ],
+      [
+        "Hear the legitimate concern",
+        "If they wanted more time together, discuss a plan you actually want and can keep."
+      ],
+      [
+        "Request a repair",
+        "Ask whether the hurtful message can be removed and how future grievances can be raised."
+      ],
+      [
+        "Preserve the ability to say no",
+        "You can decline an invitation without agreeing to be insulted for doing so."
+      ],
+      [
+        "If refusal brings repeated punishment",
+        "Seek trusted support or reconsider the amount of contact that is safe and acceptable."
+      ]
+    ],
+    "followContext": "Jess contacts Lyra after removing the group message.",
+    "follow": [
+      [
+        "Jess",
+        "I've taken it down. I was upset and took it out on you."
+      ],
+      [
+        "Lyra",
+        "Thanks. I don't mind you telling me you're disappointed."
+      ],
+      [
+        "Jess",
+        "I wanted to see you. I thought you didn't want to come."
+      ],
+      [
+        "Lyra",
+        "I did, but I couldn't that night. Could we arrange another day?"
+      ],
+      [
+        "Jess",
+        "Yeah. Sorry about the message."
+      ],
+      [
+        "Lyra",
+        "I'd like us to talk privately if something like this happens again."
+      ]
+    ],
+    "followAnalysis": "Jess acknowledges her own response and Lyra gives information about the original disappointment. The friendship can address both. If the insults persist, Lyra can use that evidence when deciding what she wants from the relationship.",
+    "transfer": [
+      [
+        "A relative breaks something in anger",
+        "They say you made them do it.",
+        "Prioritise safety and keep responsibility for the action clear."
+      ],
+      [
+        "A partner reveals your secret",
+        "They blame your disagreement.",
+        "Protect your privacy and consider support."
+      ],
+      [
+        "You snap at a friend",
+        "You explain that you felt rejected.",
+        "Acknowledge the choice to snap and discuss the feeling separately."
+      ]
+    ],
+    "reflection": "We can affect how somebody feels without being responsible for every decision they make in response to that feeling.",
+    "reflectionNote": "This leaves space for compassion and for accountability.",
+    "homework": {
+      "title": "Separate influence from responsibility",
+      "purpose": "Use this when a person says you made them respond hurtfully.",
+      "prompts": [
+        [
+          "My action",
+          "What did I actually choose to do?"
+        ],
+        [
+          "Their experience",
+          "What feeling or concern did they describe?"
+        ],
+        [
+          "Their action",
+          "How did they choose to respond?"
+        ],
+        [
+          "Possible repair",
+          "Is there anything I want to repair about my own action? What would address theirs?"
+        ],
+        [
+          "My freedom",
+          "What ordinary choices do I need to remain free to make? What would keep me safe?"
+        ]
+      ],
+      "finish": "Consider each action on its own. An explanation of why somebody was upset is useful without being a complete justification of what they did."
     }
   }
 };
