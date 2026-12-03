@@ -220,7 +220,7 @@ export function notebookFolders(data){
 }
 export function ensureNotebookFolders(storage){
  const data=loaded(storage),seen=new Set(data.records.map(r=>r.id));
- const additions=START_FOLDERS.filter(([id])=>!seen.has(id)).map(([id,title])=>({...base('notebook',{title}),id}));
+ const additions=START_FOLDERS.filter(([id])=>!seen.has(id)).map(([id,title])=>({...base('notebook',{title},'2026-12-03T00:00:00.000Z'),id}));
  if(additions.length)write(storage,{...data,records:data.records.concat(additions)});
  return loaded(storage);
 }
