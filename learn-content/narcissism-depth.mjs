@@ -53,6 +53,31 @@ export const literature = {
     "name": "Wurst et al. (2017)",
     "title": "Narcissism and romantic relationships",
     "url": "https://pubmed.ncbi.nlm.nih.gov/27560609/"
+  },
+  "shame": {
+    "name": "Tangney, Stuewig & Mashek (2007)",
+    "title": "Moral emotions and moral behavior",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16953797/"
+  },
+  "spectrum": {
+    "name": "Krizan & Herlache (2018)",
+    "title": "The narcissism spectrum model",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28132598/"
+  },
+  "empathy": {
+    "name": "Baskin-Sommers, Krusemark & Ronningstam (2014)",
+    "title": "Empathy in narcissistic personality disorder",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24512457/"
+  },
+  "discrepancy": {
+    "name": "Higgins (1987)",
+    "title": "Self-discrepancy: A theory relating self and affect",
+    "url": "https://doi.org/10.1037/0033-295X.94.3.319"
+  },
+  "darvo": {
+    "name": "Harsey, Zurbriggen & Freyd (2017)",
+    "title": "Perpetrator responses to victim confrontation: DARVO and victim self-blame",
+    "url": "https://doi.org/10.1080/10926771.2017.1320777"
   }
 };
 export const narcissismDepth = {
@@ -1767,6 +1792,1444 @@ export const narcissismDepth = {
         ]
       ],
       "finish": "Choose a proposed arrangement that accounts for genuine barriers and your own limits. You can decline to continue an arrangement that repeatedly leaves you with more than you can manage."
+    }
+  },
+  "01-007": {
+    "headline": "When a shared success stops feeling shared",
+    "intro": "You and somebody close to you do something together. Afterwards, they receive the praise and you find yourself wondering whether your contribution even counted. The hurt may be about losing your place in the story of something you both worked towards.",
+    "context": "Lyra and her friend Ella have been making a scrapbook for another friend's birthday. When their friend opens it, Ella talks as though the gift is entirely from her.",
+    "dialogue": [
+      [
+        "Lyra",
+        "She loved the scrapbook, didn't she?"
+      ],
+      [
+        "Ella",
+        "Yeah! She said it was the nicest thing anyone had ever made for her."
+      ],
+      [
+        "Lyra",
+        "I was glad she liked the letters. Took me ages to collect them."
+      ],
+      [
+        "Ella",
+        "I know. I'm really proud of what I made."
+      ],
+      [
+        "Lyra",
+        "What we made, surely?"
+      ],
+      [
+        "Ella",
+        "Well it was my idea."
+      ],
+      [
+        "Lyra",
+        "It was. I did most of the pages while you printed the photos."
+      ],
+      [
+        "Ella",
+        "Why are we counting who did what? She liked it. That's what matters."
+      ],
+      [
+        "Lyra",
+        "It mattered when she thanked you for making it."
+      ],
+      [
+        "Ella",
+        "Do you want her to thank you separately or something?"
+      ],
+      [
+        "Lyra",
+        "I want her to know it was from both of us."
+      ],
+      [
+        "Ella",
+        "Okay. I can tell her that."
+      ],
+      [
+        "Lyra",
+        "Thanks. I'd like us to make things together without this getting awkward."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I only care because I wanted praise too."
+      ],
+      [
+        "Reflective mind",
+        "Wanting someone to know I contributed seems quite reasonable."
+      ],
+      [
+        "Worried mind",
+        "I don't need to be thanked more than Ella."
+      ],
+      [
+        "Reflective mind",
+        "I just want an accurate account."
+      ]
+    ],
+    "psychology": "Recognition is one way that people acknowledge what another person has given to a shared activity. When the recognition for a collective achievement is claimed by one participant, their account changes the social meaning of everybody else's effort. In this example Ella treats having the idea as the same thing as having made the scrapbook. Lyra accepts that the idea was Ella's. She also wants the recipient to know who helped turn that idea into the gift.",
+    "moments": [
+      [
+        "The pronoun that changes the story",
+        "I'm really proud of what I made.",
+        "There is a difference between saying what you are proud of contributing and describing the whole result as your own work. The second account leaves the other person without a visible role. Lyra does not need Ella to stop taking pride in the scrapbook."
+      ],
+      [
+        "Ownership through the first idea",
+        "Well it was my idea.",
+        "Ella identifies a genuine contribution. Conceiving a gift can be important; completing the gift requires other contributions as well. Treating one contribution as decisive may hide the time and effort that made the idea possible."
+      ],
+      [
+        "When fairness is made to sound petty",
+        "Why are we counting who did what?",
+        "There are times when counting every small favour would be exhausting. Lyra is asking for acknowledgement of a joint gift, not a tally of every minute. Calling the request unnecessary may make her feel uncomfortable for asking while leaving Ella's recognition intact."
+      ],
+      [
+        "A repair within reach",
+        "I want her to know it was from both of us.",
+        "Lyra clarifies what she wants the recipient to understand. A small correction would meet that need. If Ella follows through, the relationship can retain both the pleasure of giving and an accurate account of who contributed."
+      ]
+    ],
+    "cycle": [
+      "People contribute to a shared outcome",
+      "One person takes sole ownership in the account",
+      "Praise follows that account",
+      "The other person's contribution becomes invisible",
+      "A correction can restore recognition"
+    ],
+    "evidence": [
+      [
+        "narq",
+        "Back and colleagues' work distinguishes strategies aimed at gaining admiration from antagonistic responses used to maintain a desired self-image. Claimed ownership can be examined in relation to both.",
+        "Their research is about measured traits. The specific phrase 'recognition monopolisation' is a teaching description, not an established clinical category."
+      ],
+      [
+        "spin",
+        "The status-pursuit model considers how opportunities for recognition may shape a person's actions. It gives us a reason to examine how a shared achievement is described when other people are watching.",
+        "The model cannot establish whether Ella consciously intended to exclude Lyra."
+      ],
+      [
+        "entitle",
+        "Campbell and colleagues examined psychological entitlement and interpersonal choices. In some studies, entitlement was related to placing one's own interests ahead of shared interests.",
+        "The findings do not define a fair split in every collaborative activity. The actual agreement and contributions still matter."
+      ]
+    ],
+    "synthesis": "A wish to be acknowledged is a normal part of many relationships. The problem is easier to understand if we ask whose contribution is being represented and whether the account can accommodate everybody involved.",
+    "alternatives": [
+      [
+        "Different expectations about credit",
+        "Ella thought the recipient already knew Lyra was involved. Clarifying that information may resolve the omission."
+      ],
+      [
+        "An honest difference in contribution",
+        "One person may genuinely have done much more. They can describe that contribution without erasing smaller ones."
+      ],
+      [
+        "Recognition monopolisation",
+        "One person's account consistently absorbs other people's contributions, especially when an audience is praising them."
+      ],
+      [
+        "A broader coercive pattern",
+        "If asking for acknowledgement leads to punishment or intimidation, the cost of raising concerns becomes part of the situation."
+      ]
+    ],
+    "strategies": [
+      [
+        "Ask for an accurate description",
+        "Say what you contributed and what you would like the other person to acknowledge."
+      ],
+      [
+        "Credit the genuine contribution they made",
+        "You can recognise Ella's idea while retaining your own role. This reduces the pressure to decide that only one person deserves praise."
+      ],
+      [
+        "Agree on how to present joint projects beforehand",
+        "For a future gift, both names could go on the card. This makes the intended recognition visible before the gift is received."
+      ],
+      [
+        "Choose how much you invest",
+        "If someone routinely absorbs the credit for shared effort, you can decide whether you want to keep working on things with them."
+      ],
+      [
+        "If you have taken the credit yourself",
+        "Tell the recipient who helped. You do not have to make a grand apology to correct an incomplete account."
+      ]
+    ],
+    "followContext": "Ella sends a message in the group chat later that day.",
+    "follow": [
+      [
+        "Ella",
+        "I'm glad you liked the scrapbook! Lyra collected all the letters and put most of the pages together."
+      ],
+      [
+        "Friend",
+        "Oh, I didn't know! Thank you both. I love the letters."
+      ],
+      [
+        "Lyra",
+        "You're welcome. Ella came up with the idea."
+      ],
+      [
+        "Ella",
+        "We should make one for the next birthday."
+      ],
+      [
+        "Lyra",
+        "I'd like that. Let's put both our names on the card next time."
+      ]
+    ],
+    "followAnalysis": "The correction does not reduce Ella's role. It gives the recipient information she was missing. If Ella had refused to acknowledge Lyra, Lyra could decide whether she wanted to correct the account herself or change what she agreed to in future.",
+    "transfer": [
+      [
+        "A shared gift",
+        "Only one person's name is mentioned.",
+        "Agree who the gift is from."
+      ],
+      [
+        "A family event",
+        "One relative receives all the thanks.",
+        "Describe specific contributions."
+      ],
+      [
+        "Helping a friend",
+        "Your help disappears from their story.",
+        "Consider whether a correction or different future arrangement matters to you."
+      ]
+    ],
+    "reflection": "There is usually room in a shared success for more than one person to be proud of what they did.",
+    "reflectionNote": "A contribution does not have to be the largest one to deserve an accurate place in the account.",
+    "homework": {
+      "title": "Give each contribution its place",
+      "purpose": "Use this when recognition for a shared activity has become a source of conflict.",
+      "prompts": [
+        [
+          "The shared result",
+          "What did we achieve together?"
+        ],
+        [
+          "Their contribution",
+          "What did the other person actually contribute?"
+        ],
+        [
+          "My contribution",
+          "What did I contribute that may not have been acknowledged?"
+        ],
+        [
+          "The missing information",
+          "Who needs to know, and what would be an accurate account?"
+        ],
+        [
+          "Next time",
+          "What agreement would make recognition easier or fairer?"
+        ]
+      ],
+      "finish": "Write one sentence that gives each person their contribution without ranking them. Use it only if raising the issue is useful and safe."
+    }
+  },
+  "01-008": {
+    "headline": "When being seen to have apologised matters more than repairing the harm",
+    "intro": "An apology can sound quite convincing in front of other people. What if the person who was hurt still has the same problem afterwards? The difference between how a repair looks and what it actually changes is worth examining.",
+    "context": "Lyra told her cousin Rae something private about a recent family disagreement. Rae mentioned it in a group chat. Lyra asks her to remove it.",
+    "dialogue": [
+      [
+        "Lyra",
+        "Could you delete that message about what I told you?"
+      ],
+      [
+        "Rae",
+        "Oh no, sorry. I didn't mean anything by it."
+      ],
+      [
+        "Lyra",
+        "I know. I'd rather nobody else read it."
+      ],
+      [
+        "Rae",
+        "I've already put a message in the group saying I apologise if anyone was offended."
+      ],
+      [
+        "Lyra",
+        "Thanks, but the original message is still there."
+      ],
+      [
+        "Rae",
+        "I don't want everyone thinking I go around telling people's secrets."
+      ],
+      [
+        "Lyra",
+        "Could you remove it, please?"
+      ],
+      [
+        "Rae",
+        "People have liked my apology. I think it's fine now."
+      ],
+      [
+        "Lyra",
+        "I don't think the people liking it know what I asked you to do."
+      ],
+      [
+        "Rae",
+        "If I delete it, it looks like I've done something really bad."
+      ],
+      [
+        "Lyra",
+        "I want the information removed. I'm not asking you to make another announcement."
+      ],
+      [
+        "Rae",
+        "Okay. I'll delete it."
+      ],
+      [
+        "Lyra",
+        "And please don't tell anyone else about it."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Everyone thinks she's apologised, so maybe I should leave it."
+      ],
+      [
+        "Reflective mind",
+        "The message is still there. That's what I asked to change."
+      ],
+      [
+        "Worried mind",
+        "I don't want to make her look worse."
+      ],
+      [
+        "Reflective mind",
+        "Removing the information is quite a reasonable request."
+      ]
+    ],
+    "psychology": "Image repair is the attempt to restore how other people see someone after criticism. It can form a useful part of taking responsibility. In this exchange, Rae's public apology addresses how she might be perceived, while Lyra's request concerns continued access to private information. The two outcomes are separate. Approval from people in the group does not show that the information has been removed or that Lyra's concern has been understood.",
+    "moments": [
+      [
+        "A public response to a private request",
+        "I've already put a message in the group saying I apologise if anyone was offended.",
+        "Rae responds to an imagined audience. Lyra has made a much more specific request. It is possible to produce an apology that sounds generally considerate without identifying the person affected or the action needed."
+      ],
+      [
+        "The audience supplies reassurance",
+        "People have liked my apology.",
+        "Likes establish that some group members reacted positively. They do not establish that Lyra feels safe or that Rae has stopped the information spreading. If the audience's approval is accepted as the measure of successful repair, the person affected can lose the ability to say whether the repair helped."
+      ],
+      [
+        "The cost of visible accountability",
+        "If I delete it, it looks like I've done something really bad.",
+        "Deleting the message might remind observers that a mistake occurred. Rae appears concerned about that implication. Keeping it available to avoid embarrassment has a cost for Lyra, who did not agree to have it shared. Her privacy should not depend on preserving Rae's reputation."
+      ],
+      [
+        "A request that can be checked",
+        "I'll delete it.",
+        "A specific action gives them something to evaluate. Deletion may reduce further access, although it cannot guarantee that nobody has saved or remembered the information. Lyra can also request that Rae not repeat it. Future behaviour will give her information about whether she wants to share private matters again."
+      ]
+    ],
+    "cycle": [
+      "Private information becomes public",
+      "Criticism threatens reputation",
+      "A visible apology earns approval",
+      "The concrete request remains unresolved",
+      "Repair requires a change affecting the person harmed"
+    ],
+    "evidence": [
+      [
+        "morf",
+        "The self-regulatory model considers how interpersonal behaviour can help sustain a desired self-image. Apologising to an audience might be one way of restoring a favourable impression.",
+        "A public apology may also be sincere. The model cannot determine Rae's motive."
+      ],
+      [
+        "apology",
+        "Lewicki and colleagues studied components of apologies in hypothetical trust violations. Acknowledgement of responsibility and offers of repair contributed to more favourable evaluations.",
+        "Their outcomes concern how apologies are perceived, not whether someone subsequently protects private information."
+      ],
+      [
+        "empathy",
+        "Baskin-Sommers and colleagues discuss empathy in NPD as a process influenced by emotional and motivational factors rather than a simple absence of capacity.",
+        "Their clinical review cannot be used to diagnose Rae. It does encourage attention to whether another person's needs remain part of the discussion."
+      ]
+    ],
+    "synthesis": "The question of whether a person looks remorseful is different from whether the injured person has what they need. In Lyra's situation the immediate priority is reducing the continued disclosure.",
+    "alternatives": [
+      [
+        "A misguided attempt at accountability",
+        "Rae thought a public apology was necessary and simply missed the removal request. She acts when she understands."
+      ],
+      [
+        "A real limitation",
+        "She cannot delete the message for everyone. She can explain that and ask people not to share it further."
+      ],
+      [
+        "Reputation-focused repair",
+        "She repeatedly seeks approval for the apology while resisting a feasible action that would help Lyra."
+      ],
+      [
+        "Continued misuse of private information",
+        "If private disclosures are repeatedly used against Lyra, protecting future disclosures and seeking support may become more important than obtaining another apology."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe the immediate action",
+        "Ask whether the message can be deleted or whether access can be limited."
+      ],
+      [
+        "Do not treat audience approval as the outcome",
+        "You can acknowledge the apology while explaining what remains unresolved."
+      ],
+      [
+        "Ask for a realistic next step",
+        "If the information cannot be removed, discuss what can still be done to limit its spread."
+      ],
+      [
+        "Decide what is safe to share later",
+        "An apology does not automatically restore trust. Consider whether changed behaviour gives you reasons to share again."
+      ],
+      [
+        "Seek help when the disclosure creates a risk",
+        "If sensitive information creates a threat to your safety, seek appropriate confidential support rather than relying on the other person's willingness to repair it."
+      ]
+    ],
+    "followContext": "Rae returns to the conversation after checking the group chat.",
+    "follow": [
+      [
+        "Rae",
+        "I've deleted the message now. I don't know if anyone had already copied it."
+      ],
+      [
+        "Lyra",
+        "Thanks. Please don't mention it again."
+      ],
+      [
+        "Rae",
+        "I won't. I should have asked you before sharing it."
+      ],
+      [
+        "Lyra",
+        "I'd appreciate that. I think I'll keep that stuff private for a while."
+      ],
+      [
+        "Rae",
+        "I understand."
+      ]
+    ],
+    "followAnalysis": "Rae addresses the actual disclosure and acknowledges a future responsibility. Lyra remains entitled to choose what she shares. Neither person can guarantee that all previous exposure has been reversed, and the later conduct still matters.",
+    "transfer": [
+      [
+        "A hurtful joke",
+        "Someone apologises to the group, then repeats it privately.",
+        "Ask for the joke to stop."
+      ],
+      [
+        "A broken promise",
+        "They tell others how much they regret it.",
+        "Consider the actual promise and whether it can be repaired."
+      ],
+      [
+        "A private story is repeated",
+        "The speaker receives praise for apologising.",
+        "Check what has been done to limit further disclosure."
+      ]
+    ],
+    "reflection": "We can appreciate an apology and still have an unanswered question about what will change.",
+    "reflectionNote": "Recognition from an audience can be encouraging. It is the person's response to the actual harm that helps establish whether repair is taking place.",
+    "homework": {
+      "title": "The repair that would help",
+      "purpose": "Use this after an apology that leaves a concrete problem unresolved.",
+      "prompts": [
+        [
+          "The harm",
+          "What information, promise or boundary was affected?"
+        ],
+        [
+          "What they said",
+          "What did the apology actually acknowledge?"
+        ],
+        [
+          "What has changed",
+          "What action has already been taken?"
+        ],
+        [
+          "What remains possible",
+          "Which repair would help, and is it feasible?"
+        ],
+        [
+          "My future choice",
+          "What will I share, agree to or rely on while trust is uncertain?"
+        ]
+      ],
+      "finish": "Keep the request specific. If the problem cannot be reversed, identify the best remaining way to reduce its impact."
+    }
+  },
+  "01-009": {
+    "headline": "When embarrassment is followed by anger",
+    "intro": "Some arguments begin with something quite small: a correction, a joke or a mistake that everybody noticed. The person who was embarrassed suddenly becomes angry at the person who pointed it out. To understand the change, it helps to look at the moments immediately before the anger.",
+    "context": "Lyra and her partner Alex are playing a game with friends. Alex confidently explains a rule incorrectly. Lyra checks the instructions and corrects it. Alex sends her a message after everyone leaves.",
+    "dialogue": [
+      [
+        "Alex",
+        "You didn't have to do that in front of everyone."
+      ],
+      [
+        "Lyra",
+        "What do you mean?"
+      ],
+      [
+        "Alex",
+        "The rule. You made me look like an idiot."
+      ],
+      [
+        "Lyra",
+        "We just needed to know how to play. I thought you'd want to check it too."
+      ],
+      [
+        "Alex",
+        "You always have to act like you're cleverer than me."
+      ],
+      [
+        "Lyra",
+        "I wasn't trying to show you up."
+      ],
+      [
+        "Alex",
+        "It was obvious you were enjoying it."
+      ],
+      [
+        "Lyra",
+        "I don't know what made you think that."
+      ],
+      [
+        "Alex",
+        "I'm sick of you doing this."
+      ],
+      [
+        "Lyra",
+        "If something I said hurt you, we can talk about it. I don't want you to keep telling me what my intentions were."
+      ],
+      [
+        "Alex",
+        "You have no idea how embarrassed I was."
+      ],
+      [
+        "Lyra",
+        "I didn't realise. I'm listening."
+      ],
+      [
+        "Alex",
+        "I don't know why I'm still so angry."
+      ],
+      [
+        "Lyra",
+        "We can take a little time and come back to this."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "Maybe I should never correct Alex in front of people."
+      ],
+      [
+        "Reflective mind",
+        "We needed to know the rule. Could I have said it more kindly?"
+      ],
+      [
+        "Worried mind",
+        "I don't want another argument like this."
+      ],
+      [
+        "Reflective mind",
+        "I can be considerate without agreeing that every correction is an attack."
+      ]
+    ],
+    "psychology": "Shame concerns how we experience ourselves in relation to an actual or imagined judgement. Embarrassment can arise from a more local social mishap. Both may feel uncomfortable. Anger sometimes follows these experiences when the person comes to view somebody else as responsible for the threat or humiliation. Alex explicitly says they felt embarrassed. Their anger then becomes directed at Lyra's alleged motive, which goes beyond the evidence of the correction.",
+    "moments": [
+      [
+        "The difference between an error and a loss of standing",
+        "You made me look like an idiot.",
+        "Alex had made an error about a game. The correction seems to have acquired a larger social meaning: other people saw Alex as incompetent. A strong concern with that meaning could explain why an accurate correction feels difficult to tolerate."
+      ],
+      [
+        "The explanation turns outward",
+        "You always have to act like you're cleverer than me.",
+        "Alex attributes a competitive motive to Lyra. If Alex believes she wanted to humiliate them, anger becomes easier to understand. The attribution could be correct in another situation; here Lyra describes a practical reason to check the rule. Her stated intention is not direct evidence of every aspect of her behaviour, but neither is Alex's certainty evidence of her motive."
+      ],
+      [
+        "Why anger may be easier to express",
+        "You have no idea how embarrassed I was.",
+        "Embarrassment involves feeling exposed. Anger can shift attention towards the action of another person, creating an immediate target for a response. If hostility also makes the other person retreat, the original embarrassment may receive less attention. That sequence is one possible mechanism by which the reaction can persist."
+      ],
+      [
+        "Where responsibility remains",
+        "I don't want you to keep telling me what my intentions were.",
+        "Lyra offers to discuss the effect of her correction. She sets a limit on accusations about her motives. The fact that Alex felt hurt can explain why they reacted strongly; it does not establish that the accusations are fair."
+      ],
+      [
+        "What a pause is for",
+        "We can take a little time and come back to this.",
+        "A pause gives both people a chance to reduce the intensity of the disagreement. It should not become a requirement that Lyra accept blame before contact resumes. They can return to the actual correction when both are ready."
+      ]
+    ],
+    "cycle": [
+      "A correction in front of others",
+      "Embarrassment or shame",
+      "The correction is interpreted as deliberate humiliation",
+      "Anger is directed towards the perceived cause",
+      "The original error becomes difficult to discuss"
+    ],
+    "evidence": [
+      [
+        "rage",
+        "Krizan and Johar reported across four studies that vulnerability in narcissism was especially related to hostility and anger. Suspicion and angry rumination were relevant to their account.",
+        "Their findings do not establish that all angry responses to embarrassment arise from narcissistic vulnerability."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review evidence that guilt about a specific act and shame directed at the self can have different links with repair, withdrawal and anger.",
+        "The relationship is probabilistic. Shame does not make aggression inevitable, and guilt does not guarantee repair."
+      ],
+      [
+        "pincus",
+        "Pincus and Lukowitsky discuss both grandiose and vulnerable expressions of pathological narcissism, resisting an overly simple picture of narcissism as confidence alone.",
+        "This review concerns clinical concepts. Alex's reaction in one disagreement cannot establish a personality disorder."
+      ]
+    ],
+    "synthesis": "The order of events gives us a possible account of how the anger developed. The strongest evidence here is Alex's own statement about embarrassment. We should not assume that embarrassment is always the hidden cause of somebody's anger.",
+    "alternatives": [
+      [
+        "An objectively humiliating correction",
+        "Lyra might have mocked Alex or corrected them in a way that was unnecessarily public. The actual manner of the correction is worth considering."
+      ],
+      [
+        "Anger about an older pattern",
+        "If there has been a series of belittling comments, this incident may have carried meaning from earlier experiences."
+      ],
+      [
+        "Shame-related anger",
+        "Alex feels exposed and quickly interprets the person who corrected them as a hostile cause of that feeling."
+      ],
+      [
+        "An intimidating pattern",
+        "If anger regularly involves threats, fear or destruction of property, safety takes priority over discussing the person's inner experience."
+      ]
+    ],
+    "strategies": [
+      [
+        "Avoid trying to settle the dispute at peak intensity",
+        "If it is safe to leave the conversation briefly, agree to revisit it later."
+      ],
+      [
+        "Ask about the event rather than defending your whole character",
+        "Try 'What part of the correction felt humiliating?' You can listen without accepting an unsupported accusation."
+      ],
+      [
+        "Keep ordinary differences possible",
+        "You can discuss a more considerate way to correct each other without agreeing never to correct anything."
+      ],
+      [
+        "If you notice the pattern in yourself",
+        "Identify what the correction seemed to say about you. Before accusing someone of deliberately humiliating you, consider whether you know that was their intention."
+      ],
+      [
+        "Prioritise safety if anger becomes threatening",
+        "Create distance if safe, contact trusted support and seek urgent help when there is immediate danger. Do not use an exercise to remain in an unsafe situation."
+      ]
+    ],
+    "followContext": "The next day Alex wants to return to the disagreement.",
+    "follow": [
+      [
+        "Alex",
+        "I think I was really embarrassed about getting the rule wrong."
+      ],
+      [
+        "Lyra",
+        "I didn't realise it felt like that."
+      ],
+      [
+        "Alex",
+        "I shouldn't have told you that you were trying to make me look stupid."
+      ],
+      [
+        "Lyra",
+        "Thanks. I can be mindful of how I correct things, but sometimes we will need to check something."
+      ],
+      [
+        "Alex",
+        "Yeah. I can tell you if something embarrasses me instead of accusing you."
+      ],
+      [
+        "Lyra",
+        "I'd prefer that."
+      ]
+    ],
+    "followAnalysis": "Alex names an experience and takes responsibility for an accusation. This makes it possible to discuss both the correction and the later reaction. The same conversation would be inappropriate if Alex were threatening Lyra; leaving safely would take precedence.",
+    "transfer": [
+      [
+        "A relative forgets someone's name",
+        "They become angry when corrected.",
+        "Check whether the correction was hurtful without accepting aggression."
+      ],
+      [
+        "A friend is teased",
+        "They accuse somebody of conspiring against them.",
+        "Ask about the specific event when calm."
+      ],
+      [
+        "You make a mistake in front of loved ones",
+        "You want to find somebody else to blame.",
+        "Name the embarrassment and return to what can be repaired."
+      ]
+    ],
+    "reflection": "Sometimes the person we feel angry with is the person who happened to witness a moment we wish had gone differently.",
+    "reflectionNote": "That possibility helps explain some reactions. It does not tell us whether the other person's behaviour was fair or what we should tolerate.",
+    "homework": {
+      "title": "Trace the moment before the anger",
+      "purpose": "Use this once you are safe and the immediate intensity of an argument has passed.",
+      "prompts": [
+        [
+          "Before the anger",
+          "What happened just before the change in tone?"
+        ],
+        [
+          "Meaning of the event",
+          "What did the person say the event meant to them? What am I inferring?"
+        ],
+        [
+          "The accusation",
+          "What was actually claimed about somebody's motive?"
+        ],
+        [
+          "Responsibility",
+          "Was the correction unkind? Was the later reaction proportionate? Consider each separately."
+        ],
+        [
+          "My next step",
+          "What repair, pause, boundary or support would be useful?"
+        ]
+      ],
+      "finish": "Look for the earliest point at which you have a choice. You are not responsible for preventing somebody else's aggression, and you need not use this exercise with them."
+    }
+  },
+  "01-010": {
+    "headline": "When one mistake threatens the person you think you should be",
+    "intro": "You might have a very clear picture of the person you would like to be for the people you love. Sometimes one ordinary mistake feels so incompatible with that picture that it is difficult even to acknowledge it.",
+    "context": "Lyra promised her younger sibling she would call on their birthday. She forgot until late that evening. Her sibling sends her a message.",
+    "dialogue": [
+      [
+        "Sibling",
+        "I thought you were going to call today."
+      ],
+      [
+        "Lyra",
+        "Oh no. I'm so sorry. I completely lost track of the time."
+      ],
+      [
+        "Sibling",
+        "It's okay. I was a bit disappointed."
+      ],
+      [
+        "Lyra",
+        "I'm always the one who remembers these things. I can't believe I forgot yours."
+      ],
+      [
+        "Sibling",
+        "I know you normally remember."
+      ],
+      [
+        "Lyra",
+        "What sort of sister forgets their own sibling's birthday?"
+      ],
+      [
+        "Sibling",
+        "Lyra, I just missed talking to you."
+      ],
+      [
+        "Lyra",
+        "I feel terrible. Are you sure you don't think I'm awful?"
+      ],
+      [
+        "Sibling",
+        "I don't. I didn't want you to get upset like this."
+      ],
+      [
+        "Lyra",
+        "Maybe I'll come tomorrow and bring you something to make up for it."
+      ],
+      [
+        "Sibling",
+        "You don't need to do all that. Can we just talk for a bit now?"
+      ],
+      [
+        "Lyra",
+        "Yeah. I would like that."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Critical voice",
+        "I'm supposed to be the dependable one."
+      ],
+      [
+        "Reflective voice",
+        "I forgot something. That happens even to dependable people."
+      ],
+      [
+        "Critical voice",
+        "It doesn't fit who I thought I was."
+      ],
+      [
+        "Reflective voice",
+        "What does my sibling actually need from me tonight?"
+      ]
+    ],
+    "psychology": "Self-discrepancy theory concerns the gap between how we see ourselves now and standards for who we would like, or feel obliged, to be. Lyra values being a dependable sister. Forgetting a call clashes with that standard. Her reaction then moves from the missed call to whether she deserves to think of herself as a good sibling. When a desired self-image is especially rigid, an ordinary mistake can carry more emotional weight than its direct consequences.",
+    "moments": [
+      [
+        "The actual disappointment",
+        "I was a bit disappointed.",
+        "Her sibling identifies a specific consequence: missing the promised contact. There is something to repair. They have not made a judgement about Lyra's character."
+      ],
+      [
+        "The standard enters the discussion",
+        "I'm always the one who remembers these things.",
+        "Lyra describes a part of her preferred identity. If being the person who always remembers is important, remembering almost all the time may feel insufficient. The discrepancy is between one missed call and the absolute standard she applies."
+      ],
+      [
+        "From a missed call to an identity question",
+        "What sort of sister forgets their own sibling's birthday?",
+        "This question is difficult to answer because it concerns the person's entire identity. Lyra may seek reassurance that the mistake has not changed who she is. That can draw the sibling into managing her distress before their own disappointment has been addressed."
+      ],
+      [
+        "A gesture larger than the need",
+        "Maybe I'll come tomorrow and bring you something to make up for it.",
+        "A visit or a gift could be welcome. Here the sibling asks for a call instead. If the gesture is aimed at restoring Lyra's image as exceptionally caring, it may exceed what the person actually needs. Listening to the sibling supplies a more relevant criterion for repair."
+      ],
+      [
+        "A more workable standard",
+        "What does my sibling actually need from me tonight?",
+        "Lyra redirects attention to the relationship she values. A dependable person can make a mistake and respond to it. The sibling's request gives her an immediate opportunity to do that."
+      ]
+    ],
+    "cycle": [
+      "A valued self-standard",
+      "An event conflicts with that standard",
+      "Distress about identity",
+      "Reassurance or a large compensatory gesture",
+      "The actual relationship need may receive less attention"
+    ],
+    "evidence": [
+      [
+        "discrepancy",
+        "Higgins proposes that different gaps between actual self-perceptions and ideal or ought standards can be related to different emotional experiences.",
+        "The theory offers a framework for thinking about Lyra's standards. We cannot determine which discrepancy dominates without learning more about her experience."
+      ],
+      [
+        "worth",
+        "Crocker and Wolfe describe how self-worth can depend on succeeding in personally important domains.",
+        "That general model applies beyond narcissism; a strong value placed on family care is not a personality-disorder sign."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues review how focusing on a particular action and judging the self more globally can lead to different patterns of response.",
+        "Guilt and shame can coexist. The reader should not infer that a person who feels shame is necessarily unwilling to repair a mistake."
+      ]
+    ],
+    "synthesis": "Lyra's distress is partly intelligible through her self-standard. Her sibling's disappointment also deserves attention. A useful response can care for the relationship and allow Lyra to remain a fallible person within it.",
+    "alternatives": [
+      [
+        "Reasonable guilt",
+        "Lyra recognises a broken promise and wants to make amends. Her concern settles once she addresses it."
+      ],
+      [
+        "A rigid ideal",
+        "Lyra believes a caring sibling must never forget anything important. A single lapse becomes evidence that she has failed as a person."
+      ],
+      [
+        "A rule learned through relationships",
+        "If affection was previously withdrawn after mistakes, falling short may feel especially threatening."
+      ],
+      [
+        "A more demanding actual relationship",
+        "The sibling might depend on a promised call for important reasons. The real practical consequence should be considered, not assumed to be minor."
+      ]
+    ],
+    "strategies": [
+      [
+        "Name the actual mistake",
+        "You promised something and forgot. A specific description allows you to decide what would help."
+      ],
+      [
+        "Listen to the person affected",
+        "Ask what would be useful instead of trying to restore your whole self-image through a grand gesture."
+      ],
+      [
+        "Revise an absolute standard",
+        "Consider whether being dependable can include acknowledging occasional mistakes and making a reliable effort to prevent repeats."
+      ],
+      [
+        "Make a practical adjustment",
+        "If remembering calls is difficult, use a reminder or arrange a more reliable time."
+      ],
+      [
+        "Manage the shame separately when needed",
+        "Talk to someone appropriate about the wider distress without making the injured person responsible for proving that you are good."
+      ]
+    ],
+    "followContext": "Lyra calls her sibling, then sends a short message the following morning.",
+    "follow": [
+      [
+        "Lyra",
+        "I'm glad we got to talk last night. Sorry I forgot when I said I'd ring."
+      ],
+      [
+        "Sibling",
+        "It was nice chatting in the end."
+      ],
+      [
+        "Lyra",
+        "I've put a reminder in my calendar. Next year I'll call earlier."
+      ],
+      [
+        "Sibling",
+        "You don't need to make it a big thing."
+      ],
+      [
+        "Lyra",
+        "I know. I just want to remember. Love you."
+      ]
+    ],
+    "followAnalysis": "Lyra acknowledges the broken promise, enjoys the contact and makes a practical change. A further reassurance question would not add much to the repair. Her aim is still to be caring, with a standard that permits ordinary mistakes.",
+    "transfer": [
+      [
+        "A friend forgets an important detail",
+        "They feel they have failed as a friend.",
+        "Acknowledge the effect and decide how to remember it."
+      ],
+      [
+        "You say something insensitive",
+        "You conclude you are fundamentally uncaring.",
+        "Listen to the person and repair the particular comment."
+      ],
+      [
+        "A relative cannot fulfil every commitment",
+        "They experience any limit as failure.",
+        "Agree on responsibilities they can realistically keep."
+      ]
+    ],
+    "reflection": "Being the person we want to be may depend as much on what we do after a mistake as on whether we managed to avoid it.",
+    "reflectionNote": "A self-image that cannot accommodate mistakes can make it harder to address the very things we care about.",
+    "homework": {
+      "title": "A standard I can actually live by",
+      "purpose": "Use this after a mistake that feels incompatible with the kind of person you want to be.",
+      "prompts": [
+        [
+          "The event",
+          "What happened, and what was its actual effect?"
+        ],
+        [
+          "The ideal",
+          "What do I believe a good friend, partner or relative must always do?"
+        ],
+        [
+          "The gap",
+          "What conclusion am I drawing about myself?"
+        ],
+        [
+          "A fair standard",
+          "What would I expect of someone I love in the same position?"
+        ],
+        [
+          "The next action",
+          "What repair or practical adjustment fits the actual event?"
+        ]
+      ],
+      "finish": "Write a revised standard that still respects your value. Make it possible to live by even on a difficult day."
+    }
+  },
+  "01-025": {
+    "headline": "When an apology contains a reason not to take it seriously",
+    "intro": "Some apologies end with a sentence that puts the responsibility straight back on the person who was hurt. You may find yourself accepting an apology and then realising you have also accepted the blame for what happened.",
+    "context": "Lyra's friend Mia told another friend something Lyra had asked her to keep private. Mia contacts Lyra afterwards.",
+    "dialogue": [
+      [
+        "Mia",
+        "I'm sorry about earlier."
+      ],
+      [
+        "Lyra",
+        "Thanks. I was upset because I specifically asked you not to tell anyone."
+      ],
+      [
+        "Mia",
+        "I know, but you shouldn't have told me if it was that sensitive."
+      ],
+      [
+        "Lyra",
+        "You said you wouldn't tell anyone."
+      ],
+      [
+        "Mia",
+        "I'm sorry I said it. I just didn't think you'd react like this."
+      ],
+      [
+        "Lyra",
+        "It wasn't yours to share."
+      ],
+      [
+        "Mia",
+        "I said sorry. Do you want me to keep apologising?"
+      ],
+      [
+        "Lyra",
+        "No. I'd like to know that you understand why I didn't want it shared."
+      ],
+      [
+        "Mia",
+        "Okay. I still think you're making it bigger than it needed to be."
+      ],
+      [
+        "Lyra",
+        "That's partly why I don't feel comfortable telling you private things now."
+      ],
+      [
+        "Mia",
+        "So you don't forgive me?"
+      ],
+      [
+        "Lyra",
+        "I haven't decided how I feel yet. I need to see whether it happens again."
+      ],
+      [
+        "Mia",
+        "Fine. I won't talk about it to anyone else."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "She did say sorry. Maybe I'm being unforgiving."
+      ],
+      [
+        "Reflective mind",
+        "What did the apology actually take responsibility for?"
+      ],
+      [
+        "Worried mind",
+        "She thinks I shouldn't have told her."
+      ],
+      [
+        "Reflective mind",
+        "I can decide what to share next without deciding whether her apology was sincere."
+      ]
+    ],
+    "psychology": "An apology can contain regret, an explanation and an acknowledgement of responsibility. The same apology can also include a qualification that weakens its acknowledgement. Here Mia says she is sorry, then suggests that Lyra should not have trusted her with the information. Her regret may be sincere. The problem is that the explanation shifts some responsibility for the disclosure onto the person who had asked for privacy.",
+    "moments": [
+      [
+        "A promising beginning",
+        "I'm sorry about earlier.",
+        "Mia expresses regret. Lyra gives her the specific issue. This creates a chance to discuss an actual breach rather than infer what the general apology covers."
+      ],
+      [
+        "The qualification changes the responsibility",
+        "You shouldn't have told me if it was that sensitive.",
+        "Mia had made an agreement to keep the information private. Lyra's decision to share it with her does not establish permission to tell somebody else. The qualification makes the person affected responsible for avoiding the very breach the agreement was supposed to prevent."
+      ],
+      [
+        "Apology as a conversational endpoint",
+        "I said sorry. Do you want me to keep apologising?",
+        "Mia treats the word sorry as something that should end the discussion. Lyra is asking for understanding and a future change. The number of times the apology is repeated tells us less than what the apology acknowledges."
+      ],
+      [
+        "Forgiveness becomes an obligation",
+        "So you don't forgive me?",
+        "Lyra is put in the position of deciding whether she is forgiving enough before she has had time to assess the consequences. Forgiveness is a personal process, and trust depends on information about what someone is likely to do. She can accept an apology and still choose to share less."
+      ],
+      [
+        "A future commitment",
+        "I won't talk about it to anyone else.",
+        "This is a concrete promise that may reduce further disclosure. It is relevant to repair. It cannot undo what has already been shared, and it does not require Lyra to restore her previous trust immediately."
+      ]
+    ],
+    "cycle": [
+      "A promise is broken",
+      "Regret is expressed",
+      "Responsibility is qualified or shifted",
+      "The injured person is pressured to move on",
+      "Trust still needs evidence"
+    ],
+    "evidence": [
+      [
+        "apology",
+        "In scenario-based studies, Lewicki and colleagues compared different components of apologies. Responsibility and an offer of repair were particularly well received.",
+        "These findings concern evaluations of apologies. They are not a checklist for proving sincerity, and a convincing apology can still be followed by another breach."
+      ],
+      [
+        "shame",
+        "Tangney and colleagues consider how a focus on the self can complicate responses to wrongdoing, including defensiveness and anger.",
+        "Mia's experience is not known. The review gives us one possible reason an acknowledgement of responsibility could be hard to sustain."
+      ],
+      [
+        "pincus",
+        "The review discusses problems of self and interpersonal functioning in pathological narcissism. It provides context for studying accountability within a broader pattern.",
+        "An apology with a qualification occurs in many ordinary disagreements and is not a diagnostic marker."
+      ]
+    ],
+    "synthesis": "In a relationship, an apology is partly useful because it creates the possibility of repair. A qualification that returns responsibility to the injured person can leave them without that possibility. We can examine the actual words and later conduct without making a claim about the person's diagnosis.",
+    "alternatives": [
+      [
+        "A useful explanation",
+        "Mia describes how the information slipped out while clearly accepting that sharing it was her responsibility."
+      ],
+      [
+        "A confused or defensive first attempt",
+        "She initially justifies herself, then returns to acknowledge the agreement and takes practical steps to protect the information."
+      ],
+      [
+        "An escape clause",
+        "She expresses regret while assigning the responsibility for avoiding the breach to Lyra."
+      ],
+      [
+        "Pressure to restore trust",
+        "If forgiveness is repeatedly demanded before the behaviour changes, Lyra may need to maintain limits even when apologies sound convincing."
+      ]
+    ],
+    "strategies": [
+      [
+        "Listen for what is actually acknowledged",
+        "You can ask 'Are you saying it was okay to share it, or that you wish you hadn't?' Choose wording that feels safe."
+      ],
+      [
+        "Distinguish explanation from permission",
+        "Circumstances can help explain why a promise was broken. They do not automatically establish that the promise no longer mattered."
+      ],
+      [
+        "Ask for a feasible repair",
+        "In this situation, preventing further disclosure is more relevant than another elaborate apology."
+      ],
+      [
+        "Take time before restoring trust",
+        "You can decide not to share private things for a while. Forgiveness and access are separate decisions."
+      ],
+      [
+        "If you are giving the apology",
+        "State the action you regret, acknowledge your part and offer a change. Explain relevant circumstances without making the other person responsible for your choice."
+      ]
+    ],
+    "followContext": "Mia contacts Lyra a few days later.",
+    "follow": [
+      [
+        "Mia",
+        "I've been thinking about what I said. You trusted me not to tell anyone and I did anyway."
+      ],
+      [
+        "Lyra",
+        "That's what upset me."
+      ],
+      [
+        "Mia",
+        "I shouldn't have said you were wrong to tell me. I'll keep it private from now on."
+      ],
+      [
+        "Lyra",
+        "I appreciate that. I'm going to be a bit more careful about what I share for a while."
+      ],
+      [
+        "Mia",
+        "I understand."
+      ]
+    ],
+    "followAnalysis": "The second apology identifies responsibility and allows Lyra to choose how much trust to extend. The next useful evidence will concern what Mia actually does. If the disclosures continue, there is no need to keep treating each new apology as a fresh start.",
+    "transfer": [
+      [
+        "A relative uses a hurtful nickname",
+        "They apologise, then blame you for being sensitive.",
+        "Ask them to stop using it."
+      ],
+      [
+        "A partner breaks an agreement",
+        "They say sorry because you made them angry.",
+        "Discuss the choice to break the agreement separately from the disagreement."
+      ],
+      [
+        "A friend cancels plans repeatedly",
+        "They apologise and tell you not to expect anything.",
+        "Decide which arrangements are reliable enough for you."
+      ]
+    ],
+    "reflection": "An apology can contain genuine regret and still leave responsibility in the wrong place.",
+    "reflectionNote": "It can help to listen for what the person is willing to acknowledge and what they are willing to change.",
+    "homework": {
+      "title": "Read the apology in two parts",
+      "purpose": "Use this when an apology leaves you uncertain about who is being asked to take responsibility.",
+      "prompts": [
+        [
+          "The original act",
+          "What happened? Was there an agreement or request?"
+        ],
+        [
+          "The acknowledgement",
+          "What part of the action did they accept responsibility for?"
+        ],
+        [
+          "The qualification",
+          "What explanation or condition followed the apology? Did it change who was blamed?"
+        ],
+        [
+          "The possible repair",
+          "What could now reduce the impact or prevent a repeat?"
+        ],
+        [
+          "My decision about trust",
+          "What access, contact or information am I comfortable offering for now?"
+        ]
+      ],
+      "finish": "You do not need to judge sincerity today. Decide whether there is a practical repair and what you can reasonably rely on."
+    }
+  },
+  "01-049": {
+    "headline": "Why recognising a pattern is different from diagnosing a person",
+    "intro": "When somebody hurts us, finding a psychological explanation can feel relieving. Having a name for what happened may help us stop going over it. A clinical label can also tempt us to think we now know much more about the person than the situation actually tells us.",
+    "context": "Lyra talks to her friend Jo after a relative repeatedly interrupted her during a family gathering. She has been reading about narcissism and wonders whether the term applies.",
+    "dialogue": [
+      [
+        "Lyra",
+        "I'm starting to think my cousin is a narcissist."
+      ],
+      [
+        "Jo",
+        "What happened?"
+      ],
+      [
+        "Lyra",
+        "Every time I tried to tell a story, he interrupted to talk about himself."
+      ],
+      [
+        "Jo",
+        "That sounds frustrating."
+      ],
+      [
+        "Lyra",
+        "Then he got annoyed when I said I hadn't finished."
+      ],
+      [
+        "Jo",
+        "Does that happen whenever you're together?"
+      ],
+      [
+        "Lyra",
+        "Sometimes. He's also been really helpful when I've needed him."
+      ],
+      [
+        "Jo",
+        "Do you know how things are for him in other relationships?"
+      ],
+      [
+        "Lyra",
+        "Not really. We mostly meet with the family."
+      ],
+      [
+        "Jo",
+        "What would knowing he had a personality disorder change for you?"
+      ],
+      [
+        "Lyra",
+        "I suppose I'd feel like I had a reason to say something about it."
+      ],
+      [
+        "Jo",
+        "You can ask him not to interrupt you even if you never know that."
+      ],
+      [
+        "Lyra",
+        "That's true. I don't really want to spend every conversation wondering what kind of person he is."
+      ]
+    ],
+    "thoughts": [
+      [
+        "Worried mind",
+        "If I can't call it narcissism, maybe I'm overreacting."
+      ],
+      [
+        "Reflective mind",
+        "The interruptions were real. I can talk about them."
+      ],
+      [
+        "Worried mind",
+        "What if it's part of something much bigger?"
+      ],
+      [
+        "Reflective mind",
+        "Then I'll need information about that pattern. I already know what happened today."
+      ]
+    ],
+    "psychology": "A personality trait is a tendency to think, feel or behave in particular ways. People vary in those tendencies. A personality disorder involves an enduring pattern of difficulties in personality functioning that is sufficiently severe to warrant a clinical diagnosis. Narcissism as studied in personality psychology is not identical to narcissistic personality disorder (NPD). A person can show self-promoting behaviour, entitlement or defensiveness in a situation without meeting diagnostic criteria. Lyra has enough information to recognise an unpleasant interaction, and much less information about her cousin's overall personality.",
+    "moments": [
+      [
+        "Starting with the event",
+        "Every time I tried to tell a story, he interrupted to talk about himself.",
+        "This gives us an observable behaviour and its immediate effect. It fits several possible explanations, including poor turn-taking or an interest in receiving attention. It also provides enough information for Lyra to request a change."
+      ],
+      [
+        "A response to feedback",
+        "Then he got annoyed when I said I hadn't finished.",
+        "His response makes the interaction more difficult. If he repeatedly prevents other people from speaking and resists reasonable requests, that would support an account of a persistent interpersonal pattern. One annoyed response supplies limited evidence about how he usually functions."
+      ],
+      [
+        "Evidence that complicates the account",
+        "He's also been really helpful when I've needed him.",
+        "Helpful behaviour does not rule out a personality disorder or erase hurtful behaviour. It does mean that Lyra's interpretation needs to account for more than one incident. People with the same diagnosis can also behave differently in different circumstances."
+      ],
+      [
+        "The information a clinical assessment would need",
+        "Not really. We mostly meet with the family.",
+        "A clinician would want to understand long-standing functioning, the range of settings in which difficulties occur, their severity and alternative explanations. Family encounters provide only a portion of that information. Learning about narcissistic patterns can improve one's observations; it cannot substitute for clinical assessment."
+      ],
+      [
+        "Why a label has become necessary",
+        "I'd feel like I had a reason to say something about it.",
+        "Lyra wants permission to respond to something she disliked. A diagnosis is not a prerequisite for that response. She can make a specific request or change how much time she spends with someone based on their behaviour and its consequences."
+      ]
+    ],
+    "cycle": [
+      "A difficult interaction",
+      "Search for an explanation",
+      "A recognisable trait description",
+      "Possible overgeneralisation to a whole person",
+      "Return to behaviour, severity and pattern"
+    ],
+    "evidence": [
+      [
+        "pincus",
+        "Pincus and Lukowitsky review differences between clinical and personality research accounts of narcissism and the challenges of representing grandiosity and vulnerability in assessment.",
+        "Their review illustrates why a single everyday sign cannot stand in for a diagnostic judgement."
+      ],
+      [
+        "spectrum",
+        "Krizan and Herlache integrate research on narcissistic personality within a model that recognises continuity between everyday variation and pathological expression.",
+        "Continuity does not mean that every trace of a trait predicts a disorder. Severity and functioning remain important."
+      ],
+      [
+        "narq",
+        "Back and colleagues use a dimensional model separating admiration and rivalry. Measures of those dimensions predict different interpersonal outcomes.",
+        "The measures were developed for research into traits. Observing a brief exchange does not give a reliable trait score or establish NPD."
+      ]
+    ],
+    "synthesis": "Psychological terms are most useful when they make our questions more precise. A clinical label is a much larger conclusion than a description of an interaction. Lyra can use the smaller, well-supported conclusion to decide what she needs.",
+    "alternatives": [
+      [
+        "A habit of conversational interruption",
+        "The cousin may regularly talk over people without noticing. Direct feedback might help."
+      ],
+      [
+        "A situational change",
+        "Stress, excitement or distraction can temporarily alter how somebody behaves."
+      ],
+      [
+        "An enduring interpersonal difficulty",
+        "The same pattern occurs across relationships and over time, with effects on other people. More information would be necessary to understand it."
+      ],
+      [
+        "Harmful or controlling behaviour",
+        "Regardless of diagnostic status, someone can intimidate, demean or exploit other people. Appropriate limits and support do not require a diagnosis."
+      ]
+    ],
+    "strategies": [
+      [
+        "Describe the behaviour first",
+        "Say 'I hadn't finished what I was saying' rather than making a claim about the person's entire personality."
+      ],
+      [
+        "Look at the response and repeated effects",
+        "Does the person give others time to speak? Can they listen to a reasonable request? Do the interactions become safer or easier?"
+      ],
+      [
+        "Keep your explanation revisable",
+        "If new information suggests a different account, allow your understanding to change."
+      ],
+      [
+        "Respond to what is already known",
+        "If a person treats you badly, you can limit contact or seek support on the basis of the conduct itself."
+      ],
+      [
+        "Leave diagnosis to appropriate assessment",
+        "If you recognise persistent distress or impairment in yourself, a clinical assessment can explore it with you. A lesson is not a screening instrument."
+      ]
+    ],
+    "followContext": "At the next gathering, Lyra is interrupted again.",
+    "follow": [
+      [
+        "Cousin",
+        "That happened to me once, actually. I was—"
+      ],
+      [
+        "Lyra",
+        "Can I finish this bit first?"
+      ],
+      [
+        "Cousin",
+        "Oh, sorry. Go on."
+      ],
+      [
+        "Lyra",
+        "Thanks. I was going to say what happened afterwards."
+      ],
+      [
+        "Cousin",
+        "Okay."
+      ],
+      [
+        "Lyra",
+        "Then I'd like to hear your story."
+      ]
+    ],
+    "followAnalysis": "The cousin gives Lyra room to finish. That is one observable change, not a diagnosis or a definitive statement about the relationship. If he repeatedly refused, she could use that information when deciding how to participate in future.",
+    "transfer": [
+      [
+        "Someone boasts once",
+        "You infer they have NPD.",
+        "Describe the actual boast and wait for more information."
+      ],
+      [
+        "A friend has a bad week",
+        "You see a permanent personality change.",
+        "Consider what has changed over time."
+      ],
+      [
+        "Someone harms you repeatedly",
+        "You feel you must prove a disorder before leaving.",
+        "Prioritise your safety and choices based on the harm."
+      ]
+    ],
+    "reflection": "We can know enough about how somebody treats us to decide what we need, without knowing enough to explain their entire personality.",
+    "reflectionNote": "Use psychological language to improve the quality of your observations. Keep the size of your conclusions proportionate to the evidence.",
+    "homework": {
+      "title": "From a label back to an observation",
+      "purpose": "Use this when a psychological label feels tempting after a difficult interaction.",
+      "prompts": [
+        [
+          "The label",
+          "What conclusion am I considering?"
+        ],
+        [
+          "What I directly observed",
+          "Which specific words or actions support my concern?"
+        ],
+        [
+          "What I do not know",
+          "What information about other settings, time or motives is missing?"
+        ],
+        [
+          "What else fits",
+          "Are there credible alternative accounts that would affect what I do?"
+        ],
+        [
+          "The decision I can make now",
+          "What request, limit, repair or support is justified by what I already know?"
+        ]
+      ],
+      "finish": "Read the last answer without the first. You may find that your practical decision does not depend on settling a diagnosis."
     }
   }
 };
