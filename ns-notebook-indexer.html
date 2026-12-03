@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Private attachment indexer</title></head><body><script type="module">
+const BASE='https://cdn.jsdelivr.net/npm/';
+let ocr;
+async function recognizer(){
+ if(ocr)return ocr;
+ await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=BASE+'tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script);});
+ ocr=await Tesseract.createWorker('eng',1,{workerPath:BASE+'tesseract.js@5.1.1/dist/worker.min.js',corePath:BASE+'tesseract.js-core@5.1.1',langPath:'https://tessdata.projectnaptha.com/4.0.0',cacheMethod:'none'});
+ return ocr;
+}
+async function scan(blob){const worker=await recognizer();return (await worker.recognize(blob)).data.text;}
+async function pdf(file){
+ const lib=await import(BASE+'pdfjs-dist@4.10.38/legacy/build/pdf.mjs');
+ lib.GlobalWorkerOptions.workerSrc=BASE+'pdfjs-dist@4.10.38/legacy/build/pdf.worker.mjs';
+ const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true}).promise;
+ try{const results=[];for(let n=1;n<=Math.min(doc.numPages,50);n++){
+  const page=await doc.getPage(n),content=await page.getTextContent();let text=content.items.map(x=>x.str||'').join(' ');
+  if(text.trim().length<15){const viewport=page.getViewport({scale:1.5}),canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;text=await scan(await new Promise(r=>canvas.toBlob(r,'image/png')));}
+  results.push('Page '+n+'\n'+text);page.cleanup();
+ }if(doc.numPages>50)results.push('[Only the first 50 pages were indexed.]');return results.join('\n\n');}finally{await doc.destroy();}
+}
+window.addEventListener('message',async ev=>{
+ if(ev.source!==parent||!ev.data?.token||!(ev.data.file instanceof Blob))return;
+ const {token,file,type,name}=ev.data;
+ try{let text;if(type==='application/pdf'||/\.pdf$/i.test(name))text=await pdf(file);else if(type.startsWith('image/')||/\.(png|jpe?g|webp|bmp|tiff?)$/i.test(name))text=await scan(file);else throw Error('Text extraction supports PDFs and images.');parent.postMessage({token,text:text.slice(0,200000)},'*');}
+ catch(err){parent.postMessage({token,error:'Text extraction was unavailable: '+String(err.message||err).slice(0,200)},'*');}
+ finally{if(ocr){await ocr.terminate().catch(()=>{});ocr=null;}}
+},{once:true});
+</script></body></html>
