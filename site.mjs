@@ -1,5 +1,5 @@
 import './ns-shell.mjs';
-import {notebookStartsFirst} from './ns-field-guide-notebook.mjs';
+import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
 let detachQuickUrge=()=>{};
@@ -531,6 +531,7 @@ function post(id) {
   }
   if (p.type === "blog") {
     renderNotebookBlogPost(main, p, posts);
+    attachPublishedClip(main,p,accountState);
     document.title = `${p.seoTitle || p.title} · Nobody’s Simple`;
     const blogDescription = document.querySelector('meta[name="description"]');
     if (blogDescription) blogDescription.content = p.seoDescription || p.excerpt || "Psychology for choosing what to do next.";
