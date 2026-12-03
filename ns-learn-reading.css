@@ -1,0 +1,35 @@
+/* Reading-only Learn: keep the illustrated catalogue, paper surfaces and familiar chat colours. */
+body.app-body.ns-shell-v1 #main .ns-reading-page{max-width:780px;margin:0 auto;padding:12px clamp(8px,2vw,24px) 48px;color:#294b38}
+.ns-reading-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 24px}
+.ns-reading-nav a,.ns-reading-footer nav a{font:650 14px/1.5 system-ui,sans-serif;color:#315d43!important;text-decoration:none}
+.ns-reading-nav small,.ns-reading-small{font:400 12px/1.6 system-ui,sans-serif;color:#637668}
+body.app-body.ns-shell-v1 #main .ns-reading-header h1{font:600 clamp(30px,4vw,46px)/1.13 Georgia,serif;letter-spacing:-.035em;color:#254c37;margin:8px 0 12px}
+.ns-reading-header>p:last-child{font-size:15px;color:#617365;margin:0 0 25px}
+.ns-reading-conversation,.ns-reading-essay{background:#fffdf5;border:1px solid #d9dfd0;border-radius:19px;padding:clamp(17px,3vw,30px);margin:0 0 24px}
+body.app-body.ns-shell-v1 #main .ns-reading-page :is(h2,h3){font-family:Georgia,serif;color:#284e39;line-height:1.25}
+body.app-body.ns-shell-v1 #main .ns-reading-page h2{font-size:clamp(24px,3vw,32px);margin:7px 0 14px}
+body.app-body.ns-shell-v1 #main .ns-reading-page h3{font-size:21px;margin:24px 0 10px}
+.ns-reading-context{font:400 14px/1.65 system-ui,sans-serif;color:#617365}
+.ns-reading-page .ns-reading-thread{max-height:none!important;overflow:visible!important;padding:17px 12px;gap:12px;background:#edf3e9;margin:14px 0 20px}
+.ns-reading-page .ns-reading-thread li{max-width:86%;min-width:0;overflow-wrap:anywhere;padding:12px 16px}
+.ns-reading-page .ns-reading-thread li>p{white-space:pre-wrap}
+.ns-reading-essay section>p,.ns-reading-essay details p{font:400 16px/1.85 system-ui,sans-serif;color:#344e3c;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 15px}
+.ns-reading-essay details{border-top:1px solid #d9dfd0;padding-top:12px;margin-top:18px}
+.ns-reading-essay summary{cursor:pointer;font-weight:600;color:#315d43}
+.ns-reading-footer{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ns-reading-footer .ns-courses-button{width:auto;min-height:44px}
+.ns-reading-footer .ns-courses-button:disabled{opacity:.75;cursor:default}
+.ns-reading-footer nav{display:flex;justify-content:space-between;gap:14px;width:100%;flex-wrap:wrap;border-top:1px solid #d9dfd0;padding-top:16px}
+.ns-reading-footer [data-reading-status]{font-size:13px;color:#617365}
+.ns-reading-page :focus-visible{outline:2px solid #4c7958;outline-offset:3px}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page{color:#dce8d9}
+html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page :is(h1,h2,h3){color:#e1edd9}
+html[data-theme=dark] .ns-reading-page :is(.ns-reading-conversation,.ns-reading-essay){background:#263b2d;border-color:#506552}
+html[data-theme=dark] .ns-reading-page :is(.ns-reading-context,.ns-reading-small,.ns-reading-header>p:last-child,.ns-reading-essay p,.ns-reading-nav small){color:#d0ddcc}
+html[data-theme=dark] .ns-reading-page .ns-reading-thread{background:#213328}
+html[data-theme=dark] .ns-reading-page .ns-reading-thread li{background:#344b39;border-color:#506552}
+html[data-theme=dark] .ns-reading-page .ns-reading-thread li.is-other{background:#3d5841}
+html[data-theme=dark] .ns-reading-page .ns-reading-thread li>p{color:#e4eddf!important}
+html[data-theme=dark] .ns-reading-page .ns-reading-thread li>span{color:#bad9bb}
+html[data-theme=dark] .ns-reading-page :is(.ns-reading-nav a,.ns-reading-footer nav a){color:#d2e6cf!important}
+@media(max-width:640px){.ns-reading-page .ns-reading-thread li{max-width:94%;padding:11px 12px}.ns-reading-page .ns-reading-thread{padding:10px 7px}.ns-reading-essay section>p{font-size:15px;line-height:1.8}}
