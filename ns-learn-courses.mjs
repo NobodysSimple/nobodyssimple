@@ -97,10 +97,10 @@ function detail(root,id){
  const nextHref=nextLesson?'#learn/lesson/'+encodeURIComponent(id)+'/'+encodeURIComponent(nextLesson.id):'#learn/courses';
  const activeModule=bundle?.modules.findIndex(m=>m.lessons.some(l=>l.id===nextLesson?.id))??0;
  const lessonMarkup=bundle?'<div class="ns-catalogue-published">'+
- '<p class="ns-catalogue-published__status">'+completed.done+' of '+completed.total+' lessons read</p>'+
- (bundle.strategyCurriculum?'<div class="ns-atlas-syllabus-search"><label for="ns-atlas-search">Find a particular technique</label><input id="ns-atlas-search" type="search" maxlength="100" autocomplete="off" placeholder="e.g. gaslighting, reassurance, boundaries"><span data-match-count>'+completed.total+' lessons in this course</span></div>':'')+
+
+ (bundle.strategyCurriculum?'<div class="ns-atlas-syllabus-search"><label for="ns-atlas-search">Find a particular technique</label><input id="ns-atlas-search" type="search" maxlength="100" autocomplete="off" placeholder="e.g. gaslighting, reassurance, boundaries"><span data-match-count role="status"></span></div>':'')+
  (nextLesson?'<a class="ns-atlas-next-skill" href="'+nextHref+'"><span>✿ '+(completed.done?'CONTINUE YOUR PATH':nextLesson.authoringType==='contingent-self-worth'?'START YOUR UNIT':'START READING')+'</span><strong>'+esc(nextLesson.title)+'</strong><small>'+(nextLesson.authoringType==='contingent-self-worth'?'Read the story and its explanation →':'Conversation and psychological explanation →')+'</small></a>':'')+
- bundle.modules.map((m,i)=>'<details class="ns-catalogue-module ns-atlas-path-unit" data-unit-kind="'+(m.kind==='authored'?'authored':m.kind==='review'?'review':m.kind==='strategy'?'strategy':m.kind==='foundation'?'foundation':'applied')+'"'+(i===activeModule?' open':'')+'><summary><span class="ns-catalogue-unit__phase">'+(m.kind==='authored'?'AUTHORED PSYCHOLOGY UNIT':m.kind==='review'?'READING RECAPS':m.kind==='strategy'?'STRATEGY COLLECTION':m.kind==='foundation'?'FOUNDATIONS':'APPLIED CASE')+'</span><strong>Unit '+(i+1)+' · '+esc(m.title)+'</strong><small>'+m.lessons.filter(l=>!!getCurrentLearnCompletion(bundle,l,records)).length+' / '+m.lessons.length+' read</small></summary><div class="ns-atlas-path-unit__links">'+
+ bundle.modules.map((m,i)=>'<details class="ns-catalogue-module ns-atlas-path-unit" data-unit-kind="'+(m.kind==='authored'?'authored':m.kind==='review'?'review':m.kind==='strategy'?'strategy':m.kind==='foundation'?'foundation':'applied')+'"'+(i===activeModule?' open':'')+'><summary><span class="ns-catalogue-unit__phase">'+(m.kind==='authored'?'AUTHORED PSYCHOLOGY UNIT':m.kind==='review'?'READING RECAPS':m.kind==='strategy'?'STRATEGY COLLECTION':m.kind==='foundation'?'FOUNDATIONS':'APPLIED CASE')+'</span><strong>Unit '+(i+1)+' · '+esc(m.title)+'</strong></summary><div class="ns-atlas-path-unit__links">'+
  m.lessons.map(l=>'<a href="#learn/lesson/'+encodeURIComponent(id)+'/'+encodeURIComponent(l.id)+'"'+(l.id===nextLesson?.id?' aria-current="step"':'')+'><span class="ns-atlas-path-unit__marker" aria-hidden="true">'+(getCurrentLearnCompletion(bundle,l,records)?'✓':'○')+'</span>'+esc(l.title)+' <span aria-hidden="true">→</span></a>').join('')+'</div></details>').join('')+'</div>':
  '<div class="ns-catalogue-coming"><strong>Lessons are being developed</strong>'+
  '<p>This is a course outline. Reading lessons will appear when the material is published.</p>'+
@@ -110,7 +110,7 @@ function detail(root,id){
  '<div class="ns-catalogue-detail-hero"><div class="ns-catalogue-detail-image" data-course-subject="'+esc(course.id)+'">'+courseArt(course)+'</div>'+
  '<div class="ns-catalogue-detail-copy"><span class="ns-courses-kicker">'+esc(cat?.title||'Psychology')+' · COURSE '+String(LEARN_COURSES.indexOf(course)+1).padStart(2,'0')+'</span>'+
  '<h1>'+esc(bundle?.title||course.title)+'</h1><p>'+esc(bundle?.description||course.description)+'</p>'+
- (bundle?'<div class="ns-learn-detail-progress"><span><strong>'+completed.done+'</strong> of '+completed.total+' lessons read</span><span class="ns-learn-detail-progress__bar" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(completed.total?completed.done/completed.total*100:0)+'"><i style="width:'+Math.round(completed.total?completed.done/completed.total*100:0)+'%"></i></span></div><a class="ns-learn-detail-start" href="'+nextHref+'"><span aria-hidden="true">▶</span> '+(completed.done?'Continue learning':'Start learning')+' <span aria-hidden="true">→</span></a>':'<span class="ns-catalogue-development">'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'In development · No lessons published yet')+'</span>')+
+ (bundle?'<a class="ns-learn-detail-start" href="'+nextHref+'"><span aria-hidden="true">▶</span> '+(completed.done?'Continue learning':'Start learning')+' <span aria-hidden="true">→</span></a>':'<span class="ns-catalogue-development">'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'In development · No lessons published yet')+'</span>')+
  '<div class="ns-catalogue-tutor"><span class="ns-courses-kicker">YOUR COURSE COMPANION</span>'+
  '<strong>'+esc(course.companionName)+'</strong><span>“'+esc(course.companionQuote)+'”</span>'+
  '<small>Meet the course companion. Read alongside '+esc(course.companionName)+' as you explore how people reason through difficult situations.</small>'+
@@ -139,7 +139,7 @@ function detail(root,id){
     group.hidden=!found;
     if(q&&found)group.open=true;
    });
-   if(counter)counter.textContent=matches+' '+(matches===1?'lesson':'lessons')+' found';
+   if(counter)counter.textContent=q?(matches?'Matching lessons':'No matching lessons'):'';
   });
  }
 }
