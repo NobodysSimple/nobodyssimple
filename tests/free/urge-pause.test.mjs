@@ -25,9 +25,10 @@ function mock(){
   };
 }
 
-test('Field Guide quick section, direct shortcut, and offline cache remain connected',()=>{
-  assert.ok(read('index.html').includes('href="#guide/urge-pause"'));
-  assert.ok(read('ns-field-guide.mjs').includes('quickToolsSection()'));
+test('Home shortcut, legacy redirect, and offline cache remain connected',()=>{
+  assert.ok(read('ns-quick-tools.mjs').includes("route:'#urge-pause'"));
+  assert.ok(!read('ns-field-guide.mjs').includes('quickToolsSection()'));
+  assert.ok(read('site.mjs').includes("'urge-pause': () =>"));
   assert.ok(read('ns-field-guide.mjs').includes("parts[0]==='urge-pause'"));
   assert.ok(read('sw.js').includes("'ns-urge-pause.mjs'"));
   assert.ok(read('index.html').includes('ns-urge-pause.css'));
