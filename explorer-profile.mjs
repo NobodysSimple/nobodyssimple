@@ -14,3 +14,6 @@ export function avatarSVG(raw){const g=cleanGear(raw);return '<svg class="ex-ava
 '<ellipse cx="95" cy="81" rx="4.5" ry="8" fill="#302c25" stroke="none"/><ellipse cx="132" cy="82" rx="4.5" ry="8" fill="#302c25" stroke="none"/>'+
 (g.scarf==='none'?'':'<path d="M69 118q33 12 83-1l7 15-19 13-29-12-24 16Z" fill="'+colors[g.scarf]+'"/><path d="m139 136 16 22 9-6-10-25" fill="'+colors[g.scarf]+'"/>')+
 (g.boots==='none'?'':'<path d="M79 204l35 1-1 13q-1 11-18 12-23 1-23-9Z" fill="'+colors[g.boots]+'"/><path d="m118 204 30-1 7 17q1 10-16 10-19 0-20-13Z" fill="'+colors[g.boots]+'"/>')+'</g></svg>';}
+
+export const FACTOR_GROUPS=['presenting','predisposing','precipitating','perpetuating','protective'];
+export function normaliseConnections(input){if(!Array.isArray(input))return [];return input.filter(c=>c&&FACTOR_GROUPS.includes(c.from)&&FACTOR_GROUPS.includes(c.to)&&c.from!==c.to&&['possible','observed'].includes(c.kind)).slice(0,30).map(c=>({id:String(c.id||'').slice(0,80),from:c.from,to:c.to,kind:c.kind,context:String(c.context||'').slice(0,500)}));}

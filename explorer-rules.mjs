@@ -1,5 +1,5 @@
 // Pilot self-discovery activities are not a validated treatment or clinical recommendation.
-export const RULE_VERSION='explorer-pilot-1';
+export const RULE_VERSION='explorer-pilot-2';
 export const GOALS=Object.freeze([
  {id:'direction',label:'Find my direction'},
  {id:'trust',label:'Build self-trust'},
@@ -37,6 +37,6 @@ export function suggestPaths({goal='',factors=[],safety=false}={}){
  return {support:false,paths:ranked,version:RULE_VERSION};
 }
 export function missionTransition(status,event){
- const allowed={offered:{prepare:'prepared',pause:'paused'},prepared:{attempt:'attempted',skip:'skipped',pause:'paused'},attempted:{review:'reviewed'},skipped:{review:'reviewed'},paused:{prepare:'prepared'},reviewed:{}};
+ const allowed={offered:{prepare:'prepared',pause:'paused',skip:'skipped'},prepared:{attempt:'attempted',skip:'skipped',pause:'paused'},attempted:{review:'reviewed'},skipped:{review:'reviewed'},paused:{prepare:'prepared'},reviewed:{}};
  return allowed[status]?.[event]||status;
 }
