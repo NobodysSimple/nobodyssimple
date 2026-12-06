@@ -1,0 +1,22 @@
+# Explorer redesign — integration branch
+Baseline: 6b36140bb6a810b199f5740a703f2dd6afe603c0. Manual v1.0, 6 Dec 2026.
+This is an integration pilot, not a production release. No clinical validation is implied.
+
+## Included
+- Five persistent destinations; existing deep links remain; old Home is available at #classic-home.
+- Sanctuary with existing character sprites, original static village illustration, residents, direct support/check-in and current quick tools.
+- Explorer with ten domain entry points, existing assessments, pose choice, editable 5Ps notes and structured factor choices.
+- Explicit preview and choice of pilot paths; no analysis of free text. Safety selection suppresses ordinary missions.
+- Journey with local mission lifecycle and links to existing Learn and Lifestyle; optional Field Guide handoff.
+- World embeds existing Cultural Atlas (real geography), published articles and community links.
+- Inventory indexes active tool catalogue, current shortcut renderer, older favourites and Field Guide.
+- Search across public tools, courses, posts and places. Private data is excluded.
+- New local-only account-scoped record is registered for lock, export and delete; excluded from sync selection and sync configuration. No Firebase rules changes.
+
+## Pending release gates
+- Run npm test, npm run check, npm run test:browser on this branch. Existing tests asserting former navigation may need deliberate revision after review; do not weaken unrelated assertions.
+- Browser verification of mobile/desktop, account lock, data isolation, theme, zoom, reduced motion, map, drafts, tool deep links and shortcuts. No browser execution was performed in the connector environment.
+- Replace initial scene and pose selection with final separate production art/layered cosmetics matching the six reference screens. Complete the profile domain discovery-reference index, full editable formulation graph, reviewed mechanism/skill graph and curriculum-linked skill evidence. Current paths are self-directed educational pilot activities, not reviewed automated clinical recommendations.
+- Consolidate legacy tool favourites and contextual pins only after migration fixtures. Current renderers keep both data sources intact. Verify local-only scope and guest transfer behavior; do not enable cloud sync without rules and consent review.
+- Add canonical subview headers on legacy Learn, Today, community and Field Guide; improve route return/scroll restoration. Complete expeditions and mission history integration with existing daily deeds. Audit historical Lab content, article availability, and all active tool IDs.
+- Preserve existing production data; merge only after acceptance tests and review. Rollback: leave main unchanged; abandon/revert this branch if required.

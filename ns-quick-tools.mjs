@@ -23,6 +23,7 @@ export function recordQuickRecent(d,item){return d.track?{...d,recents:unique([i
 function read(){return readQuickTools(localStorage);}
 function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true;}catch{return false;}}
 let pending=null,controller=null,observer=null;
+export function openQuickShortcut(item){const x=normalizeShortcut(item);if(!x)return false;pending=x.kind==='page'?null:x;location.hash=x.route;return true;}
 export function cleanupQuickToolsPage(){controller?.abort();observer?.disconnect();controller=null;observer=null;}
 function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function button(text,cls,fn){const b=node('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;}
@@ -42,7 +43,7 @@ export function mountQuickToolsHome(root,getAccount){
     track.append(chip);
    }
    if(!items.length)track.append(node('span','ns-qt-empty',pinned?'Pin tools as you discover them.':d.track?'Tools you open appear here.':'History paused.'));
-   if(pinned){const a=node('a','ns-qt-browse','+ Find tools');a.href='#navigate';track.append(a);}
+   if(pinned){const a=node('a','ns-qt-browse','+ Find tools');a.href='#inventory/tools';track.append(a);}
    else{const details=node('details','ns-qt-settings'),s=node('summary','','⋯'),menu=node('div','ns-qt-menu');s.setAttribute('aria-label','Recent history options');details.append(s,menu);menu.append(button('Clear recents','',()=>{if(!getAccount()?.locked&&save({...read(),recents:[]}))paint();}),button(d.track?'Pause recents':'Enable recents','',()=>{const x=read();if(!getAccount()?.locked&&save({...x,track:!x.track,recents:[]}))paint();}));row.append(details);}
   }
   strip('Quick tools',d.pins,true);strip('Recents',d.recents,false);
