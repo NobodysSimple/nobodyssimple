@@ -1,4 +1,6 @@
 import './ns-shell.mjs';
+import {renderExplorerScreen, explorerAlias, explorerOwner, mountExplorerLegacyTabs} from './explorer-shell.mjs';
+let disposeExplorer=()=>{};
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
@@ -906,18 +908,21 @@ function renderSystemsPage() {
   }
 }
 function route() {
+  disposeExplorer(); disposeExplorer=()=>{};
   cleanupQuickToolsPage();
   detachQuickUrge();detachQuickUrge=()=>{};
   cleanupNSFieldGuide();
   cleanupCommunity();
   main.onclick = null;
   const routeParts = location.hash.slice(1).split("/");
-  const [name,id] = routeParts;
+  const [name="home",id] = routeParts;
+  const routeName = name || "home";
   if(name==='guide'&&id==='urge-pause'){location.replace('#urge-pause');return;}
   if(name==='guide'&&id==='quick-tools'){location.replace('#home');return;}
   // Retired feature: old bookmarks and shared links do not reopen it.
   if(name==='hypothesis'){location.replace('#home');return;}
-  if(name==='lab'||name==='journey'){location.replace('#home');return;}
+  if(name==='lab'){location.replace('#journey');return;}
+  const alias=explorerAlias(name,id,routeParts.slice(2)); if(alias){location.replace(alias);return;}
   const safeRoutePart = raw => {try{return decodeURIComponent(raw||'');}catch{return '';}};
   if (name === "maps" || (name === "tool" && id === "maps")) { location.replace("#account/maps"); return; }
   const currentName = name || "home";
@@ -929,7 +934,7 @@ function route() {
   document.querySelector("[data-more-menu]")?.removeAttribute("open");
   document.querySelectorAll("[data-route-link]").forEach((a) => {
     const linkName = (a.hash || "").slice(1).split("/")[0];
-    const active =
+    const active = a.closest("[data-ns-primary-nav]") ? explorerOwner(currentName) === linkName :
       currentName === linkName ||
       (["library","blog","writing","watch","wisbody","support"].includes(currentName) && linkName === "home") ||
       (currentName === "wisbody" && linkName === "library") ||
@@ -948,7 +953,13 @@ function route() {
   });
   (
     ({
-      home: () => homePage({learningView:"home"}),
+      home: () => {disposeExplorer=renderExplorerScreen(main,'home',[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
+      'classic-home': () => homePage({learningView:'home'}),
+      explorer: () => {disposeExplorer=renderExplorerScreen(main,'explorer',routeParts.slice(1).map(safeRoutePart),{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
+      journey: () => {disposeExplorer=renderExplorerScreen(main,'journey',routeParts.slice(1).map(safeRoutePart),{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
+      world: () => {disposeExplorer=renderExplorerScreen(main,'world',routeParts.slice(1).map(safeRoutePart),{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
+      inventory: () => {disposeExplorer=renderExplorerScreen(main,'inventory',routeParts.slice(1).map(safeRoutePart),{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
+      search: () => {disposeExplorer=renderExplorerScreen(main,'search',[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});},
       'urge-pause': () => {detachQuickUrge=renderNSUrgePause(main)||(()=>{});},
       guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState()),
       help: () => renderNeedsConsole(main),
@@ -1026,7 +1037,7 @@ function route() {
       tools: () => {
         // The separate, uncontextualised tools catalogue is retired. Old
         // #tools bookmarks enter the supported choice-led navigation instead.
-        location.replace('#navigate');
+        location.replace('#inventory/tools');
       },
       tool: () => {
         const toolId = safeRoutePart(id);
@@ -1066,16 +1077,17 @@ function route() {
       messages: () => renderMessages(main, safeRoutePart(id)),
       "discussion-moderation": () => renderDiscussionModeration(main),
       maps: () => renderAccount(main, "maps"),
-      support: () => { homePage({learningView:"home"}); openSupport(); },
+      support: () => { disposeExplorer=renderExplorerScreen(main,"home",[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons}); openSupport(); },
       watch: () => {
         libraryState.view = "videos";
         libraryState.query = "";
         library();
       },
       post: () => post(safeRoutePart(id)),
-    })[name] || (() => homePage({learningView:"home"}))
+    })[routeName] || (() => {disposeExplorer=renderExplorerScreen(main,"home",[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});})
   )();
   enhanceAccountRoute(main, currentName, safeRoutePart(id));
+  mountExplorerLegacyTabs(main,currentName,id);
   if (name === 'problem' || name === 'workbook-topic') void mountPublishedTopicEditorial(main,safeRoutePart(name === 'problem'? id : routeParts[1]));
   window.scrollTo(0, 0);
   attachQuickToolsPage(main,location.hash,accountState);
@@ -1113,7 +1125,8 @@ function route() {
             : "";
   document.title = `${title ? title + " · " : ""}Nobody’s Simple`;
   const appLabels = {
-    home: "Home",
+    home: "Sanctuary",
+    explorer:"Explorer", journey:"My Journey", world:"The Noticeboard", inventory:"Inventory", search:"Search",
     lifestyle: "Nobody’s Simple Lifestyle",
     guide: "My Field Guide",
     help: "Home",
@@ -1191,7 +1204,7 @@ try {
 }
 await accountReady;
 configureAccountHost({maps:renderMaps, tools:accountTools.map(x=>({...x,href:x.href||`#tool/${encodeURIComponent(x.id)}`})), posts});
-if((!location.hash||location.hash==="#home")&&notebookStartsFirst())history.replaceState(null,"","#guide");
+// The new Sanctuary is the default; saved Field Guide is reachable directly.
 window.addEventListener("hashchange", route);
 route();
 if ("serviceWorker" in navigator)

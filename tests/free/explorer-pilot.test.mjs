@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {suggestPaths,missionTransition} from '../../explorer-rules.mjs';
+import {explorerAlias,explorerOwner} from '../../explorer-routes.mjs';
+import {blankExplorer,readExplorer,saveExplorer} from '../../explorer-store.mjs';
+test('structured factors distinguish different optional paths',()=>{assert.equal(suggestPaths({goal:'action',factors:['load']}).paths[0].id,'first-step');assert.equal(suggestPaths({goal:'action',factors:['energy']}).paths[0].id,'capacity');assert.deepEqual(suggestPaths({goal:'action',factors:['load']}),suggestPaths({goal:'action',factors:['load']}));});
+test('explicit safety selection takes priority; unknown yields no claim',()=>{assert.deepEqual(suggestPaths({safety:true,goal:'action',factors:['load']}).paths,[]);assert.equal(suggestPaths({safety:true}).support,true);assert.equal(suggestPaths({}).paths.length,0);});
+test('mission lifecycle does not skip directly to reviewed',()=>{assert.equal(missionTransition('offered','review'),'offered');assert.equal(missionTransition('offered','prepare'),'prepared');assert.equal(missionTransition('prepared','skip'),'skipped');assert.equal(missionTransition('skipped','review'),'reviewed');});
+test('legacy owners and aliases',()=>{assert.equal(explorerOwner('learn'),'journey');assert.equal(explorerOwner('post'),'world');assert.equal(explorerOwner('guide'),'inventory');assert.equal(explorerAlias('journey','learn',['course','example']),'#learn/course/example');assert.equal(explorerAlias('world','atlas'),'');});
+test('versioned state is explicit and corrupt data is not overwritten',()=>{const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};assert.deepEqual(readExplorer(storage),blankExplorer());let s=blankExplorer();s.formulation.goal='direction';saveExplorer(storage,s);assert.deepEqual(readExplorer(storage),s);m.set('ns-explorer-private-v1','broken');assert.throws(()=>readExplorer(storage));});
+test('a review-later choice never erases an attempt',()=>{assert.equal(missionTransition('attempted','pause'),'attempted');assert.equal(missionTransition('attempted','review'),'reviewed');});
