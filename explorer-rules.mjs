@@ -31,6 +31,6 @@ export function suggestPaths({goal='',factors=[],safety=false}={}){
  return {support:false,paths:ranked,version:RULE_VERSION};
 }
 export function missionTransition(status,event){
- const allowed={offered:{prepare:'prepared',pause:'paused'},prepared:{attempt:'attempted',skip:'skipped',pause:'paused'},attempted:{review:'reviewed',pause:'paused'},skipped:{review:'reviewed'},paused:{prepare:'prepared'},reviewed:{}};
+ const allowed={offered:{prepare:'prepared',pause:'paused'},prepared:{attempt:'attempted',skip:'skipped',pause:'paused'},attempted:{review:'reviewed'},skipped:{review:'reviewed'},paused:{prepare:'prepared'},reviewed:{}};
  return allowed[status]?.[event]||status;
 }

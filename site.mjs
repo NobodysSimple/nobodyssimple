@@ -1,5 +1,5 @@
 import './ns-shell.mjs';
-import {renderExplorerScreen, explorerAlias, explorerOwner} from './explorer-shell.mjs';
+import {renderExplorerScreen, explorerAlias, explorerOwner, mountExplorerLegacyTabs} from './explorer-shell.mjs';
 let disposeExplorer=()=>{};
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
@@ -915,7 +915,8 @@ function route() {
   cleanupCommunity();
   main.onclick = null;
   const routeParts = location.hash.slice(1).split("/");
-  const [name,id] = routeParts;
+  const [name="home",id] = routeParts;
+  const routeName = name || "home";
   if(name==='guide'&&id==='urge-pause'){location.replace('#urge-pause');return;}
   if(name==='guide'&&id==='quick-tools'){location.replace('#home');return;}
   // Retired feature: old bookmarks and shared links do not reopen it.
@@ -933,7 +934,7 @@ function route() {
   document.querySelector("[data-more-menu]")?.removeAttribute("open");
   document.querySelectorAll("[data-route-link]").forEach((a) => {
     const linkName = (a.hash || "").slice(1).split("/")[0];
-    const active = explorerOwner(currentName) === linkName && a.closest("[data-ns-primary-nav]") ? true :
+    const active = a.closest("[data-ns-primary-nav]") ? explorerOwner(currentName) === linkName :
       currentName === linkName ||
       (["library","blog","writing","watch","wisbody","support"].includes(currentName) && linkName === "home") ||
       (currentName === "wisbody" && linkName === "library") ||
@@ -1076,16 +1077,17 @@ function route() {
       messages: () => renderMessages(main, safeRoutePart(id)),
       "discussion-moderation": () => renderDiscussionModeration(main),
       maps: () => renderAccount(main, "maps"),
-      support: () => { homePage({learningView:"home"}); openSupport(); },
+      support: () => { disposeExplorer=renderExplorerScreen(main,"home",[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons}); openSupport(); },
       watch: () => {
         libraryState.view = "videos";
         libraryState.query = "";
         library();
       },
       post: () => post(safeRoutePart(id)),
-    })[name] || (() => homePage({learningView:"home"}))
+    })[routeName] || (() => {disposeExplorer=renderExplorerScreen(main,"home",[],{posts,accountState,mountQuickToolsHome,updateDailyCheckinButtons});})
   )();
   enhanceAccountRoute(main, currentName, safeRoutePart(id));
+  mountExplorerLegacyTabs(main,currentName,id);
   if (name === 'problem' || name === 'workbook-topic') void mountPublishedTopicEditorial(main,safeRoutePart(name === 'problem'? id : routeParts[1]));
   window.scrollTo(0, 0);
   attachQuickToolsPage(main,location.hash,accountState);

@@ -1,6 +1,5 @@
 import {escapeHTML as esc} from './core.mjs';
 import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
-import {readQuickTools,openQuickShortcut} from './ns-quick-tools.mjs';
 import {offerFieldGuideDraft} from './ns-field-guide-workspace-ui.mjs';
 import {DOMAINS,RESIDENTS,inventoryItems,searchableItems,findItems} from './explorer-catalog.mjs';
 import {readExplorer,saveExplorer} from './explorer-store.mjs';
@@ -26,8 +25,10 @@ const appearances=[['base','Classic'],['hiking','Explorer'],['reading','Reader']
 export function renderExplorerScreen(root,name,parts,ctx){
  const controller=new AbortController(),signal=controller.signal;let atlasCleanup=()=>{};
  const account=()=>ctx.accountState();
- const privateRead=()=>{if(account().locked)throw Error('Locked');return readExplorer(localStorage);};
- const privateWrite=x=>{if(account().locked)throw Error('Locked');return saveExplorer(localStorage,x);};
+ const owner=account().uid||null;
+ const checkPrivate=()=>{if(account().locked||(account().uid||null)!==owner)throw Error('Private workspace changed');};
+ const privateRead=()=>{checkPrivate();return readExplorer(localStorage);};
+ const privateWrite=x=>{checkPrivate();return saveExplorer(localStorage,x);};
  const frame=(html)=>{root.innerHTML='<div class="ex-page">'+html+'</div>';};
  const on=(selector,event,fn)=>root.querySelector(selector)?.addEventListener(event,fn,{signal});
  const status=(text)=>{const el=root.querySelector('[data-ex-status]');if(el)el.textContent=text;};
@@ -35,9 +36,9 @@ export function renderExplorerScreen(root,name,parts,ctx){
  function home(){
   let resume='';
   if(!account().locked)try{const s=privateRead(),p=pathBy(s.formulation.path);if(p&&!s.formulation.safety)resume=card('<div class="ex-row">'+img('hiking')+'<div><small>YOUR JOURNEY</small><h2>'+e(goalLabel(s.formulation.goal))+'</h2><p>'+e(p.title)+'</p></div></div>'+link('#journey','Continue my journey','ex-primary'));}catch{}
-  frame(head('Sanctuary','There is more to discover.')+card('<h2>What would help today?</h2>'+link('#navigate','Find my next step →','ex-primary')+'<div class="ex-actions"><button type="button" class="ex-secondary" data-ns-open-checkin>Daily check-in</button>'+link('#journey','My journey','ex-secondary')+'</div>')+
+  frame(head('Sanctuary','There is more to discover.')+card('<h2>What would help today?</h2>'+link('#navigate','Find my next step →','ex-primary')+'<div class="ex-actions"><button type="button" class="ex-secondary" data-ns-open-checkin>Daily check-in</button>'+(!resume?link('#journey','Start exploring','ex-secondary'):'')+'</div>')+
    '<section class="ex-scene" aria-label="Sanctuary residents"><div class="ex-village-grid">'+RESIDENTS.slice(0,5).map(r=>'<a href="#explorer/resident/'+r[0]+'" class="ex-hotspot">'+img(r[3])+'<strong>'+e(r[1])+'</strong><small>'+e(r[2])+'</small></a>').join('')+'<a href="#world/atlas" class="ex-hotspot ex-board"><span aria-hidden="true">▤</span><strong>Noticeboard</strong><small>World & blogs</small></a></div></section>'+
-   card('<h2>All places</h2><div class="ex-place-grid">'+RESIDENTS.map(r=>link(r[0]==='noticeboard'?'#world/atlas':'#explorer/resident/'+r[0],r[2],'ex-secondary')).join('')+'</div>')+resume+
+   resume+card('<details><summary><strong>All places</strong></summary><div class="ex-place-grid">'+RESIDENTS.map(r=>link(r[0]==='noticeboard'?'#world/atlas':'#explorer/resident/'+r[0],r[2],'ex-secondary')).join('')+'</div></details>')+
    card('<h2>Quick access</h2><div data-ns-quick-tools-home></div><div class="ex-actions">'+link('#inventory/tools','All tools')+link('#guide','Field Guide')+link('#account','Account')+'</div>')+
    '<p class="ex-foot">'+link('#classic-home','Previous Home layout & project updates')+'</p>');
   ctx.mountQuickToolsHome(root,ctx.accountState);ctx.updateDailyCheckinButtons();
@@ -55,7 +56,7 @@ export function renderExplorerScreen(root,name,parts,ctx){
    if(!d){frame(head('Domain not found','','#explorer')+link('#explorer','Return to Explorer'));return;}
    const item=inventoryItems.find(t=>t.id===d[3]);
    frame(head(d[1],d[2],'#explorer')+card('<div class="ex-row">'+img(d[4])+'<div><h2>Explore this part of yourself</h2><p>Try an activity, then choose what you want to keep in your Field Guide. These domains are symbolic, not diagnostic.</p></div></div>'+(item?link(item.href,item.title,'ex-primary'):link('#navigate','Find a relevant activity','ex-primary'))+'<div class="ex-actions">'+link('#questionnaires','Questionnaires')+link('#guide','My discoveries')+'</div>')+(account().locked?locked():card('<h2>Record a discovery</h2><label class="ex-label">Something I noticed<textarea maxlength="1500" rows="3" data-ex-discovery></textarea></label>'+button('discovery','Prepare Field Guide entry')+'<p data-ex-status role="status"></p>')));
-   on('[data-ex-action="discovery"]','click',()=>safe(()=>{if(account().locked)return;const text=root.querySelector('[data-ex-discovery]').value.trim();if(!text){status('Write something you want to keep first.');return;}offerFieldGuideDraft({type:'note',title:d[1]+' · My observation',body:text,capture:'notice',sources:[{app:'explorer',id:d[0],title:d[1],href:'#explorer/domain/'+d[0]}]});location.hash='#guide';}));
+   on('[data-ex-action="discovery"]','click',()=>safe(()=>{if(account().locked)return;const text=root.querySelector('[data-ex-discovery]').value.trim();if(!text){status('Write something you want to keep first.');return;}offerFieldGuideDraft({type:'note',title:d[1]+' · My observation',body:text,capture:'notice',sources:[{app:'explorer',id:d[0],title:d[1],href:'#explorer/domain/'+d[0]}]});location.hash='#guide/workspace/compose/note';}));
    return;
   }
   if(account().locked){frame(head('Your Explorer','Your personal profile')+locked()+card(rows([{title:'Questionnaires',href:'#questionnaires'},{title:'Find my next step',href:'#navigate'}])));return;}
@@ -91,9 +92,9 @@ export function renderExplorerScreen(root,name,parts,ctx){
   if(mode==='mission'){
    const chosen=pathBy(parts[1]);if(!chosen||f.safety||chosen.id!==f.path){frame(head('Mission unavailable','Choose a path first.','#journey')+link('#journey','Return to Journey'));return;}
    const state=s.missions[chosen.id]||'offered';
-   const options={offered:[['prepare','Prepare']],prepared:[['attempt','I tried it'],['skip','I chose not to try it'],['pause','Not now']],attempted:[['review','Finish review'],['pause','Review later']],skipped:[['review','Finish review']],paused:[['prepare','Resume preparation']],reviewed:[]};
+   const options={offered:[['prepare','Prepare']],prepared:[['attempt','I tried it'],['skip','I chose not to try it'],['pause','Not now']],attempted:[['review','Finish review']],skipped:[['review','Finish review']],paused:[['prepare','Resume preparation']],reviewed:[]};
    frame(head(chosen.title,'A small, optional real-life discovery.','#journey')+card('<small>'+e(state)+'</small><h2>'+e(chosen.skill)+'</h2><p>'+e(chosen.prompt)+'</p><p>Choose a safe and accessible situation. You can stop or skip at any point.</p>'+((state==='attempted'||state==='skipped'||state==='reviewed')?'<h3>Reflect</h3><p>'+e(chosen.review)+'</p><label class="ex-label">Optional note (only saved if you send it to the Field Guide)<textarea data-ex-review maxlength="1500" rows="3"></textarea></label>'+button('guide-note','Prepare Field Guide entry'):'')+'<div class="ex-actions">'+(options[state]||[]).map(([id,label])=>button(id,label)).join('')+'</div><p data-ex-status role="status"></p>')+card(link('#support','Get help')+' · '+link('#journey','Return to Journey')));
-   root.querySelectorAll('[data-ex-action]').forEach(b=>b.addEventListener('click',()=>safe(()=>{const current=privateRead();if(current.formulation.safety||current.formulation.path!==chosen.id)return;const event=b.dataset.exAction;if(event==='guide-note'){const note=root.querySelector('[data-ex-review]').value.trim();if(!note){status('Write a note first.');return;}offerFieldGuideDraft({type:'note',title:chosen.title,body:note,sources:[{app:'explorer',id:chosen.id,title:chosen.title,href:'#journey/mission/'+chosen.id}]});location.hash='#guide';return;}const before=current.missions[chosen.id]||'offered',next=missionTransition(before,event);if(next===before)return;privateWrite({...current,missions:{...current.missions,[chosen.id]:next},history:[...current.history,{path:chosen.id,event,date:new Date().toISOString()}]});journey();}),{signal}));return;
+   root.querySelectorAll('[data-ex-action]').forEach(b=>b.addEventListener('click',()=>safe(()=>{const current=privateRead();if(current.formulation.safety||current.formulation.path!==chosen.id)return;const event=b.dataset.exAction;if(event==='guide-note'){const note=root.querySelector('[data-ex-review]').value.trim();if(!note){status('Write a note first.');return;}offerFieldGuideDraft({type:'note',title:chosen.title,body:note,sources:[{app:'explorer',id:chosen.id,title:chosen.title,href:'#journey/mission/'+chosen.id}]});location.hash='#guide/workspace/compose/note';return;}const before=current.missions[chosen.id]||'offered',next=missionTransition(before,event);if(next===before)return;privateWrite({...current,missions:{...current.missions,[chosen.id]:next},history:[...current.history,{path:chosen.id,event,date:new Date().toISOString()}]});journey();}),{signal}));return;
   }
   frame(head('My Journey','Develop useful capabilities, at your own pace.')+journeyTabs('path')+(f.safety?card('<h2>Support comes first</h2><p>You indicated that you may need help with an unsafe situation. No ordinary mission is suggested.</p>'+link('#support','Get help','ex-primary')+link('#explorer/class','Edit My Class')):p?card('<small>CURRENT GOAL</small><h2>'+e(goalLabel(f.goal))+'</h2><div class="ex-row">'+img('hiking')+'<div><h3>'+e(p.title)+'</h3><p>'+e(p.skill)+'</p><small>Status: '+e(s.missions[p.id]||'offered')+'</small></div></div>'+link('#journey/mission/'+p.id,(s.missions[p.id]||'offered')==='reviewed'?'Review my discovery':'Continue my step','ex-primary')+'<div class="ex-actions">'+link('#explorer/class','Change direction')+link(p.route,'Explore a related tool')+'</div>'):card('<h2>Choose your direction</h2><p>Begin with a goal, or explore freely without a profile.</p>'+link('#explorer/class','Create my journey','ex-primary')))+
    '<section class="ex-path"><h2>Your development path</h2><ol>'+['Orient','Understand','Equip','Explore','Integrate'].map((v,i)=>'<li><span>'+String(i+1)+'</span>'+v+'</li>').join('')+'</ol></section>'+
@@ -102,7 +103,8 @@ export function renderExplorerScreen(root,name,parts,ctx){
  }
  function world(){
   const mode=parts[0]||'atlas';
-  frame(head('The Noticeboard','Discover the world and different ways of living.')+worldTabs(mode)+(mode==='articles'?card('<label class="ex-label">Search articles and media<input type="search" data-ex-filter placeholder="Search by title or topic"></label><div data-ex-results></div>'):'<section class="ex-board-header">'+img('mapping')+'<div><h2>Explore the real world</h2><p>Select a territory to discover its articles.</p></div></section><div data-ex-atlas></div>'+card('<h2>More to discover</h2>'+link('#world/articles','All published articles and media','ex-secondary')+' '+link('#discussion','Community Campfire','ex-secondary'))));
+  if(mode==='expeditions'){frame(head('Expeditions','Choose a small, outward-looking experience.','#world')+card('<h2>Discover something around you</h2><p>Choose an accessible unfamiliar place, learn about a culture through a source, or try a creative activity at home. No location tracking or proof of completion is needed.</p>'+link('#world/atlas','Explore a culture','ex-primary')+link('#lifestyle','Plan a real-life activity')+' · '+link('#guide','Record a discovery')));return;}
+  frame(head('The Noticeboard','Discover the world and different ways of living.')+worldTabs(mode)+(mode==='articles'?card('<label class="ex-label">Search articles and media<input type="search" data-ex-filter placeholder="Search by title or topic"></label><div data-ex-results></div>'):'<section class="ex-board-header">'+img('mapping')+'<div><h2>Explore the real world</h2><p>Select a territory to discover its articles.</p></div></section><div data-ex-atlas></div>'+card('<h2>More to discover</h2>'+link('#world/articles','All published articles and media','ex-secondary')+' '+link('#discussion','Community Campfire','ex-secondary')+' '+link('#world/expeditions','Expeditions','ex-secondary'))));
   if(mode==='articles'){const items=searchableItems(ctx.posts).filter(x=>x.type==='Article / media');const paint=()=>{const found=findItems(items,root.querySelector('[data-ex-filter]').value);root.querySelector('[data-ex-results]').innerHTML=found.length?rows(found):fallback();};on('[data-ex-filter]','input',paint);paint();}
   else atlasCleanup=renderCultureAtlas(root.querySelector('[data-ex-atlas]'))||(()=>{});
  }
@@ -119,4 +121,15 @@ export function renderExplorerScreen(root,name,parts,ctx){
  }
  ({home,explorer,journey,world,inventory,search}[name]||home)();
  return ()=>{controller.abort();atlasCleanup();};
+}
+
+/** Keep cross-navigation visible while existing full-feature renderers retain ownership. */
+export function mountExplorerLegacyTabs(root,name,id){
+ let markup='';
+ if(name==='learn'&&(!id||id==='courses'||id==='category'))markup=journeyTabs('learn');
+ else if(name==='lifestyle')markup=journeyTabs('today');
+ else if(name==='discussion'&&!id)markup=worldTabs('community');
+ else if(name==='guide'&&(!id||id==='workspace'))markup=invTabs('guide');
+ if(!markup)return;
+ const nav=document.createElement('div');nav.className='ex-page ex-legacy-tabs';nav.innerHTML=markup;root.prepend(nav);
 }
