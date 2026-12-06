@@ -12,10 +12,10 @@ const NS_WORLDS = Object.freeze([
   {slug:'observatory',title:'The Observatory',overline:'Self & society',summary:'Explore personality, identity, values and the situations shaping behaviour.',art:'ns-landscape-identity.webp',tool:'#tool/identity-map',toolName:'Identity Map',second:'#tool/values-discovery',secondName:'Values Discovery',tone:'observatory'},
 ]);
 const ICONS = Object.freeze({
-  explorer:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
-  journey:'<path d="m3 18 6-10 4 6 3-5 5 9M3 21h18"/>',
+  explorer:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
+  journey:'<path d="m3 14 7-10 5 7 3-4 4 6M10 20H5q-3 0-3-3t4-3h5q4 0 4 3t-5 3Z"/>',
   world:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-  inventory:'<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14m-8 0v3h2v-3"/>',
+  inventory:'<rect x="4" y="6" width="16" height="15" rx="4"/><path d="M9 6V4a3 3 0 0 1 6 0v2M4 12h16M10 11v5h4v-5M2 11v6m20-6v6"/>',
   home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   lab:'<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.4 4.8-4.8 2.4 2.4-4.8z"/>',
   learn:'<path d="M12 5C8.5 3 5 3 2 4v16c3-1 6.5-1 10 1 3.5-2 7-2 10-1V4c-3-1-6.5-1-10 1zM12 5v16"/>',
