@@ -29,7 +29,7 @@ function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.classNa
 function button(text,cls,fn){const b=node('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;}
 function status(root,msg){let el=root.querySelector('[data-qt-status]');if(!el){el=node('span','ns-qt-status');el.dataset.qtStatus='';el.setAttribute('role','status');root.append(el);}el.textContent=msg;}
 const icon=x=>x.route==='#urge-pause'?'⌁':x.kind!=='page'?'✎':x.route.startsWith('#post/')?'▤':'✧';
-export function mountQuickToolsHome(root,getAccount,{maxPins=100,collapseRecents=false}={}){
+export function mountQuickToolsHome(root,getAccount,{maxPins=100,collapseRecents=false,showBrowse=true,onPaint=null}={}){
  const host=root.querySelector('[data-ns-quick-tools-home]');if(!host)return;
  if(getAccount()?.locked){host.replaceChildren();return;}
  function paint(){
@@ -43,10 +43,10 @@ export function mountQuickToolsHome(root,getAccount,{maxPins=100,collapseRecents
     track.append(chip);
    }
    if(!items.length)track.append(node('span','ns-qt-empty',pinned?'Pin tools as you discover them.':d.track?'Tools you open appear here.':'History paused.'));
-   if(pinned){const a=node('a','ns-qt-browse','+ Find tools');a.href='#inventory/tools';track.append(a);}
+   if(pinned){if(showBrowse){const a=node('a','ns-qt-browse','+ Find tools');a.href='#inventory/tools';track.append(a);}}
    else{const details=node('details','ns-qt-settings'),s=node('summary','','⋯'),menu=node('div','ns-qt-menu');s.setAttribute('aria-label','Recent history options');details.append(s,menu);menu.append(button('Clear recents','',()=>{if(!getAccount()?.locked&&save({...read(),recents:[]}))paint();}),button(d.track?'Pause recents':'Enable recents','',()=>{const x=read();if(!getAccount()?.locked&&save({...x,track:!x.track,recents:[]}))paint();}));row.append(details);}
   }
-  strip('Quick tools',d.pins.slice(0,maxPins),true);if(d.pins.length>maxPins){const a=node('a','ns-qt-browse','See all saved tools');a.href='#inventory';panel.append(a);}if(collapseRecents){const details=node('details','ns-qt-collapsed');details.append(node('summary','','Recent activity'));panel.append(details);strip('Recents',d.recents,false);details.append(panel.lastElementChild);}else strip('Recents',d.recents,false);
+  const visiblePins=d.pins.slice(0,maxPins),pinIds=new Set(visiblePins.map(shortcutId)),recents=d.recents.filter(x=>!pinIds.has(shortcutId(x)));strip('Quick tools',visiblePins,true);if(d.pins.length>maxPins){const a=node('a','ns-qt-browse','See all saved tools');a.href='#inventory';panel.append(a);}if(collapseRecents){const details=node('details','ns-qt-collapsed');details.append(node('summary','','Recent activity'));panel.append(details);strip('Recents',recents,false);details.append(panel.lastElementChild);}else strip('Recents',recents,false);if(typeof onPaint==='function')onPaint(d);
  }
  paint();
 }

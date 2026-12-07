@@ -6,6 +6,7 @@ test('guest can choose a path, skip a mission and retain an honest skill status'
  await expect(page.locator('.ex-domain')).toHaveCount(10);
  await page.locator('main a[href="#explorer/class"]').click();
  await page.locator('select[name="goal"]').selectOption('action');
+ await page.locator('[data-ref-personalise] > summary').click();
  await page.locator('input[name="factor"][value="load"]').check();
  await page.locator('[data-ex-preview]').click();
  await page.locator('input[name="path"][value="first-step"]').check();
@@ -24,7 +25,7 @@ test('appearance preview remains optional and persists on explicit save',async({
  await expect(page.getByRole('heading',{name:'Appearance'})).toBeVisible({timeout:25000});
  await page.locator('select[name="scarf"]').selectOption('gold');
  await page.getByRole('button',{name:'Save appearance'}).click();
- await expect(page.locator('.ex-avatar-svg')).toBeVisible();
+ await expect(page.locator('.ref-avatar-hit .ex-avatar-svg')).toBeVisible();
  await page.goto('/index.html#explorer/appearance');
  await expect(page.locator('select[name="scarf"]')).toHaveValue('gold');
 });
