@@ -23,16 +23,16 @@ const today=()=>new Date().toISOString().slice(0,10);
 const drafts=()=>{try{const x=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');return x?.type?{[x.type]:x.values||{}}:x&&typeof x==='object'&&!Array.isArray(x)?x:{};}catch{return {};}};
 const keepDraft=(type,values)=>localStorage.setItem(DRAFT_KEY,JSON.stringify({...drafts(),[type]:values}));
 const clearDraft=type=>{const x=drafts();delete x[type];if(Object.keys(x).length)localStorage.setItem(DRAFT_KEY,JSON.stringify(x));else localStorage.removeItem(DRAFT_KEY);};
-const TABS=[['self','Self-Map','✿']];
+const TABS=[];
 const VIEWS=[['inbox','The Inbox','Collect your thoughts without needing to organise them.','✎'],
 ['chapters','Open Chapters','Keep a problem, project or change in one evolving place.','⌁'],
-['self','My Self-Map','Remember what has shaped you and who you are becoming.','✿'],
 ['practice','Practice Desk','Plan, rehearse, try and learn from real life.','✧'],
 ['archive','Life Archive','Look back at your own words and revisions.','↺'],
 ['reference','Useful When…','Retrieve helpful strategies when you need them.','★']];
 const CATALOG=[['#lab','Life Lab lessons'],['#learn','Learn'],['#navigate','Problem Navigation'],['#maps','My Maps'],['#lifestyle','Identity Practice'],['#tools','Tools'],['#wisbody','Wisbody']];
 function fieldNav(active){return '<nav class="ns-guide6-back"><a href="#account">← Your space</a>'+(active!=='home'?'<a href="#guide">Notebook</a>':'')+'<details class="sm-other-pages"><summary>Other saved pages</summary><div><a href="#guide/workspace/chapters">Chapters</a><a href="#guide/workspace/practice">Practice</a><a href="#guide/workspace/archive">Archive</a><a href="#guide/workspace/reference">Useful when…</a><a href="#guide/workspace/search">Search records</a><a href="#guide/workspace/inbox">Unfiled notes</a></div></details></nav>';}
 function tabs(active) {
+  if(!TABS.length)return '';
   return '<nav class="ns-guide6-journal__tabs" aria-label="Field Guide pages">'+TABS.map(([id,title,icon])=>
     '<a href="'+(id==='home'?'#guide':'#guide/workspace/'+id)+'" class="ns-guide6-journal__tab ns-guide6-journal__tab--'+e(id)+(id===active?' is-active':'')+'" '+(id===active?'aria-current="page"':'')+'><span class="ns-guide6-journal__tab-symbol">'+icon+'</span>'+e(title)+'</a>').join('')+'</nav>';
 }
@@ -43,7 +43,7 @@ function book(left,right,active='home') {
     '<div class="ns-guide6-journal__binding" aria-hidden="true">'+Array.from({length:8},(_,i)=>'<span class="ns-guide6-journal__ring" style="top:'+(6+i*12.4).toFixed(1)+'%"></span>').join('')+'</div>'+
     '<div class="ns-guide6-journal__page ns-guide6-journal__page--right">'+right+'</div>'+
     '<span class="ns-guide6-journal__bookmark" aria-hidden="true"></span></div>'+tabs(active)+'</div>'+
-    '<div class="ns-guide6-privacy"><span aria-hidden="true">✦</span><div><strong>Private, written by you, always revisable.</strong><p class="ns-guide6-small">Your saved work stays on this device unless you enable the relevant collection in Saved work. Notebook drafts save as you type; Self-Map edits save when you choose Save. Deleting a record removes its content and leaves a sync-safe deletion marker. Nothing here becomes a public post.</p></div></div></div>';
+    '<div class="ns-guide6-privacy"><span aria-hidden="true">✦</span><div><strong>Private, written by you, always revisable.</strong><p class="ns-guide6-small">Your saved work stays on this device unless you enable the relevant collection in Saved work. Notebook drafts save as you type. Deleting a record removes its content and leaves a sync-safe deletion marker. Nothing here becomes a public post.</p></div></div></div>';
 }
 function heading(k,title,desc=''){return '<div class="ns-fw-heading"><p class="ns-guide6-kicker">'+e(k)+'</p><h2>'+e(title)+'</h2>'+(desc?'<p>'+e(desc)+'</p>':'')+'</div>';}
 function hero(count){return '<header class="ns-guide6-hero"><div class="ns-guide6-hero__copy"><p class="ns-guide6-kicker">YOUR PRIVATE LIVING FIELD GUIDE</p><h1>Your Field Guide</h1><p>A place to remember who you have been, understand who you are, and make room for who you may become.</p><div class="ns-guide6-hero__actions">'+link('#guide/workspace/inbox','Write anything','ns-guide6-primary')+'<span class="ns-guide6-count">'+count+' saved records</span></div></div><div class="ns-guide6-hero__visual" aria-hidden="true"><img class="ns-guide6-hero__nobody" src="ns-character-reading.webp" alt="" width="210" height="210"></div></header>';}

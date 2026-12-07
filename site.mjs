@@ -1,6 +1,9 @@
 import './ns-shell.mjs';
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,directionBetween} from './ns-life-shell.mjs';
+import {setupHomeUpdates} from './ns-home-updates.mjs';
+import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
+let detachCommunityAtlas=()=>{};
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
 let detachQuickUrge=()=>{};
@@ -522,10 +525,11 @@ function legacyBlog() {
 function blog() {
   libraryState.view = "blog";
   libraryState.query = "";
-  main.innerHTML='<div class="life-community-page"><section id="life-forum" aria-label="Community forum"></section><section id="life-blog" class="wrap life-blog-section" aria-label="Blog"></section></div>';
+  main.innerHTML='<div class="life-community-page"><section id="life-forum" aria-label="Community forum"></section><section id="life-blog" class="wrap life-blog-section" aria-label="Blog"></section><section id="life-culture-map" class="wrap life-blog-section" aria-label="Cultural atlas"></section></div>';
   // Mount both canonical renderers in independent roots. Forum refreshes cannot erase the blog.
   renderDiscussion(main.querySelector('#life-forum'));
   renderLearningHub(main.querySelector('#life-blog'),{embeddedBlog:true});
+  detachCommunityAtlas=renderCultureAtlas(main.querySelector('#life-culture-map'));
 }
 function post(id) {
   const p = posts.find((p) => p.id === id);
@@ -916,6 +920,7 @@ function route() {
   detachQuickUrge();detachQuickUrge=()=>{};
   cleanupNSFieldGuide();
   cleanupCommunity();
+  detachCommunityAtlas();detachCommunityAtlas=()=>{};
   main.onclick = null;
   const routeParts = location.hash.slice(1).split("/");
   const [name,id] = routeParts;
@@ -929,6 +934,7 @@ function route() {
   const currentName = name || "home";
   document.body.dataset.lifeRoute=currentName;
   updateLifeBanner(accountState(),location.hash);
+  setupHomeUpdates(posts);
   if(name === "routes" || name === "route") { location.replace("#home"); return; }
   if(accountState().locked && ['wisbody','tool','route-tool','play','guided','questions','compass','personality','systems','big-five','stim-space'].includes(name)){
     main.innerHTML='<div class="wrap"><h1>Your saved work is locked</h1><p>Confirm your identity in Account before opening an activity that can read or save private work.</p><a class="button" href="#account">Open account to unlock</a></div>';return;

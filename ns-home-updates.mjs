@@ -34,8 +34,8 @@ function dialog(){
  document.body.append(el);return el;
 }
 function syncBell(){
- const bell=document.querySelector('[data-ns-updates-toggle]');if(!bell)return;
- bell.hidden=routeName()!=='home';
+ const bell=document.querySelector('.life-banner [data-ns-updates-toggle]')||document.querySelector('[data-ns-updates-toggle]');if(!bell)return;
+ bell.hidden=false;
  const unread=countUnseenUpdates(current,readSeen());
  bell.classList.toggle('has-new',unread>0);
  bell.setAttribute('aria-label',unread?`${unread} new developer update${unread===1?'':'s'}`:'Developer updates');
@@ -43,21 +43,21 @@ function syncBell(){
  const existing=dialog();if(bell.hidden&&existing.open)existing.close();
 }
 function openUpdates(){
- const bell=document.querySelector('[data-ns-updates-toggle]');
- if(!bell||routeName()!=='home')return;
+ const bell=document.querySelector('.life-banner [data-ns-updates-toggle]')||document.querySelector('[data-ns-updates-toggle]');
+ if(!bell)return;
  const el=dialog();
  const articles=current.length?current.map(post=>`<article class="ns-update-item"><div class="ns-update-item__meta"><span>${esc(post.announcementLabel||'Developer update')}</span><time>${esc(displayDate(post.publishedAt||post.updatedAt))}</time></div><h3>${esc(post.title||'An update from Nobody’s Simple')}</h3><p>${esc(readableBody(post.body||post.excerpt||post.intro||'A new update is available.'))}</p><a href="${esc(postLink(post))}">Read full update <span aria-hidden="true">→</span></a></article>`).join(''):'<p class="ns-updates-empty">No developer updates have been published yet. Check again another time.</p>';
  el.innerHTML=`<div class="ns-updates-header"><div><p class="ns-updates-eyebrow">FROM THE CREATOR</p><h2 id="ns-updates-heading">Developer updates</h2><p>Notes about what’s changing at Nobody’s Simple.</p></div><button type="button" data-ns-updates-close aria-label="Close updates">×</button></div><div class="ns-updates-list">${articles}</div>`;
  el.querySelector('[data-ns-updates-close]').onclick=()=>el.close();
  el.querySelectorAll('.ns-update-item a').forEach(a=>a.addEventListener('click',()=>el.close()));
- if(typeof el.showModal==='function')el.showModal();else el.setAttribute('open','');
+ if(typeof el.showModal==='function'&&!el.open)el.showModal();else el.setAttribute('open','');
  const next=new Set(readSeen());current.forEach(p=>next.add(stamp(p)));saveSeen([...next]);syncBell();
  el.querySelector('[data-ns-updates-close]').focus();
 }
 export function setupHomeUpdates(posts){
  current=activeHomeAnnouncements(posts);
- const bell=document.querySelector('[data-ns-updates-toggle]');if(!bell)return;
+ const bell=document.querySelector('.life-banner [data-ns-updates-toggle]')||document.querySelector('[data-ns-updates-toggle]');if(!bell)return;
  bell.onclick=openUpdates;
- if(!installed){installed=true;window.addEventListener('hashchange',()=>requestAnimationFrame(syncBell));dialog().addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});}
+ if(!installed){installed=true;window.addEventListener('hashchange',()=>{const d=dialog();if(d.open)d.close();requestAnimationFrame(syncBell);});dialog().addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});}
  syncBell();
 }

@@ -11,21 +11,11 @@ export function organiseLifestyle(root,{showMode,signal}={}){
  const tasks=$('#lifestyle-tasks');
 
  const reminders=$('#lifestyle-reminders');
- const strip=$('.life-today-strip');
+ const strip=$('.life-workflow-nav');
  const page=$('.life-unified');
  if(!flow||!calendar||!tasks||!reminders||!strip||!page)return;
 
- // Keep secondary utilities available without duplicating the main check-in action.
- const actions=document.createElement('div');
- actions.className='life-daily-actions life-daily-utilities';
- actions.setAttribute('aria-label','Breathing and reminder settings');
- actions.innerHTML='<div class="life-daily-secondary">'+
-  '<button type="button" class="life-daily-breathe" data-life-breathe>✦ 2 min breathing</button>'+
-  '<button type="button" class="life-daily-reminders" data-life-reminders aria-haspopup="dialog">♧ Reminders</button>'+
-  '</div>';
- strip.after(actions);
- updateDailyCheckinButtons();
-
+ const actions=strip;
  // The notification settings are removed from the document flow, not deleted.
  const reminderDialog=document.createElement('dialog');
  reminderDialog.className='life-reminder-dialog';
@@ -44,7 +34,7 @@ export function organiseLifestyle(root,{showMode,signal}={}){
  if(signal)signal.addEventListener('abort',()=>{if(reminderDialog.open)reminderDialog.close();},{once:true});
 
  // Keep calendar and tasks together. Identity mission follows as the day's practice.
- flow.append(calendar,tasks);
+ // The unified flow already holds tasks, focus and calendar in order.
  // The original task form handles all submits; advanced fields remain available.
  const form=$('#lifestyle-task-form');
  const title=form?.querySelector('#lifestyle-task-title')?.closest('.field');

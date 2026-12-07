@@ -192,3 +192,13 @@ html[data-theme=dark] .profile-missions{--pm-ink:#e5efdf;--pm-paper:#263c2e;--pm
 
 /* Missions temporarily retired: a compact profile with no empty second column. */
 .life-profile-dialog{width:min(720px,calc(100% - 24px));max-height:90dvh;padding:0 clamp(14px,2.2vw,28px) 24px}.life-profile-dialog [data-sm-form]>.ns-guide6-primary{position:static;box-shadow:none}
+
+/* Persistent communication and update shortcuts. */
+.life-banner .life-updates-button{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid #bacbb6;border-radius:50%;background:transparent;color:inherit;cursor:pointer;flex:none}
+.life-updates-button svg{width:22px;height:22px}.life-updates-button .ns-updates-dot{display:none;position:absolute;right:5px;top:5px;width:9px;height:9px;background:#d49540;border:1px solid #fff;border-radius:50%}.life-updates-button.has-new .ns-updates-dot{display:block}
+.life-character-checkin{min-height:44px;padding:8px 13px;border-radius:999px;border:1px solid #b8c8ae;background:#faf7e9;color:#294b37;font:650 14px/1.25 system-ui,sans-serif;cursor:pointer;z-index:2;text-align:center}.life-character-checkin[hidden]{display:none!important}.life-character-checkin:hover{background:#e9f0df}
+.life-banner .life-top-tabs{gap:clamp(5px,1.7vw,26px)}.life-banner .life-top-tabs a{font-size:clamp(11px,1.25vw,17px)}
+#life-culture-map{padding-bottom:20px}
+@media(max-width:900px){.life-banner .life-top-tabs{gap:4px}.life-banner .life-top-tabs a{font-size:clamp(9px,2.35vw,12px)}}
+@media(max-width:480px){.life-header-actions{gap:4px}.life-header-actions .life-support{font-size:10px}.life-character-checkin{font-size:11px;padding:6px 8px}.life-person{gap:8px}}
+html[data-theme=dark] .life-character-checkin{background:#344b39;color:#e6f0dc;border-color:#71896b}

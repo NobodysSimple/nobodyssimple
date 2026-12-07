@@ -19,38 +19,30 @@ export function renderLifestyle(root,view='daily'){
  let entries=readDailyCheckins(),tasks=readLifestyleTasks(),calendarDate=new Date(),selectedDate=localDate(),taskView=localStorage.getItem(lifestyleTaskViewKey)==='quadrants'?'quadrants':'list';
  root.innerHTML=`<div class="wrap lifestyle-page life-unified">
   <header class="life-page-header">
-   <div><p class="eyebrow">NOBODY’S SIMPLE · YOUR EVERYDAY SPACE</p><h1>Lifestyle</h1><p>Good habits, room to reflect, and a focused moment when you need it.</p></div>
+   <div><p class="eyebrow">NOBODY’S SIMPLE · YOUR EVERYDAY SPACE</p><h1>Lifestyle</h1><p>Plan your day, choose what to work on and make room for focus.</p></div>
    <span class="life-date">${uiSymbol('sun')}${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</span>
   </header>
-  <div class="life-mode-switch" role="group" aria-label="Lifestyle views">
-   <button type="button" data-life-mode="daily" aria-pressed="true" aria-controls="life-everyday-panel">☼ Everyday</button>
-   <button type="button" data-life-mode="focus" aria-pressed="false" aria-controls="life-focus-panel">◌ SimplyFocus</button>
-  </div>
+  <nav class="life-workflow-nav" aria-label="Jump to a Lifestyle section">
+   <button type="button" data-life-jump="tasks"><span>01</span> My tasks</button>
+   <button type="button" data-life-jump="timer"><span>02</span> Focus timer</button>
+   <button type="button" data-life-jump="sound"><span>03</span> Soundscape</button>
+   <button type="button" data-life-jump="breathing"><span>04</span> Breathing</button>
+   <button type="button" data-life-jump="calendar"><span>05</span> Calendar</button>
+   <button type="button" data-life-reminders aria-haspopup="dialog">Reminders</button>
+  </nav>
   <div id="life-everyday-panel" data-life-everyday>
-   <section class="life-today-strip life-checkin-hero" aria-labelledby="life-today-title">
-    <div class="life-checkin-hero-copy">
-     <span class="life-checkin-hero-icon" aria-hidden="true">✧</span>
-     <div><p class="eyebrow">DAILY CHECK-IN</p><h2 id="life-today-title">How are you feeling today?</h2>
-     <p>Take a moment to notice how you're doing. You don't have to feel a certain way.</p></div>
-    </div>
-    <div class="life-checkin-hero-action">
-     <span class="life-checkin-hero-label">A MOMENT FOR YOURSELF</span>
-     <p data-ns-checkin-summary>Your feelings, in one place</p>
-     <button type="button" class="life-checkin-start" data-ns-open-checkin>✦ Start daily check-in <span aria-hidden="true">→</span></button>
-    </div>
-   </section>
   <div class="lifestyle-two-column">
    <section id="lifestyle-calendar" class="lifestyle-card lifestyle-calendar" aria-labelledby="lifestyle-calendar-title"><div class="calendar-head"><div><p class="eyebrow">YOUR RECORD</p><h2 id="lifestyle-calendar-title">Calendar</h2></div><div><button type="button" data-calendar-move="-1" aria-label="Previous month">←</button><strong id="lifestyle-month-label"></strong><button type="button" data-calendar-move="1" aria-label="Next month">→</button></div></div><div class="calendar-weekdays" aria-hidden="true"><span style="color:var(--ns-life-readable-ink,#244735)!important">Mon</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Tue</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Wed</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Thu</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Fri</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Sat</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Sun</span></div><div id="lifestyle-calendar-grid" class="calendar-grid"></div><div id="lifestyle-day-detail" class="lifestyle-day-detail" aria-live="polite"></div></section>
 
   </div>
-  <section id="lifestyle-tasks" class="lifestyle-card lifestyle-tasks" aria-labelledby="lifestyle-tasks-title"><div class="lifestyle-section-head"><div><p class="eyebrow">Today and later</p><h2 id="lifestyle-tasks-title">My tasks</h2><p>Keep today’s actions visible. You can move tasks into SimplyFocus.</p></div></div>
+  <section id="lifestyle-tasks" class="lifestyle-card lifestyle-tasks" aria-labelledby="lifestyle-tasks-title"><div class="lifestyle-section-head"><div><p class="eyebrow">Today and later</p><h2 id="lifestyle-tasks-title">My tasks</h2><p>Organise your everyday tasks and move the ones you want to work on into your focus list.</p></div></div>
    <div class="life-task-view-switch" role="group" aria-label="Task list view"><button type="button" data-task-view="list" aria-pressed="${taskView==='list'}">☷ List</button><button type="button" data-task-view="quadrants" aria-pressed="${taskView==='quadrants'}">✿ Four quadrants</button></div>
    <form id="lifestyle-task-form" class="lifestyle-task-form"><label class="field">Task<input id="lifestyle-task-title" maxlength="120" required placeholder="e.g. Call the pharmacy"></label><label class="field">Date<input id="lifestyle-task-date" type="date" required value="${selectedDate}"></label><label class="field">Time <span class="fine">optional</span><input id="lifestyle-task-time" type="time"></label><label class="field life-task-priority-field">Priority <select id="lifestyle-task-priority"><option value="inbox">Choose later</option>${EISENHOWER_QUADRANTS.map(q=>`<option value="${q.id}">${q.title} · ${q.subtitle}</option>`).join('')}</select></label><label class="field lifestyle-task-notes">Notes <span class="fine">optional</span><input id="lifestyle-task-note" maxlength="500" placeholder="A useful detail or first step"></label><button class="button" type="submit">Add task</button></form>
-   <div class="task-board-columns"><div class="life-task-list-surface" data-life-list-surface><h3>Lifestyle tasks</h3><div id="lifestyle-task-list"></div></div><div id="lifestyle-quadrants" class="life-quadrants" aria-label="Four-quadrant priority board" hidden></div><div class="life-focus-queue" data-life-focus-queue hidden><h3>Focus tasks</h3><p class="fine">Move a task back to your calendar, or open SimplyFocus above.</p><div id="lifestyle-focus-import"></div></div></div><p id="lifestyle-task-status" role="status"></p>
+   <div class="task-board-columns"><div class="life-task-list-surface" data-life-list-surface><h3>Lifestyle tasks</h3><div id="lifestyle-task-list"></div></div><div id="lifestyle-quadrants" class="life-quadrants" aria-label="Four-quadrant priority board" hidden></div><div class="life-focus-queue" data-life-focus-queue><div id="lifestyle-focus-import"></div></div></div><p id="lifestyle-task-status" role="status"></p>
   </section>
   <section id="lifestyle-reminders" class="lifestyle-card lifestyle-reminders" aria-labelledby="lifestyle-reminders-title"><div class="lifestyle-section-head"><div><p class="eyebrow">Gentle prompts</p><h2 id="lifestyle-reminders-title">Reminders</h2><p>Optional morning and evening nudges.</p></div><span class="reminder-bell">${uiSymbol('bell')}</span></div><form id="lifestyle-reminder-form"><label><input id="morning-reminder-enabled" type="checkbox"> Morning reminder</label><input id="morning-reminder-time" type="time" value="08:30" aria-label="Morning reminder time"><label><input id="evening-reminder-enabled" type="checkbox"> Evening reminder</label><input id="evening-reminder-time" type="time" value="21:00" aria-label="Evening reminder time"><button class="button" type="submit">Save reminder times</button><button class="button secondary" id="lifestyle-enable-notifications" type="button">Enable device notifications</button></form><p class="reminder-limit">Browser notifications work only on supported HTTPS browsers after permission is granted. With the current free static setup, reminders are checked while Nobody’s Simple is open or backgrounded; an exact alert is not guaranteed after the browser or installed app has been fully closed.</p><p id="lifestyle-reminder-status" role="status"></p></section>
   </div>
-  <section id="life-focus-panel" class="life-focus-panel" data-life-focus-panel hidden aria-label="SimplyFocus inside Lifestyle">
+  <section id="life-focus-panel" class="life-focus-panel" data-life-focus-panel aria-label="Focus and sound tools">
    <div data-life-focus-host class="life-focus-host"></div>
   </section>
  </div>`;
@@ -58,8 +50,8 @@ export function renderLifestyle(root,view='daily'){
  const $=(selector)=>root.querySelector(selector);
  // All everyday essentials are visible in a single scroll; no nested navigation sections.
  const flow=document.createElement('div');flow.className='life-dashboard-flow';
- $('.life-today-strip').after(flow);
- flow.append($('#lifestyle-tasks'),$('#lifestyle-calendar'),$('#lifestyle-reminders'));
+ $('[data-life-everyday]').prepend(flow);
+ flow.append($('#lifestyle-tasks'),$('[data-life-focus-panel]'),$('#lifestyle-calendar'),$('#lifestyle-reminders'));
  $('.lifestyle-two-column')?.remove();
  function renderCalendar(){
   const year=calendarDate.getFullYear(),month=calendarDate.getMonth(),first=new Date(year,month,1),start=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),previousDays=new Date(year,month,0).getDate();
@@ -138,7 +130,6 @@ export function renderLifestyle(root,view='daily'){
  }
  function renderTasks(){
   tasks=readLifestyleTasks();
-  const focus=readFocusBoard();
   const sorted=[...tasks].sort((a,b)=>`${a.date} ${a.time||'99:99'}`.localeCompare(`${b.date} ${b.time||'99:99'}`));
   $('#lifestyle-task-list').innerHTML=sorted.length?sorted.map(renderTaskItem).join(''):'<p class="lifestyle-empty life-task-empty">Nothing on your list yet. Add a task above.</p>';
   const items=priority=>tasks.filter(t=>taskPriority(t)===priority);
@@ -159,27 +150,15 @@ export function renderLifestyle(root,view='daily'){
   $('#lifestyle-task-form').hidden=matrix;
   $('#lifestyle-tasks').classList.toggle('is-matrix-mode',matrix);
   root.querySelectorAll('[data-task-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.taskView===taskView)));
-  $('#lifestyle-focus-import').innerHTML=focus.tasks.length?focus.tasks.map(task=>`<article class="focus-import-task"><div><strong>${esc(task.title)}</strong><small>${esc(task.project||'Personal')} · ${Number(task.estimate)||1} Pomodoro${Number(task.estimate)===1?'':'s'}</small></div><button type="button" data-from-focus="${esc(task.id)}">Move to Lifestyle</button></article>`).join(''):'';
-  $('[data-life-focus-queue]').hidden=!focus.tasks.length;
   renderCalendar();
  }
  function loadReminders(){const state=readLifestyleReminders();$('#morning-reminder-enabled').checked=state.morningEnabled;$('#morning-reminder-time').value=state.morningTime;$('#evening-reminder-enabled').checked=state.eveningEnabled;$('#evening-reminder-time').value=state.eveningTime;const button=$('#lifestyle-enable-notifications');if(!('Notification' in window)){button.hidden=true;$('#lifestyle-reminder-status').textContent='This browser does not offer web notifications.'}else if(Notification.permission==='granted'){button.textContent='Device notifications enabled';button.disabled=true}else if(Notification.permission==='denied')button.textContent='Notifications are blocked in browser settings';}
 
- function showMode(mode){
-  const focus=mode==='focus',dailyPanel=$('[data-life-everyday]'),focusPanel=$('[data-life-focus-panel]');
-  const host=$('[data-life-focus-host]');
-  if(focus){
-   dailyPanel.hidden=true;
-   focusPanel.hidden=false;
-   if(!host.querySelector('.simplyfocus-page'))renderSimplyFocus(host,{embedded:true});
-  }else{
-   if(host._nsSimplyFocusCleanup){host._nsSimplyFocusCleanup();host._nsSimplyFocusCleanup=null;}
-   host.replaceChildren();
-   focusPanel.hidden=true;dailyPanel.hidden=false;
-   renderTasks();
-  }
-  root.querySelectorAll('[data-life-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lifeMode===mode)));
- }
+ function goTo(name){const target=$(({tasks:'#lifestyle-tasks',timer:'.pomodoro-card',sound:'.focus-mixer',breathing:'.timed-breathing-card',calendar:'#lifestyle-calendar'})[name]);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+ function showMode(mode){goTo(mode==='focus'?'timer':'tasks');}
+ renderSimplyFocus($('[data-life-focus-host]'),{embedded:true,taskHost:$('#lifestyle-focus-import')});
+ root.querySelectorAll('[data-life-jump]').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.lifeJump),{signal}));
+ window.addEventListener('ns:lifestyle-tasks',renderTasks,{signal});
 
  organiseLifestyle(root,{showMode,signal});
 
@@ -358,5 +337,5 @@ export function renderLifestyle(root,view='daily'){
  window.addEventListener(DAILY_CHECKIN_CHANGED,refreshCheckins,{signal});
  window.addEventListener('storage',event=>{if(event.key===DAILY_CHECKIN_KEY)refreshCheckins();},{signal});
  window.addEventListener('focus',()=>{const latest=readDailyCheckins();if(JSON.stringify(latest)!==JSON.stringify(entries))refreshCheckins();},{signal});
- renderTasks();loadReminders();if(view==='focus')showMode('focus');
+ renderTasks();loadReminders();if(view==='focus')requestAnimationFrame(()=>showMode('focus'));
 }
