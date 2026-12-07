@@ -42,7 +42,8 @@ const paths={
  cycle:'<path d="M20 10a8 8 0 0 0-14-5L3 8m0-6v6h6M4 14a8 8 0 0 0 14 5l3-3m0 6v-6h-6"/>',
  class:'<path d="m12 2 10 10-10 10L2 12Z"/><path d="M12 6v12M6 12h12"/>'
 };
-const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>';
+export const domainIcon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>';
+const icon=domainIcon;
 const route=id=>'#guide/workspace/self/'+encodeURIComponent(id);
 const profileSource=id=>({app:'self-map-profile',id,title:id==='class'?'My Class · 5Ps':BY_ID.get(id).title,href:route(id)});
 const linkedSource=id=>({app:'self-map-domain',id,title:BY_ID.get(id).title,href:route(id)});

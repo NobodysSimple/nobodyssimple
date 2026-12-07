@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test';
+test('character popups persist via the existing Field Guide, all directions are navigable',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/index.html#home');
+ await expect(page.locator('.life-slot')).toHaveCount(13,{timeout:25000});
+ await page.locator('[data-life-domain="communication"]').click();
+ await expect(page.locator('dialog[open] h2')).toHaveText('Communication');
+ await page.locator('dialog [name=body]').fill('Writing helps me communicate.');
+ await page.locator('dialog [data-sm-form] button[type=submit]').click();
+ await expect(page.locator('dialog [data-sm-status]')).toContainText('Saved');
+ await page.locator('[data-life-close]').click();
+ await page.locator('[data-life-domain=class]').click();
+ await expect(page.locator('dialog [name=protective]')).toBeVisible();
+ await page.locator('[data-life-close]').click();
+ await page.locator('.life-left').click();
+ await expect(page.locator('[data-nf-editor]')).toBeVisible();
+ await page.locator('.life-top-tabs a[href="#home"]').click();
+ await page.locator('.life-right').click();
+ await expect(page.getByRole('heading',{name:'Lifestyle',exact:true})).toBeVisible();
+ await page.locator('.life-top-tabs a[href="#home"]').click();
+ await page.locator('.life-down').click();
+ await expect(page.getByRole('heading',{name:'Your Sanctuary'})).toBeVisible();
+ await page.locator('.life-top-tabs a[href="#triumphs"]').click();
+ await page.locator('[data-life-triumph] [name=body]').fill('I took time to rest.');
+ await page.locator('[data-life-triumph] button[type=submit]').click();
+ await expect(page.locator('[data-life-records]')).toContainText('I took time to rest.');
+});
+test('character layout is accessible at phone width',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/index.html#home');
+ await expect(page.locator('.life-slot')).toHaveCount(13,{timeout:25000});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(5);
+ await page.locator('[data-life-domain=identity]').click();await expect(page.locator('dialog[open]')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('dialog[open]')).toHaveCount(0);
+});

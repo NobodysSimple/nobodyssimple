@@ -70,7 +70,7 @@ test('Startup preference opens the notebook but explicit Home remains reachable'
  await page.locator('.nf-library-options .nf-search-help > summary').click();
  await page.locator('[data-nf-start]').uncheck();
  await page.goto('/index.html#home');
- await expect(page.locator('.ns-home-refined')).toBeVisible();
+ await expect(page.locator('.life-character')).toBeVisible();
 });
 test('Mobile editor and notes stay within viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});

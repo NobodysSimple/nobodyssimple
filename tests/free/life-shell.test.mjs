@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bannerMarkup,characterMarkup,directionBetween,saveTriumph,triumphRecords,groundingMarkup} from '../../ns-life-shell.mjs';
+import {readWorkspace} from '../../ns-field-guide-workspace-data.mjs';
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
+test('character is the hub, with thirteen domains, one class and real directions',()=>{const html=characterMarkup(readWorkspace(storage()).data);assert.equal((html.match(/class="life-slot"/g)||[]).length,13);assert.equal((html.match(/data-life-domain="class"/g)||[]).length,1);for(const r of ['#guide','#lifestyle','#grounding','#navigate'])assert.equal(html.split('href="'+r+'"').length,2);assert.match(html,/<dialog/);});
+test('banner switches to the existing canonical destinations',()=>{const html=bannerMarkup({nickname:'<script>'});for(const r of ['#blog','#learn','#triumphs','#home'])assert.ok(html.includes('href="'+r+'"'));assert.doesNotMatch(html,/<script>/);assert.equal(directionBetween('#home','#guide'),'left');assert.equal(directionBetween('#home','#lifestyle'),'right');assert.equal(directionBetween('#home','#grounding'),'down');assert.equal(directionBetween('#grounding','#home'),'up');});
+test('triumphs are private user-authored records, not scores',()=>{const s=storage();const r=saveTriumph(s,'gratitude','A moment','A friend listened');assert.equal(r.visibility,'private');assert.equal(triumphRecords(readWorkspace(s).data).length,1);assert.throws(()=>saveTriumph(s,'unknown','x','y'));assert.throws(()=>saveTriumph(s,'achievement','',''));});
+test('grounding links to existing optional activities and does not autoplay',()=>{const html=groundingMarkup();for(const r of ['#tool/grounding','#lifestyle/focus','#stim-space','#wisbody'])assert.ok(html.includes('href="'+r+'"'));assert.doesNotMatch(html,/autoplay/);});

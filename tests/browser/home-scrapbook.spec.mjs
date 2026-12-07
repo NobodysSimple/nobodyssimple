@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 const hello='c045368d-ce46-416f-8ce7-5245e0e30199';
 test('Home renders the illustrated scrapbook without replacing real features',async({page})=>{
- await page.goto('/index.html#home');
+ await page.goto('/index.html#classic-home');
  const home=page.locator('#main > .ns-home-refined');
  await expect(home).toBeVisible();
  await expect(home.locator('.ns-home-hero')).toBeVisible();
@@ -27,7 +27,7 @@ test('Home renders the illustrated scrapbook without replacing real features',as
  expect(paper).not.toBe('none');
 });
 test('Home sections remain in order and Culture Atlas stays interactive',async({page})=>{
- await page.goto('/index.html#home');
+ await page.goto('/index.html#classic-home');
  const positions=await page.locator('#main > .ns-home-refined').evaluate(root=>{
   const selectors=['.ns-home-hero','.ns-home-wisbody','.ns-home-latest','.ns-home-shortcuts','#ns-home-culture-map'];
   return selectors.map(selector=>Array.from(root.children).indexOf(root.querySelector(selector)));
@@ -44,7 +44,7 @@ test('Home sections remain in order and Culture Atlas stays interactive',async({
 });
 test('Home remains usable at phone width with all original actions and no horizontal scrolling',async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.goto('/index.html#home');
+ await page.goto('/index.html#classic-home');
  await expect(page.locator('.ns-home-hero')).toBeVisible();
  await expect(page.locator('.ns-home-primary')).toBeVisible();
  await expect(page.locator('.ns-home-compass')).toBeVisible();
@@ -66,7 +66,7 @@ test('Scrapbook styling is applied only to Home; Learn and Blog retain their des
 });
 
 test('Homepage botanical overlays are removed and the landscape has the intended sticker instead',async({page})=>{
- await page.goto('/index.html#home');
+ await page.goto('/index.html#classic-home');
  const hero=page.locator('.ns-home-refined .ns-home-hero');
  await expect(hero).toBeVisible();
  const styles=await hero.evaluate(el=>{

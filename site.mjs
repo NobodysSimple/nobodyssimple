@@ -1,5 +1,6 @@
 import './ns-shell.mjs';
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
+import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,directionBetween} from './ns-life-shell.mjs';
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
 let detachQuickUrge=()=>{};
@@ -905,7 +906,9 @@ function renderSystemsPage() {
     main.innerHTML = `<div class="wrap about-copy questionnaire-load-error"><p class="eyebrow">Questionnaires</p><h1>This questionnaire could not open.</h1><p>Refresh once and try again. Your existing questionnaires and the rest of Nobody’s Simple are still available.</p><div class="row"><a class="button" href="#questionnaires">Back to questionnaires</a><a href="#home">Back to the main screen</a></div></div>`;
   }
 }
+let detachLife=()=>{};
 function route() {
+  detachLife();detachLife=()=>{};
   cleanupQuickToolsPage();
   detachQuickUrge();detachQuickUrge=()=>{};
   cleanupNSFieldGuide();
@@ -921,6 +924,8 @@ function route() {
   const safeRoutePart = raw => {try{return decodeURIComponent(raw||'');}catch{return '';}};
   if (name === "maps" || (name === "tool" && id === "maps")) { location.replace("#account/maps"); return; }
   const currentName = name || "home";
+  document.body.dataset.lifeRoute=currentName;
+  updateLifeBanner(accountState(),location.hash);
   if(name === "routes" || name === "route") { location.replace("#home"); return; }
   if(accountState().locked && ['wisbody','tool','route-tool','play','guided','questions','compass','personality','systems','big-five','stim-space'].includes(name)){
     main.innerHTML='<div class="wrap"><h1>Your saved work is locked</h1><p>Confirm your identity in Account before opening an activity that can read or save private work.</p><a class="button" href="#account">Open account to unlock</a></div>';return;
@@ -948,7 +953,11 @@ function route() {
   });
   (
     ({
-      home: () => homePage({learningView:"home"}),
+      home: () => {detachLife=mountCharacter(main,accountState);},
+      "": () => {detachLife=mountCharacter(main,accountState);},
+      "classic-home": () => homePage({learningView:"home"}),
+      triumphs: () => {detachLife=mountTriumphs(main,accountState);},
+      grounding: () => {detachLife=mountGrounding(main);},
       'urge-pause': () => {detachQuickUrge=renderNSUrgePause(main)||(()=>{});},
       guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState(), accountState),
       help: () => renderNeedsConsole(main),
@@ -1113,7 +1122,10 @@ function route() {
             : "";
   document.title = `${title ? title + " · " : ""}Nobody’s Simple`;
   const appLabels = {
-    home: "Home",
+    home: "Character",
+    "classic-home": "Original Home",
+    triumphs: "Triumphs",
+    grounding: "Grounding",
     lifestyle: "Nobody’s Simple Lifestyle",
     guide: "My Field Guide",
     help: "Home",
@@ -1192,7 +1204,17 @@ try {
 await accountReady;
 configureAccountHost({maps:renderMaps, tools:accountTools.map(x=>({...x,href:x.href||`#tool/${encodeURIComponent(x.id)}`})), posts});
 if((!location.hash||location.hash==="#home")&&notebookStartsFirst())history.replaceState(null,"","#guide");
-window.addEventListener("hashchange", route);
+let lastLifeHash=location.hash||'#home',lifeTransition=null;
+window.addEventListener("hashchange",()=>{
+ const next=location.hash||'#home',dir=directionBetween(lastLifeHash,next);lastLifeHash=next;
+ const prefs=accountState().preferences||{},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||prefs.motion==='reduce'||prefs.lowStim;
+ if(lifeTransition){lifeTransition.skipTransition();lifeTransition=null;}
+ document.documentElement.dataset.lifeDirection=dir||'none';
+ if(dir&&!reduce&&typeof document.startViewTransition==='function'){
+   const t=document.startViewTransition(()=>route());lifeTransition=t;
+   t.finished.catch(()=>{}).finally(()=>{if(lifeTransition===t)lifeTransition=null;});
+ }else{route();if(dir&&!reduce&&main.animate){const shift=dir==='left'?'translateX(-32px)':dir==='right'?'translateX(32px)':dir==='down'?'translateY(32px)':'translateY(-32px)';main.animate([{opacity:.65,transform:shift},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});}}
+});
 route();
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("sw.js").catch(() => {});
