@@ -12,3 +12,17 @@ test('milestones count actual completion records, not attempts or reviews',()=>{
 
 test('activity level counts completed work only, five activities per level',()=>{assert.deepEqual(levelFromMilestones({lessons:4,practices:3}),{level:2,progress:2,total:7});assert.equal(levelFromMilestones().level,1);assert.equal(levelFromMilestones({lessons:-5}).level,1);});
 test('directional pages have the inverse return arrow and community has both sections',()=>{for(const [r,d] of [['guide','right'],['lifestyle','left'],['grounding','up']]){assert.match(returnMarkup('#'+r),new RegExp('life-return-'+d));assert.match(returnMarkup('#'+r),/href="#home"/);}assert.equal(returnMarkup('#home'),'');for(const r of ['learn','triumphs','blog','discussion','post','account'])assert.match(returnMarkup('#'+r),/life-return-right/);assert.equal(communityMarkup('#blog'),'');assert.equal(communityMarkup('#discussion'),'');assert.match(communityMarkup('#discussion/example'),/href="#blog"/);});
+
+test('header identity, settings and sensible destinations use the existing activity level and routes',()=>{
+ const html=bannerMarkup({nickname:'Test',signedIn:true},'#messages',{banner:'waves',hat:'beanie'},{lessons:9,practices:1});
+ assert.match(html,/Power level 3/);assert.match(html,/life-brand-portrait/);assert.match(html,/Test/);
+ assert.match(html,/aria-label="Settings"/);assert.match(html,/href="#account\/appearance"/);assert.match(html,/href="#account\/privacy"/);
+ for(const route of ['#questionnaires','#account/maps','#classic-home'])assert.ok(!html.includes('href="'+route+'"'));
+ const nav=html.match(/<nav class="life-top-tabs"[^>]*>(.*?)<\/nav>/s)[1];
+ assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),['home','guide','learn','triumphs','blog','messages']);
+ assert.match(nav,/Notepad/);assert.match(nav,/href="#messages" aria-current="page"/);
+ assert.match(bannerMarkup({locked:true,nickname:'Locked'},'#home',{}, {lessons:999}),/Power level Locked/);
+});
+test('Daily check-in precedes the secondary challenge and banner is customisable',()=>{
+ const html=characterMarkup(readWorkspace(storage()).data);assert.ok(html.indexOf('data-ns-open-checkin')<html.indexOf('href="#navigate"'));assert.match(html,/data-life-gear="banner"/);assert.match(html,/Notepad/);
+});

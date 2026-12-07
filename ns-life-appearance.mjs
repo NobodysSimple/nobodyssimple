@@ -5,11 +5,12 @@ export const OPTIONS=Object.freeze({
  outfit:[['plain','Classic Nobody'],['explorer','Explorer vest'],['garden','Garden overalls'],['cosy','Cosy jumper']],
  pack:[['none','None'],['tan','Travel backpack'],['green','Green backpack']],
  shoes:[['none','None'],['brown','Walking boots'],['green','Green boots']],
- accessory:[['none','None'],['book','Field Guide'],['lantern','Lantern'],['sprout','Little sprout']],
+ accessory:[['none','None'],['book','Notepad'],['lantern','Lantern'],['sprout','Little sprout']],
  pose:[['standing','Standing'],['wave','Waving'],['sitting','Sitting']],
- scene:[['countryside','Countryside'],['meadow','Meadow'],['paper','Quiet paper']]
+ scene:[['countryside','Countryside'],['meadow','Meadow'],['paper','Quiet paper']],
+ banner:[['linen','Soft linen'],['botanical','Botanical vines'],['constellations','Constellations'],['waves','Japanese waves'],['mountains','Mountain ridges'],['quilt','Patchwork quilt'],['sunrise','Golden sunrise'],['ink','Night garden']]
 });
-export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background'};
+export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background',banner:'Banner pattern'};
 export const DEFAULT_APPEARANCE=Object.freeze(Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v[0][0]])));
 export function cleanAppearance(value){return Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v.some(([id])=>id===value?.[k])?value[k]:v[0][0]]));}
 const key=uid=>'ns-life-cosmetics-v1:'+encodeURIComponent(uid||'guest');
@@ -19,7 +20,7 @@ export function appearanceFields(keys,value){return keys.map(k=>'<label class="l
 const cream='#fbf2df',ink='#292a23',palette={sage:'#8ca77b',ochre:'#dfb76a',rose:'#cd9383',tan:'#b99161',green:'#73936c',brown:'#a47b51'};
 export function avatarMarkup(value){
  const g=cleanAppearance(value);
- if(Object.keys(g).filter(k=>k!=='scene').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp" alt="Your Nobody character" width="240" height="300">';
+ if(Object.keys(g).filter(k=>k!=='scene'&&k!=='banner').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp" alt="Your Nobody character" width="240" height="300">';
  // The same rounded, black-outlined Nobody silhouette, with independent cosmetic layers.
  const sit=g.pose==='sitting',wave=g.pose==='wave',lower=sit?'M91 177Q67 191 51 213Q40 232 65 236L108 232Q120 230 125 216Q130 230 142 232L185 236Q210 232 199 213Q183 191 159 177Z':'M91 174L85 236Q82 251 101 253Q117 255 119 241L125 218L131 241Q133 255 149 253Q168 251 165 236L159 174Z';
  const armLeft=wave?'M96 143Q77 142 66 121L58 97Q54 88 46 94Q40 99 44 115L51 143Q60 167 80 174L96 164Z':'M97 145Q70 155 65 187Q62 203 72 204Q83 205 87 187L102 164Z';
@@ -29,4 +30,9 @@ export function avatarMarkup(value){
  const shoes=g.shoes==='none'?'':sit?'<path d="M52 213Q43 223 53 234L86 234 84 217Z M198 213Q207 223 197 234L164 234 166 217Z" fill="'+palette[g.shoes]+'"/>':'<path d="M86 232L84 248Q100 260 118 248L120 234Z M130 234L132 248Q150 260 166 248L164 232Z" fill="'+palette[g.shoes]+'"/>';
  const accessory=g.accessory==='book'?'<g transform="translate(170 181) rotate(-12)" stroke-width="2.5"><rect width="30" height="38" rx="3" fill="#78916b"/><path d="M5 5h20v29H5Z" fill="#fff6df"/><path d="M9 12h12m-12 7h12m-12 7h8" fill="none"/></g>':g.accessory==='lantern'?'<g transform="translate(170 185)" stroke-width="2.5"><path d="M4 4V-1a9 9 0 0 1 18 0v5M0 5h26l-4 28H4Z" fill="#b99161"/><rect x="7" y="10" width="12" height="18" rx="2" fill="#f7d17a"/></g>':g.accessory==='sprout'?'<g transform="translate(170 190)" stroke-width="2.5"><path d="M12 15V0M12 8Q-2 8 0-5Q12-5 12 8M12 4Q12-10 25-8Q25 4 12 4" fill="#8da77b"/><path d="M2 15h20l-3 19H5Z" fill="#d5a47c"/></g>':'';
  return '<svg class="life-avatar-art life-vector-avatar" viewBox="0 0 250 285" role="img" aria-label="Your customised Nobody character"><ellipse cx="125" cy="260" rx="63" ry="8" fill="#516747" opacity=".17"/><g stroke="'+ink+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">'+(g.pack==='none'?'':'<rect x="59" y="140" width="61" height="72" rx="19" fill="'+palette[g.pack]+'"/><path d="M67 174h20v25H67Z" fill="#e1c697" stroke-width="2.5"/>')+'<path d="'+lower+'" fill="'+cream+'"/><path d="'+armLeft+'" fill="'+cream+'"/><path d="'+armRight+'" fill="'+cream+'"/><path d="M97 135Q83 153 87 185Q125 204 163 185Q167 153 153 135Z" fill="'+cream+'"/>'+shirt+(g.pack==='none'?'':'<path d="M96 145L105 179M154 145L145 179" fill="none" stroke="'+palette[g.pack]+'" stroke-width="7"/>')+'<ellipse cx="125" cy="86" rx="70" ry="61" fill="'+cream+'"/><ellipse cx="108" cy="92" rx="5" ry="10" fill="'+ink+'" stroke="none"/><ellipse cx="145" cy="92" rx="5" ry="10" fill="'+ink+'" stroke="none"/>'+hat+(g.scarf==='none'?'':'<path d="M91 141Q125 151 159 141L156 156 139 160 151 185 136 188 124 162 111 158 94 155Z" fill="'+palette[g.scarf]+'" stroke-width="3"/>')+shoes+accessory+'</g></svg>';
+}
+
+/** The banner portrait uses the same saved character, not a second avatar setting. */
+export function portraitMarkup(value){
+ return avatarMarkup(value).replace('viewBox="0 0 250 285"','viewBox="36 5 178 178"').replace(/role="img" aria-label="Your customised Nobody character"/,'aria-hidden="true" focusable="false"').replace('alt="Your Nobody character"','alt=""');
 }

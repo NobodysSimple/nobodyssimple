@@ -76,3 +76,21 @@ test('forum uses the new gathering illustration',async({page})=>{
  await page.goto('/index.html#blog');const hero=page.locator('#life-forum .board-hero-scene');
  await expect(hero).toBeVisible({timeout:25000});expect(await hero.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('lantern-gathering.svg');
 });
+
+test('profile banner previews and saves cosmetic patterns; settings and navigation are separated',async({page})=>{
+ await page.goto('/index.html#home');const banner=page.locator('.life-banner');
+ await expect(banner.locator('.life-brand-portrait')).toBeVisible();await expect(banner.locator('[data-life-banner-level]')).toContainText('Power level');
+ await page.getByRole('button',{name:'Customise',exact:true}).click();await page.locator('[data-life-gear="banner"]').selectOption('waves');
+ await expect(banner).toHaveAttribute('data-life-banner','waves');await page.locator('[data-life-gear="hat"]').selectOption('beanie');await expect(banner.locator('.life-brand-portrait svg')).toBeVisible();
+ await page.getByRole('button',{name:'Save appearance'}).click();await page.reload();await expect(banner).toHaveAttribute('data-life-banner','waves');await expect(banner.locator('.life-brand-portrait svg')).toBeVisible();
+ await banner.getByLabel('More places').click();await expect(banner.locator('.life-more nav')).toBeVisible();for(const href of ['#questionnaires','#account/maps','#classic-home'])await expect(banner.locator('.life-more a[href="'+href+'"]')).toHaveCount(0);
+ await banner.getByLabel('Settings',{exact:true}).click();await expect(banner.locator('.life-settings nav')).toBeVisible();await expect(banner.locator('.life-more nav')).toBeHidden();
+ await page.keyboard.press('Escape');await expect(banner.locator('.life-settings nav')).toBeHidden();
+ const check=await page.locator('.life-character-checkin').boundingBox(),challenge=await page.locator('.life-challenge').boundingBox();expect(check.y).toBeLessThan(challenge.y);expect(check.height).toBeGreaterThan(challenge.height);
+ await banner.getByRole('link',{name:'Notepad',exact:true}).click();await expect(page.getByRole('heading',{name:'Your Notepad'})).toBeVisible();
+});
+test('community and private messages have distinct compact headers',async({page})=>{
+ await page.goto('/index.html#blog');await expect(page.locator('.board-discussion-page .board-campfire-hero h1')).toHaveText('The community');
+ await page.locator('.life-top-tabs a[href="#messages"]').click();await expect(page.locator('.board-messages-page .board-campfire-hero h1')).toHaveText('Private messages');
+ const bg=await page.locator('.board-messages-page .board-hero-scene').evaluate(el=>getComputedStyle(el).backgroundImage);expect(bg).toContain('quiet-letters.svg');
+});

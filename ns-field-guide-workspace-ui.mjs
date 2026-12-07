@@ -33,7 +33,7 @@ const CATALOG=[['#lab','Life Lab lessons'],['#learn','Learn'],['#navigate','Prob
 function fieldNav(active){return '<nav class="ns-guide6-back"><a href="#account">← Your space</a>'+(active!=='home'?'<a href="#guide">Notebook</a>':'')+'<details class="sm-other-pages"><summary>Other saved pages</summary><div><a href="#guide/workspace/chapters">Chapters</a><a href="#guide/workspace/practice">Practice</a><a href="#guide/workspace/archive">Archive</a><a href="#guide/workspace/reference">Useful when…</a><a href="#guide/workspace/search">Search records</a><a href="#guide/workspace/inbox">Unfiled notes</a></div></details></nav>';}
 function tabs(active) {
   if(!TABS.length)return '';
-  return '<nav class="ns-guide6-journal__tabs" aria-label="Field Guide pages">'+TABS.map(([id,title,icon])=>
+  return '<nav class="ns-guide6-journal__tabs" aria-label="Notepad pages">'+TABS.map(([id,title,icon])=>
     '<a href="'+(id==='home'?'#guide':'#guide/workspace/'+id)+'" class="ns-guide6-journal__tab ns-guide6-journal__tab--'+e(id)+(id===active?' is-active':'')+'" '+(id===active?'aria-current="page"':'')+'><span class="ns-guide6-journal__tab-symbol">'+icon+'</span>'+e(title)+'</a>').join('')+'</nav>';
 }
 function book(left,right,active='home') {
@@ -46,7 +46,7 @@ function book(left,right,active='home') {
     '<div class="ns-guide6-privacy"><span aria-hidden="true">✦</span><div><strong>Private, written by you, always revisable.</strong><p class="ns-guide6-small">Your saved work stays on this device unless you enable the relevant collection in Saved work. Notebook drafts save as you type. Deleting a record removes its content and leaves a sync-safe deletion marker. Nothing here becomes a public post.</p></div></div></div>';
 }
 function heading(k,title,desc=''){return '<div class="ns-fw-heading"><p class="ns-guide6-kicker">'+e(k)+'</p><h2>'+e(title)+'</h2>'+(desc?'<p>'+e(desc)+'</p>':'')+'</div>';}
-function hero(count){return '<header class="ns-guide6-hero"><div class="ns-guide6-hero__copy"><p class="ns-guide6-kicker">YOUR PRIVATE LIVING FIELD GUIDE</p><h1>Your Field Guide</h1><p>A place to remember who you have been, understand who you are, and make room for who you may become.</p><div class="ns-guide6-hero__actions">'+link('#guide/workspace/inbox','Write anything','ns-guide6-primary')+'<span class="ns-guide6-count">'+count+' saved records</span></div></div><div class="ns-guide6-hero__visual" aria-hidden="true"><img class="ns-guide6-hero__nobody" src="ns-character-reading.webp" alt="" width="210" height="210"></div></header>';}
+function hero(count){return '<header class="ns-guide6-hero"><div class="ns-guide6-hero__copy"><p class="ns-guide6-kicker">YOUR PRIVATE LIVING NOTEPAD</p><h1>Your Notepad</h1><p>A place to remember who you have been, understand who you are, and make room for who you may become.</p><div class="ns-guide6-hero__actions">'+link('#guide/workspace/inbox','Write anything','ns-guide6-primary')+'<span class="ns-guide6-count">'+count+' saved records</span></div></div><div class="ns-guide6-hero__visual" aria-hidden="true"><img class="ns-guide6-hero__nobody" src="ns-character-reading.webp" alt="" width="210" height="210"></div></header>';}
 function tile(id,title,desc,icon,count=''){return '<a class="ns-guide6-collection ns-fw-tile" href="#guide/workspace/'+id+'"><span class="ns-guide6-collection__head"><span class="ns-guide6-collection__symbol">'+icon+'</span><span class="ns-guide6-collection__count">'+e(count)+'</span></span><strong>'+e(title)+'</strong><span class="ns-guide6-collection__description">'+e(desc)+'</span><span class="ns-guide6-collection__cta">Open page <span>→</span></span></a>';}
 function card(r){const t=r.type==='conversation'?'Conversation':r.type==='self'?'Self-Map':r.type==='reference'?'Useful when…':r.type.charAt(0).toUpperCase()+r.type.slice(1);
   return '<a class="ns-fw-card" href="#guide/workspace/record/'+encodeURIComponent(r.id)+'"><span class="ns-fw-card__top"><small>'+e(t)+' · '+e(dateLabel(r.updatedAt))+'</small>'+(r.pinned?'★':'')+'</span><strong>'+e(r.title)+'</strong>'+(r.body?'<span>'+e(r.body.slice(0,145))+(r.body.length>145?'…':'')+'</span>':'')+(r.status==='done'||r.status==='completed'?'<small>Completed · Reflection saved</small>':'')+'</a>';
@@ -105,7 +105,7 @@ function listPage(data,view,quickToolsHTML) {
   chosen.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
   const active=view==='reference'?'archive':view;
   const links=view==='practice'?[['practice','New practice'],['conversation','Prepare a conversation']]:view==='inbox'?[['note','New thought'],['notebook','New notebook']]:view==='self'?[['self','Add to my map']]:view==='reference'?[['reference','New useful-when card']]:[['chapter','Open a Chapter']];
-  const left=heading('YOUR FIELD GUIDE',config[1],config[2])+
+  const left=heading('YOUR NOTEPAD',config[1],config[2])+
     '<div class="ns-fw-actions">'+links.map(([type,title])=>link('#guide/workspace/compose/'+type,title,'ns-guide6-primary')).join('')+'</div>'+
     (view==='inbox'?quickCapture():'')+
     (view==='self'?'<div class="ns-fw-panel"><p>Your self-map can hold apparent contradictions and changes of mind. These are your working descriptions, not fixed diagnoses.</p>'+SELF_GROUPS.map(g=>'<span class="ns-fw-chip">'+e(g)+'</span>').join('')+'</div>':'')+
@@ -172,8 +172,8 @@ function composePage(data,type,id,seedId,quickToolsHTML,storage) {
    (type!=='notebook'?label('dueAt','Optional date to revisit (your choice)',v.dueAt||'','date'):'')+
    (type!=='notebook'?'<label class="ns-fw-check"><input type="checkbox" name="pinned" '+(v.pinned?'checked':'')+'> Pin for easy access</label>':'')+
    (!id&&sources.length?options('source','Optionally link an existing saved activity',[['','Do not link'],...sources.map((s,i)=>[String(i),s.app+': '+s.title])],''):'')+
-   '<div class="ns-fw-actions"><button class="ns-guide6-primary" type="submit">'+(id?'Save revision':'Save to my Field Guide')+' →</button>'+link('#guide','Cancel')+'</div><p class="ns-fw-small" data-fw-draft-status>Drafts are saved on this device as you type. Nothing is interpreted for you.</p></form>';
- const left=heading(id?'REVISIT THIS ENTRY':seed?'TURN THIS INTO…':'A NEW FIELD GUIDE PAGE',id?'Your words can change.':type==='self'?'Map a part of yourself.':type==='conversation'?'Prepare your words.':type==='practice'?'Try something in real life.':type==='chapter'?'Open a Chapter.':type==='notebook'?'Name your notebook.':'What would you like to keep?')+
+   '<div class="ns-fw-actions"><button class="ns-guide6-primary" type="submit">'+(id?'Save revision':'Save to my Notepad')+' →</button>'+link('#guide','Cancel')+'</div><p class="ns-fw-small" data-fw-draft-status>Drafts are saved on this device as you type. Nothing is interpreted for you.</p></form>';
+ const left=heading(id?'REVISIT THIS ENTRY':seed?'TURN THIS INTO…':'A NEW NOTEPAD PAGE',id?'Your words can change.':type==='self'?'Map a part of yourself.':type==='conversation'?'Prepare your words.':type==='practice'?'Try something in real life.':type==='chapter'?'Open a Chapter.':type==='notebook'?'Name your notebook.':'What would you like to keep?')+
    '<p>Write what matters, not what you think you are supposed to feel. You can edit, pause, revise or remove this later.</p>'+
    '<img class="ns-fw-illustration" src="ns-character-writing.webp" alt="" width="155" height="155">'+
    (seed?'<p class="ns-fw-small">Creating a new linked record from '+e(seed.title)+'. The original stays unchanged.</p>':'')+

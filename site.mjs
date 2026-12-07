@@ -1,6 +1,6 @@
 import './ns-shell.mjs';
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
-import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,directionBetween} from './ns-life-shell.mjs';
+import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,refreshLifeIdentity,directionBetween} from './ns-life-shell.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
 import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
 let detachCommunityAtlas=()=>{};
@@ -1136,9 +1136,9 @@ function route() {
     home: "Character",
     "classic-home": "Original Home",
     triumphs: "Triumphs",
-    grounding: "Grounding",
+    grounding: "Sanctuary",
     lifestyle: "Nobody’s Simple Lifestyle",
-    guide: "My Field Guide",
+    guide: "My Notepad",
     help: "Home",
     navigate: "Home",
     workbook: "Interactive field guide",
@@ -1154,7 +1154,7 @@ function route() {
     tools: "Tools",
     library: "Home",
     learn: "Learn",
-    blog: "Home",
+    blog: "Community",
     writing: "Home",
     account: "Account",
     profile: "Profile",
@@ -1213,9 +1213,14 @@ try {
     "Published content could not be loaded. Check your connection and refresh; the curriculum and tools remain available.";
 }
 await accountReady;
+window.addEventListener('ns:account-profile-change',()=>refreshLifeIdentity(accountState()));
+window.addEventListener('ns:journey-refresh',()=>refreshLifeIdentity(accountState()));
 configureAccountHost({maps:renderMaps, tools:accountTools.map(x=>({...x,href:x.href||`#tool/${encodeURIComponent(x.id)}`})), posts});
 if((!location.hash||location.hash==="#home")&&notebookStartsFirst())history.replaceState(null,"","#guide");
 let lastLifeHash=location.hash||'#home',lifeTransition=null;
+// Header disclosure menus are mutually exclusive; Escape and outside clicks dismiss them.
+document.addEventListener('click',ev=>{const clicked=ev.target.closest('.life-header-menu');for(const menu of document.querySelectorAll('.life-header-menu[open]'))if(menu!==clicked||ev.target.closest('a[href]'))menu.open=false;});
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;const menu=document.querySelector('.life-header-menu[open]');if(menu){menu.open=false;menu.querySelector('summary')?.focus();}});
 window.addEventListener("hashchange",()=>{
  const next=location.hash||'#home',dir=directionBetween(lastLifeHash,next);lastLifeHash=next;
  const prefs=accountState().preferences||{},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||prefs.motion==='reduce'||prefs.lowStim;
