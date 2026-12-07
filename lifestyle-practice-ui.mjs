@@ -152,7 +152,7 @@ function practiceDisplay(state){
  </div>`;
 }
 
-export function mountLifestylePractice(container,{signal}={}){
+export function mountLifestylePractice(container,{signal,check=()=>{},onChange=()=>{}}={}){
  if(!container)return;
  let state=ensureDailyPractice(read(),new Date());
  let prefsOpen=false,levelsOpen=false,settingsOpen=false,moreSkillsOpen=false;
@@ -168,10 +168,11 @@ export function mountLifestylePractice(container,{signal}={}){
  };
  const apply=action=>{
   const next=action(ensureDailyPractice(state,new Date()));
-  try{store(next);state=next;render();}
+  try{check();store(next);state=next;render();onChange();}
   catch{status('The change could not be saved. Check Account to unlock saved work, or free up storage.');}
  };
  const refresh=()=>{
+  try{check();}catch{return;}
   const incoming=ensureDailyPractice(read(),new Date());
   if(JSON.stringify(incoming)!==JSON.stringify(state)){
    try{store(incoming);state=incoming;render();}catch{state=incoming;render();status('Saving is currently unavailable.');}

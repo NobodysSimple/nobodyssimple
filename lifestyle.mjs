@@ -1,5 +1,4 @@
 import {resourceMarkup,uiSymbol} from './ui-resources.mjs';
-import {mountLifestylePractice} from './lifestyle-practice-ui.mjs';
 import {organiseLifestyle} from './ns-lifestyle-workflow.mjs';
 import {DAILY_CHECKIN_KEY,DAILY_CHECKIN_CHANGED,readDailyCheckins,deleteDailyCheckin,checkinLabel} from './ns-daily-checkin.mjs';
 import {renderSimplyFocus} from './simplyfocus.mjs';
@@ -42,7 +41,7 @@ export function renderLifestyle(root,view='daily'){
    </section>
   <div class="lifestyle-two-column">
    <section id="lifestyle-calendar" class="lifestyle-card lifestyle-calendar" aria-labelledby="lifestyle-calendar-title"><div class="calendar-head"><div><p class="eyebrow">YOUR RECORD</p><h2 id="lifestyle-calendar-title">Calendar</h2></div><div><button type="button" data-calendar-move="-1" aria-label="Previous month">←</button><strong id="lifestyle-month-label"></strong><button type="button" data-calendar-move="1" aria-label="Next month">→</button></div></div><div class="calendar-weekdays" aria-hidden="true"><span style="color:var(--ns-life-readable-ink,#244735)!important">Mon</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Tue</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Wed</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Thu</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Fri</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Sat</span><span style="color:var(--ns-life-readable-ink,#244735)!important">Sun</span></div><div id="lifestyle-calendar-grid" class="calendar-grid"></div><div id="lifestyle-day-detail" class="lifestyle-day-detail" aria-live="polite"></div></section>
-   <section id="lifestyle-deed" class="lifestyle-card lifestyle-deed" aria-labelledby="lifestyle-deed-title"><div class="deed-heading"><span class="deed-mark">${uiSymbol('flower')}</span><div><p class="eyebrow">A REAL-LIFE STEP TOWARDS WHO YOU ARE BECOMING</p><h2 id="lifestyle-deed-title">Today’s Field Mission</h2></div></div><div id="lifestyle-deed-card"></div></section>
+
   </div>
   <section id="lifestyle-tasks" class="lifestyle-card lifestyle-tasks" aria-labelledby="lifestyle-tasks-title"><div class="lifestyle-section-head"><div><p class="eyebrow">Today and later</p><h2 id="lifestyle-tasks-title">My tasks</h2><p>Keep today’s actions visible. You can move tasks into SimplyFocus.</p></div></div>
    <div class="life-task-view-switch" role="group" aria-label="Task list view"><button type="button" data-task-view="list" aria-pressed="${taskView==='list'}">☷ List</button><button type="button" data-task-view="quadrants" aria-pressed="${taskView==='quadrants'}">✿ Four quadrants</button></div>
@@ -60,7 +59,7 @@ export function renderLifestyle(root,view='daily'){
  // All everyday essentials are visible in a single scroll; no nested navigation sections.
  const flow=document.createElement('div');flow.className='life-dashboard-flow';
  $('.life-today-strip').after(flow);
- flow.append($('#lifestyle-deed'),$('#lifestyle-tasks'),$('#lifestyle-calendar'),$('#lifestyle-reminders'));
+ flow.append($('#lifestyle-tasks'),$('#lifestyle-calendar'),$('#lifestyle-reminders'));
  $('.lifestyle-two-column')?.remove();
  function renderCalendar(){
   const year=calendarDate.getFullYear(),month=calendarDate.getMonth(),first=new Date(year,month,1),start=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),previousDays=new Date(year,month,0).getDate();
@@ -72,7 +71,7 @@ export function renderLifestyle(root,view='daily'){
   const dayEntries=entries.filter(item=>item.date===selectedDate),dayTasks=tasks.filter(item=>item.date===selectedDate),date=new Date(`${selectedDate}T12:00:00`);
   $('#lifestyle-day-detail').innerHTML=`<div><p class="eyebrow">Selected day</p><h3>${date.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</h3></div>${dayEntries.length?`<ul>${dayEntries.map(item=>{const mood=emotionMap.get(item.emotion)||emotions[11];return `<li><span aria-hidden="true">${mood[2]}</span><div><b>${esc(checkinLabel(item))}${item.intensity==null?'':' · '+item.intensity+'/10'}</b><small>${esc(item.period)}${item.energy==null?'':' · energy '+item.energy+'/10'} · ${esc(item.time)}</small>${item.note?`<p>${esc(item.note)}</p>`:''}</div><button type="button" data-delete-entry="${item.id}" aria-label="Delete this check-in">×</button></li>`}).join('')}</ul>`:'<p class="fine">No emotional check-in saved for this day.</p>'}${dayTasks.length?`<div class="day-tasks"><b>Tasks</b>${dayTasks.map(task=>`<span class="${task.done?'is-done':''}">${task.time?esc(task.time)+' · ':''}${esc(task.title)}</span>`).join('')}</div>`:''}<button type="button" class="text-button" data-add-selected-date>Add a task to this day →</button>`;
  }
- function renderDeed(){mountLifestylePractice($('#lifestyle-deed-card'),{signal});}
+
  function renderTaskItem(task){
   const priority=taskPriority(task);
   const choices=[{id:'inbox',title:'Choose later'},...EISENHOWER_QUADRANTS.map(q=>({id:q.id,title:q.title}))];
@@ -359,5 +358,5 @@ export function renderLifestyle(root,view='daily'){
  window.addEventListener(DAILY_CHECKIN_CHANGED,refreshCheckins,{signal});
  window.addEventListener('storage',event=>{if(event.key===DAILY_CHECKIN_KEY)refreshCheckins();},{signal});
  window.addEventListener('focus',()=>{const latest=readDailyCheckins();if(JSON.stringify(latest)!==JSON.stringify(entries))refreshCheckins();},{signal});
- renderDeed();renderTasks();loadReminders();if(view==='focus')showMode('focus');
+ renderTasks();loadReminders();if(view==='focus')showMode('focus');
 }

@@ -74,7 +74,7 @@ function sourceChoices(storage) {
   }catch{}
   try{
     const p=JSON.parse(storage.getItem('ns-lifestyle-practice-v1')||'{}');
-    (p.history||[]).slice(-20).forEach(h=>push('practice',h.date+':'+h.skillId,h.skillId+' · '+h.date,'#lifestyle'));
+    (p.history||[]).slice(-20).forEach(h=>push('practice',h.date+':'+h.skillId,h.skillId+' · '+h.date,'#home'));
   }catch{}
   try{
     const p=JSON.parse(storage.getItem('ns-navigation-projects-v1')||'[]');

@@ -148,3 +148,42 @@ html[data-theme=dark] .life-blog-section .learn-section-panel,html[data-theme=da
 html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>p,html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>h1{color:#fff8e7;text-shadow:none}
 html[data-low-stim=true] body.app-body.ns-shell-v1[data-life-route] .app-main-column{background-image:linear-gradient(#9fa58f,#738273)!important}
 @media(prefers-reduced-motion:reduce){body>[data-life-return] .life-return{transition:none}}
+
+/* My Profile: saved writing and one campaign tree side by side. */
+.life-profile-dialog{width:min(1220px,calc(100% - 30px));max-height:92dvh;padding:0 clamp(14px,2.2vw,32px) 25px;background:#f8f4e8}
+.profile-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,36px);align-items:start}
+.profile-spread>[data-profile-form]{min-width:0;padding-right:clamp(0px,1.5vw,18px);border-right:1px solid #d0d8c2}
+.life-dialog .sm-entry,.ns-self-map-book .sm-entry{border:1px solid var(--sm-line,#c6cdb2);border-radius:12px;background:var(--sm-paper,#fffaf0);padding:10px 12px;min-width:0}
+.sm-entry-editor summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;cursor:pointer;color:var(--sm-ink,#294c38);list-style:none;font-size:14px}
+.sm-entry-editor summary::-webkit-details-marker{display:none}.sm-entry-editor summary span{font-size:12px;text-decoration:underline;font-weight:500}
+.sm-entry-preview,.sm-saved-writing{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px;margin:8px 0 4px;color:var(--sm-ink,#294c38)}
+.sm-entry-editor[open]+.sm-entry-preview{display:none}.sm-entry-editor .sm-saved-writing{display:none}
+.sm-entry-editor .sm-field{margin-top:7px}.sm-entry-editor .sm-prompt{font-size:12px;font-weight:400;color:var(--sm-muted,#52694f)}
+.sm-last-saved{font-size:12px;color:var(--sm-muted,#52694f)}
+.profile-missions{--pm-ink:#294c38;--pm-paper:#fffaf0;--pm-soft:#e7eddc;--pm-line:#c7d3b9;display:grid;gap:13px;color:var(--pm-ink);min-width:0}
+.pm-heading{background:linear-gradient(90deg,#faf7e9e8,#faf7e9ba),url('lifestyle-art/mission-garden.svg') center/cover;border:1px solid var(--pm-line);border-radius:15px;padding:18px}
+.pm-kicker{font:700 10px system-ui,sans-serif;letter-spacing:.14em;margin:0;color:#6c795e}
+.pm-heading h2{font:600 clamp(24px,3vw,35px) Georgia,serif;margin:4px 0}.pm-heading p:last-child,.pm-hint,.pm-factor p{font:400 13px/1.5 system-ui,sans-serif;margin:5px 0}
+.pm-factor,.pm-active,.pm-history,.pm-legacy{border:1px solid var(--pm-line);border-radius:12px;padding:12px;background:var(--pm-paper);min-width:0}
+.pm-factor label,.pm-active label{display:grid;gap:6px;font:600 13px/1.4 system-ui,sans-serif}
+.profile-missions :is(select,textarea){box-sizing:border-box;width:100%;min-height:44px;padding:9px;border:1px solid var(--pm-line);border-radius:8px;background:var(--pm-paper);color:var(--pm-ink);font:400 14px/1.4 system-ui,sans-serif}
+.pm-factor p,.pm-active p,.pm-history p{white-space:pre-wrap;overflow-wrap:anywhere}
+.pm-campaigns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.pm-campaigns button,.pm-branches button,.pm-history button{display:flex;align-items:center;gap:9px;text-align:left;min-height:48px;padding:9px;border:1px solid var(--pm-line);border-radius:10px;background:var(--pm-paper);color:var(--pm-ink);font:600 13px/1.25 system-ui,sans-serif;cursor:pointer}
+.pm-campaigns svg{width:23px;height:23px;flex:none}.profile-missions button[aria-pressed=true]{background:#dce8cf;border-color:#638361;outline:1px solid #638361}
+.pm-tree{display:grid;justify-items:center;padding:12px 0;gap:0}
+.pm-root{border:1px solid #688b66;border-radius:9px;padding:10px 15px;background:#dce8cf;font:600 16px Georgia,serif;text-align:center}
+.pm-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;padding-top:24px;position:relative}
+.pm-branches::before{content:'';position:absolute;left:16.66%;right:16.66%;top:12px;border-top:1px solid #8ba17d}
+.pm-branches::after{content:'';position:absolute;left:50%;top:0;height:13px;border-left:1px solid #8ba17d}
+.pm-branches button{position:relative;display:grid;justify-items:center;text-align:center;gap:4px;align-content:center;min-height:70px;overflow-wrap:anywhere}
+.pm-branches button::before{content:'';position:absolute;left:50%;top:-13px;height:12px;border-left:1px solid #8ba17d}.pm-branches small{font-size:10px;font-weight:400}
+.pm-active{display:grid;gap:10px}.pm-active h3{font:600 22px Georgia,serif;margin:0}.pm-active p{margin:0}.pm-active form{display:grid;gap:8px}
+.pm-steps{display:flex;justify-content:space-between;gap:5px;padding:0;list-style:none;margin:0}.pm-steps li{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:#e8e9dd;font-size:12px}.pm-steps .pm-done{background:#d4e4c9}.pm-steps .pm-current{outline:1px solid #688b66;background:#e2ecd6}
+.pm-task{padding:13px;border-left:3px solid #7e9b70;background:var(--pm-soft);border-radius:6px;font-size:15px;line-height:1.5}
+.pm-primary{min-height:44px;border:0;border-radius:9px;padding:10px;background:#345f43;color:#fffaf0;font-weight:650;cursor:pointer}
+.pm-history summary,.pm-legacy summary{cursor:pointer;min-height:34px;font-weight:600}.pm-history button{width:100%;margin:5px 0}.pm-history>div{border-top:1px solid var(--pm-line);margin-top:8px;padding-top:8px}
+.profile-missions .life-mission-shell{display:grid;gap:10px}.profile-missions .life-mission-skills,.profile-missions .life-practice-identities,.profile-missions .life-practice-level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.profile-missions .life-mission-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.profile-missions .life-mission-settings-content{display:grid;gap:8px}.profile-missions [data-pm-legacy] button{min-height:44px;white-space:normal}.profile-missions .life-mission-scene{background:var(--pm-soft);padding:10px;border-radius:10px}
+.profile-missions :is(button,select,textarea,summary):focus-visible{outline:3px solid #b88745;outline-offset:2px}
+@media(max-width:800px){.profile-spread{grid-template-columns:1fr}.profile-spread>[data-profile-form]{border-right:0;padding-right:0;border-bottom:1px solid #c7d3b9;padding-bottom:20px}.life-profile-dialog{width:calc(100% - 16px);padding:0 12px 18px}.pm-branches button{font-size:11px}}
+html[data-theme=dark] .profile-missions{--pm-ink:#e5efdf;--pm-paper:#263c2e;--pm-soft:#36523d;--pm-line:#617e60}html[data-theme=dark] .pm-heading{background:#354e3c}html[data-theme=dark] .pm-kicker{color:#c4d2b8}html[data-theme=dark] :is(.pm-root,.profile-missions button[aria-pressed=true],.pm-steps li){background:#36523d;color:#e5efdf}html[data-theme=dark] .pm-steps .pm-done{background:#497354}html[data-theme=dark] .pm-steps .pm-current{background:#3d6247}

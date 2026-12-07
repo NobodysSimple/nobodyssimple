@@ -61,3 +61,18 @@ test('shared backdrop and directional controls survive direct navigation and scr
   await arrow.click();await expect(page.locator('.life-character')).toBeVisible();
  }
 });
+
+test('profile has persistent visible writing and selectable campaign branches',async({page})=>{
+ await page.goto('/index.html#home');await page.locator('[data-life-domain=class]').click();
+ await expect(page.locator('dialog[open] h2').first()).toHaveText('My Profile');
+ await page.locator('dialog [name=presenting]').fill('I feel under pressure.');
+ await page.locator('dialog [data-sm-form] button[type=submit]').click();
+ await expect(page.locator('dialog .sm-entry-preview').filter({hasText:'I feel under pressure.'})).toBeVisible();
+ await page.locator('[data-pm-campaign=anxiety]').click();await page.locator('[data-pm-branch=judgement]').click();
+ await page.locator('[data-pm-factor]').selectOption('presenting');await page.locator('[data-pm-start] button').click();
+ await page.locator('[data-pm-complete] textarea').fill('I noticed a pause.');await page.locator('[data-pm-complete] button').click();
+ await page.locator('[data-life-close]').click();await page.reload();await page.locator('[data-life-domain=class]').click();
+ await expect(page.locator('dialog .sm-entry-preview').filter({hasText:'I feel under pressure.'})).toBeVisible();
+ await expect(page.locator('.pm-steps .pm-done')).toHaveCount(1);
+ await page.locator('[data-life-close]').click();await page.locator('.life-right').click();await expect(page.locator('#lifestyle-deed')).toHaveCount(0);
+});

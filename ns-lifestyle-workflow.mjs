@@ -9,11 +9,11 @@ export function organiseLifestyle(root,{showMode,signal}={}){
  const flow=$('.life-dashboard-flow');
  const calendar=$('#lifestyle-calendar');
  const tasks=$('#lifestyle-tasks');
- const practice=$('#lifestyle-deed');
+
  const reminders=$('#lifestyle-reminders');
  const strip=$('.life-today-strip');
  const page=$('.life-unified');
- if(!flow||!calendar||!tasks||!practice||!reminders||!strip||!page)return;
+ if(!flow||!calendar||!tasks||!reminders||!strip||!page)return;
 
  // Keep secondary utilities available without duplicating the main check-in action.
  const actions=document.createElement('div');
@@ -44,7 +44,7 @@ export function organiseLifestyle(root,{showMode,signal}={}){
  if(signal)signal.addEventListener('abort',()=>{if(reminderDialog.open)reminderDialog.close();},{once:true});
 
  // Keep calendar and tasks together. Identity mission follows as the day's practice.
- flow.append(calendar,tasks,practice);
+ flow.append(calendar,tasks);
  // The original task form handles all submits; advanced fields remain available.
  const form=$('#lifestyle-task-form');
  const title=form?.querySelector('#lifestyle-task-title')?.closest('.field');
