@@ -5,7 +5,7 @@ test('Field Guide opens the notebook editor and saved notes instead of dashboard
  const root=page.locator('#main .ns-guide6[data-guide="workspace"]');
  await expect(root).toBeVisible();
  await expect(root.locator('.ns-guide6-journal__page')).toHaveCount(2);
- await expect(root.locator('.ns-guide6-journal__tab')).toHaveCount(6);
+ await expect(root.locator('.ns-guide6-journal__tab')).toHaveCount(1);
  await expect(root.locator('[data-nf-editor] textarea')).toBeVisible();
  await expect(root.locator('[data-nf-search]')).toBeVisible();
  await expect(root.locator('[name=folder]')).toBeHidden();
@@ -37,15 +37,27 @@ test('Save, search, reopen, edit, preview Markdown and restore earlier note text
  await editor.getByRole('button',{name:'Note history',exact:true}).click();
  await expect(page.locator('[data-nf-history]')).toContainText('Revision 1');
 });
-test('Side tabs still navigate to structured Field Guide pages',async({page})=>{
+test('Self-Map is the only side tab; older pages remain reachable',async({page})=>{
  await page.goto('/index.html#guide');
- await page.locator('.ns-guide6-journal__tab--chapters').click();
+ await page.locator('.ns-guide6-journal__tab--self').click();
+ await expect(page.locator('.ns-guide6-journal__tab--self')).toHaveAttribute('aria-current','page');
+ await expect(page.locator('.sm-slot')).toHaveCount(13);
+ await page.locator('[data-sm-select="communication"]').click();
+ await expect(page.locator('#sm-detail h2')).toHaveText('Communication');
+ await page.locator('[data-sm-form] [name=body]').fill('I communicate best in writing.');
+ await page.locator('[data-sm-form] button[type=submit]').click();
+ await expect(page.locator('[data-sm-status]')).toContainText('Saved');
+ await page.locator('[data-sm-select="class"]').click();
+ await expect(page.locator('#sm-detail h2')).toHaveText('My Class');
+ await page.locator('[name=presenting]').fill('A current difficulty');
+ await page.locator('[data-sm-form] button[type=submit]').click();
+ await page.reload();
+ await expect(page.locator('[name=presenting]')).toHaveValue('A current difficulty');
+ await page.locator('.sm-other-pages summary').click();
+ await page.locator('.sm-other-pages a[href="#guide/workspace/chapters"]').click();
  await expect(page).toHaveURL(/#guide\/workspace\/chapters$/);
- await expect(page.locator('.ns-guide6-journal__tab--chapters')).toHaveAttribute('aria-current','page');
- await page.locator('.ns-guide6-journal__tab--inbox').click();
- await expect(page.locator('[data-nf-filter]')).toHaveValue('__unfiled');
- await page.locator('.ns-guide6-journal__tab--home').click();
- await expect(page.locator('[data-nf-filter]')).toHaveValue('');
+ await page.locator('.ns-guide6-back a[href="#guide"]').click();
+ await expect(page.locator('[data-nf-editor]')).toBeVisible();
 });
 test('Startup preference opens the notebook but explicit Home remains reachable',async({page})=>{
  await page.goto('/index.html#guide');

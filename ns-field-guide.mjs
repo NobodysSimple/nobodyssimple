@@ -114,13 +114,13 @@ function attach(main){const controller=new AbortController();detach=()=>controll
  }}catch(error){const status=main.querySelector('[data-guide-status]');if(status)status.textContent=error.message;else alert(error.message);}
  },{signal:controller.signal});}
 /** Called from the app's existing route. Does not read or write locked work. */
-export function renderNSFieldGuide(main,parts=[],account={}){
+export function renderNSFieldGuide(main,parts=[],account={},getAccount=()=>account){
  cleanupNSFieldGuide();
  if(parts.length===1&&parts[0]==='urge-pause'){location.replace('#urge-pause');return;}
  if(parts.length===1&&parts[0]==='quick-tools'){location.replace('#home');return;}
  if(account.locked){main.innerHTML=lockedPage();return;}
  if(!parts.length||parts[0]==='workspace'){
-   detach=renderWorkspaceFieldGuide(main,parts[0]==='workspace'?parts.slice(1):[],{quickToolsHTML:''});
+   detach=renderWorkspaceFieldGuide(main,parts[0]==='workspace'?parts.slice(1):[],{quickToolsHTML:'',getAccount});
    return;
  }
  const result=readFieldGuide(localStorage);if(!result.ok){main.innerHTML=errorPage(result.error);return;}

@@ -950,7 +950,7 @@ function route() {
     ({
       home: () => homePage({learningView:"home"}),
       'urge-pause': () => {detachQuickUrge=renderNSUrgePause(main)||(()=>{});},
-      guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState()),
+      guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState(), accountState),
       help: () => renderNeedsConsole(main),
       navigate: () => {
         const bits=routeParts.slice(1).map(safeRoutePart);
