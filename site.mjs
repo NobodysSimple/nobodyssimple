@@ -325,7 +325,7 @@ function wisbodyPage() {
   main.innerHTML = '<div class="wrap wisbody-page"><a class="back-link" href="#home">← Home</a><div id="wisbody-full"></div></div>';
   renderWisbody(main.querySelector('#wisbody-full'));
 }
-function renderLearningHub(root) {
+function renderLearningHub(root,{embeddedBlog=false}={}) {
   const s = libraryState;
   const view = ["crash", "courses", "videos", "audios", "blog", "stories", "debates"].includes(s.view) ? s.view : "home";
   const account=accountState(),track=account.preferences?.trackLearning&&!account.locked;
@@ -396,7 +396,7 @@ function renderLearningHub(root) {
     const items = searchItems(blogs);
     content = `<section class="learn-section-panel"><div class="learn-section-heading learn-door-blog"><div><p class="eyebrow">Longer notes · arguments · reflections</p><h2>Blog</h2><p>Essays, arguments and reflections to explore at your own pace.</p></div><span class="learn-section-icon">Aa</span></div><label class="learn-search">Search the blog<input id="learn-search" type="search" value="${esc(s.query)}" placeholder="Find a thought…"></label>${resourceGrid(items, "No blog posts have been published yet. New writing will appear here automatically.")}</section>`;
   }
-  root.innerHTML = `<div class="learn-page"><section class="learn-page-hero"><div><p class="eyebrow">Learn · context without flattening</p><h2 id="home-learning-title">Learn with Nobody’s Simple.</h2><p class="lead">Read, watch, reflect and build understanding at the pace that fits. Choose one shelf; you do not need to commit to the whole library.</p></div><div class="learn-page-mark" aria-hidden="true">✳</div></section>${view !== "home" ? `<button type="button" class="learn-back" data-learn-view="home">← All Learn sections</button>` : ""}${loadError ? `<p class="notice error">${esc(loadError)}</p>` : ""}<div id="learn-content">${content}</div></div>`;
+  root.innerHTML = embeddedBlog?`<div class="learn-page">${loadError?`<p class="notice error">${esc(loadError)}</p>`:""}<div id="learn-content">${content}</div></div>`:`<div class="learn-page"><section class="learn-page-hero"><div><p class="eyebrow">Learn · context without flattening</p><h2 id="home-learning-title">Learn with Nobody’s Simple.</h2><p class="lead">Read, watch, reflect and build understanding at the pace that fits. Choose one shelf; you do not need to commit to the whole library.</p></div><div class="learn-page-mark" aria-hidden="true">✳</div></section>${view !== "home" ? `<button type="button" class="learn-back" data-learn-view="home">← All Learn sections</button>` : ""}${loadError ? `<p class="notice error">${esc(loadError)}</p>` : ""}<div id="learn-content">${content}</div></div>`;
   root.querySelectorAll("[data-learn-view]").forEach((button) => button.addEventListener("click", () => {
     const view=button.dataset.learnView;
     const next=view==='home'?'#learn':`#learn/${view}`;
@@ -404,7 +404,7 @@ function renderLearningHub(root) {
     else {s.view=view;s.query='';renderLearningHub(root);const heading=root.querySelector('#home-learning-title');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});}
   }));
   const search = root.querySelector("#learn-search");
-  if (search) search.addEventListener("input", (event) => { s.query = event.target.value; renderLearningHub(root); requestAnimationFrame(() => { const input = root.querySelector("#learn-search"); input?.focus(); input?.setSelectionRange(input.value.length, input.value.length); }); });
+  if (search) search.addEventListener("input", (event) => { s.query = event.target.value; renderLearningHub(root,{embeddedBlog}); requestAnimationFrame(() => { const input = root.querySelector("#learn-search"); input?.focus(); input?.setSelectionRange(input.value.length, input.value.length); }); });
 }
 
 function libraryResults() {
@@ -522,7 +522,10 @@ function legacyBlog() {
 function blog() {
   libraryState.view = "blog";
   libraryState.query = "";
-  library();
+  main.innerHTML='<div class="life-community-page"><section id="life-forum" aria-label="Community forum"></section><section id="life-blog" class="wrap life-blog-section" aria-label="Blog"></section></div>';
+  // Mount both canonical renderers in independent roots. Forum refreshes cannot erase the blog.
+  renderDiscussion(main.querySelector('#life-forum'));
+  renderLearningHub(main.querySelector('#life-blog'),{embeddedBlog:true});
 }
 function post(id) {
   const p = posts.find((p) => p.id === id);
@@ -1071,7 +1074,7 @@ function route() {
       wisbody: wisbodyPage,
       account: () => renderAccount(main, id || "home"),
       profile: () => renderMemberProfile(main, safeRoutePart(id)),
-      discussion: () => renderDiscussion(main, safeRoutePart(id)),
+      discussion: () => id ? renderDiscussion(main, safeRoutePart(id)) : blog(),
       messages: () => renderMessages(main, safeRoutePart(id)),
       "discussion-moderation": () => renderDiscussionModeration(main),
       maps: () => renderAccount(main, "maps"),

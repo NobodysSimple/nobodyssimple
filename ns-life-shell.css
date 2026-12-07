@@ -73,3 +73,78 @@ html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route]{--life-sky:#263
 html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route] .app-main-column{background-image:linear-gradient(#1a3029b0,#1a3029b0),var(--life-scenery)}
 html[data-theme=dark] .life-banner,html[data-theme=dark] .life-community-tabs{background:#253e32;color:#e4f0df}html[data-theme=dark] .life-brand small,html[data-theme=dark] .life-top-tabs a,html[data-theme=dark] .life-community-tabs a{color:#d7e7d1}html[data-theme=dark] .life-top-tabs a[aria-current=page]{color:#fff}html[data-theme=dark] .life-community-tabs a[aria-current=page]{background:#426348}html[data-theme=dark] .life-character{background:#182f2850}html[data-theme=dark] .life-class,html[data-theme=dark] .life-class small{color:#f4f4de}html[data-theme=dark] .life-grounding{color:#f4f4de!important}html[data-theme=dark] .life-bottom{background:#263e32dd}html[data-theme=dark] .life-private,html[data-theme=dark] .life-down,html[data-theme=dark] .life-direction{color:#e5f1dd!important}html[data-theme=dark] .life-direction svg,html[data-theme=dark] .life-down svg{background:#365747;border-color:#65826b}
 @media(prefers-reduced-motion:reduce){.life-avatar-art{animation:none!important}}
+
+/* Shared atmospheric world: last stylesheet, so older route canvases cannot cover it. */
+body.app-body.ns-shell-v1[data-life-route]{
+ --life-sky:#818a76;
+ --life-atmosphere:radial-gradient(ellipse at 50% 38%,rgba(230,224,196,.66) 0%,rgba(163,171,142,.61) 42%,rgba(55,76,65,.81) 100%),linear-gradient(180deg,#6e817b55,#3a4c3d85);
+ background:var(--life-sky);
+}
+body.app-body.ns-shell-v1[data-life-route] .app-shell{background:transparent!important}
+body.app-body.ns-shell-v1[data-life-route] .app-main-column{
+ background-color:var(--life-sky);
+ background-image:var(--life-atmosphere),var(--life-scenery);
+ background-position:center,center 52%;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+}
+body.app-body.ns-shell-v1[data-life-scene=paper]{--life-sky:#c9c4ae}
+body.app-body.ns-shell-v1[data-life-route] #main,
+body.app-body.ns-shell-v1[data-life-route] #main:has(.board-campfire),
+body.app-body.ns-shell-v1[data-life-route] #main:has(>.ns-guide6-journal),
+body.app-body.ns-shell-v1[data-life-route] #main:has(>.life-unified){
+ background:transparent!important;background-image:none!important;
+}
+body.app-body.ns-shell-v1[data-life-route] #main:before,
+body.app-body.ns-shell-v1[data-life-route] #main:after{background-image:none!important}
+body.app-body.ns-shell-v1[data-life-route] #main>.ns-course-page,
+body.app-body.ns-shell-v1[data-life-route] #main .ns-courses-hub,
+body.app-body.ns-shell-v1[data-life-route] #main .ns-courses-inner,
+body.app-body.ns-shell-v1[data-life-route] #main .life-community-page,
+body.app-body.ns-shell-v1[data-life-route] #main .life-blog-section .learn-page{background:transparent!important;background-image:none!important}
+.life-character{background:transparent!important}
+.life-class,.life-class small{color:#203c2a;text-shadow:0 1px 5px #f6f0d9aa}
+.life-character .life-direction,.life-character .life-down{color:#fff9ec!important;text-shadow:0 1px 4px #263c30}
+.life-character .life-direction svg,.life-character .life-down svg{color:#294f3b;text-shadow:none}
+.life-bottom{background:#354e40c9;border-color:#82948180}.life-private{color:#f6f1df}
+.life-character .life-emblem{opacity:.17}.life-avatar-wrap .life-avatar-art{filter:drop-shadow(0 5px 5px #233c3450)}
+.life-community-page{display:grid;gap:12px;padding-bottom:28px}
+.life-community-page #life-forum,.life-community-page #life-blog{min-width:0;width:100%;box-sizing:border-box}
+body.app-body #main .life-community-page .board-page.board-campfire{padding-bottom:22px}
+.life-community-page .board-campfire-nav a[href="#discussion"]{display:none}
+.life-blog-section{max-width:1370px;margin:0 auto;padding:0 clamp(12px,2vw,28px) 32px}
+.life-blog-section .learn-section-panel{background:#fffcf3ed;border:1px solid #d0d8c4;border-radius:22px;padding:clamp(12px,2vw,24px)}
+.life-community-back{display:flex;width:fit-content;min-height:44px;align-items:center;margin:8px auto;padding:6px 18px;color:#284f3b!important;background:#fffaf0;border-radius:999px;text-decoration:none;font-weight:650}
+body.app-body.ns-shell-v1[data-life-route=triumphs] .life-content>header,
+body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>p,
+body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>h1{color:#203e2c;text-shadow:0 1px 5px #f8f2d8cc}
+body.app-body.ns-shell-v1[data-life-route=triumphs] .life-content>header{background:#faf6e8df;border-radius:16px;padding:18px}
+body.app-body.ns-shell-v1[data-life-route] #main .ns-courses-hub .ns-catalogue-detail{background:transparent!important}
+body.app-body.ns-shell-v1[data-life-route=learn] #main .ns-courses-hub .ns-courses-inner{background-color:transparent!important}
+/* Fullscreen lessons keep a strong reading scrim over the same scene. */
+body.app-body.ns-shell-v1[data-life-route=learn] #main .ns-learn-player.ns-learn-player--immersive{
+ background:linear-gradient(135deg,#142a23e6,#263d33e8),var(--life-scenery) center/cover fixed!important;
+}
+/* Body-level controls are outside route render roots and view-transition stacking contexts. */
+body>[data-life-return]:not([hidden]){display:block!important;position:fixed;inset:0;z-index:100020;pointer-events:none;background:none!important}
+body>[data-life-return][hidden]{display:none!important}
+body>[data-life-return] .life-return{pointer-events:auto;position:absolute;z-index:1;display:grid;place-items:center;gap:4px;min-width:52px;min-height:64px;top:50%;transform:translateY(-50%);background:#fffaf0f5;border:1px solid #b7c4aa;border-radius:16px;box-shadow:0 4px 16px #243a3040;color:#284f3b!important;text-shadow:none}
+body>[data-life-return] .life-return-right{right:max(10px,env(safe-area-inset-right))}
+body>[data-life-return] .life-return-left{left:max(10px,env(safe-area-inset-left))}
+body>[data-life-return] .life-return-up{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding-inline:16px}
+body>[data-life-return] .life-return:focus-visible{outline:3px solid #b98639;outline-offset:3px}
+body.app-body.ns-shell-v1[data-life-route]:not([data-life-route=home]) #main{padding-bottom:86px}
+@media(min-width:901px){
+ body.app-body.ns-shell-v1:is([data-life-route=learn],[data-life-route=blog],[data-life-route=discussion],[data-life-route=writing],[data-life-route=post],[data-life-route=triumphs]) #main{box-sizing:border-box;padding-inline:clamp(66px,5vw,90px)}
+}
+@media(max-width:900px){
+ body>[data-life-return] .life-return{display:flex;min-height:44px;min-width:44px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:none;padding:6px 9px}
+ body>[data-life-return] .life-return-up{transform:translateX(-50%)}
+ body:has(.ns-learn-player--immersive)>[data-life-return] .life-return{top:calc(64px + env(safe-area-inset-top));bottom:auto;min-width:44px;padding:6px}
+ body:has(.ns-learn-player--immersive)>[data-life-return] .life-return span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route]{--life-sky:#35483c;--life-atmosphere:radial-gradient(ellipse at 50% 35%,#72816c99,#263d33dd 85%),linear-gradient(#263d3366,#172c25bb)}
+html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route] .app-main-column{background-image:var(--life-atmosphere),var(--life-scenery)}
+html[data-theme=dark] .life-class,html[data-theme=dark] .life-class small{color:#fff8e7;text-shadow:none}
+html[data-theme=dark] .life-blog-section .learn-section-panel,html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route=triumphs] .life-content>header{background:#293e32ed;color:#e9f2df}
+html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>p,html[data-theme=dark] body.app-body.ns-shell-v1[data-life-route=grounding] .life-grounding-scene>h1{color:#fff8e7;text-shadow:none}
+html[data-low-stim=true] body.app-body.ns-shell-v1[data-life-route] .app-main-column{background-image:linear-gradient(#9fa58f,#738273)!important}
+@media(prefers-reduced-motion:reduce){body>[data-life-return] .life-return{transition:none}}

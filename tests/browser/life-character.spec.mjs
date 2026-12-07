@@ -44,6 +44,20 @@ test('customise switches the two slot columns, persists and restores normal mode
  await page.locator('.life-left').click();await expect(page.locator('.life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
  await page.locator('.life-right').click();await expect(page.locator('.life-return-left')).toBeVisible();await page.locator('.life-return-left').click();
  await page.locator('.life-down').click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
- await page.locator('.life-top-tabs a[href="#blog"]').click();await expect(page.locator('.life-community-tabs a[href="#discussion"]')).toBeVisible();
- await page.locator('.life-community-tabs a[href="#discussion"]').click();await expect(page.locator('.life-community-tabs a[href="#blog"]')).toBeVisible();
+ await page.locator('.life-top-tabs a[href="#blog"]').click();await expect(page.locator('#life-forum .board-campfire')).toBeVisible();await expect(page.locator('#life-blog .learn-section-panel')).toBeVisible();
+ await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
+ await page.locator('.life-top-tabs a[href="#learn"]').click();await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
+ await page.locator('.life-top-tabs a[href="#triumphs"]').click();await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
+});
+
+test('shared backdrop and directional controls survive direct navigation and scrolling',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:1440,height:900});
+ for(const [route,dir] of [['guide','right'],['lifestyle','left'],['grounding','up'],['learn','right'],['triumphs','right'],['blog','right'],['discussion','right']]){
+  await page.goto('/index.html#'+route);
+  const arrow=page.locator('body > [data-life-return] .life-return-'+dir);
+  await expect(arrow).toBeVisible({timeout:25000});await expect(arrow).toBeInViewport();
+  expect(await page.locator('#main').evaluate(el=>getComputedStyle(el).backgroundImage)).toBe('none');
+  expect(await page.locator('.app-main-column').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('watercolor-countryside.svg');
+  await arrow.click();await expect(page.locator('.life-character')).toBeVisible();
+ }
 });
