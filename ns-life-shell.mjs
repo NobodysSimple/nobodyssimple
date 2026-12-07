@@ -4,7 +4,7 @@ import {readWorkspace,live,saveRecord} from './ns-field-guide-workspace-data.mjs
 import {readLearnProgress} from './ns-learn-progress-v2.mjs';
 import {completedCampaignSteps} from './ns-profile-missions.mjs';
 import {DEFAULT_APPEARANCE,cleanAppearance,readAppearance,saveAppearance,appearanceFields,avatarMarkup,portraitMarkup,spritePickerMarkup,spritePackReady} from './ns-life-appearance.mjs';
-import {hydrateCharacterImages,loadCharacterLibrary,compatibleGear,supportedAppearance,GEAR_KEYS,GEAR_DEFAULTS,poseId} from './ns-life-layered-avatar.mjs';
+import {hydrateCharacterImages,loadCharacterLibrary,compatibleGear,hiddenGear,GEAR_KEYS,GEAR_DEFAULTS,poseId} from './ns-life-layered-avatar.mjs';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routeName=hash=>(String(hash||'#home').replace(/^#/,'').split('/')[0]||'home');
 const top=[['home','Character'],['guide','Notepad'],['learn','Learn'],['triumphs','Triumphs'],['blog','Community'],['messages','DMs']];
@@ -66,7 +66,24 @@ export function mountCharacter(root,getAccount,storage=localStorage){
  root.innerHTML=characterMarkup(data,getAccount().locked,appearance,getAccount().locked?{}:savedMilestones(storage));applyScene(appearance.scene);applyBannerAppearance(appearance);hydrateCharacterImages(root);
  const preview=()=>{root.querySelector('[data-life-avatar]').innerHTML=avatarMarkup(draft);applyScene(draft.scene);applyBannerAppearance(draft);hydrateCharacterImages(root.querySelector('[data-life-avatar]'));};
  let library=null,libraryLoaded=false;let packReady=true;const spriteHost=root.querySelector('[data-life-sprite-host]');const drawSprites=()=>{const scroll=spriteHost.querySelector('.life-sprite-grid')?.scrollTop||0;spriteHost.innerHTML=spritePickerMarkup(draft,packReady);spriteHost.querySelector('.life-sprite-grid').scrollTop=scroll;hydrateCharacterImages(spriteHost);};
- const syncGear=()=>{for(const el of root.querySelectorAll('[data-life-gear]')){const k=el.dataset.lifeGear;if(GEAR_KEYS.includes(k)){for(const opt of el.options)opt.disabled=!compatibleGear(library,draft,k,opt.value);el.value=compatibleGear(library,draft,k,draft[k])?draft[k]:GEAR_DEFAULTS[k];el.disabled=!Array.from(el.options).some(o=>!o.disabled&&o.value!==GEAR_DEFAULTS[k]);}else el.value=draft[k];}const msg=root.querySelector('[data-life-gear-status]');if(msg)msg.textContent=!libraryLoaded?'Loading fitted clothing…':!library?'Fitted clothing library is not installed yet. Your original character and skin tone remain available.':library.poses?.[poseId(draft)]?'Available items are fitted to this pose. Incompatible items are disabled.':'This original illustration has no fitted clothing layers. Choose an uploaded pose for compatible gear.';};
+ const syncGear=()=>{
+  const hidden=hiddenGear(library,draft);
+  for(const el of root.querySelectorAll('[data-life-gear]')){
+   const k=el.dataset.lifeGear;
+   if(GEAR_KEYS.includes(k)){
+    for(const opt of el.options){
+     const available=compatibleGear(library,draft,k,opt.value);
+     if(!opt.dataset.originalLabel)opt.dataset.originalLabel=opt.textContent;
+     opt.disabled=!available&&opt.value!==draft[k];
+     opt.textContent=opt.dataset.originalLabel+(!available?(opt.value===draft[k]?' (saved · hidden)':' (not fitted)'):'');
+    }
+    el.value=draft[k];el.disabled=!Array.from(el.options).some(o=>o.value!==GEAR_DEFAULTS[k]&&compatibleGear(library,draft,k,o.value))&&draft[k]===GEAR_DEFAULTS[k];
+    el.closest('.life-gear-slot')?.classList.toggle('life-gear-hidden',hidden.includes(k));
+   }else el.value=draft[k];
+  }
+  const msg=root.querySelector('[data-life-gear-status]');
+  if(msg)msg.textContent=!libraryLoaded?'Loading fitted clothing…':!library?'Fitted wardrobe is not installed yet. Your original artwork and saved equipment are safe.':!library.poses?.[poseId(draft)]?'This classic illustration has no fitted wardrobe. Select an uploaded pose to wear your saved items.':hidden.length?'Your saved '+hidden.map(k=>({hat:'headwear',pack:'backpack',shoes:'footwear'}[k]||k)).join(', ')+' cannot appear in this pose. They return automatically on a compatible pose.':'Clothing follows this illustration’s pose. Existing props stay in front, and occupied hands use fitted accessory charms where possible.';
+ };
  void loadCharacterLibrary().then(m=>{if(signal.aborted)return;library=m;libraryLoaded=true;if(editing)syncGear();});
  void spritePackReady().then(ready=>{if(signal.aborted)return;packReady=ready;if(editing)drawSprites();});
  const mode=value=>{editing=value;spriteHost.hidden=!value;root.querySelector('.life-character').classList.toggle('life-editing',value);for(const name of ['left','right']){root.querySelector('[data-life-profile-'+name+']').hidden=value;root.querySelector('[data-life-gear-'+name+']').hidden=!value;}root.querySelector('.life-challenge').hidden=value;root.querySelector('.life-character-checkin').hidden=value;root.querySelector('.life-appearance-actions').hidden=!value;const b=root.querySelector('[data-life-customise]');b.setAttribute('aria-pressed',String(value));b.querySelector('span').textContent=value?'Back to Self-Map':'Customise';if(value){draft={...appearance};drawSprites();syncGear();root.querySelector('[data-life-appearance-status]').textContent='';}else{draft={...appearance};}preview();};
@@ -76,10 +93,10 @@ export function mountCharacter(root,getAccount,storage=localStorage){
  const refresh=()=>{check();data=read(storage);dialog.classList.toggle('life-profile-dialog',selected==='class');dialog.querySelector('#life-dialog-title').textContent=selected==='class'?'My Profile':'Your Self-Map';content.innerHTML=selfMapRight(data,selected,chosen);dirty=false;};
  const close=()=>{if(dirty&&!window.confirm('Close without saving these edits?'))return;dirty=false;dialog.close();};
  const error=err=>{const status=content.querySelector('[role=status]');if(status)status.textContent=err.message;else{content.replaceChildren();const p=document.createElement('p');p.textContent=err.message;content.append(p);const a=document.createElement('a');a.href='#account';a.textContent='Open Account';content.append(a);}};
- root.addEventListener('change',ev=>{const select=ev.target.closest('[data-life-gear]');if(!editing||!select)return;const k=select.dataset.lifeGear;if(GEAR_KEYS.includes(k)&&!compatibleGear(library,draft,k,select.value)){syncGear();return;}draft=cleanAppearance({...draft,[k]:select.value,...(k==='pose'?{sprite:'pack-'+({standing:'base',wave:'waving',sitting:'sitting'}[select.value]||'base')}: {})});if(k==='pose'&&library)draft=cleanAppearance(supportedAppearance(library,draft));syncGear();drawSprites();preview();},{signal});
+ root.addEventListener('change',ev=>{const select=ev.target.closest('[data-life-gear]');if(!editing||!select)return;const k=select.dataset.lifeGear;if(GEAR_KEYS.includes(k)&&!compatibleGear(library,draft,k,select.value)){syncGear();return;}draft=cleanAppearance({...draft,[k]:select.value,...(k==='pose'?{sprite:'pack-'+({standing:'base',wave:'waving',sitting:'sitting'}[select.value]||'base')}: {})});/* Keep saved wardrobe values even when the new pose occludes an item. */syncGear();drawSprites();preview();},{signal});
  root.addEventListener('click',ev=>{
    const tone=ev.target.closest('[data-life-tone]');if(editing&&tone){draft=cleanAppearance({...draft,skin:tone.dataset.lifeTone});drawSprites();preview();root.querySelector('[data-life-tone="'+draft.skin+'"]')?.focus({preventScroll:true});return;}
-   const sprite=ev.target.closest('[data-life-sprite]');if(editing&&sprite){draft=cleanAppearance({...draft,sprite:sprite.dataset.lifeSprite});if(library)draft=cleanAppearance(supportedAppearance(library,draft));syncGear();drawSprites();preview();root.querySelector('[data-life-sprite="'+draft.sprite+'"]')?.focus({preventScroll:true});return;}
+   const sprite=ev.target.closest('[data-life-sprite]');if(editing&&sprite){draft=cleanAppearance({...draft,sprite:sprite.dataset.lifeSprite});/* Preserve equipped items; only the rendered layers change with pose. */syncGear();drawSprites();preview();root.querySelector('[data-life-sprite="'+draft.sprite+'"]')?.focus({preventScroll:true});return;}
    if(ev.target.closest('[data-life-customise]')){if(!editing){try{check();mode(true);}catch(err){window.alert(err.message);}}else if(JSON.stringify(draft)===JSON.stringify(appearance)||window.confirm('Discard unsaved appearance changes?'))mode(false);return;}
    if(ev.target.closest('[data-life-appearance-cancel]')){mode(false);return;}
    if(ev.target.closest('[data-life-appearance-save]')){try{check();appearance=saveAppearance(storage,owner,draft);mode(false);}catch(err){root.querySelector('[data-life-appearance-status]').textContent=err.message;}return;}

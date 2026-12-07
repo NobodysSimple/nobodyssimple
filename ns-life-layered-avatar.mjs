@@ -5,10 +5,12 @@ export const GEAR_DEFAULTS=Object.freeze({hat:'none',scarf:'none',outfit:'plain'
 const safeId=s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s);
 export function poseId(g){return g.sprite?.startsWith('pack-')?g.sprite.slice(5):g.sprite==='custom'?({standing:'base',wave:'waving',sitting:'sitting'}[g.pose]||'base'):null;}
 export function compatibleGear(manifest,g,key,value){return value===GEAR_DEFAULTS[key]||Boolean(manifest?.poses?.[poseId(g)]?.frames?.[key+':'+value]);}
+// Derive the visible equipment, never overwrite the user's saved wardrobe when a pose hides it.
 export function supportedAppearance(manifest,g){return {...g,...Object.fromEntries(GEAR_KEYS.map(k=>[k,compatibleGear(manifest,g,k,g[k])?g[k]:GEAR_DEFAULTS[k]]))};}
+export function hiddenGear(manifest,g){return GEAR_KEYS.filter(k=>g[k]!==GEAR_DEFAULTS[k]&&!compatibleGear(manifest,g,k,g[k]));}
 let manifestPromise;
 export function loadCharacterLibrary(){
- if(!manifestPromise)manifestPromise=fetch('character-library/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No library');return r.json();}).then(m=>{
+ if(!manifestPromise)manifestPromise=fetch('character-library/manifest.json?v=wardrobe-2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No library');return r.json();}).then(m=>{
   if(m.version!==1||!m.poses||typeof m.poses!=='object')throw Error('Invalid library');
   const poses={};
   for(const [id,p] of Object.entries(m.poses)){
@@ -24,7 +26,7 @@ export function layerAttributes(g){const id=poseId(g);if(!id)return '';return ' 
 const atlases=new Map(),renders=new Map();
 function atlasImage(path){
  if(atlases.has(path))return atlases.get(path);
- const result=new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Missing atlas'));img.src='character-library/'+path;});
+ const result=new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Missing atlas'));img.src='character-library/'+path+'?v=wardrobe-2';});
  atlases.set(path,result);if(atlases.size>12)atlases.delete(atlases.keys().next().value);result.catch(()=>atlases.delete(path));return result;
 }
 const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
@@ -59,7 +61,7 @@ export function hydrateCharacterImages(root){
   loadCharacterLibrary().then(m=>{
    if(!img.isConnected)return;const p=m?.poses?.[img.dataset.lifePose];
    if(!p){fallback();return;}
-   if(tone==='original'&&!GEAR_KEYS.some(k=>gear[k]!==GEAR_DEFAULTS[k]&&p.frames[k+':'+gear[k]]))return;
+   // Always use the same padded pose canvas, including the unmodified original, so equipping an item does not resize the character.
    composite(p,tone,gear).then(url=>{if(img.isConnected){img.src=url;img.dataset.layerStatus='ready';}}).catch(fallback);
   }).catch(fallback);
  }

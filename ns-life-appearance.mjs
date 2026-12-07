@@ -106,7 +106,7 @@ export function portraitMarkup(value){
 
 export function spritePickerMarkup(value,packReady=true){
  const g=cleanAppearance(value),chosen=g.sprite;
- const available=SPRITES.filter(s=>s.id==='custom'||s.id.startsWith('built-')||(packReady&&s.id.startsWith('pack-')));
- return skinPickerMarkup(g.skin)+'<section class="life-sprite-picker" aria-label="Choose your character"><h2>Character collection</h2><p>Choose an illustrated pose. Compatible clothing and accessories fit that pose.</p><div class="life-sprite-grid">'+available.map(s=>'<button type="button" data-life-sprite="'+s.id+'" aria-pressed="'+String(chosen===s.id)+'">'+(s.src?'<img src="'+s.src+'"'+skinImageAttributes(g.skin,s.id,s.src)+' loading="lazy" alt="" width="80" height="90">':'<span class="life-custom-sprite-icon" aria-hidden="true">✧</span>')+'<span>'+s.label+'</span></button>').join('')+'</div></section>';
+ const available=[...SPRITES.filter(s=>s.id==='custom'),...SPRITES.filter(s=>packReady&&s.id.startsWith('pack-')),...SPRITES.filter(s=>s.id.startsWith('built-'))];
+ return skinPickerMarkup(g.skin)+'<section class="life-sprite-picker" aria-label="Choose your character"><h2>Character collection</h2><p>Choose an illustrated pose. Uploaded poses have the fitted wardrobe; classic illustrations are preserved separately.</p><div class="life-sprite-grid">'+available.map(s=>'<button type="button" data-life-sprite="'+s.id+'" aria-pressed="'+String(chosen===s.id)+'">'+(s.src?'<img src="'+s.src+'"'+skinImageAttributes(g.skin,s.id,s.src)+' loading="lazy" alt="" width="80" height="90">':'<span class="life-custom-sprite-icon" aria-hidden="true">✧</span>')+'<span>'+s.label+'</span>'+(s.id.startsWith('built-')?'<small class="life-sprite-classic">Classic art</small>':'')+'</button>').join('')+'</div></section>';
 }
 export async function spritePackReady(){return true;}

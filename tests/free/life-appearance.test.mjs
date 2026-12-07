@@ -46,3 +46,11 @@ test('mask-based tint retains ink, transparency and untinted props',()=>{
  const m=new Uint8ClampedArray([255,255,255,255,0,0,0,255,0,0,0,255,128,128,128,255]);
  tintMaskedPixels(p,m,'deep-warm');assert.deepEqual([...p.slice(0,12)],[112,69,48,255,12,12,12,255,249,239,225,255]);assert.ok(p[12]<90);
 });
+
+import {hiddenGear} from '../../ns-life-layered-avatar.mjs';
+test('hidden items remain selected in saved wardrobe and return on a compatible pose',()=>{
+ const g=cleanAppearance({sprite:'pack-miner',hat:'beanie',outfit:'garden',pack:'green'});
+ const m={poses:{miner:{frames:{'outfit:garden':[0,0,10,10]}},base:{frames:{'hat:beanie':[0,0,10,10],'outfit:garden':[0,0,10,10],'pack:green':[0,0,10,10]}}}};
+ assert.deepEqual(hiddenGear(m,g),['hat','pack']);assert.equal(g.hat,'beanie');assert.equal(g.pack,'green');assert.deepEqual(hiddenGear(m,{...g,sprite:'pack-base'}),[]);
+ const v=new Map(),storage={getItem:k=>v.get(k)||null,setItem:(k,x)=>v.set(k,x)};saveAppearance(storage,'a',g);assert.equal(readAppearance(storage,'a').hat,'beanie');
+});
