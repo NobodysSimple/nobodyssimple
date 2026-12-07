@@ -1,9 +1,7 @@
 // Client validation is convenience only. Published Firestore rules enforce protected profile changes.
 export const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
 export const AVATARS = ['base','affirmed','bowing','dancing','drawing','excited-wave','excited','frolicking','peering','thinking','reading','running','sitting','still','sulking','waiting','waltzing','yippie'];
-export const EXPLORER_LOCAL_KEY = 'ns-explorer-private-v1';
 export const SAVED = {
-  [EXPLORER_LOCAL_KEY]: ['guide','Explorer profile and Journey (local only)'],
   'ns-personal-maps-v1': ['maps','My Maps'],
   'ns-tool-favourites-v1': ['library','Favourite tools'],
   'ns-tool-recent-v1': ['library','Recent tools'],

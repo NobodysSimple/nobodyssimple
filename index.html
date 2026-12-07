@@ -68,10 +68,7 @@
     <link rel="stylesheet" href="ns-learn-makeover.css?v=live-redesign-20261120" />
     <link rel="stylesheet" href="ns-atlas-immersion.css?v=psy-atlas-tiles-20261120" />
     <link rel="stylesheet" href="ns-psychology-language-player.css?v=language-player-20261120" />
-  <link rel="stylesheet" href="explorer-shell.css?v=3" />
-  <link rel="stylesheet" href="explorer-sanctuary.css?v=1" />
-  <link rel="stylesheet" href="explorer-reference.css?v=2" />
-</head>
+  </head>
   <body class="app-body ns-shell-v1">
     <a class="skip" href="#main">Skip to content</a>
     <div class="app-shell">
@@ -87,11 +84,12 @@
         <div class="app-sidebar-scroll">
           <p class="app-nav-label">EXPLORE</p>
           <nav class="app-nav app-nav-primary" aria-label="Primary" data-ns-primary-nav>
-<a href="#home" data-route-link><span class="app-nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-<a href="#explorer" data-route-link><span class="app-nav-icon" aria-hidden="true">◎</span><span>Explorer</span></a>
-<a href="#journey" data-route-link><span class="app-nav-icon" aria-hidden="true">⌁</span><span>Journey</span></a>
-<a href="#world" data-route-link><span class="app-nav-icon" aria-hidden="true">⊕</span><span>World</span></a>
-<a href="#inventory" data-route-link><span class="app-nav-icon" aria-hidden="true">▣</span><span>Inventory</span></a></nav>
+            <a href="#home" data-route-link><span class="app-nav-icon" aria-hidden="true">⌂</span><span data-i18n="navHome">Home</span></a>
+            <a href="#guide" data-route-link><span class="app-nav-icon" aria-hidden="true">✿</span><span>My Field Guide</span></a>
+            <a href="#lifestyle" data-route-link><span class="app-nav-icon" aria-hidden="true">☼</span><span>Lifestyle</span></a>
+            <a href="#discussion" data-route-link><span class="app-nav-icon" aria-hidden="true">☏</span><span data-i18n="feed">Feed</span></a>
+            <a href="#learn" data-route-link><span class="app-nav-icon" aria-hidden="true">▤</span><span>Learn</span></a>
+          </nav>
           <details class="ns-more-menu">
             <summary>More places</summary>
             <nav class="app-nav app-nav-secondary" aria-label="More places">
@@ -117,7 +115,7 @@
             <span class="app-page-kicker" data-app-page-kicker>Today</span>
             <strong data-app-page-label>Home</strong>
           </div>
-          <div class="app-top-actions"><a class="ex-global-search" href="#search" aria-label="Search the app" title="Search">⌕ <span>Search</span></a>
+          <div class="app-top-actions">
             <a class="ns-dm-link" href="#messages" data-route-link aria-label="Direct messages" title="Direct messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.8-5.2a9 9 0 0 1-1.3-4.3 8.5 8.5 0 0 1 17 0Z"/><path d="M8 11.5h8M8 15h5"/></svg></a>
             <button type="button" class="ns-updates-button" data-ns-updates-toggle hidden aria-label="Developer updates" title="Developer updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg><span class="ns-updates-dot" aria-hidden="true"></span></button>
             <a class="app-help-pill" href="#support" data-route-link aria-label="Get help" title="Get help"><span aria-hidden="true" data-ui-icon="true"><svg class="ns-help-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.8 4.9a5.6 5.6 0 0 0-7.9 0L12 5.8l-.9-.9a5.6 5.6 0 0 0-7.9 7.9L12 21l8.8-8.2a5.6 5.6 0 0 0 0-7.9Z"/></svg></span><span>Get help</span></a>
@@ -136,8 +134,6 @@
           </div>
           <nav aria-label="Footer">
             <a href="#discussion" data-route-link>Community discussion</a>
-            <a href="#guide" data-route-link>Field Guide</a>
-            <a href="#learn" data-route-link>Learn</a>
             <a href="#community" data-route-link>Feedback</a>
             <a href="#volunteer" data-route-link>Volunteer</a>
           <a href="#lifestyle" data-route-link>Lifestyle</a>
@@ -150,11 +146,12 @@
     </div>
 
     <nav class="app-bottom-nav" aria-label="Main navigation" data-ns-primary-nav>
-<a href="#home" data-route-link><span aria-hidden="true">⌂</span><small>Home</small></a>
-<a href="#explorer" data-route-link><span aria-hidden="true">◎</span><small>Explorer</small></a>
-<a href="#journey" data-route-link><span aria-hidden="true">⌁</span><small>Journey</small></a>
-<a href="#world" data-route-link><span aria-hidden="true">⊕</span><small>World</small></a>
-<a href="#inventory" data-route-link><span aria-hidden="true">▣</span><small>Inventory</small></a></nav>
+      <a href="#home" data-route-link><span aria-hidden="true">⌂</span><small data-i18n="navHome">Home</small></a>
+      <a href="#guide" data-route-link><span aria-hidden="true">✿</span><small>Field Guide</small></a>
+      <a href="#lifestyle" data-route-link><span aria-hidden="true">☼</span><small>Lifestyle</small></a>
+      <a href="#discussion" data-route-link><span aria-hidden="true">☏</span><small data-i18n="feed">Feed</small></a>
+      <a href="#learn" data-route-link><span aria-hidden="true">▤</span><small>Learn</small></a>
+    </nav>
 
     <noscript>Please enable JavaScript to use the library and interactive tools.</noscript>
         <script>
@@ -192,6 +189,6 @@
       }, 15000);
     })();
     </script>
-        <script type="module" src="site.mjs?v=explorer-reference-2"></script>
+        <script type="module" src="site.mjs?v=csw-20261121b"></script>
   </body>
 </html>

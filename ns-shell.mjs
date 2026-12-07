@@ -1,4 +1,3 @@
-import {explorerOwner} from './explorer-routes.mjs';
 /**
  * Nobody's Simple · Stage 1 app shell and The Journey entry.
  * Keeps existing page renderers intact. The full mission system is a later stage.
@@ -12,10 +11,6 @@ const NS_WORLDS = Object.freeze([
   {slug:'observatory',title:'The Observatory',overline:'Self & society',summary:'Explore personality, identity, values and the situations shaping behaviour.',art:'ns-landscape-identity.webp',tool:'#tool/identity-map',toolName:'Identity Map',second:'#tool/values-discovery',secondName:'Values Discovery',tone:'observatory'},
 ]);
 const ICONS = Object.freeze({
-  explorer:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
-  journey:'<path d="m3 14 7-10 5 7 3-4 4 6M10 20H5q-3 0-3-3t4-3h5q4 0 4 3t-5 3Z"/>',
-  world:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
-  inventory:'<rect x="4" y="6" width="16" height="15" rx="4"/><path d="M9 6V4a3 3 0 0 1 6 0v2M4 12h16M10 11v5h4v-5M2 11v6m20-6v6"/>',
   home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   lab:'<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.4 4.8-4.8 2.4 2.4-4.8z"/>',
   learn:'<path d="M12 5C8.5 3 5 3 2 4v16c3-1 6.5-1 10 1 3.5-2 7-2 10-1V4c-3-1-6.5-1-10 1zM12 5v16"/>',
@@ -27,8 +22,17 @@ const ICONS = Object.freeze({
   feed:'<circle cx="12" cy="8" r="3"/><path d="M5.5 20v-1.1c0-3 2.7-5 6.5-5s6.5 2 6.5 5V20"/><path d="M4.5 7.2a2.4 2.4 0 0 0 0 4.6M19.5 7.2a2.4 2.4 0 0 1 0 4.6M1.5 19v-.7c0-1.7.9-3 2.6-3.6M22.5 19v-.7c0-1.7-.9-3-2.6-3.6"/>'
 });
 const routeName = () => (location.hash.slice(1).split('/')[0]||'home').toLowerCase();
-const areaFor = explorerOwner;
-const ids=Object.freeze({home:'#home',explorer:'#explorer',journey:'#journey',world:'#world',inventory:'#inventory'});
+const areaFor = name => {
+  if(['urge-pause','help','navigate','need','steady-tool','support','route','routes','compass','questions','navigator','investigate'].includes(name)) return 'home';
+  if(name==='guide') return 'guide';
+  if(['lifestyle','simplyfocus'].includes(name)) return 'lifestyle';
+  if(['play','tool','guided','stim-space','questionnaires','big-five','systems','personality'].includes(name)) return 'tools';
+  if(['library','blog','writing','watch','post','wisbody'].includes(name)) return 'learn';
+  if(['discussion','discussion-moderation'].includes(name)) return 'feed';
+  if(['maps','account','profile','messages','community','volunteer','team','about','install'].includes(name)) return 'account';
+  return name;
+};
+const ids = Object.freeze({home:'#home',guide:'#guide',lifestyle:'#lifestyle',feed:'#discussion',learn:'#learn',account:'#account'});
 const svg = name => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 function refreshNav() {
   const current=areaFor(routeName());
