@@ -764,3 +764,21 @@ html[data-low-stim=true] body.app-body #main .board-page.board-campfire .board-h
  body.app-body #main .board-campfire .board-campfire-nav>a.button{flex:1 1 120px;justify-content:center;font-size:12px!important}
  body.app-body #main .board-campfire .board-nav-privacy{margin-left:0;width:100%;text-align:center;padding:3px 5px;font-size:11px}
 }
+
+/* Username search and friendship cards */
+body.app-body #main .board-campfire .board-member-directory{display:grid;gap:10px;padding:16px clamp(12px,2vw,22px);border:1px solid #c6d4bc;border-radius:15px;background:#fffaf0;color:#284c38;box-shadow:0 3px 12px #38533b12;margin:0 0 4px}
+.board-directory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.app-body #main .board-campfire .board-directory-heading h2{font:650 22px/1.2 Georgia,serif;color:inherit;margin:0 0 3px}
+.board-directory-heading p{font:500 12px/1.4 system-ui,sans-serif;margin:0}.board-directory-heading .board-section-eyebrow{font-size:10px;margin:0 0 4px}
+.board-member-search-row{display:flex;gap:8px;align-items:end}.board-member-search-row label{flex:1;min-width:0;display:grid;gap:4px;font:650 12px/1.3 system-ui,sans-serif}
+body.app-body #main .board-campfire .board-member-search-row input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;border:1px solid #b5c7ab;border-radius:9px;background:#fffdf7;color:#284c38;padding:9px 12px;font:500 14px system-ui,sans-serif}
+.board-member-search-row button{min-height:44px;flex:none}.board-member-directory [role=status]:empty,.board-friend-actions [role=status]:empty{display:none}
+.board-member-directory [role=status],.board-friend-actions [role=status]{font:500 12px/1.45 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}
+.board-member-card{display:flex;gap:9px 12px;align-items:center;flex-wrap:wrap;border:1px solid #d1ddc9;background:#f5f7ec;padding:10px;border-radius:11px;margin:5px 0}
+.board-member-card .board-author{flex:1 1 145px;min-width:0}.board-member-card .board-author strong{overflow-wrap:anywhere}
+.board-member-actions,.board-friend-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.board-friend-actions p{flex-basis:100%}.board-friend-actions small{font-size:11px}
+.board-member-card :is(a.chip,button.chip),.board-friend-actions button{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;padding:6px 11px}
+.board-member-directory [data-friends-panel]{border-top:1px solid #c6d4bc;padding-top:10px}.board-member-directory [data-friends-panel][hidden]{display:none!important}
+.board-directory-heading h3,.board-friend-group h4{margin:3px 0;font:700 15px/1.3 system-ui,sans-serif;color:inherit}.board-friend-group{margin-top:12px}
+html[data-theme=dark] body.app-body #main .board-campfire .board-member-directory{background:#2e4738;color:#edf4e6;border-color:#6c856d}html[data-theme=dark] body.app-body #main .board-campfire .board-member-search-row input{background:#253c30;color:#edf4e6;border-color:#789379}html[data-theme=dark] .board-member-card{background:#385342;border-color:#748e74}
+@media(max-width:540px){.board-directory-heading{gap:7px}.board-member-search-row{gap:6px}.board-member-search-row button{padding-inline:12px}.board-member-card{gap:6px}.board-member-card .board-author{flex-basis:100%}}

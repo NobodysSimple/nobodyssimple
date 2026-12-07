@@ -133,7 +133,8 @@ service cloud.firestore {
    allow create,update: if verified()&&own(uid)&&request.resource.data.keys().hasOnly(['at','objectId','containerId'])&&request.resource.data.at==request.time&&request.resource.data.objectId is string&&request.resource.data.containerId is string&&(
     (kind=='post'&&rated(kind,request.resource.data.objectId,'',60)&&getAfter(/databases/$(database)/documents/boardPosts/$(request.resource.data.objectId)).data.authorUid==uid&&getAfter(/databases/$(database)/documents/boardPosts/$(request.resource.data.objectId)).data.createdAt==request.time)
     ||(kind=='reply'&&rated(kind,request.resource.data.objectId,request.resource.data.containerId,20)&&getAfter(/databases/$(database)/documents/boardPosts/$(request.resource.data.containerId)/replies/$(request.resource.data.objectId)).data.authorUid==uid&&getAfter(/databases/$(database)/documents/boardPosts/$(request.resource.data.containerId)/replies/$(request.resource.data.objectId)).data.createdAt==request.time)
-    ||(kind=='message'&&rated(kind,request.resource.data.objectId,request.resource.data.containerId,3)&&getAfter(/databases/$(database)/documents/conversations/$(request.resource.data.containerId)/messages/$(request.resource.data.objectId)).data.authorUid==uid&&getAfter(/databases/$(database)/documents/conversations/$(request.resource.data.containerId)/messages/$(request.resource.data.objectId)).data.createdAt==request.time));
+    ||(kind=='message'&&rated(kind,request.resource.data.objectId,request.resource.data.containerId,3)&&getAfter(/databases/$(database)/documents/conversations/$(request.resource.data.containerId)/messages/$(request.resource.data.objectId)).data.authorUid==uid&&getAfter(/databases/$(database)/documents/conversations/$(request.resource.data.containerId)/messages/$(request.resource.data.objectId)).data.createdAt==request.time)
+    ||(kind=='friend'&&rated(kind,request.resource.data.objectId,'',15)&&getAfter(/databases/$(database)/documents/friendships/$(request.resource.data.objectId)).data.senderUid==uid&&getAfter(/databases/$(database)/documents/friendships/$(request.resource.data.objectId)).data.createdAt==request.time));
    allow delete: if cleanup(uid);
   }
   match /communityMembers/{uid}{
@@ -168,6 +169,36 @@ service cloud.firestore {
     allow create,update: if verified()&&own(uid)&&livePost(id)&&unblocked(uid,get(postPath(id)).data.authorUid)&&request.resource.data.keys().hasOnly(['authorUid','kind','updatedAt'])&&request.resource.data.authorUid==uid&&request.resource.data.kind in ['like','care','relate','thoughtful','thanks','celebrate']&&request.resource.data.updatedAt==request.time;
     allow delete: if (verified()&&own(uid))||cleanup(resource.data.authorUid)||parentCleanup(id);
    }
+  }
+  // Private mutual friendships. Only the recipient can accept a pending request.
+  function friendshipPath(id){return /databases/$(database)/documents/friendships/$(id);}
+  function friendParticipant(){return signed()&&request.auth.uid in resource.data.members;}
+  function friendRead(){return signed()&&((owner(request.auth.uid)&&unlocked(request.auth.uid))||cleanup(request.auth.uid));}
+  function validFriendCreate(id){
+   let d=request.resource.data;
+   let a=d.senderUid;
+   let b=d.recipientUid;
+   let forward=a+'~'+b;
+   let reverse=b+'~'+a;
+   return d.keys().hasOnly(['members','senderUid','recipientUid','status','createdAt','updatedAt'])
+    &&d.keys().hasAll(['members','senderUid','recipientUid','status','createdAt','updatedAt'])
+    &&a==request.auth.uid&&b is string&&b.matches('[A-Za-z0-9_-]{1,128}')&&a!=b
+    &&d.members is list&&d.members.size()==2&&a in d.members&&b in d.members
+    &&id==d.members[0]+'~'+d.members[1]&&(id==forward||id==reverse)
+    &&!existsAfter(friendshipPath(id==forward?reverse:forward))
+    &&exists(/databases/$(database)/documents/profiles/$(b))&&unblocked(a,b)
+    &&d.status=='pending'&&d.createdAt==request.time&&d.updatedAt==request.time&&rated('friend',id,'',15);
+  }
+  match /friendships/{id}{
+   allow get: if friendRead()&&(!exists(friendshipPath(id))||friendParticipant());
+   allow list: if friendRead()&&friendParticipant();
+   allow create: if verified()&&unlocked(request.auth.uid)&&validFriendCreate(id);
+   allow update: if verified()&&unlocked(request.auth.uid)&&friendParticipant()
+    &&resource.data.recipientUid==request.auth.uid&&resource.data.status=='pending'
+    &&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+    &&request.resource.data.status=='accepted'&&request.resource.data.updatedAt==request.time
+    &&unblocked(resource.data.senderUid,resource.data.recipientUid);
+   allow delete: if friendParticipant()&&(owner(request.auth.uid)||cleanup(request.auth.uid));
   }
   function threadPath(id){return /databases/$(database)/documents/conversations/$(id);}
   function inThread(id){return signed()&&request.auth.uid in get(threadPath(id)).data.members;}

@@ -1,9 +1,9 @@
 import {escapeHTML as esc} from './core.mjs';
 import {AVATARS} from './account-policy.mjs';
 import {createCommunityClient} from './community-data.mjs';
-import {LIMITS,REACTIONS,wordCount,communityError,MIME_TYPES,attachmentName} from './community-policy.mjs';
+import {LIMITS,REACTIONS,wordCount,communityError,MIME_TYPES,attachmentName,friendshipAction} from './community-policy.mjs';
 let config={},client,version=0,stops=[];
-export function configureCommunity(value){config=value;client=createCommunityClient(value.connection);}
+export function configureCommunity(value){config=value;client=createCommunityClient(value.connection);if(!directoryBound){directoryBound=true;document.addEventListener('click',directoryClick);document.addEventListener('keydown',directoryKey);}}
 export function cleanupCommunity(){version++;for(const stop of stops)stop();stops=[];}
 const begin=()=>{cleanupCommunity();return version;};
 const alive=v=>v===version;
@@ -12,6 +12,68 @@ const canWrite=()=>!!user()?.emailVerified;
 const date=value=>{const ms=value?.toMillis?.()||0;return ms?new Date(ms).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'Sending…';};
 const avatar=p=>`media/avatars/${AVATARS.includes(p?.avatarId)?p.avatarId:'base'}.png`;
 const author=p=>`<a class="board-author" href="#profile/${encodeURIComponent(p.authorUid||p.uid)}"><img src="${esc(avatar(p))}" alt="" width="44" height="44"><span><strong>${esc(p.nickname||p.full?.nickname||'Community member')}</strong>${p.handle?`<small>@${esc(p.handle)}</small>`:''}</span></a>`;
+let directoryBound=false;
+const safeMemberId=uid=>typeof uid==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(uid);
+function directoryMarkup(){
+ return '<section class="board-member-directory" aria-label="Find people"><div class="board-directory-heading"><div><p class="board-section-eyebrow">YOUR CONNECTIONS</p><h2>Find people</h2><p>Search by exact @username.</p></div>'+(canWrite()&&!client.state().locked?'<button type="button" class="chip" data-directory-friends aria-expanded="false">Friends &amp; requests</button>':'')+'</div><div class="board-member-search-row"><label>Username<input type="search" data-member-query placeholder="@username" maxlength="25" autocomplete="off" spellcheck="false"></label><button type="button" class="button" data-directory-search>Search</button></div><p data-directory-status role="status"></p><div data-directory-results></div><div data-friends-panel hidden><div class="board-directory-heading"><h3>Friends &amp; requests</h3><button type="button" class="chip" data-directory-refresh>Refresh</button></div><p role="status" data-friends-status></p><div data-friends-results></div></div></section>';
+}
+function friendActions(uid,record=null){
+ if(!canWrite()||client.state().locked||uid===user()?.uid||!safeMemberId(uid))return '';
+ const action=friendshipAction(record,user().uid),label={request:'Add friend',accept:'Accept request',cancel:'Cancel request',remove:'Remove friend'}[action];
+ return '<div class="board-friend-actions" data-friend-controls="'+esc(uid)+'"><button type="button" class="chip" data-friend-action="'+action+'" data-friend-uid="'+esc(uid)+'">'+label+'</button>'+(action==='accept'?'<button type="button" class="chip" data-friend-action="decline" data-friend-uid="'+esc(uid)+'">Decline</button>':'')+(action==='cancel'?'<small>Request sent</small>':action==='remove'?'<small>Friends</small>':'')+'<p role="status" data-friend-status></p></div>';
+}
+function personCard(p,record=null){
+ const uid=p.uid,display=p.full||p;if(!safeMemberId(uid))return '';
+ return '<article class="board-member-card">'+author({...display,uid})+'<div class="board-member-actions"><a class="chip" href="#profile/'+encodeURIComponent(uid)+'">View profile</a>'+(uid!==user()?.uid&&canWrite()&&!client.state().locked?'<a class="chip" href="#messages/'+encodeURIComponent(uid)+'">Message</a>':'')+'</div>'+friendActions(uid,record)+'</article>';
+}
+const sameSession=(node,uid)=>node.isConnected&&user()?.uid===uid;
+async function searchMember(section){
+ const input=section.querySelector('[data-member-query]'),status=section.querySelector('[data-directory-status]'),results=section.querySelector('[data-directory-results]'),button=section.querySelector('[data-directory-search]');
+ if(!user()){status.textContent='Sign in to search by username.';config.signIn();return;}
+ const owner=user().uid;status.textContent='Searching…';results.replaceChildren();button.disabled=true;
+ try{
+  const p=await client.findMember(input.value);if(!sameSession(section,owner))return;
+  if(!p){status.textContent='No searchable member found. Check the exact username.';return;}
+  let f=null;if(canWrite()&&!client.state().locked&&p.uid!==owner)try{f=await client.friendship(p.uid);}catch{}
+  if(sameSession(section,owner)){results.innerHTML=personCard(p,f);status.textContent='Member found.';}
+ }catch(e){if(sameSession(section,owner))status.textContent=communityError(e);}finally{if(sameSession(section,owner))button.disabled=false;}
+}
+async function refreshFriends(section){
+ const panel=section.querySelector('[data-friends-panel]'),status=section.querySelector('[data-friends-status]'),results=section.querySelector('[data-friends-results]');
+ if(!panel||panel.hidden||!canWrite()||client.state().locked)return;
+ const owner=user().uid,rev=String((Number(panel.dataset.revision)||0)+1);panel.dataset.revision=rev;
+ const current=()=>sameSession(panel,owner)&&panel.dataset.revision===rev&&!panel.hidden;
+ status.textContent='Opening your connections…';results.replaceChildren();
+ try{
+  const list=await client.friends();if(!current())return;
+  const people=await Promise.all(list.map(async f=>{const uid=f.members.find(x=>x!==owner);try{return {...await client.profile(uid),uid,record:f};}catch{return {uid,nickname:'Unavailable member',record:f};}}));
+  if(!current())return;
+  const groups=[['Incoming requests',p=>p.record.status==='pending'&&p.record.recipientUid===owner],['Sent requests',p=>p.record.status==='pending'&&p.record.senderUid===owner],['Friends',p=>p.record.status==='accepted']];
+  results.innerHTML=groups.map(([label,filter])=>{const items=people.filter(filter);return '<section class="board-friend-group"><h4>'+label+'</h4>'+(items.length?items.map(p=>personCard(p,p.record)).join(''):'<p class="fine">None yet.</p>')+'</section>';}).join('');
+  status.textContent=list.length>=100?'Showing up to 100 connections.':'';
+ }catch(e){if(current())status.textContent=e?.code==='permission-denied'?'Friendships need the updated Firebase rules. Search and messages remain available.':communityError(e);}
+}
+async function hydrateFriendControls(root,uid){
+ const node=root?.querySelector('[data-friend-controls]');if(!node||!canWrite()||client.state().locked||uid===user()?.uid)return;
+ const owner=user().uid;try{const f=await client.friendship(uid);if(sameSession(node,owner))node.outerHTML=friendActions(uid,f);}catch{}
+}
+async function directoryClick(event){
+ const b=event.target.closest('button[data-directory-search],button[data-directory-friends],button[data-directory-refresh],button[data-friend-action]');if(!b||b.disabled)return;
+ const section=b.closest('.board-member-directory');
+ if(b.hasAttribute('data-directory-search')){if(section)await searchMember(section);return;}
+ if(b.hasAttribute('data-directory-friends')){const panel=section.querySelector('[data-friends-panel]');panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)await refreshFriends(section);return;}
+ if(b.hasAttribute('data-directory-refresh')){await refreshFriends(section);return;}
+ const uid=b.dataset.friendUid,action=b.dataset.friendAction,controls=b.closest('[data-friend-controls]'),status=controls?.querySelector('[data-friend-status]');
+ if(!controls||!safeMemberId(uid)||!canWrite()||client.state().locked||uid===user().uid)return;
+ const owner=user().uid;if(['decline','cancel','remove'].includes(action)&&!confirm(action==='remove'?'Remove this friend?':'Cancel or decline this request?'))return;
+ controls.querySelectorAll('button').forEach(x=>x.disabled=true);status.textContent='Saving…';
+ try{
+  const f=await client.changeFriend(uid,action);if(!sameSession(controls,owner))return;
+  const page=controls.closest('.board-page');for(const el of page.querySelectorAll('[data-friend-controls]'))if(el.dataset.friendControls===uid)el.outerHTML=friendActions(uid,f);
+  const directory=page.querySelector('.board-member-directory');if(directory&&!directory.querySelector('[data-friends-panel]').hidden)await refreshFriends(directory);
+ }catch(e){if(sameSession(controls,owner)){status.textContent=e?.code==='permission-denied'?'Action not permitted. Check email verification, blocks and whether the Firebase rules have been updated.':communityError(e);controls.querySelectorAll('button').forEach(x=>x.disabled=false);}}
+}
+function directoryKey(event){if(event.key==='Enter'&&event.target.matches('[data-member-query]')){event.preventDefault();const section=event.target.closest('.board-member-directory');if(section&&!section.querySelector('[data-directory-search]').disabled)void searchMember(section);}}
 const shell=content=>{
  const messages=location.hash.startsWith('#messages'),heading=messages?'Private messages':'The community';
  const tagline=messages?'A little space to talk, one to one.':'Ask a question, share a thought or find someone who understands.';
@@ -25,7 +87,7 @@ const shell=content=>{
    <a class="button secondary ${messages?'is-active':''}" href="#messages" ${messages?'aria-current="page"':''}><span aria-hidden="true">✉</span> Messages</a>
    <a class="board-nav-privacy" href="#account/community">Privacy &amp; blocked accounts</a>
   </nav>
-  ${content}</div>`;
+  ${directoryMarkup()}${content}</div>`;
 };
 const boardTopics=[
  {id:'all',label:'All',icon:'✦',pattern:null},
@@ -218,13 +280,13 @@ async function renderPost(root,id,v){
  const form=root.querySelector('.board-reply-form');if(form){counter(form,'reply');form.onsubmit=e=>{e.preventDefault();run(form,async()=>{await client.reply(id,form.elements.body.value);form.reset();form.elements.body?.dispatchEvent(new Event('input',{bubbles:true}));form.querySelector('[role=status]').textContent='Comment posted.';await loadComments(true);});};}
  }catch(e){if(alive(v))root.innerHTML=shell(`<h2>This discussion could not be opened.</h2><p>${esc(communityError(e))}</p>`);}
 }
-export async function renderMemberProfile(root,uid){const v=begin();root.innerHTML=shell('<p>Opening profile…</p>');try{if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid))throw Error('This account is unavailable.');const p=await client.profile(uid);if(!alive(v))return;const display=p.full||p;root.innerHTML=shell(`<section class="board-profile"><img class="board-profile-avatar" src="${esc(avatar(display))}" alt="Chosen avatar"><h2>${esc(display.nickname||'Private or unavailable profile')}</h2>${display.handle?`<p>@${esc(display.handle)}</p>`:''}${p.full?`<p>${esc(p.full.pronouns||'')}</p><p>${esc(p.full.bio||'')}</p>`:'<p>This account has not shared a public bio.</p>'}${user()?.uid===uid?'<a class="button" href="#account/profile">Edit your profile</a>':`<div class="row"><a class="button" href="#messages/${encodeURIComponent(uid)}">Send a message →</a></div>${gate(true)}${canWrite()&&!client.state().locked?`<form class="board-flower-form"><label>Send a small nudge <select name="flowers">${[1,3,5,10,12].map(n=>`<option value="${n}">${n} flower${n===1?'':'s'}</option>`).join('')}</select></label><button class="button secondary">Send flowers 🌼</button><p class="fine">A symbolic gesture, with no payment.</p><p role="status"></p></form><button class="chip" data-board-block="${esc(uid)}">Block account</button>`:''}`}</section>`);bindGate(root,()=>renderMemberProfile(root,uid));blockButtons(root,()=>renderMemberProfile(root,uid));const f=root.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();run(f,async()=>{await client.send(uid,{flowerCount:f.elements.flowers.value});location.hash='#messages/'+encodeURIComponent(uid);});};}catch(e){if(alive(v))root.innerHTML=shell(`<p>${esc(communityError(e))}</p>`);}}
+export async function renderMemberProfile(root,uid){const v=begin();root.innerHTML=shell('<p>Opening profile…</p>');try{if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid))throw Error('This account is unavailable.');const p=await client.profile(uid);if(!alive(v))return;const display=p.full||p;root.innerHTML=shell(`<section class="board-profile"><img class="board-profile-avatar" src="${esc(avatar(display))}" alt="Chosen avatar"><h2>${esc(display.nickname||'Private or unavailable profile')}</h2>${display.handle?`<p>@${esc(display.handle)}</p>`:''}${p.full?`<p>${esc(p.full.pronouns||'')}</p><p>${esc(p.full.bio||'')}</p>`:'<p>This account has not shared a public bio.</p>'}${user()?.uid===uid?'<a class="button" href="#account/profile">Edit your profile</a>':`<div class="row"><a class="button" href="#messages/${encodeURIComponent(uid)}">Send a message →</a></div>${friendActions(uid)}${gate(true)}${canWrite()&&!client.state().locked?`<form class="board-flower-form"><label>Send a small nudge <select name="flowers">${[1,3,5,10,12].map(n=>`<option value="${n}">${n} flower${n===1?'':'s'}</option>`).join('')}</select></label><button class="button secondary">Send flowers 🌼</button><p class="fine">A symbolic gesture, with no payment.</p><p role="status"></p></form><button class="chip" data-board-block="${esc(uid)}">Block account</button>`:''}`}</section>`);void hydrateFriendControls(root.querySelector('.board-profile'),uid);bindGate(root,()=>renderMemberProfile(root,uid));blockButtons(root,()=>renderMemberProfile(root,uid));const f=root.querySelector('form');if(f)f.onsubmit=e=>{e.preventDefault();run(f,async()=>{await client.send(uid,{flowerCount:f.elements.flowers.value});location.hash='#messages/'+encodeURIComponent(uid);});};}catch(e){if(alive(v))root.innerHTML=shell(`<p>${esc(communityError(e))}</p>`);}}
 export async function renderMessages(root,to=''){
  const v=begin();const restricted=gate(true);if(!canWrite()||client.state().locked){root.innerHTML=shell(restricted);bindGate(root,()=>renderMessages(root,to));return;}
  if(to===user().uid){root.innerHTML=shell('<p>Choose another member to start a conversation.</p>');return;}
  root.innerHTML=shell(`<section class="board-private-intro"><span class="board-private-icon" aria-hidden="true">✉</span><div><p class="board-section-eyebrow">A QUIETER CORNER</p><h2>Messages that stay between you.</h2><p>Your conversations are private to participants, but not end-to-end encrypted. Reporting selected messages shares that text with moderators.</p></div></section><header class="board-toolbar"><h2>${to?'Your conversation':'Messages'}</h2>${to?'<a href="#messages">← All conversations</a>':''}</header>${to?`<div data-chat-person></div><div class="board-chat"><button class="chip" data-older-messages hidden>Load earlier messages</button><div data-chat-messages aria-live="polite"><p>Opening conversation…</p></div></div><form class="board-message-form"><label class="field">Your message<textarea name="body" maxlength="12000" rows="4" required></textarea></label><p class="fine" data-count></p><button class="button">Send message →</button><p role="status"></p></form><form class="board-flower-form"><label>A small nudge <select name="flowers">${[1,3,5,10,12].map(n=>`<option value="${n}">${n} flower${n===1?'':'s'}</option>`).join('')}</select></label><button class="button secondary">Send flowers 🌼</button><p role="status"></p></form>`:'<div data-inbox><p>Opening inbox…</p></div>'}<p role="status" data-message-status></p>`);
- try{if(!to){const peopleCache=new Map();stops.push(client.inbox(async rows=>{const people=await Promise.all(rows.map(t=>{const uid=t.members.find(uid=>uid!==user().uid);if(!peopleCache.has(uid))peopleCache.set(uid,client.profile(uid).catch(()=>({})));return peopleCache.get(uid);}));if(!alive(v))return;root.querySelector('[data-inbox]').innerHTML=rows.map((t,i)=>{const uid=t.members.find(uid=>uid!==user().uid),p=people[i];return `<a class="board-conversation" href="#messages/${encodeURIComponent(uid)}"><img src="${esc(avatar(p))}" alt=""><span><strong>${esc(p.nickname||p.full?.nickname||'Community member')}</strong><small>${esc(date(t.updatedAt))}</small></span><span>Open →</span></a>`;}).join('')||'<p>Your inbox is empty. Open a member’s profile to send a message or flowers.</p>';},e=>{if(alive(v))root.querySelector('[data-message-status]').textContent=communityError(e);}));return;}
- if(!/^[A-Za-z0-9_-]{1,128}$/.test(to))throw Error('This account is unavailable.');const p=await client.profile(to);if(!alive(v))return;root.querySelector('[data-chat-person]').innerHTML=`<div class="board-chat-person">${author({...p,uid:to})}<button class="chip" data-board-block="${esc(to)}">Block account</button></div>`;blockButtons(root,()=>renderMessages(root,to));let latest=[],older=[];
+ try{if(!to){const peopleCache=new Map();stops.push(client.inbox(async rows=>{const people=await Promise.all(rows.map(t=>{const uid=t.members.find(uid=>uid!==user().uid);if(!peopleCache.has(uid))peopleCache.set(uid,client.profile(uid).catch(()=>({})));return peopleCache.get(uid);}));if(!alive(v))return;root.querySelector('[data-inbox]').innerHTML=rows.map((t,i)=>{const uid=t.members.find(uid=>uid!==user().uid),p=people[i];return `<a class="board-conversation" href="#messages/${encodeURIComponent(uid)}"><img src="${esc(avatar(p))}" alt=""><span><strong>${esc(p.nickname||p.full?.nickname||'Community member')}</strong><small>${esc(date(t.updatedAt))}</small></span><span>Open →</span></a>`;}).join('')||'<p>Your inbox is empty. Find someone by username above to start a conversation.</p>';},e=>{if(alive(v))root.querySelector('[data-message-status]').textContent=communityError(e);}));return;}
+ if(!/^[A-Za-z0-9_-]{1,128}$/.test(to))throw Error('This account is unavailable.');const p=await client.profile(to);if(!alive(v))return;root.querySelector('[data-chat-person]').innerHTML=`<div class="board-chat-person">${author({...p,uid:to})}${friendActions(to)}<button class="chip" data-board-block="${esc(to)}">Block account</button></div>`;void hydrateFriendControls(root.querySelector('[data-chat-person]'),to);blockButtons(root,()=>renderMessages(root,to));let latest=[],older=[];
  const paint=()=>{const all=[...new Map([...older,...latest].map(m=>[m.id,m])).values()].sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));root.querySelector('[data-chat-messages]').innerHTML=all.map(m=>`<article class="board-message ${m.authorUid===user().uid?'mine':''}"><small>${m.authorUid===user().uid?'You':esc(p.nickname||p.full?.nickname||'Member')} · ${esc(date(m.createdAt))}</small>${m.kind==='flowers'?`<p class="board-flower-nudge">🌼 ${m.flowerCount} flower${m.flowerCount===1?'':'s'} for you</p>`:`<p class="board-body">${esc(m.body)}</p>`}${m.authorUid!==user().uid?`<button class="chip" data-report-message="${esc(m.id)}">Report</button>`:''}</article>`).join('')||'<p>No messages yet. Say hello when you are ready.</p>';root.querySelector('[data-older-messages]').hidden=latest.length<50&&older.length===0;root.querySelectorAll('[data-report-message]').forEach(b=>b.onclick=()=>{const m=all.find(m=>m.id===b.dataset.reportMessage);report({kind:'message',threadId:[user().uid,to].sort().join('~'),messageId:m.id,authorUid:m.authorUid},m.body).catch(e=>alert(communityError(e)));});};
  stops.push(client.messages(to,m=>{if(!alive(v))return;latest=m;paint();},e=>{if(alive(v))root.querySelector('[data-message-status]').textContent=communityError(e);}));
  root.querySelector('[data-older-messages]').onclick=async e=>{try{const cursor=older[0]?.cursor||latest[0]?.cursor;if(!cursor)return;const page=await client.earlierMessages(to,cursor);if(!alive(v))return;older=[...page,...older];paint();e.target.hidden=page.length<50;}catch(e){root.querySelector('[data-message-status]').textContent=communityError(e);}};

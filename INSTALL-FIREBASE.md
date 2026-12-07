@@ -51,3 +51,7 @@ These rules let a signed-in person read and write only their own saved-work reco
 - The JavaScript uses Firebase's official browser CDN modules. It does not need npm, a terminal, or a build step.
 - If sign-in says the domain is unauthorized, check that the address shown in your browser is included under Firebase Authentication's authorized domains.
 - If saved-work sync reports a permission error, check that the rules in Part 3 were published in the correct Firebase project.
+
+
+## Member search and mutual friendships
+Exact username search uses the existing signed-in nickname registry. Private bios stay private. Friend requests, acceptance, removal and private connection lists require the new Firestore rules. Deploy to your existing site Firebase project from the repository root: `firebase deploy --only firestore:rules`. GitHub Pages does not publish Firestore rules. No new composite indexes are required. Test with two verified accounts and a third unauthorized account. Blocking prevents new requests; export and deletion include friendships.
