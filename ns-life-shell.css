@@ -459,3 +459,14 @@ html[data-theme=dark] .life-gear-slot:has([data-life-gear=banner]){background:#3
 }
 @media(max-width:360px){.life-banner{padding-inline:6px}.life-banner .life-brand-portrait{width:36px;height:36px;flex-basis:36px}.life-banner .life-brand-power{font-size:9px}.life-banner .life-top-tabs a{font-size:9px;padding-inline:3px}.life-banner .life-header-actions{gap:3px}.life-banner .life-support{font-size:9px}}
 @media(forced-colors:active){.life-banner .life-top-tabs a[aria-current=page]{border:2px solid Highlight}.life-slot svg,.life-banner .life-brand-portrait{border:1px solid ButtonText}}
+
+/* Illustrated character collection */
+.life-sprite-picker{width:100%;max-width:400px;box-sizing:border-box;padding:10px;background:#fffaf0ed;border:1px solid #b8c9ac;border-radius:14px;color:#31573d;text-align:left}
+.life-sprite-picker h2{font:750 13px system-ui,sans-serif;margin:0 0 4px}.life-sprite-picker p{font:500 11px/1.4 system-ui,sans-serif;margin:0 0 8px}
+.life-sprite-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:6px;max-height:285px;overflow:auto;padding:3px;overscroll-behavior:contain}
+.life-sprite-grid button{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;padding:5px 3px;min-height:82px;border:1px solid #bdcbb0;background:#f4f4e7;color:#31573d;border-radius:9px;font:600 10px/1.2 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.life-sprite-grid button[aria-pressed=true]{border:2px solid #56814c;background:#dce9ce;box-shadow:inset 0 0 0 1px #fff9e3}
+.life-sprite-grid img{width:100%;height:62px;object-fit:contain}.life-custom-sprite-icon{display:grid;place-items:center;height:62px;font-size:30px}
+[data-life-sprite-host]{width:100%;min-width:0;z-index:2}.life-banner .life-brand-portrait .life-sprite-art{position:static;width:100%;height:100%;object-fit:contain}
+html[data-theme=dark] .life-sprite-picker{background:#304a38;color:#edf2e0;border-color:#75916e}html[data-theme=dark] .life-sprite-grid button{background:#3b5541;color:#edf2e0;border-color:#75916e}html[data-theme=dark] .life-sprite-grid button[aria-pressed=true]{background:#53764d;border-color:#b6d1a4}
+@media(max-width:600px){.life-sprite-picker{padding:6px}.life-sprite-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;gap:4px}.life-sprite-grid img,.life-custom-sprite-icon{height:44px}.life-sprite-grid button{font-size:9px;min-height:65px;padding:3px}.life-sprite-picker p{font-size:10px}}

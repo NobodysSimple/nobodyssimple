@@ -1,4 +1,8 @@
 // Cosmetic, device-local, account-separated choices. No clinical inference.
+const spriteLabel=id=>({"walzing":"Waltzing","appluading":"Applauding","ashame":"Ashamed","frollicking":"Frolicking","thinking2":"Thinking II","looking2":"Looking II","looking3":"Looking III","reading2":"Reading II","excited2":"Excited II","sit-looking":"Sitting and looking","yippie":"Yippee","base":"Classic Nobody"})[id]||id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+export const UPLOADED_SPRITES=["thinking2","tired","trumpet","waiting","walking","walzing","watering","waving","wow","yippie","affirmed","appluading","ashame","base","bowing","building","comparing","compass","confident","confused","crawling","dancing","drawing","engineering","excited","excited2","fighting","frollicking","gardening","glowing","hiking","huzzah","kissing","lighting","looking","looking2","looking3","lying","mapping","masking","meditating","miner","moon","noting","peeking","pointing","positing","predicting","prideful","radio","reading","reading2","resilient","sailor","shielding","sit-looking","sitting","smelting","solving","stacking","star","still","sulking","teaching","testing","thinking"];
+export const EXISTING_SPRITES=["base","building","checklist","compass","confused","drawing","friends","guide","helping","hiking","lantern","mapping","meditate","message","moon","plant","radio","reading","shield","sitting","solving","star","teaching","thinking","waiting","watering","wave","writing"];
+export const SPRITES=Object.freeze([{id:'custom',label:'Custom outfit'},...EXISTING_SPRITES.map(id=>({id:'built-'+id,label:spriteLabel(id),src:'ns-character-'+id+'.webp'})),...UPLOADED_SPRITES.map(id=>({id:'pack-'+id,label:spriteLabel(id),src:'character-sprites/'+id+'.png'}))]);
 export const OPTIONS=Object.freeze({
  hat:[['none','None'],['sunhat','Explorer hat'],['beanie','Beanie'],['flower','Flower']],
  scarf:[['none','None'],['sage','Sage scarf'],['ochre','Golden scarf'],['rose','Rose scarf']],
@@ -8,9 +12,10 @@ export const OPTIONS=Object.freeze({
  accessory:[['none','None'],['book','Notepad'],['lantern','Lantern'],['sprout','Little sprout']],
  pose:[['standing','Standing'],['wave','Waving'],['sitting','Sitting']],
  scene:[['countryside','Countryside'],['meadow','Meadow'],['paper','Quiet paper']],
+ sprite:SPRITES.map(s=>[s.id,s.label]),
  banner:[['linen','Soft linen'],['botanical','Botanical vines'],['constellations','Constellations'],['waves','Japanese waves'],['mountains','Mountain ridges'],['quilt','Patchwork quilt'],['sunrise','Golden sunrise'],['ink','Night garden']]
 });
-export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background',banner:'Banner pattern'};
+export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background',banner:'Banner pattern',sprite:'Character sprite'};
 export const DEFAULT_APPEARANCE=Object.freeze(Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v[0][0]])));
 export function cleanAppearance(value){return Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v.some(([id])=>id===value?.[k])?value[k]:v[0][0]]));}
 const key=uid=>'ns-life-cosmetics-v1:'+encodeURIComponent(uid||'guest');
@@ -20,7 +25,8 @@ export function appearanceFields(keys,value){return keys.map(k=>'<label class="l
 const cream='#fbf2df',ink='#292a23',palette={sage:'#8ca77b',ochre:'#dfb76a',rose:'#cd9383',tan:'#b99161',green:'#73936c',brown:'#a47b51'};
 export function avatarMarkup(value){
  const g=cleanAppearance(value);
- if(Object.keys(g).filter(k=>k!=='scene'&&k!=='banner').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp" alt="Your Nobody character" width="240" height="300">';
+ const sprite=SPRITES.find(s=>s.id===g.sprite);if(sprite?.src)return '<img class="life-avatar-art life-sprite-art" src="'+sprite.src+'" alt="'+sprite.label+'" width="240" height="300">';
+ if(Object.keys(g).filter(k=>k!=='scene'&&k!=='banner'&&k!=='sprite').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp" alt="Your Nobody character" width="240" height="300">';
  // The same rounded, black-outlined Nobody silhouette, with independent cosmetic layers.
  const sit=g.pose==='sitting',wave=g.pose==='wave',lower=sit?'M91 177Q67 191 51 213Q40 232 65 236L108 232Q120 230 125 216Q130 230 142 232L185 236Q210 232 199 213Q183 191 159 177Z':'M91 174L85 236Q82 251 101 253Q117 255 119 241L125 218L131 241Q133 255 149 253Q168 251 165 236L159 174Z';
  const armLeft=wave?'M96 143Q77 142 66 121L58 97Q54 88 46 94Q40 99 44 115L51 143Q60 167 80 174L96 164Z':'M97 145Q70 155 65 187Q62 203 72 204Q83 205 87 187L102 164Z';
@@ -36,3 +42,10 @@ export function avatarMarkup(value){
 export function portraitMarkup(value){
  return avatarMarkup(value).replace('viewBox="0 0 250 285"','viewBox="36 5 178 178"').replace(/role="img" aria-label="Your customised Nobody character"/,'aria-hidden="true" focusable="false"').replace('alt="Your Nobody character"','alt=""');
 }
+
+export function spritePickerMarkup(value,packReady=false){
+ const chosen=cleanAppearance(value).sprite;
+ const available=SPRITES.filter(s=>s.id==='custom'||s.id.startsWith('built-')||(packReady&&s.id.startsWith('pack-')));
+ return '<section class="life-sprite-picker" aria-label="Choose your character"><h2>Character collection</h2><p>Choose a complete illustrated character, or keep your custom outfit.</p><div class="life-sprite-grid">'+available.map(s=>'<button type="button" data-life-sprite="'+s.id+'" aria-pressed="'+String(chosen===s.id)+'">'+(s.src?'<img src="'+s.src+'" loading="lazy" alt="" width="80" height="90">':'<span class="life-custom-sprite-icon" aria-hidden="true">✧</span>')+'<span>'+s.label+'</span></button>').join('')+'</div></section>';
+}
+export async function spritePackReady(){try{const response=await fetch('character-sprites/manifest.json',{cache:'no-cache'});if(!response.ok)return false;const ids=await response.json();return Array.isArray(ids)&&UPLOADED_SPRITES.every(id=>ids.includes(id));}catch{return false;}}
