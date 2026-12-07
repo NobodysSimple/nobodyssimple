@@ -1,5 +1,5 @@
 /**
- * Task-first Lifestyle workspace. Forms and persistence remain in lifestyle.mjs.
+ * Task-first Work workspace. Forms and persistence remain in lifestyle.mjs.
  * The unified Daily Check-in is global; reminders stay local to this view.
  */
 import {updateDailyCheckinButtons} from './ns-daily-checkin.mjs';

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('Home is uncluttered and Lifestyle gets a dedicated mobile bottom button',async({page})=>{
+test('Home is uncluttered and Work gets a dedicated mobile bottom button',async({page})=>{
  await page.goto('/index.html#home');
  await expect(page.locator('.ns-home-lifestyle')).toHaveCount(0);
  await expect(page.locator('.app-bottom-nav a')).toHaveCount(4);
@@ -9,7 +9,7 @@ test('Home is uncluttered and Lifestyle gets a dedicated mobile bottom button',a
  await expect(page.locator('.app-nav-primary a[href="#lifestyle"]')).toHaveCount(1);
 });
 
-test('Lifestyle keeps daily essentials on screen without tab switching or hidden forms',async({page})=>{
+test('Work keeps daily essentials on screen without tab switching or hidden forms',async({page})=>{
  await page.goto('/index.html#lifestyle');
  await expect(page.locator('#lifestyle-deed-title')).toBeVisible();
  const flow=page.locator('.life-dashboard-flow');
@@ -30,7 +30,7 @@ test('Lifestyle keeps daily essentials on screen without tab switching or hidden
  expect(audit.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
 });
 
-test('SimplyFocus switches inside Lifestyle without a standalone page and cleans up active timers',async({page})=>{
+test('SimplyFocus switches inside Work without a standalone page and cleans up active timers',async({page})=>{
  await page.goto('/index.html#lifestyle');
  const daily=page.locator('[data-life-everyday]'),focus=page.locator('[data-life-focus-panel]');
  await expect(daily).toBeVisible();
@@ -58,7 +58,7 @@ test('SimplyFocus switches inside Lifestyle without a standalone page and cleans
 });
 
 
-test('Lifestyle tasks can move into SimplyFocus and return without data loss',async({page})=>{
+test('Work tasks can move into SimplyFocus and return without data loss',async({page})=>{
  await page.goto('/index.html#lifestyle');
  const title='Prepare reading for tomorrow';
  await page.locator('#lifestyle-task-title').fill(title);
@@ -68,7 +68,7 @@ test('Lifestyle tasks can move into SimplyFocus and return without data loss',as
  await task.locator('[data-to-focus]').click();
  await page.locator('[data-life-mode="focus"]').click();
  await expect(page.locator('#pomodoro-task-list .pomodoro-task').filter({hasText:title})).toBeVisible();
- await page.locator('.pomodoro-task').filter({hasText:title}).getByRole('button',{name:'Move to Lifestyle'}).click();
+ await page.locator('.pomodoro-task').filter({hasText:title}).getByRole('button',{name:'Move to Work'}).click();
  await page.locator('[data-life-mode="daily"]').click();
  await expect(page.locator('#lifestyle-task-list .lifestyle-task').filter({hasText:title})).toBeVisible();
 });
@@ -88,7 +88,7 @@ test('Everyday and SimplyFocus fit narrow and wide screens without horizontal pa
  }
 });
 
-test('Lifestyle essentials remain visible with compact controls, and no duplicate focus empty state',async({page})=>{
+test('Work essentials remain visible with compact controls, and no duplicate focus empty state',async({page})=>{
  await page.goto('/index.html#lifestyle');
  await expect(page.locator('.life-dashboard-flow > .lifestyle-card')).toHaveCount(5);
  await expect(page.locator('.lifestyle-tool-shelf')).toHaveCount(0);
@@ -135,7 +135,7 @@ test('existing uncategorised tasks can be sorted in place and stay classified af
  await page.locator('.life-quadrant--schedule [data-to-focus]').click();
  await page.locator('[data-life-mode="focus"]').click();
  await expect(page.locator('#pomodoro-task-list')).toContainText(name);
- await page.locator('.pomodoro-task').filter({hasText:name}).getByRole('button',{name:'Move to Lifestyle'}).click();
+ await page.locator('.pomodoro-task').filter({hasText:name}).getByRole('button',{name:'Move to Work'}).click();
  await page.locator('[data-life-mode="daily"]').click();
  await expect(page.locator('.life-quadrant--schedule')).toContainText(name);
 });

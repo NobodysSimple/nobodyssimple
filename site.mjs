@@ -1137,7 +1137,7 @@ function route() {
     "classic-home": "Original Home",
     triumphs: "Triumphs",
     grounding: "Sanctuary",
-    lifestyle: "Nobody’s Simple Lifestyle",
+    lifestyle: "Work",
     guide: "My Notepad",
     help: "Home",
     navigate: "Home",
@@ -1163,7 +1163,7 @@ function route() {
     "discussion-moderation": "Community moderation",
     maps: "My Maps",
     support: "Get help",
-    simplyfocus: "Lifestyle",
+    simplyfocus: "Work",
     "stim-space": "Stim Space",
     questionnaires: "Questionnaires",
     "big-five": "Questionnaires",
@@ -1188,7 +1188,7 @@ function route() {
       ? "Start here"
     : currentName === "problem" ? "Understand a problem"
     : currentName === "investigate" ? "Understand a problem"
-    : currentName === "lifestyle" ? "Your everyday life"
+    : currentName === "lifestyle" ? "Your work space"
     : currentName === "guide" ? "Your private notes"
     : ["tools", "tool", "play", "guided", "simplyfocus", "questionnaires", "big-five", "systems", "personality"].includes(currentName)
         ? "Explore"

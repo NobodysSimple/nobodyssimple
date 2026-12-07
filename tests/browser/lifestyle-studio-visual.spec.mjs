@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-test('Lifestyle Studio uses the new illustrated hero and preserved five actual everyday panels',async({page})=>{
+test('Work Studio uses the new illustrated hero and preserved five actual everyday panels',async({page})=>{
  await page.setViewportSize({width:1720,height:1000});
  await page.goto('/index.html#lifestyle');
  const root=page.locator('.life-unified');
@@ -78,7 +78,7 @@ test('Both modes fit narrow mobile screens without clipping the preserved contro
  dimensions=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
  expect(dimensions[1]).toBeLessThanOrEqual(dimensions[0]+3);
 });
-test('Original assets load and Lifestyle artwork stays exclusive to Lifestyle',async({page})=>{
+test('Original assets load and Work artwork stays exclusive to Work',async({page})=>{
  for(const path of ['studio-window.svg','studio-meadow.svg']){
   const res=await page.request.get('/lifestyle-art/'+path);
   expect(res.status(),path).toBe(200);
