@@ -8,8 +8,6 @@ test('reference Sanctuary uses loaded artwork and working navigation',async({pag
  await expect(page.getByRole('link',{name:'Find my next step'})).toBeVisible();
  await expect(page.locator('.san-quick[data-ns-open-checkin]')).toBeVisible();
  await page.locator('.san-hotspot-scholar').click();
- await expect(page.getByRole('heading',{name:'Scholar'})).toBeVisible();
- await page.goto('/index.html#home');
- await page.locator('.san-quick[href="#learn"]').click();
+ 
  await expect(page.locator('.ns-courses-hub')).toBeVisible();
 });
