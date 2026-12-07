@@ -5,7 +5,7 @@ export function skinColor(id){return SKIN_TONES.find(t=>t[0]===id)?.[2]||SKIN_TO
 const ramp=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
 const byte=v=>Math.round(Math.max(0,Math.min(255,v)));
-const isCandidate=(r,g,b,a)=>a>100&&r>=165&&g>=145&&b>=120&&r-g>=2&&r-g<=27&&g-b>=4&&g-b<=28&&r-b<=46;
+const isCandidate=(r,g,b,a)=>a>128&&r>=170&&g>=155&&b>=135&&r-g>=-4&&r-g<=28&&g-b>=-4&&g-b<=30&&r-b<=48;
 const matchingSkin=(r,g,b)=>ramp(1,5,r-g)*ramp(3,8,g-b)*(1-ramp(25,43,r-g))*(1-ramp(27,44,g-b));
 // Preserve distinct pale props: the white theatrical mask, sailor hat, compass face and book pages.
 function protectedComponent(sprite,c,w,h){
@@ -41,20 +41,20 @@ export function recolorPixels(data,w,h,tone,sprite=''){
   if(c.n<minArea||protectedComponent(sprite,c,w,h))continue;
   for(let k=0;k<len;k++)keep[queue[k]]=1;
  }
- // Recolour a one-pixel warm anti-aliased fringe without touching black contours.
+ // A distance-based matte handles mixed cream/ink edge pixels rather than leaving a white ring.
+ const radius=Math.max(3,Math.round(Math.max(w,h)*.016)),distance=new Float32Array(n);
+ for(let i=0;i<n;i++)distance[i]=keep[i]?0:1e6;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x)distance[i]=Math.min(distance[i],distance[i-1]+1);if(y){distance[i]=Math.min(distance[i],distance[i-w]+1);if(x)distance[i]=Math.min(distance[i],distance[i-w-1]+1.414);if(x+1<w)distance[i]=Math.min(distance[i],distance[i-w+1]+1.414);}}
+ for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x+1<w)distance[i]=Math.min(distance[i],distance[i+1]+1);if(y+1<h){distance[i]=Math.min(distance[i],distance[i+w]+1);if(x)distance[i]=Math.min(distance[i],distance[i+w-1]+1.414);if(x+1<w)distance[i]=Math.min(distance[i],distance[i+w+1]+1.414);}}
+ const ref=[249,239,225];
  for(let i=0;i<n;i++){
   const p=i*4,r=data[p],g=data[p+1],b=data[p+2],a=data[p+3];
   if(!a)continue;
-  let strength=keep[i]?1:0;
-  if(!strength&&mark[i]===0&&r>75&&g>65){
-   const x=i%w,y=Math.floor(i/w);
-   const adjacent=(x>0&&keep[i-1])||(x<w-1&&keep[i+1])||(y>0&&keep[i-w])||(y<h-1&&keep[i+w]);
-   if(adjacent)strength=matchingSkin(r,g,b)*ramp(75,175,r);
-  }
+  const lum=.299*r+.587*g+.114*b,chroma=Math.max(r,g,b)-Math.min(r,g,b);
+  // Protected pale components retain their original colour, even when adjacent to skin.
+  const strength=keep[i]?1:mark[i]===2?0:distance[i]<=radius?ramp(19,240,lum)*(1-ramp(36,64,chroma))*ramp(0,120,a):0;
   if(!strength)continue;
-  // Preserve local lightness and subtle colour variation instead of flattening the artwork.
-  const lum=(r*.3+g*.59+b*.11),delta=(lum-241)*.72;
-  for(let k=0;k<3;k++){const source=data[p+k],value=target[k]+delta;data[p+k]=byte(source+(value-source)*strength);}
+  for(let k=0;k<3;k++)data[p+k]=byte(data[p+k]+strength*(target[k]-ref[k]));
  }
  return data;
 }

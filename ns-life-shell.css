@@ -483,3 +483,5 @@ html[data-theme=dark] .life-sprite-picker{background:#304a38;color:#edf2e0;borde
 html[data-theme=dark] .life-skin-picker{background:#304a38;color:#edf2e0;border-color:#75916e}
 html[data-theme=dark] .life-skin-swatch[aria-pressed=true]{background:#55724d;border-color:#c4dcaf}
 @media(max-width:600px){.life-skin-picker{padding:6px}.life-skin-swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.life-skin-swatch{min-height:37px;padding:2px}.life-skin-swatch span{width:25px;height:25px}.life-skin-picker p{font-size:10px}}
+
+.life-gear-status{padding:9px 11px;border-radius:9px;background:#f8f4e6;color:#35563e;font:600 11px/1.4 system-ui,sans-serif;margin:0 0 8px}.life-gear-slot select:disabled{opacity:.65;cursor:not-allowed}.life-gear-slot option:disabled{color:#888}html[data-theme=dark] .life-gear-status{background:#304a38;color:#edf2e0}.life-banner .life-brand-portrait .life-sprite-art{position:static;object-fit:contain;width:100%;height:100%}

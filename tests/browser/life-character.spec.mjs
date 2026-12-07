@@ -81,8 +81,8 @@ test('profile banner previews and saves cosmetic patterns; settings and navigati
  await page.goto('/index.html#home');const banner=page.locator('.life-banner');
  await expect(banner.locator('.life-brand-portrait')).toBeVisible();await expect(banner.locator('[data-life-banner-level]')).toContainText('Power level');
  await page.getByRole('button',{name:'Customise',exact:true}).click();await page.locator('[data-life-gear="banner"]').selectOption('waves');
- await expect(banner).toHaveAttribute('data-life-banner','waves');await page.locator('[data-life-gear="hat"]').selectOption('beanie');await expect(banner.locator('.life-brand-portrait svg')).toBeVisible();
- await page.getByRole('button',{name:'Save appearance'}).click();await page.reload();await expect(banner).toHaveAttribute('data-life-banner','waves');await expect(banner.locator('.life-brand-portrait svg')).toBeVisible();
+ await expect(banner).toHaveAttribute('data-life-banner','waves');await page.locator('[data-life-gear="hat"]').selectOption('beanie');await expect(banner.locator('.life-brand-portrait img')).toBeVisible();
+ await page.getByRole('button',{name:'Save appearance'}).click();await page.reload();await expect(banner).toHaveAttribute('data-life-banner','waves');await expect(banner.locator('.life-brand-portrait img')).toBeVisible();
  await banner.getByLabel('More places').click();await expect(banner.locator('.life-more nav')).toBeVisible();for(const href of ['#questionnaires','#account/maps','#classic-home'])await expect(banner.locator('.life-more a[href="'+href+'"]')).toHaveCount(0);
  await banner.getByLabel('Settings',{exact:true}).click();await expect(banner.locator('.life-settings nav')).toBeVisible();await expect(banner.locator('.life-more nav')).toBeHidden();
  await page.keyboard.press('Escape');await expect(banner.locator('.life-settings nav')).toBeHidden();
