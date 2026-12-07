@@ -1,4 +1,5 @@
 import {escapeHTML as esc} from './core.mjs';
+import {sanctuaryMarkup} from './explorer-sanctuary.mjs';
 import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
 import {offerFieldGuideDraft} from './ns-field-guide-workspace-ui.mjs';
 import {DOMAINS,RESIDENTS,inventoryItems,searchableItems,findItems} from './explorer-catalog.mjs';
@@ -38,13 +39,12 @@ export function renderExplorerScreen(root,name,parts,ctx){
  const status=(text)=>{const el=root.querySelector('[data-ex-status]');if(el)el.textContent=text;};
  const safe=(fn)=>{try{fn();}catch(err){status('Could not save or open your private work. Nothing was overwritten. Check Account.');}};
  function home(){
-  let resume='';
-  if(!account().locked)try{const s=privateRead(),p=pathBy(s.formulation.path);if(p&&!s.formulation.safety)resume=card('<div class="ex-row">'+img('hiking')+'<div><small>YOUR JOURNEY</small><h2>'+e(campaignTitle(s.formulation.goal))+'</h2><p>'+e(p.title)+'</p></div></div>'+link('#journey/mission/'+p.id,'Continue my journey','ex-primary'));}catch{}
-  frame(head('Sanctuary','There is more to discover.')+card('<h2>What would help today?</h2>'+link('#navigate','Find my next step →','ex-primary')+'<div class="ex-actions"><button type="button" class="ex-secondary" data-ns-open-checkin>Daily check-in</button>'+(!resume?link('#journey','Start exploring','ex-secondary'):'')+'</div>')+
-   '<section class="ex-scene" aria-label="Sanctuary residents"><div class="ex-village-grid">'+RESIDENTS.slice(0,5).map(r=>'<a href="#explorer/resident/'+r[0]+'" class="ex-hotspot ex-resident-'+r[0]+'">'+img(r[3])+'<strong>'+e(r[1])+'</strong><small>'+e(r[2])+'</small></a>').join('')+'<a href="#world/atlas" class="ex-hotspot ex-board"><span aria-hidden="true">▤</span><strong>Noticeboard</strong><small>World & blogs</small></a></div></section>'+
-   resume+card('<details><summary><strong>All places</strong></summary><div class="ex-place-grid">'+RESIDENTS.map(r=>link(r[0]==='noticeboard'?'#world/atlas':'#explorer/resident/'+r[0],r[2],'ex-secondary')).join('')+'</div></details>')+
-   card('<h2>Quick access</h2><div data-ns-quick-tools-home></div><div class="ex-actions">'+link('#inventory/tools','All tools')+link('#guide','Field Guide')+link('#account','Account')+'</div>')+
-   '<p class="ex-foot">'+link('#classic-home','Previous Home layout & project updates')+'</p>');
+  let resume=null;
+  if(!account().locked)try{
+   const s=privateRead(),p=pathBy(s.formulation.path);
+   if(p&&!s.formulation.safety)resume={title:campaignTitle(s.formulation.goal),href:'#journey/mission/'+p.id,completed:chapterStates(s,p.id).filter(Boolean).length};
+  }catch{}
+  frame('<div class="ex-sanctuary">'+sanctuaryMarkup({resume,locked:account().locked})+'</div>');
   ctx.mountQuickToolsHome(root,ctx.accountState,{maxPins:4,collapseRecents:true});ctx.updateDailyCheckinButtons();
  }
  function explorer(){
