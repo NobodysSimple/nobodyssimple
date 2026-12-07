@@ -172,3 +172,29 @@ body.app-body.ns-shell-v1 #main .ns-reading-page .ns-theory-branch>p{font:500 12
 body.app-body.ns-shell-v1 #main .ns-reading-page .ns-theory-note{font-size:13px;line-height:1.65;color:var(--theory-muted);border-left:2px solid var(--theory-line);padding-left:12px}
 html[data-theme=dark] .ns-theory-section{--theory-ink:#e4eddf;--theory-paper:#263c2e;--theory-node:#354d39;--theory-line:#647d61;--theory-muted:#c6d8bf}
 @media(max-width:500px){.ns-theory-fork{grid-template-columns:1fr}.ns-theory-integrated .ns-theory-fork::before,.ns-theory-integrated .ns-theory-fork::after,.ns-theory-integrated .ns-theory-branch::before{display:none}.ns-theory-diagram{padding:10px}.ns-theory-model{padding:14px 0 20px}}
+
+/* Lesson-specific perspectives. Native buttons and headings retain keyboard and screen-reader access. */
+.ns-reputation-perspectives{--rp-ink:#294b37;--rp-muted:#536e58;--rp-paper:#fffaf0;--rp-soft:#edf2e5;--rp-line:#cbd8c3;--rp-green:#527e55}
+body.app-body #main .ns-reputation-perspectives [hidden]{display:none!important}
+.ns-perspective-picker{padding:clamp(15px,3vw,26px);margin:0 0 18px;background:var(--rp-paper);border:1px solid var(--rp-line);border-radius:16px;color:var(--rp-ink)}
+.ns-perspective-picker h2{margin:4px 0 14px!important;font-size:clamp(20px,3vw,28px)!important}
+.ns-perspective-kicker{font:700 11px/1.4 system-ui,sans-serif!important;letter-spacing:.09em;color:var(--rp-muted);margin:0 0 7px!important}
+.ns-perspective-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ns-perspective-options button{display:grid;gap:5px;text-align:left;padding:13px 14px;min-height:74px;cursor:pointer;border:1px solid var(--rp-line);border-radius:11px;background:var(--rp-paper);color:var(--rp-ink);font:inherit}
+.ns-perspective-options button[aria-pressed=true]{background:var(--rp-soft);border:2px solid var(--rp-green);padding:12px 13px}
+.ns-perspective-options button strong{font-size:15px}.ns-perspective-options button span{font-size:12px;line-height:1.4;color:var(--rp-muted)}
+.ns-perspective-options button:focus-visible,.ns-perspective-research summary:focus-visible{outline:3px solid #b88745;outline-offset:2px}
+.ns-perspective-picker>p:last-of-type{margin:8px 0 0!important;color:var(--rp-muted);font-size:12px}
+.ns-perspective-safety{border:1px solid var(--rp-line);background:var(--rp-paper);border-radius:12px;padding:15px;margin:12px 0 20px;color:var(--rp-ink)}
+.ns-perspective-safety p{margin:6px 0!important}.ns-perspective-safety a{color:inherit;text-decoration:underline}
+.ns-perspective-tool{border:1px solid var(--rp-line);background:var(--rp-paper);border-radius:14px;padding:clamp(14px,2.5vw,24px);margin:16px 0;color:var(--rp-ink)}
+.ns-perspective-tool h3{margin:0 0 14px!important;font-size:clamp(20px,2.6vw,26px)!important}
+.ns-perspective-tool h4{margin:15px 0 5px;font-size:14px;font-weight:700}.ns-perspective-tool ol{padding-left:22px;display:grid;gap:8px}.ns-perspective-tool li{padding-left:3px;line-height:1.6}
+.ns-perspective-example{background:var(--rp-soft);border-left:3px solid var(--rp-green);padding:12px;border-radius:8px;margin-top:16px}
+.ns-perspective-example p{margin:5px 0 0!important}
+.ns-perspective-evidence{border-top:1px solid var(--rp-line);margin-top:16px;padding-top:6px;color:var(--rp-muted)}
+.ns-perspective-evidence p{font-size:14px!important;line-height:1.65!important}
+.ns-perspective-research{padding:13px;border:1px solid var(--rp-line);background:var(--rp-soft);border-radius:10px;margin-top:15px;color:var(--rp-ink)}
+.ns-perspective-research summary{min-height:44px;cursor:pointer;font-weight:650}
+html[data-theme=dark] .ns-reputation-perspectives{--rp-ink:#e4eddf;--rp-muted:#c6d8bf;--rp-paper:#263c2e;--rp-soft:#354d39;--rp-line:#647d61;--rp-green:#96bc8e}
+@media(max-width:560px){.ns-perspective-options{grid-template-columns:1fr}.ns-perspective-tool{padding:13px}.ns-perspective-picker{padding:13px}}

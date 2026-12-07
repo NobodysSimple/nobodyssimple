@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('opening lesson switches all content without losing private drafts or changing completion',async({page})=>{
+ await page.goto('/index.html#learn/course/narcissism');
+ await page.locator('.ns-learn-detail-start').click();
+ const picker=page.locator('.ns-perspective-picker');
+ await expect(picker).toBeVisible({timeout:25000});
+ const actor=page.locator('[data-reputation-view=actor]'),receiver=page.locator('[data-reputation-view=receiver]');
+ await expect(receiver).toBeVisible();await expect(actor).toBeHidden();
+ await receiver.locator('textarea').first().fill('My private note');
+ await picker.locator('[data-reputation-role=actor]').click();
+ await expect(actor).toBeVisible();await expect(receiver).toBeHidden();
+ await expect(actor.getByRole('heading',{name:'6. What to do: clinical tools'})).toBeVisible();
+ await actor.locator('textarea').first().fill('Another private note');
+ await picker.locator('[data-reputation-role=receiver]').click();
+ await expect(receiver.locator('textarea').first()).toHaveValue('My private note');
+ await receiver.locator('[data-homework-reset]').click();
+ await picker.locator('[data-reputation-role=actor]').click();
+ await expect(actor.locator('textarea').first()).toHaveValue('Another private note');
+ await expect(page.locator('[data-reading-done]')).toHaveCount(1);
+ await page.reload();await expect(receiver.locator('textarea').first()).toHaveValue('');
+});

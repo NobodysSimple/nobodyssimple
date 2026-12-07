@@ -1,6 +1,7 @@
 // Long-form reading pages. No score, no mandatory tasks, no stored personal answers.
 import {narcissismDepth,literature} from './learn-content/narcissism-depth.mjs';
 import {reputationRepairModels} from './learn-content/reputation-repair-models.mjs';
+import {reputationPerspectiveMarkup,attachReputationPerspectives} from './ns-reputation-perspectives.mjs';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p=x=>'<p>'+esc(x)+'</p>';
 const label=x=>'<p class="ns-courses-kicker">'+esc(x)+'</p>';
@@ -16,6 +17,7 @@ export function reputationTheoryMarkup(){
 export function depthForLesson(lesson){return narcissismDepth[lesson.atlasRecord?.id]||null;}
 export function depthReadingMarkup(lesson,guide,avatar){
  const d=depthForLesson(lesson);if(!d)return null;
+ if(lesson.atlasRecord?.id==='01-022')return reputationPerspectiveMarkup(d,guide,avatar,reputationTheoryMarkup());
  const name='Lyra';
  const bubble=(turn,inner)=>{const [speaker,body]=turn;const main=inner||speaker===name;return '<li class="ns-reading-bubble'+(!inner&&!main?' is-other':'')+'"><div class="ns-reading-speaker-meta">'+avatar(main?'companion':'other',guide)+'<span class="ns-reading-speaker">'+esc(inner?name+' · '+speaker:speaker)+'</span></div>'+p(body)+'</li>';};
  const thread=(turns,inner=false)=>'<ol class="ns-reading-thread ns-reading-thread--'+(inner?'thoughts':'messages')+'" aria-label="'+(inner?'Inner dialogue':'Text messages')+'">'+turns.map(t=>bubble(t,inner)).join('')+'</ol>';
@@ -38,6 +40,6 @@ export function depthReadingMarkup(lesson,guide,avatar){
  exercise+'</article></div>';
 }
 export function attachDepthHomework(root){
- const hw=root.querySelector('[data-learn-homework]');if(!hw)return;
- hw.querySelector('[data-homework-reset]').addEventListener('click',()=>{for(const x of hw.querySelectorAll('textarea'))x.value='';hw.querySelector('[data-homework-status]').textContent='Answers cleared.';});
+ attachReputationPerspectives(root);
+ for(const hw of root.querySelectorAll('[data-learn-homework]'))hw.querySelector('[data-homework-reset]').addEventListener('click',()=>{for(const x of hw.querySelectorAll('textarea'))x.value='';hw.querySelector('[data-homework-status]').textContent='Answers cleared.';});
 }
