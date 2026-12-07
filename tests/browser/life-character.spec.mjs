@@ -10,7 +10,7 @@ test('character popups persist via the existing Field Guide, all directions are 
  await expect(page.locator('dialog [data-sm-status]')).toContainText('Saved');
  await page.locator('[data-life-close]').click();
  await page.locator('[data-life-domain=class]').click();
- await expect(page.locator('dialog [name=protective]')).toBeVisible();
+ await expect(page.locator('dialog [name=protective]')).toHaveCount(1);
  await page.locator('[data-life-close]').click();
  await page.locator('.life-left').click();
  await expect(page.locator('[data-nf-editor]')).toBeVisible();

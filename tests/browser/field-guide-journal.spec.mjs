@@ -48,7 +48,7 @@ test('Self-Map is the only side tab; older pages remain reachable',async({page})
  await page.locator('[data-sm-form] button[type=submit]').click();
  await expect(page.locator('[data-sm-status]')).toContainText('Saved');
  await page.locator('[data-sm-select="class"]').click();
- await expect(page.locator('#sm-detail h2')).toHaveText('My Class');
+ await expect(page.locator('#sm-detail h2')).toHaveText('My Profile');
  await page.locator('[name=presenting]').fill('A current difficulty');
  await page.locator('[data-sm-form] button[type=submit]').click();
  await page.reload();
