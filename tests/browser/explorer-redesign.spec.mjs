@@ -6,6 +6,7 @@ test('guest can choose a path, skip a mission and retain an honest skill status'
  await expect(page.locator('.ex-domain')).toHaveCount(10);
  await page.locator('main a[href="#explorer/class"]').click();
  await page.locator('select[name="goal"]').selectOption('action');
+ await page.locator('[data-ref-personalise] > summary').click();
  await page.locator('input[name="factor"][value="load"]').check();
  await page.locator('[data-ex-preview]').click();
  await page.locator('input[name="path"][value="first-step"]').check();

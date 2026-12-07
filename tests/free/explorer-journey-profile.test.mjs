@@ -12,3 +12,5 @@ test('gear whitelisted and discoveries read without writes',()=>{assert.equal(cl
 test('skip is not practice',()=>{const s=blankExplorer();s.history.push({path:'observation',event:'skip'});assert.equal(chapterStates(s,'observation')[3],false);});
 
 test('formulation links remain user-defined and invalid self-links are rejected',()=>{assert.equal(normaliseConnections([{from:'presenting',to:'protective',kind:'possible',context:'Context'},{from:'presenting',to:'presenting',kind:'observed'}]).length,1);});
+
+test('recorded stages require their own events, not inferred completion',()=>{const s=blankExplorer();s.formulation.path='observation';s.missions.observation='reviewed';s.history.push({path:'observation',event:'skip'},{path:'observation',event:'review'});assert.deepEqual(chapterStates(s,'observation'),[true,false,false,false,false]);s.history.push({path:'observation',event:'prepare'},{path:'observation',event:'attempt'});assert.deepEqual(chapterStates(s,'observation'),[true,false,true,true,false]);});

@@ -54,3 +54,13 @@
 @media(min-width:901px){.ex-page:has(>.ref-page){margin-block:18px;padding:0 22px 22px}.ref-header-actions,.ref-utilities{display:none}.ref-profile-scene{max-width:760px;margin-inline:auto}.ref-card{padding:24px}.ref-card p,.ref-card li{font-size:20px}.ref-domain strong{font-size:clamp(15px,2vw,26px)}}
 html[data-theme=dark] .ex-page:has(>.ref-page){background:linear-gradient(#1b3333,#273e32)}html[data-theme=dark] .ref-page{--ref-paper:#20382d;--ref-ink:#edf5e9;--ref-sage:#2b4939;--ref-line:#4c6856;--ref-muted:#cfddd1}html[data-theme=dark] .ref-kicker{color:#e2c894}html[data-theme=dark] .ref-factor,html[data-theme=dark] .ref-two-links a,html[data-theme=dark] .ref-switch{background:#2b4939}html[data-theme=dark] .ref-page .ref-domain[aria-pressed=true]{background:#3b6e4d}html[data-theme=dark] .ref-art{mix-blend-mode:normal}html[data-theme=dark] .ref-stage-label{color:#134b38}html[data-theme=dark] body.app-body:has(#main .ref-page) #main{background:#1b3333}html[data-theme=dark] body.app-body:has(#main .ref-page) .app-bottom-nav{background:#20382d}html[data-theme=dark] body.app-body:has(#main .ref-page) .app-bottom-nav a{color:#edf5e9}
 @media(forced-colors:active){.ref-domain,.ref-card,.ref-round,.ref-switch>*{border:1px solid ButtonText}.ref-page .ref-domain[aria-pressed=true]{outline:3px solid Highlight}}
+
+/* Preserve touch targets without overlapping domain rows. */
+.ref-page .ref-domain{min-height:44px;font-size:clamp(12px,3vw,27px)}
+@media(max-width:350px){.ref-profile-scene{min-height:305px}.ref-page .ref-domain{font-size:11px}.ref-domain .ref-art{min-width:16px}}
+.ref-domain .ref-art{border-radius:999px}
+.ref-header-actions a:hover,.ref-two-links a:hover,.ref-primary:hover,.san-help-primary:hover{filter:brightness(.96)}
+.ref-factor:focus-within{border-color:#9db395}
+.ref-avatar-hit:focus-visible{background:#f8f4e520}
+@media(max-width:900px){.ref-utilities .ref-small-link,.san-utilities a{min-height:44px}}
+@media(min-width:901px){body.app-body:has(#main .ex-sanctuary) .san-heading-actions{display:none}body.app-body:has(#main .ex-sanctuary) .san-utilities{display:none}}
