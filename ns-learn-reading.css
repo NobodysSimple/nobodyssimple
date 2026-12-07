@@ -149,3 +149,26 @@ html[data-theme=dark] .ns-depth-evidence a{color:#cee3ca}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-homework{background:#304636;border-color:#536d55}
 html[data-theme=dark] body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-fields textarea{background:#203427;color:#e1edd9;border-color:#60765e}
 @media(max-width:640px){body.app-body.ns-shell-v1 #main .ns-reading-page .ns-depth-reading p{font-size:15px;line-height:1.75}.ns-depth-evidence{padding:13px}}
+
+/* Mechanism-led reading: native text diagrams remain legible on small screens. */
+.ns-theory-section{--theory-ink:#294b37;--theory-paper:#f8f8ef;--theory-node:#eaf0e2;--theory-line:#cddac7;--theory-muted:#4d6853}
+.ns-theory-model{padding:19px 0 24px;border-top:1px solid var(--theory-line);margin-top:20px}
+.ns-theory-model h3{margin:0 0 6px!important;font-size:clamp(20px,2.5vw,26px)!important;line-height:1.3}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-theory-model .ns-theory-name{font:650 13px/1.5 system-ui,sans-serif;color:var(--theory-muted);margin:0 0 15px}
+.ns-theory-diagram{margin:20px 0;padding:16px;background:var(--theory-paper);border:1px solid var(--theory-line);border-radius:13px;color:var(--theory-ink)}
+.ns-theory-diagram figcaption{font:650 13px/1.5 system-ui,sans-serif;margin-bottom:14px}
+.ns-theory-flow{display:grid;gap:23px;list-style:none;margin:0 auto;padding:0;max-width:500px}
+.ns-theory-flow li{position:relative;padding:10px 12px;text-align:center;font:500 13px/1.45 system-ui,sans-serif;border:1px solid var(--theory-line);background:var(--theory-node);border-radius:9px;overflow-wrap:anywhere}
+.ns-theory-flow li:not(:last-child)::after{content:"↓";position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);color:var(--theory-muted);font-size:17px}
+.ns-theory-fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;position:relative}
+.ns-theory-integrated .ns-theory-fork{padding-top:20px;margin-top:0}
+.ns-theory-integrated .ns-theory-fork::before{content:"";position:absolute;left:25%;right:25%;top:10px;border-top:1px solid var(--theory-muted)}
+.ns-theory-integrated .ns-theory-fork::after{content:"";position:absolute;left:50%;top:0;height:11px;border-left:1px solid var(--theory-muted)}
+.ns-theory-branch{min-width:0;border:1px solid var(--theory-line);border-radius:10px;padding:11px;position:relative}
+.ns-theory-integrated .ns-theory-branch::before{content:"";position:absolute;left:50%;top:-11px;height:10px;border-left:1px solid var(--theory-muted)}
+.ns-theory-branch h4{margin:0 0 10px;text-align:center;font:700 14px/1.3 system-ui,sans-serif;color:var(--theory-ink)}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-theory-branch>p{font:500 12px/1.5 system-ui,sans-serif;padding-top:9px;border-top:1px dashed var(--theory-line);margin:12px 0 0;color:var(--theory-muted)}
+.ns-theory-sources{display:grid;gap:7px;margin-top:10px}.ns-theory-sources a{color:var(--theory-ink);text-decoration:underline;font-size:13px;overflow-wrap:anywhere}
+body.app-body.ns-shell-v1 #main .ns-reading-page .ns-theory-note{font-size:13px;line-height:1.65;color:var(--theory-muted);border-left:2px solid var(--theory-line);padding-left:12px}
+html[data-theme=dark] .ns-theory-section{--theory-ink:#e4eddf;--theory-paper:#263c2e;--theory-node:#354d39;--theory-line:#647d61;--theory-muted:#c6d8bf}
+@media(max-width:500px){.ns-theory-fork{grid-template-columns:1fr}.ns-theory-integrated .ns-theory-fork::before,.ns-theory-integrated .ns-theory-fork::after,.ns-theory-integrated .ns-theory-branch::before{display:none}.ns-theory-diagram{padding:10px}.ns-theory-model{padding:14px 0 20px}}

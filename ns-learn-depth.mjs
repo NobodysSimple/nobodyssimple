@@ -1,10 +1,18 @@
 // Long-form reading pages. No score, no mandatory tasks, no stored personal answers.
 import {narcissismDepth,literature} from './learn-content/narcissism-depth.mjs';
+import {reputationRepairModels} from './learn-content/reputation-repair-models.mjs';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p=x=>'<p>'+esc(x)+'</p>';
 const label=x=>'<p class="ns-courses-kicker">'+esc(x)+'</p>';
 const section=(title,body,cls='')=>'<section class="ns-depth-section '+cls+'"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const headings=(items)=>items.map(([title,body])=>'<section><h3>'+esc(title)+'</h3>'+p(body)+'</section>').join('');
+const modelFlow=steps=>'<ol class="ns-theory-flow">'+steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>';
+const modelBranches=branches=>'<div class="ns-theory-fork">'+branches.map(b=>'<div class="ns-theory-branch"><h4>'+esc(b.label)+'</h4>'+modelFlow(b.steps)+(b.outcome?p(b.outcome):'')+'</div>').join('')+'</div>';
+export function reputationTheoryMarkup(){
+ const d=reputationRepairModels;
+ return p(d.intro)+d.models.map(m=>'<section class="ns-theory-model"><h3>'+esc(m.title)+'</h3><p class="ns-theory-name">'+esc(m.theory)+'</p>'+m.body.map(p).join('')+'<figure class="ns-theory-diagram"><figcaption>Applied to the birthday conversation</figcaption>'+(m.flow?modelFlow(m.flow):modelBranches(m.contrast))+'</figure><div class="ns-theory-sources">'+m.sources.map(([name,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join('')+'</div></section>').join('')+
+ '<section class="ns-theory-model ns-theory-integrated"><h3>'+esc(d.integrationTitle)+'</h3>'+p(d.integrationIntro)+'<figure class="ns-theory-diagram"><figcaption>A possible feedback loop, with an alternative route</figcaption>'+modelFlow([d.trigger,d.appraisal])+modelBranches(d.branches)+'</figure>'+p(d.integrationEnd)+'<p class="ns-theory-note">'+esc(d.note)+'</p></section>';
+}
 export function depthForLesson(lesson){return narcissismDepth[lesson.atlasRecord?.id]||null;}
 export function depthReadingMarkup(lesson,guide,avatar){
  const d=depthForLesson(lesson);if(!d)return null;
@@ -21,7 +29,7 @@ export function depthReadingMarkup(lesson,guide,avatar){
  '<section class="ns-reading-conversation">'+label('1 · THE CONVERSATION')+'<h2>A moment in Lyra’s life</h2>'+p(d.context)+thread(d.dialogue)+(d.thoughts?.length?'<h3>A little later, inside Lyra’s mind</h3>'+thread(d.thoughts,true):'')+'<p class="ns-reading-small">Fictional dialogue written to illustrate the psychological process.</p></section>'+
  '<article class="ns-reading-essay ns-depth-essay">'+section('2. The psychology behind the conversation',p(d.psychology))+
  section('3. Breaking down the conversation',moments+diagram)+
- section('4. What does the scientific literature tell us?',evidence+p(d.synthesis))+
+ (lesson.atlasRecord?.id==='01-022'?section('4. Theoretical models of this process',reputationTheoryMarkup(),'ns-theory-section'):section('4. What does the scientific literature tell us?',evidence+p(d.synthesis)))+
  section('5. Is this what you are experiencing?',headings(d.alternatives))+
  section('6. What could Lyra actually do?',headings(d.strategies),'ns-reading-options')+
  section('7. What a different conversation might look like',p(d.followContext)+thread(d.follow)+ '<h3>What has changed?</h3>'+p(d.followAnalysis))+
