@@ -1200,3 +1200,9 @@ body.app-body #main .life-unified .life-focus-queue .pomodoro-tasks{width:100%;m
 .life-unified :is(#lifestyle-tasks,.pomodoro-card,.focus-mixer,.timed-breathing-card,#lifestyle-calendar){scroll-margin-top:120px}
 html[data-theme=dark] body.app-body #main .life-unified .life-workflow-nav{background:#293d31;border-color:#62795d}html[data-theme=dark] .life-workflow-nav button{background:#354f3c;color:#edf1e4;border-color:#71896b}html[data-theme=dark] .life-workflow-nav button span{color:#bdd0b5}
 @media(max-width:650px){.life-workflow-nav button{flex:1 1 30%;padding:7px;font-size:11px}.life-focus-queue .pomodoro-task{grid-template-columns:24px minmax(0,1fr)}.life-focus-queue .pomodoro-task-controls{grid-column:2;justify-content:flex-start}}
+
+body.app-body #main .life-unified .life-focus-host .simplyfocus-page>:is(.pomodoro-card,.focus-mixer,.timed-breathing-card,.focus-note){grid-column:1/-1!important}
+body.app-body #main .life-unified .life-focus-queue .pomodoro-task-form{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+body.app-body #main .life-unified .life-focus-queue .pomodoro-task-form .field{min-width:0}
+body.app-body #main .life-unified .life-focus-queue .pomodoro-task-options{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+body.app-body #main .life-unified .life-focus-queue .pomodoro-project-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}

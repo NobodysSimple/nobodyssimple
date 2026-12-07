@@ -915,6 +915,8 @@ function renderSystemsPage() {
 }
 let detachLife=()=>{};
 function route() {
+  main.querySelector('[data-life-focus-host]')?._nsSimplyFocusCleanup?.();
+  main._lifestyleAbort?.abort();
   detachLife();detachLife=()=>{};
   cleanupQuickToolsPage();
   detachQuickUrge();detachQuickUrge=()=>{};
