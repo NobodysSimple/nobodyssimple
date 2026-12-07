@@ -968,7 +968,7 @@ function route() {
       "": () => {detachLife=mountCharacter(main,accountState);},
       "classic-home": () => homePage({learningView:"home"}),
       triumphs: () => {detachLife=mountTriumphs(main,accountState);},
-      grounding: () => {detachLife=mountGrounding(main);},
+      grounding: () => {detachLife=mountGrounding(main,accountState);},
       'urge-pause': () => {detachQuickUrge=renderNSUrgePause(main)||(()=>{});},
       guide: () => renderNSFieldGuide(main, routeParts.slice(1).map(safeRoutePart), accountState(), accountState),
       help: () => renderNeedsConsole(main),

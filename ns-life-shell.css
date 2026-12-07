@@ -208,3 +208,46 @@ body.app-body.ns-shell-v1 #main .ns-guide6-journal__stage:not(:has(.ns-guide6-jo
 .ns-home-updates-dialog{box-sizing:border-box;width:min(600px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #c3d0b9;border-radius:18px;padding:clamp(16px,3vw,28px);background:#faf7ed;color:#294b37;box-shadow:0 20px 70px #1b302b50}
 .ns-home-updates-dialog::backdrop{background:#1d352c77}.ns-updates-header{display:flex;align-items:start;justify-content:space-between;gap:16px}.ns-updates-header h2{margin:4px 0;font-size:25px}.ns-updates-eyebrow{font-size:11px;letter-spacing:.09em;font-weight:700}.ns-updates-header button{min-width:44px;min-height:44px;border:1px solid #c3d0b9;border-radius:50%;background:transparent;color:inherit;font-size:23px;cursor:pointer}.ns-updates-list{display:grid;gap:12px;margin-top:16px}.ns-update-item{padding:14px;background:#edf2e6;border:1px solid #cbd6c3;border-radius:12px;overflow-wrap:anywhere}.ns-update-item__meta{display:flex;gap:10px;justify-content:space-between;font-size:12px}.ns-update-item h3{margin:10px 0}.ns-update-item a{color:inherit;text-decoration:underline}.ns-update-item p{white-space:pre-line;line-height:1.6}.ns-updates-empty{padding:14px;border:1px dashed #c3d0b9;border-radius:12px}
 html[data-theme=dark] .ns-home-updates-dialog{background:#293e32;color:#e9f2df;border-color:#62795d}html[data-theme=dark] .ns-update-item{background:#354f3c;border-color:#71896b}
+
+/* Sanctuary: independent, illustrated, opt-in scene customisation. */
+.life-grounding.sanctuary-room{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,32px);color:#294c38}
+.sanctuary-heading{width:fit-content;max-width:100%;margin:0 auto 18px;text-align:center;background:#fff9edee;border:1px solid #efe5d0;border-radius:20px;padding:12px 26px;color:#284c3b;box-sizing:border-box}
+.sanctuary-heading h1{margin:3px 0 5px}.sanctuary-heading p{margin:4px 0}
+.sanctuary-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:16px;align-items:start}
+.sanctuary-main,.sanctuary-controls{min-width:0}
+.sanctuary-picture{position:relative;aspect-ratio:5/3;overflow:hidden;isolation:isolate;background:var(--san-scene-color,#b6c8ad);border-radius:22px;border:4px solid #fff6e5;box-shadow:0 8px 28px #233b2a42;box-sizing:border-box}
+.sanctuary-illustration{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.sanctuary-nobody{position:absolute;z-index:1;bottom:7%;left:50%;transform:translateX(-50%);width:clamp(72px,16%,158px);height:auto;max-height:37%;object-fit:contain;filter:drop-shadow(0 5px 4px #344c4338);pointer-events:none}
+.sanctuary-picture[data-san-light=night] .sanctuary-nobody{filter:brightness(.8) drop-shadow(0 3px 5px #23334855)}
+.sanctuary-scene-label{position:absolute;z-index:2;left:12px;top:12px;padding:6px 12px;background:#fff9e9ed;color:#2f4e3a;border-radius:999px;font:650 13px/1.3 system-ui,sans-serif}
+.sanctuary-caption{margin:9px 0 14px;text-align:center;background:#fff9edeb;color:#294c38;border-radius:12px;padding:8px 12px;font:500 13px/1.45 system-ui,sans-serif}
+.sanctuary-quiet.life-grounding-note{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;max-width:none;text-align:left;padding:15px}
+.sanctuary-quiet h2{margin:0 0 5px}.sanctuary-quiet p{margin:0;line-height:1.45}
+.sanctuary-quiet [data-life-quiet-status]{grid-column:1/-1;font-size:13px;min-height:1em}
+.sanctuary-controls{background:#fff9edfa;color:#294c38;border:1px solid #e0dcc8;border-radius:20px;box-shadow:0 4px 18px #233b2a26;overflow:hidden}
+.sanctuary-controls summary{font:700 15px/1.4 system-ui,sans-serif;cursor:pointer;min-height:44px;padding:14px;box-sizing:border-box;background:#e6eddb;color:#294c38}
+.sanctuary-controls-inner{padding:14px;display:grid;gap:12px}
+.sanctuary-scenes,.sanctuary-objects{border:0;padding:0;margin:0;min-width:0;display:grid;gap:6px}
+.sanctuary-scenes legend,.sanctuary-objects legend,.sanctuary-light{font:650 13px/1.4 system-ui,sans-serif;margin-bottom:7px}
+.sanctuary-scene-option,.sanctuary-objects label{display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 8px;background:#f2f0e4;border:1px solid #dcdcca;border-radius:10px;font:500 13px/1.25 system-ui,sans-serif;cursor:pointer;color:#294c38}
+.sanctuary-scene-option:has(input:checked),.sanctuary-objects label:has(input:checked){background:#e1ead6;border-color:#88a37f}
+.sanctuary-swatch{width:24px;height:24px;flex:none;border-radius:7px;background:var(--swatch);border:1px solid #49655044;box-shadow:inset 0 -6px 0 #ffffff30}
+.sanctuary-controls input{accent-color:#346449;flex:none;width:17px;height:17px;margin:0}
+.sanctuary-controls [data-san-settings]{display:grid;gap:12px}
+.sanctuary-light{display:grid;gap:5px;margin:0}
+.sanctuary-light select{font:500 14px system-ui,sans-serif;min-height:44px;border:1px solid #a0b197;border-radius:9px;background:#fffaf0;color:#294c38;padding:7px 10px;width:100%}
+.sanctuary-objects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sanctuary-reset{border:1px solid #a0b197;background:#fffaf0;color:#315e43;border-radius:9px;min-height:44px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.sanctuary-status{font:500 12px/1.4 system-ui,sans-serif;min-height:1em;margin:0;color:#46634c}
+.sanctuary-controls :is(input,select,summary,button):focus-visible{outline:3px solid #b77e31;outline-offset:2px}
+.sanctuary-room .life-grounding-links{max-width:none;margin-top:16px}
+html[data-theme=dark] .sanctuary-heading,html[data-theme=dark] .sanctuary-caption,html[data-theme=dark] .sanctuary-controls{background:#263c2e;color:#eef3e8;border-color:#658266}
+html[data-theme=dark] .sanctuary-controls summary,html[data-theme=dark] .sanctuary-scene-option,html[data-theme=dark] .sanctuary-objects label,html[data-theme=dark] .sanctuary-light select,html[data-theme=dark] .sanctuary-reset{background:#344c3c;color:#eef3e8;border-color:#6e886d}
+html[data-theme=dark] .sanctuary-scene-option:has(input:checked),html[data-theme=dark] .sanctuary-objects label:has(input:checked){background:#49694c;border-color:#b0c5a5}
+html[data-theme=dark] .sanctuary-status{color:#c8dbc1}
+html[data-theme=dark] .sanctuary-picture{border-color:#536b54}
+html[data-low-stim=true] .sanctuary-illustration{display:none}
+html[data-low-stim=true] .sanctuary-picture{background:#a4b29e}
+@media(max-width:760px){.sanctuary-layout{grid-template-columns:1fr;gap:12px}.sanctuary-picture{border-width:3px;border-radius:16px}.sanctuary-heading{margin-bottom:12px;padding:10px 16px}.sanctuary-scenes{grid-template-columns:repeat(2,minmax(0,1fr))}.sanctuary-controls-inner{padding:12px}.sanctuary-quiet.life-grounding-note{grid-template-columns:1fr}.sanctuary-quiet .life-action{justify-self:start}}
+@media(max-width:350px){.sanctuary-scenes{grid-template-columns:1fr}.sanctuary-objects{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sanctuary-room *{animation:none!important;transition:none!important}}
