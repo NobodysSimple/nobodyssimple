@@ -32,3 +32,5 @@ html[data-life-direction=left]::view-transition-old(life-main){animation-name:li
 html[data-theme=dark] .life-dialog{background:#233a2d;--sm-ink:#e6f2df;--sm-muted:#c1d2bc;--sm-line:#658266;--sm-paper:#263c2e;--sm-sage:#38533c;color:var(--sm-ink)}html[data-theme=dark] .life-dialog-top{background:#233a2d}html[data-theme=dark] .life-dialog-top button{background:#38533c}html[data-theme=dark] .life-grounding{background-color:#294035;background-blend-mode:multiply;color:#fff9ed}html[data-theme=dark] .life-grounding-note{background:#263c2eee;border-color:#658266}
 @media(prefers-reduced-motion:reduce){::view-transition-old(life-main),::view-transition-new(life-main){animation:none!important}.life-dialog::backdrop{backdrop-filter:none}}
 @media(forced-colors:active){.life-slot,.life-class,.life-challenge,.life-direction,.life-down{border:1px solid ButtonText}}
+
+.life-milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.life-milestones .life-paper{gap:4px}.life-milestones strong{font:500 32px/1.1 Georgia,serif}.life-milestones span{font-size:13px}

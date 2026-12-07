@@ -1,6 +1,7 @@
 // Character-first navigation. Existing activities remain canonical; no AI or mental-health scoring.
 import {DOMAINS,profileRecords,selfMapRight,saveProfile,connectOriginal,domainIcon} from './ns-self-map.mjs';
-import {readWorkspace,live,saveRecord,deleteRecord} from './ns-field-guide-workspace-data.mjs';
+import {readWorkspace,live,saveRecord} from './ns-field-guide-workspace-data.mjs';
+import {readLearnProgress} from './ns-learn-progress-v2.mjs';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routeName=hash=>(String(hash||'#home').replace(/^#/,'').split('/')[0]||'home');
 const top=[['blog','Community'],['learn','Learn'],['triumphs','Triumphs'],['home','Character']];
@@ -53,14 +54,20 @@ export function saveTriumph(storage,kind,title,body){
  if(!String(title||'').trim()&&!String(body||'').trim())throw Error('Write something you would like to remember.');
  return saveRecord(storage,'note',{title:String(title||'').trim().slice(0,140),body:String(body||'').trim().slice(0,3000),capture:'remember',sources:[{app:'life-triumph',id:kind,title:KINDS.find(k=>k[0]===kind)[1],href:'#triumphs'}]});
 }
-export function triumphMarkup(data,locked=false){
+export function savedMilestones(storage){
+ const learning=Object.values(readLearnProgress(storage)).filter(x=>x?.type==='learn-completion'&&typeof x.courseId==='string'&&typeof x.lessonId==='string');
+ const unique=new Set(learning.map(x=>JSON.stringify([x.courseId,x.lessonId])));
+ let practice=0;try{const x=JSON.parse(storage.getItem('ns-lifestyle-practice-v1')||'{}');practice=Array.isArray(x.history)?x.history.filter(h=>h&&typeof h.taskId==='string'&&typeof h.completedAt==='string').length:0;}catch{}
+ return {lessons:unique.size,practices:practice};
+}
+export function triumphMarkup(data,locked=false,milestones={lessons:0,practices:0}){
  if(locked)return '<section class="life-content"><h1>Triumphs</h1><p>Your private records are locked.</p>'+link('#account','Unlock in Account','life-action')+'</section>';
  const records=data?triumphRecords(data):[];
- return '<section class="life-content life-triumphs"><header><p class="life-kicker">YOUR OWN MILESTONES</p><h1>Triumphs</h1><p>Keep the things you want to remember — not just the things you achieved.</p></header><div class="life-triumph-grid"><form data-life-triumph class="life-paper"><h2>Record a moment</h2><label>What kind?<select name="kind">'+KINDS.map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join('')+'</select></label><label>Title (optional)<input name="title" maxlength="140"></label><label>What would you like to remember?<textarea name="body" rows="5" maxlength="3000"></textarea></label><button class="life-action" type="submit">Keep this moment</button><p role="status" data-life-status></p></form><section class="life-paper"><h2>Your collection</h2><div data-life-records>'+records.map(r=>'<article class="life-record"><small>'+e(KINDS.find(k=>r.sources.some(s=>s.app==='life-triumph'&&s.id===k[0]))?.[1])+' · '+e(r.updatedAt.slice(0,10))+'</small><a href="#guide/workspace/record/'+encodeURIComponent(r.id)+'"><strong>'+e(r.title)+'</strong></a><p>'+e(r.body)+'</p></article>').join('')+(records.length?'':'<p>Nothing recorded yet. Ordinary things count, too.</p>')+'</div></section></div><section class="life-paper life-triumph-tools"><h2>Things to return to</h2>'+link('#tool/gratitude','Gratitude practice')+link('#tool/positive-memory','Remember a good moment')+link('#wisbody','A little reassurance')+'</section></section>';
+ return '<section class="life-content life-triumphs"><header><p class="life-kicker">YOUR OWN MILESTONES</p><h1>Triumphs</h1><p>Keep the things you want to remember — not just the things you achieved.</p></header><section class="life-milestones" aria-label="Recorded activities"><div class="life-paper"><strong>'+Number(milestones.lessons||0)+'</strong><span>Recorded lesson completions</span></div><div class="life-paper"><strong>'+Number(milestones.practices||0)+'</strong><span>Recorded everyday practices</span></div></section><div class="life-triumph-grid"><form data-life-triumph class="life-paper"><h2>Record a moment</h2><label>What kind?<select name="kind">'+KINDS.map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join('')+'</select></label><label>Title (optional)<input name="title" maxlength="140"></label><label>What would you like to remember?<textarea name="body" rows="5" maxlength="3000"></textarea></label><button class="life-action" type="submit">Keep this moment</button><p role="status" data-life-status></p></form><section class="life-paper"><h2>Your collection</h2><div data-life-records>'+records.map(r=>'<article class="life-record"><small>'+e(KINDS.find(k=>r.sources.some(s=>s.app==='life-triumph'&&s.id===k[0]))?.[1])+' · '+e(r.updatedAt.slice(0,10))+'</small><a href="#guide/workspace/record/'+encodeURIComponent(r.id)+'"><strong>'+e(r.title)+'</strong></a><p>'+e(r.body)+'</p></article>').join('')+(records.length?'':'<p>Nothing recorded yet. Ordinary things count, too.</p>')+'</div></section></div><section class="life-paper life-triumph-tools"><h2>Things to return to</h2>'+link('#tool/gratitude','Gratitude practice')+link('#tool/positive-memory','Remember a good moment')+link('#wisbody','A little reassurance')+'</section></section>';
 }
 export function mountTriumphs(root,getAccount,storage=localStorage){
  const owner=getAccount().uid||null,ctl=new AbortController();
- const paint=()=>{const a=getAccount();root.innerHTML=triumphMarkup(safeData(storage,a),a.locked);};
+ const paint=()=>{const a=getAccount();root.innerHTML=triumphMarkup(safeData(storage,a),a.locked,a.locked?undefined:savedMilestones(storage));};
  paint();root.addEventListener('submit',ev=>{const f=ev.target;if(!f.matches('[data-life-triumph]'))return;ev.preventDefault();try{const a=getAccount();if(a.locked||(a.uid||null)!==owner)throw Error('Your workspace has changed. Open Account.');const v=Object.fromEntries(new FormData(f));saveTriumph(storage,v.kind,v.title,v.body);paint();root.querySelector('[data-life-status]').textContent='Moment saved privately.';}catch(err){f.querySelector('[data-life-status]').textContent=err.message;}},{signal:ctl.signal});return ()=>ctl.abort();
 }
 export function groundingMarkup(){
