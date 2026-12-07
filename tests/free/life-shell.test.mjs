@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bannerMarkup,characterMarkup,directionBetween,saveTriumph,triumphRecords,groundingMarkup,savedMilestones} from '../../ns-life-shell.mjs';
+import {bannerMarkup,characterMarkup,directionBetween,saveTriumph,triumphRecords,groundingMarkup,savedMilestones,levelFromMilestones,returnMarkup,communityMarkup} from '../../ns-life-shell.mjs';
 import {readWorkspace} from '../../ns-field-guide-workspace-data.mjs';
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
 test('character is the hub, with thirteen domains, one class and real directions',()=>{const html=characterMarkup(readWorkspace(storage()).data);assert.equal((html.match(/class="life-slot"/g)||[]).length,13);assert.equal((html.match(/data-life-domain="class"/g)||[]).length,1);for(const r of ['#guide','#lifestyle','#grounding','#navigate'])assert.equal(html.split('href="'+r+'"').length,2);assert.match(html,/<dialog/);});
@@ -9,3 +9,6 @@ test('triumphs are private user-authored records, not scores',()=>{const s=stora
 test('grounding links to existing optional activities and does not autoplay',()=>{const html=groundingMarkup();for(const r of ['#tool/grounding','#lifestyle/focus','#stim-space','#wisbody'])assert.ok(html.includes('href="'+r+'"'));assert.doesNotMatch(html,/autoplay/);});
 
 test('milestones count actual completion records, not attempts or reviews',()=>{const s=storage();s.setItem('ns-account-learning-v2',JSON.stringify({a:{type:'learn-completion',courseId:'c',lessonId:'a'},b:{type:'learn-completion',courseId:'c',lessonId:'a'},c:{type:'learn-review',courseId:'c',lessonId:'b'}}));s.setItem('ns-lifestyle-practice-v1',JSON.stringify({history:[{taskId:'x',completedAt:'2026-12-07T10:00:00Z'},{taskId:'y'}]}));assert.deepEqual(savedMilestones(s),{lessons:1,practices:1});});
+
+test('activity level counts completed work only, five activities per level',()=>{assert.deepEqual(levelFromMilestones({lessons:4,practices:3}),{level:2,progress:2,total:7});assert.equal(levelFromMilestones().level,1);assert.equal(levelFromMilestones({lessons:-5}).level,1);});
+test('directional pages have the inverse return arrow and community has both sections',()=>{for(const [r,d] of [['guide','right'],['lifestyle','left'],['grounding','up']]){assert.match(returnMarkup('#'+r),new RegExp('life-return-'+d));assert.match(returnMarkup('#'+r),/href="#home"/);}assert.equal(returnMarkup('#home'),'');assert.match(communityMarkup('#blog'),/href="#discussion"/);assert.match(communityMarkup('#discussion'),/href="#blog"/);});

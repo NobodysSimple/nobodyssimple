@@ -31,3 +31,19 @@ test('character layout is accessible at phone width',async({page})=>{
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(5);
  await page.locator('[data-life-domain=identity]').click();await expect(page.locator('dialog[open]')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('dialog[open]')).toHaveCount(0);
 });
+
+test('customise switches the two slot columns, persists and restores normal mode',async({page})=>{
+ await page.goto('/index.html#home');await expect(page.locator('.life-slot:visible')).toHaveCount(13,{timeout:25000});
+ await page.locator('[data-life-customise]').click();await expect(page.locator('.life-slot:visible')).toHaveCount(0);
+ await page.locator('[data-life-gear="hat"]').selectOption('sunhat');
+ await page.locator('[data-life-gear="scene"]').selectOption('meadow');
+ await expect(page.locator('.life-vector-avatar')).toBeVisible();
+ await page.locator('[data-life-appearance-save]').click();await expect(page.locator('.life-slot:visible')).toHaveCount(13);
+ await page.reload();await expect(page.locator('.life-vector-avatar')).toBeVisible();
+ await expect(page.locator('body')).toHaveAttribute('data-life-scene','meadow');
+ await page.locator('.life-left').click();await expect(page.locator('.life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
+ await page.locator('.life-right').click();await expect(page.locator('.life-return-left')).toBeVisible();await page.locator('.life-return-left').click();
+ await page.locator('.life-down').click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
+ await page.locator('.life-top-tabs a[href="#blog"]').click();await expect(page.locator('.life-community-tabs a[href="#discussion"]')).toBeVisible();
+ await page.locator('.life-community-tabs a[href="#discussion"]').click();await expect(page.locator('.life-community-tabs a[href="#blog"]')).toBeVisible();
+});
