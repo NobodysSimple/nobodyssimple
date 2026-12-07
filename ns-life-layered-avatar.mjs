@@ -1,5 +1,5 @@
 // Fitted asset atlas: each frame uses the exact same pose canvas. No generic avatar replacement.
-import {skinColor,hydrateSkinImages} from './ns-life-skin-tones.mjs';
+import {skinColor,hydrateSkinImages,toneImage} from './ns-life-skin-tones.mjs';
 import {fallbackLibrary,fallbackPose,renderFallback,POSE_BOUNDS} from './ns-life-wardrobe-fallback.mjs';
 export const GEAR_KEYS=Object.freeze(['hat','scarf','outfit','pack','shoes','accessory']);
 export const GEAR_DEFAULTS=Object.freeze({hat:'none',scarf:'none',outfit:'plain',pack:'none',shoes:'none',accessory:'none'});
@@ -72,4 +72,13 @@ export function hydrateCharacterImages(root){
   }).catch(fallback);
  }
  hydrateSkinImages(root);
+}
+
+export async function renderCharacterSource(img){
+ const tone=img.dataset.lifeSkin||'original',id=img.dataset.lifePose,src=img.dataset.skinSource||img.getAttribute('src');
+ const gear=Object.fromEntries(GEAR_KEYS.map(k=>[k,img.getAttribute('data-gear-'+k)||GEAR_DEFAULTS[k]]));
+ if(!id)return tone==='original'?src:toneImage(src,tone,img.dataset.skinSprite||'built-base');
+ const m=await loadCharacterLibrary(),p=m?.poses?.[id]||fallbackFor(id),pose=id.replace(/^classic-/,'');
+ if(!p)return tone==='original'?src:toneImage(src,tone,img.dataset.skinSprite||'built-base');
+ const local=()=>renderFallback(src,pose,tone,gear);return p.fallback?local():composite(p,tone,gear).catch(local);
 }

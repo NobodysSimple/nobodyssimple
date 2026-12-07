@@ -19,7 +19,7 @@ export function createCommunityClient(connection){
   if(!uid||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||(await blocked()).includes(uid))return null;
   const p=await profile(uid),display=p.full||p;
   if(display.handle!==handle||!display.nickname)return null;
-  return {uid,nickname:display.nickname,handle:display.handle,avatarId:display.avatarId};
+  return {uid,nickname:display.nickname,handle:display.handle,avatarId:display.avatarId,avatarData:display.avatarData||''};
  }
  async function friendship(uid){
   const me=verified(true),id=threadId(me.uid,uid),s=await getDoc(ref('friendships',id));return s.exists()?s.data():null;

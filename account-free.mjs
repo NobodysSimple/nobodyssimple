@@ -3,13 +3,21 @@ import {deleteCommunityAccountData,exportCommunityAccountData} from './community
 import {doc,collection,getDoc,getDocs,setDoc,deleteDoc,query,where,orderBy,limit,startAfter,documentId,serverTimestamp,runTransaction,writeBatch} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 import {deleteUser} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
 import {nicknamePolicy,safeProfile,cleanSettings,canRename,SAVED} from './account-policy.mjs';
+import {validPortrait} from './ns-public-character.mjs';
 const stamp=v=>v?.toMillis?.()||0;
 function checkUser(auth){if(!auth.currentUser)throw Error('Sign in first.');return auth.currentUser;}
 export async function freeAccountCall(db,auth,name,data={}){
  const user=checkUser(auth),uid=user.uid,ref=(...parts)=>doc(db,...parts);
  if(name==='accountProfile'){
   const naming=nicknamePolicy(data.nickname),fields=safeProfile(data);
-  await runTransaction(db,async tx=>{const p=ref('profiles',uid),n=ref('nicknames',naming.handle),old=(await tx.get(p)).data()||{},registry=await tx.get(n);if(old.nickname!==naming.nickname&&!canRename(stamp(old.nicknameChangedAt)))throw Error('You can change your nickname once every 14 days.');if(registry.exists()&&registry.data().uid!==uid)throw Error('That nickname is already in use.');if(!registry.exists())tx.set(n,{uid,createdAt:serverTimestamp()});tx.set(p,{...naming,...fields,createdAt:old.createdAt||serverTimestamp(),nicknameChangedAt:old.nickname===naming.nickname?old.nicknameChangedAt:serverTimestamp(),updatedAt:serverTimestamp()});});return {ok:true};
+  await runTransaction(db,async tx=>{const p=ref('profiles',uid),n=ref('nicknames',naming.handle),old=(await tx.get(p)).data()||{},registry=await tx.get(n);if(old.nickname!==naming.nickname&&!canRename(stamp(old.nicknameChangedAt)))throw Error('You can change your nickname once every 14 days.');if(registry.exists()&&registry.data().uid!==uid)throw Error('That nickname is already in use.');if(!registry.exists())tx.set(n,{uid,createdAt:serverTimestamp()});tx.set(p,{...naming,...fields,avatarId:old.avatarId||fields.avatarId,avatarData:old.avatarData||'',createdAt:old.createdAt||serverTimestamp(),nicknameChangedAt:old.nickname===naming.nickname?old.nicknameChangedAt:serverTimestamp(),updatedAt:serverTimestamp()});});return {ok:true};
+ }
+ if(name==='characterPortrait'){
+  if(!validPortrait(data.avatarData))throw Error('Invalid character portrait.');
+  const p=ref('profiles',uid),m=ref('communityMembers',uid);
+  await runTransaction(db,async tx=>{const s=await tx.get(p);if(!s.exists())throw Error('Choose a username first.');if(s.data().avatarData!==data.avatarData)tx.update(p,{avatarData:data.avatarData,updatedAt:serverTimestamp()});});
+  if(user.emailVerified)await runTransaction(db,async tx=>{const d=(await tx.get(p)).data(),old=(await tx.get(m)).data();if(!d?.nickname)return;if(old?.avatarData===d.avatarData&&old?.nickname===d.nickname&&old?.handle===d.handle&&old?.avatarId===d.avatarId)return;tx.set(m,{uid,nickname:d.nickname,handle:d.handle,avatarId:d.avatarId,avatarData:d.avatarData||'',createdAt:old?.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});});
+  return {ok:true};
  }
  if(name==='accountSettings'){
   const settings=cleanSettings({...data,retentionDays:0,reminders:false,replyNotifications:false,mentions:false});await runTransaction(db,async tx=>{const p=ref('profiles',uid),profile=await tx.get(p);tx.set(ref('users',uid,'settings','account'),{...settings,updatedAt:serverTimestamp()});if(profile.exists()&&profile.data().visibility!==settings.profileVisibility)tx.update(p,{visibility:settings.profileVisibility,updatedAt:serverTimestamp()});});return {ok:true};

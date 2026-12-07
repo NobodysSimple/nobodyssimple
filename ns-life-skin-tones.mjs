@@ -59,7 +59,7 @@ export function recolorPixels(data,w,h,tone,sprite=''){
  return data;
 }
 const cache=new Map();
-function toneImage(src,tone,sprite){
+export function toneImage(src,tone,sprite){
  const key=src+'|'+tone;
  if(cache.has(key))return cache.get(key);
  const promise=new Promise((resolve,reject)=>{
