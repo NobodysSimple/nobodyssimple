@@ -2,7 +2,7 @@
 import {DOMAINS,profileRecords,selfMapRight,saveProfile,connectOriginal,domainIcon} from './ns-self-map.mjs';
 import {readWorkspace,live,saveRecord} from './ns-field-guide-workspace-data.mjs';
 import {readLearnProgress} from './ns-learn-progress-v2.mjs';
-import {mountProfileMissions,completedCampaignSteps} from './ns-profile-missions.mjs';
+import {completedCampaignSteps} from './ns-profile-missions.mjs';
 import {DEFAULT_APPEARANCE,cleanAppearance,readAppearance,saveAppearance,appearanceFields,avatarMarkup} from './ns-life-appearance.mjs';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routeName=hash=>(String(hash||'#home').replace(/^#/,'').split('/')[0]||'home');
@@ -44,10 +44,8 @@ export function mountCharacter(root,getAccount,storage=localStorage){
 
  const dialog=root.querySelector('dialog'),content=dialog.querySelector('[data-life-dialog-content]');
  const check=()=>{const a=getAccount();if(a.locked||(a.uid||null)!==owner)throw Error('Your private workspace is locked or has changed. Open Account to continue.');};
- let mission=null;
- const refreshLevel=()=>{const level=root.querySelector('.life-level');if(level)level.outerHTML=levelMarkup(savedMilestones(storage),getAccount().locked);};
- const refresh=()=>{check();data=read(storage);dialog.classList.toggle('life-profile-dialog',selected==='class');dialog.querySelector('#life-dialog-title').textContent=selected==='class'?'My Profile':'Your Self-Map';if(selected==='class'){let left=content.querySelector('[data-profile-form]');if(!left){content.innerHTML='<div class="profile-spread"><div data-profile-form></div><div data-profile-missions></div></div>';left=content.querySelector('[data-profile-form]');}left.innerHTML=selfMapRight(data,selected,chosen);if(!mission)mission=mountProfileMissions(content.querySelector('[data-profile-missions]'),{storage,check,onProgress:refreshLevel});else mission.refreshProfile();}else{mission?.destroy();mission=null;content.innerHTML=selfMapRight(data,selected,chosen);}dirty=false;};
- const close=()=>{if((dirty||mission?.dirty())&&!window.confirm('Close without saving these edits?'))return;dirty=false;mission?.destroy();mission=null;dialog.close();};
+ const refresh=()=>{check();data=read(storage);dialog.classList.toggle('life-profile-dialog',selected==='class');dialog.querySelector('#life-dialog-title').textContent=selected==='class'?'My Profile':'Your Self-Map';content.innerHTML=selfMapRight(data,selected,chosen);dirty=false;};
+ const close=()=>{if(dirty&&!window.confirm('Close without saving these edits?'))return;dirty=false;dialog.close();};
  const error=err=>{const status=content.querySelector('[role=status]');if(status)status.textContent=err.message;else{content.replaceChildren();const p=document.createElement('p');p.textContent=err.message;content.append(p);const a=document.createElement('a');a.href='#account';a.textContent='Open Account';content.append(a);}};
  root.addEventListener('change',ev=>{const select=ev.target.closest('[data-life-gear]');if(!editing||!select)return;draft=cleanAppearance({...draft,[select.dataset.lifeGear]:select.value});preview();},{signal});
  root.addEventListener('click',ev=>{
@@ -57,14 +55,14 @@ export function mountCharacter(root,getAccount,storage=localStorage){
    if(editing&&ev.target.closest('a[href]')&&JSON.stringify(draft)!==JSON.stringify(appearance)&&!window.confirm('Leave without saving your appearance?')){ev.preventDefault();return;}
    const b=ev.target.closest('[data-life-domain]');if(b){trigger=b;selected=b.dataset.lifeDomain;chosen='';dirty=false;content.replaceChildren();try{refresh();}catch(err){error(err);}dialog.showModal();dialog.querySelector('[data-life-close]').focus();return;}
    if(ev.target.closest('[data-life-close]')){close();return;}
-   if(ev.target.closest('a[href]')&&(dirty||mission?.dirty())&&!window.confirm('Leave without saving these edits?'))ev.preventDefault();
+   if(ev.target.closest('a[href]')&&dirty&&!window.confirm('Leave without saving these edits?'))ev.preventDefault();
  },{signal});
  dialog.addEventListener('cancel',ev=>{ev.preventDefault();close();},{signal});
  dialog.addEventListener('close',()=>{trigger?.focus();},{signal});
  content.addEventListener('input',ev=>{if(ev.target.closest('[data-sm-form]'))dirty=true;},{signal});
  content.addEventListener('change',ev=>{if(!ev.target.matches('[data-sm-version]'))return;if(dirty&&!window.confirm('Switch version without saving?')){ev.target.value=chosen||content.querySelector('[data-sm-form]').dataset.record;return;}chosen=ev.target.value;try{refresh();}catch(err){error(err);}},{signal});
  content.addEventListener('submit',ev=>{const f=ev.target;if(!f.matches('[data-sm-form],[data-sm-connect]'))return;ev.preventDefault();try{check();const v=Object.fromEntries(new FormData(f));if(f.matches('[data-sm-form]')){const r=saveProfile(storage,selected,v,f.dataset.record,Number(f.dataset.revision));chosen=r.id;refresh();content.querySelector('[data-sm-status]').textContent='Saved to your private Self-Map.';if(trigger?.classList.contains('life-slot')&&!trigger.querySelector('i')){const mark=document.createElement('i');mark.setAttribute('aria-label','Saved');trigger.append(mark);}}else{if(dirty)throw Error('Save your map edits before connecting an entry.');connectOriginal(storage,v.entry,selected);refresh();const st=content.querySelector('[data-sm-connect-status]');if(st)st.textContent='Entry connected.';}}catch(err){error(err);}},{signal});
- return ()=>{mission?.destroy();ctl.abort();if(dialog.open)dialog.close();applyScene(appearance.scene);};
+ return ()=>{ctl.abort();if(dialog.open)dialog.close();applyScene(appearance.scene);};
 }
 const KINDS=[['achievement','Achievement'],['gratitude','Gratitude'],['reassurance','A reminder for difficult days']];
 export const triumphRecords=data=>live(data).filter(r=>r.sources.some(s=>s.app==='life-triumph'&&KINDS.some(([id])=>id===s.id))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));

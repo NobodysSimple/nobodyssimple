@@ -715,3 +715,7 @@ html[data-theme="dark"] body.app-body #main .board-campfire .board-guidelines p{
 html[data-low-stim=true] body.app-body #main .board-campfire .board-hero-scene{
  background-image:none!important;
 }
+
+/* New forum illustration; messages retain their own existing artwork. */
+body.app-body #main .board-page.board-discussion-page .board-header .board-hero-scene{background-image:url("community-art/lantern-gathering.svg"),url("community-art/campfire-hero.svg")!important;background-position:right center!important}
+html[data-low-stim=true] body.app-body #main .board-page.board-discussion-page .board-header .board-hero-scene{background-image:none!important}
