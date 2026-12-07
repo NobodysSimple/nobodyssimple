@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {coursePosition} from '../../ns-learn-courses.mjs';
+import {saveReadingCompletion,readLearnProgress} from '../../ns-learn-progress-v2.mjs';
+const bundle={id:'course-test',version:1,modules:[{title:'First',lessons:[{id:'a'},{id:'b'}]},{title:'Second',lessons:[{id:'c',version:2}]}]};
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};};
+test('next lesson is the first unread lesson in the actual published units',()=>{const s=storage();let p=coursePosition(bundle);assert.equal(p.current.index,0);assert.equal(p.next.lesson.id,'a');assert.equal(p.total,3);saveReadingCompletion(bundle,bundle.modules[0].lessons[0],s);p=coursePosition(bundle,readLearnProgress(s));assert.equal(p.next.lesson.id,'b');assert.equal(p.done,1);assert.equal(p.percent,33);saveReadingCompletion(bundle,bundle.modules[0].lessons[1],s);p=coursePosition(bundle,readLearnProgress(s));assert.equal(p.current.index,1);assert.equal(p.next.lesson.id,'c');assert.equal(p.unitsDone,1);});
+test('out-of-order reading and updated lessons do not imply other completions',()=>{const s=storage();saveReadingCompletion(bundle,{id:'c',version:1},s);let p=coursePosition(bundle,readLearnProgress(s));assert.equal(p.done,0);saveReadingCompletion(bundle,{id:'c',version:2},s);p=coursePosition(bundle,readLearnProgress(s));assert.equal(p.done,1);assert.equal(p.next.lesson.id,'a');assert.equal(p.units[1].done,1);});
+test('finished and unpublished courses do not invent a next lesson',()=>{const s=storage();for(const m of bundle.modules)for(const l of m.lessons)saveReadingCompletion(bundle,l,s);const p=coursePosition(bundle,readLearnProgress(s));assert.equal(p.percent,100);assert.equal(p.finished,true);assert.equal(p.next,null);assert.equal(p.current,null);assert.equal(coursePosition(null).finished,false);assert.equal(coursePosition({id:'empty',modules:[{lessons:[]}]}).unitsDone,0);});

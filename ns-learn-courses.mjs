@@ -87,56 +87,64 @@ function catalogue(root,{category='all',focusCourses=false}={}){
   section.querySelector('h2')?.focus({preventScroll:true});
  });
 }
+// Reading progress is based on the current published lesson versions, not visits.
+export function coursePosition(bundle,records={}){
+ const units=(bundle?.modules||[]).map((module,index)=>{
+  const lessons=module.lessons.map((lesson,lessonIndex)=>({lesson,index:lessonIndex,done:!!getCurrentLearnCompletion(bundle,lesson,records)}));
+  return {module,index,lessons,done:lessons.filter(l=>l.done).length,total:lessons.length};
+ });
+ const total=units.reduce((n,u)=>n+u.total,0),done=units.reduce((n,u)=>n+u.done,0);
+ const current=units.find(u=>u.done<u.total)||null;
+ const next=current?.lessons.find(l=>!l.done)||null;
+ return {units,total,done,percent:total?Math.floor(done/total*100):0,current,next,finished:total>0&&done===total,unitsDone:units.filter(u=>u.total>0&&u.done===u.total).length};
+}
+const lessonHref=(id,lesson)=>'#learn/lesson/'+encodeURIComponent(id)+'/'+encodeURIComponent(lesson.id);
+const progressBar=(done,total,label)=>'<progress class="ns-course-progress-bar" max="'+Math.max(1,total)+'" value="'+done+'" aria-label="'+esc(label)+'"></progress>';
 function detail(root,id){
  const course=getLearnCourse(id);if(!course){root.innerHTML='<div class="ns-courses-hub"><div class="ns-courses-inner ns-catalogue-detail"><h1>Course not found</h1><p>This course is not in the catalogue.</p><a href="#learn/courses">Browse all courses →</a></div></div>';return;}
- const bundle=publishedLearnBundle(id),cat=COURSE_CATEGORIES.find(c=>c.id===course.category);
- const records=readLearnProgress();
- const completed=bundle?learnCourseProgress(bundle,records):null;
- const allLessons=bundle?bundle.modules.flatMap(m=>m.lessons):[];
- const nextLesson=allLessons.find(l=>!getCurrentLearnCompletion(bundle,l,records))||allLessons[0];
- const nextHref=nextLesson?'#learn/lesson/'+encodeURIComponent(id)+'/'+encodeURIComponent(nextLesson.id):'#learn/courses';
- const activeModule=bundle?.modules.findIndex(m=>m.lessons.some(l=>l.id===nextLesson?.id))??0;
- const lessonMarkup=bundle?'<div class="ns-catalogue-published">'+
-
- (bundle.strategyCurriculum?'<div class="ns-atlas-syllabus-search"><label for="ns-atlas-search">Find a particular technique</label><input id="ns-atlas-search" type="search" maxlength="100" autocomplete="off" placeholder="e.g. gaslighting, reassurance, boundaries"><span data-match-count role="status"></span></div>':'')+
- (nextLesson?'<a class="ns-atlas-next-skill" href="'+nextHref+'"><span>✿ '+(completed.done?'CONTINUE YOUR PATH':nextLesson.authoringType==='contingent-self-worth'?'START YOUR UNIT':'START READING')+'</span><strong>'+esc(nextLesson.title)+'</strong><small>'+(nextLesson.authoringType==='contingent-self-worth'?'Read the story and its explanation →':'Conversation and psychological explanation →')+'</small></a>':'')+
- bundle.modules.map((m,i)=>'<details class="ns-catalogue-module ns-atlas-path-unit" data-unit-kind="'+(m.kind==='authored'?'authored':m.kind==='review'?'review':m.kind==='strategy'?'strategy':m.kind==='foundation'?'foundation':'applied')+'"'+(i===activeModule?' open':'')+'><summary><span class="ns-catalogue-unit__phase">'+(m.kind==='authored'?'AUTHORED PSYCHOLOGY UNIT':m.kind==='review'?'READING RECAPS':m.kind==='strategy'?'STRATEGY COLLECTION':m.kind==='foundation'?'FOUNDATIONS':'APPLIED CASE')+'</span><strong>Unit '+(i+1)+' · '+esc(m.title)+'</strong></summary><div class="ns-atlas-path-unit__links">'+
- m.lessons.map(l=>'<a href="#learn/lesson/'+encodeURIComponent(id)+'/'+encodeURIComponent(l.id)+'"'+(l.id===nextLesson?.id?' aria-current="step"':'')+'><span class="ns-atlas-path-unit__marker" aria-hidden="true">'+(getCurrentLearnCompletion(bundle,l,records)?'✓':'○')+'</span>'+esc(l.title)+' <span aria-hidden="true">→</span></a>').join('')+'</div></details>').join('')+'</div>':
- '<div class="ns-catalogue-coming"><strong>Lessons are being developed</strong>'+
- '<p>This is a course outline. Reading lessons will appear when the material is published.</p>'+
- '<a href="#learn/courses">Explore another course →</a></div>';
- root.innerHTML='<div class="ns-courses-hub"><div class="ns-courses-inner ns-catalogue-detail">'+
+ const bundle=publishedLearnBundle(id),cat=COURSE_CATEGORIES.find(c=>c.id===course.category),records=readLearnProgress();
+ const pos=coursePosition(bundle,records),{current,next,finished}=pos;
+ const activeUnit=current?.index??(finished?pos.units.findLastIndex(u=>u.total>0):-1);
+ const lessonMarkup=bundle&&pos.total?'<div class="ns-catalogue-published">'+
+ '<div class="ns-path-intro"><div><h2 id="ns-course-lessons">Course units</h2><p>Select any unit to show its lessons. Read in order or choose what interests you.</p></div><span class="ns-path-unit-count">'+pos.unitsDone+' / '+pos.units.filter(u=>u.total>0).length+' units complete</span></div>'+
+ '<div class="ns-atlas-syllabus-search"><label for="ns-atlas-search">Find a lesson</label><input id="ns-atlas-search" type="search" maxlength="100" autocomplete="off" placeholder="Search lesson titles"><span data-match-count role="status"></span></div>'+
+ '<div class="ns-course-unit-list">'+pos.units.map(u=>{
+  const active=u.index===activeUnit&&!finished,complete=u.total>0&&u.done===u.total;
+  const state=!u.total?'unavailable':complete?'complete':active?'current':u.done?'started':'upcoming';
+  const label=!u.total?'No published lessons':complete?'Complete':active?'Current unit':u.done?'In progress':'Not started';
+  return '<details class="ns-catalogue-module ns-atlas-path-unit ns-progress-unit" data-unit-state="'+state+'" data-unit-kind="'+esc(u.module.kind||'applied')+'"'+(u.index===activeUnit?' open':'')+'><summary><span class="ns-unit-number" aria-hidden="true">'+(complete?'✓':String(u.index+1).padStart(2,'0'))+'</span><span class="ns-unit-text"><span class="ns-unit-meta">UNIT '+(u.index+1)+' · '+label+'</span><strong>'+esc(u.module.title)+'</strong><span class="ns-unit-meter">'+progressBar(u.done,u.total,'Unit '+(u.index+1)+' reading progress')+'<span>'+u.done+' / '+u.total+' read</span></span></span><span class="ns-unit-toggle"><span class="ns-unit-show">Show lessons</span><span class="ns-unit-hide">Hide lessons</span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="ns-atlas-path-unit__links">'+
+  u.lessons.map(l=>{
+   const isNext=l.lesson.id===next?.lesson.id;
+   return '<a class="ns-progress-lesson" data-lesson-state="'+(l.done?'done':isNext?'next':'unread')+'" href="'+lessonHref(id,l.lesson)+'"'+(isNext?' aria-current="step"':'')+'><span class="ns-atlas-path-unit__marker" aria-hidden="true">'+(l.done?'✓':String(l.index+1).padStart(2,'0'))+'</span><span class="ns-lesson-label"><strong>'+esc(l.lesson.title)+'</strong><small>Lesson '+(l.index+1)+' of '+u.total+' · '+(l.done?'Read':isNext?'Next lesson':'Not read yet')+'</small></span><span class="ns-lesson-action">'+(l.done?'Read again':isNext?'Continue':'Read')+' <span aria-hidden="true">→</span></span></a>';
+  }).join('')+(!u.total?'<p>No reading lessons have been published in this unit yet.</p>':'')+'</div></details>';
+ }).join('')+'</div></div>':'<div class="ns-catalogue-coming"><strong>'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'Lessons are being developed')+'</strong><p>Reading lessons will appear here when the material is published.</p><a href="#learn/courses">Explore another course →</a></div>';
+ const summary=pos.total?'<div class="ns-course-overview"><div class="ns-overview-heading"><strong>Your course progress</strong><span>'+pos.percent+'%</span></div>'+progressBar(pos.done,pos.total,'Overall course reading progress')+'<p>'+pos.done+' of '+pos.total+' published lessons read</p></div>'+
+ (next?'<div class="ns-course-next"><span class="ns-next-kicker">UNIT '+(current.index+1)+' OF '+pos.units.length+' · LESSON '+(next.index+1)+' OF '+current.total+'</span><strong>'+esc(current.module.title)+'</strong><p>Next: '+esc(next.lesson.title)+'</p><a class="ns-learn-detail-start" href="'+lessonHref(id,next.lesson)+'">'+(pos.done?'Continue learning':'Start learning')+' <span aria-hidden="true">→</span></a></div>':'<div class="ns-course-next ns-course-finished"><strong>✓ Course complete</strong><p>You’ve read all currently published lessons. You can revisit any lesson below.</p></div>'):
+ '<span class="ns-catalogue-development">'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'In development · No lessons published yet')+'</span>';
+ root.innerHTML='<div class="ns-courses-hub"><div class="ns-courses-inner ns-catalogue-detail ns-course-progress-page">'+
  '<a class="ns-catalogue-back" href="#learn/courses">← All courses</a>'+
  '<div class="ns-catalogue-detail-hero"><div class="ns-catalogue-detail-image" data-course-subject="'+esc(course.id)+'">'+courseArt(course)+'</div>'+
  '<div class="ns-catalogue-detail-copy"><span class="ns-courses-kicker">'+esc(cat?.title||'Psychology')+' · COURSE '+String(LEARN_COURSES.indexOf(course)+1).padStart(2,'0')+'</span>'+
- '<h1>'+esc(bundle?.title||course.title)+'</h1><p>'+esc(bundle?.description||course.description)+'</p>'+
- (bundle?'<a class="ns-learn-detail-start" href="'+nextHref+'"><span aria-hidden="true">▶</span> '+(completed.done?'Continue learning':'Start learning')+' <span aria-hidden="true">→</span></a>':'<span class="ns-catalogue-development">'+(hasPublishedLearnCourse(id)?'Loading published lessons…':'In development · No lessons published yet')+'</span>')+
- '</div></div>'+
- '<div class="ns-catalogue-detail-columns"><section class="ns-catalogue-outline"><span class="ns-courses-kicker">PLANNED LEARNING THEMES</span>'+
- '<h2>What you’ll explore</h2><p>'+(bundle?.authoredUnitCount?'Begin with the complete contingent self-worth unit. The other strategy lessons remain here whenever you want to explore a new process.':bundle?.strategyCurriculum?'Each strategy has its own reading lesson, organised by theme.':'The foundations are available to read. Later units build on these themes.')+'</p>'+
- '<div class="ns-catalogue-focus">'+course.focus.map((t,i)=>'<div><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(t)+'</strong></div>').join('')+'</div></section>'+
- '<section class="ns-catalogue-outline"><span class="ns-courses-kicker">THE COURSE JOURNEY</span><h2>How you’ll learn</h2>'+
- '<p>'+(bundle?.authoredUnitCount?'Follow a continuing story, with an explanation of the psychological processes behind each exchange.':bundle?.strategyCurriculum?'Read a fictional conversation, then explore the psychological process, alternative explanations and possible responses.':'Each course introduces concepts through conversations and explanations.')+'</p>'+
- '<div class="ns-catalogue-phases"><span>Read the conversation</span><span>Understand the psychology</span></div>'+
- '<a href="#learn/how-it-works">See our learning method →</a></section></div>'+
- '<section class="ns-catalogue-syllabus"><h2>Course lessons</h2>'+lessonMarkup+'</section>'+
- '<div class="ns-catalogue-detail-bottom"><a href="#learn/courses">← Browse other courses</a></div>'+
+ '<h1>'+esc(bundle?.title||course.title)+'</h1><p>'+esc(bundle?.description||course.description)+'</p>'+summary+'</div></div>'+
+ '<section class="ns-catalogue-syllabus" aria-label="Course lessons">'+lessonMarkup+'</section>'+
+ '<details class="ns-course-themes"><summary>What you’ll explore <span aria-hidden="true">⌄</span></summary><ul>'+course.focus.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p>These are course themes; progress only counts lessons that are actually published.</p></details>'+
  '</div></div>';
  const find=root.querySelector('#ns-atlas-search');
  if(find){
-  const groups=[...root.querySelectorAll('.ns-atlas-path-unit')];
-  const counter=root.querySelector('[data-match-count]');
+  const groups=[...root.querySelectorAll('.ns-atlas-path-unit')],counter=root.querySelector('[data-match-count]');
+  let previous=null;
   find.addEventListener('input',()=>{
-   const q=find.value.toLocaleLowerCase('en').trim();
-   let matches=0;
-   groups.forEach(group=>{
-    const links=[...group.querySelectorAll('.ns-atlas-path-unit__links a')];
-    let found=0;
+   const q=find.value.toLocaleLowerCase('en').trim();let matches=0;
+   if(q&&!previous)previous=groups.map(g=>g.open);
+   groups.forEach((group,index)=>{
+    const links=[...group.querySelectorAll('.ns-atlas-path-unit__links a')];let found=0;
     links.forEach(a=>{const hit=!q||a.textContent.toLocaleLowerCase('en').includes(q);a.hidden=!hit;if(hit){matches++;found++;}});
-    group.hidden=!found;
+    group.hidden=!!q&&!found;
     if(q&&found)group.open=true;
+    if(!q&&previous)group.open=previous[index];
    });
-   if(counter)counter.textContent=q?(matches?'Matching lessons':'No matching lessons'):'';
+   if(!q)previous=null;
+   if(counter)counter.textContent=q?matches+' matching '+(matches===1?'lesson':'lessons'):'';
   });
  }
 }
