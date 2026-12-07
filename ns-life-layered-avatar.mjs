@@ -1,16 +1,19 @@
 // Fitted asset atlas: each frame uses the exact same pose canvas. No generic avatar replacement.
 import {skinColor,hydrateSkinImages} from './ns-life-skin-tones.mjs';
+import {fallbackLibrary,fallbackPose,renderFallback,POSE_BOUNDS} from './ns-life-wardrobe-fallback.mjs';
 export const GEAR_KEYS=Object.freeze(['hat','scarf','outfit','pack','shoes','accessory']);
 export const GEAR_DEFAULTS=Object.freeze({hat:'none',scarf:'none',outfit:'plain',pack:'none',shoes:'none',accessory:'none'});
 const safeId=s=>typeof s==='string'&&/^[a-z0-9-]+$/.test(s);
-export function poseId(g){return g.sprite?.startsWith('pack-')?g.sprite.slice(5):g.sprite==='custom'?({standing:'base',wave:'waving',sitting:'sitting'}[g.pose]||'base'):null;}
-export function compatibleGear(manifest,g,key,value){return value===GEAR_DEFAULTS[key]||Boolean(manifest?.poses?.[poseId(g)]?.frames?.[key+':'+value]);}
+const classicAliases={wave:'waving',meditate:'meditating',shield:'shielding'};
+export function poseId(g){if(g.sprite?.startsWith('pack-'))return g.sprite.slice(5);if(g.sprite==='custom')return ({standing:'base',wave:'waving',sitting:'sitting'}[g.pose]||'base');if(g.sprite?.startsWith('built-')){const id=g.sprite.slice(6),pose=classicAliases[id]||id;return POSE_BOUNDS[pose]?'classic-'+pose:null;}return null;}
+function fallbackFor(id){return fallbackPose(id?.replace(/^classic-/,''));}
+export function compatibleGear(manifest,g,key,value){return value===GEAR_DEFAULTS[key]||Boolean((manifest?.poses?.[poseId(g)]||fallbackFor(poseId(g)))?.frames?.[key+':'+value]);}
 // Derive the visible equipment, never overwrite the user's saved wardrobe when a pose hides it.
 export function supportedAppearance(manifest,g){return {...g,...Object.fromEntries(GEAR_KEYS.map(k=>[k,compatibleGear(manifest,g,k,g[k])?g[k]:GEAR_DEFAULTS[k]]))};}
 export function hiddenGear(manifest,g){return GEAR_KEYS.filter(k=>g[k]!==GEAR_DEFAULTS[k]&&!compatibleGear(manifest,g,k,g[k]));}
 let manifestPromise;
 export function loadCharacterLibrary(){
- if(!manifestPromise)manifestPromise=fetch('character-library/manifest.json?v=wardrobe-2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No library');return r.json();}).then(m=>{
+ if(!manifestPromise)manifestPromise=fetch('character-library/manifest.json?v=wardrobe-3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No library');return r.json();}).then(m=>{
   if(m.version!==1||!m.poses||typeof m.poses!=='object')throw Error('Invalid library');
   const poses={};
   for(const [id,p] of Object.entries(m.poses)){
@@ -18,8 +21,8 @@ export function loadCharacterLibrary(){
    const frames={};for(const [key,f] of Object.entries(p.frames))if(/^(base|skin|(?:hat|scarf|outfit|pack|shoes|accessory):[a-z0-9-]+)$/.test(key)&&Array.isArray(f)&&f.length===4&&f.every(Number.isInteger)&&f[0]>=0&&f[1]>=0&&f[2]===p.width&&f[3]===p.height&&f[0]+f[2]<=4096&&f[1]+f[3]<=4096)frames[key]=f;
    if(frames.base&&frames.skin)poses[id]={...p,frames};
   }
-  return {version:1,poses};
- }).catch(()=>null);
+  return {version:1,poses:{...fallbackLibrary().poses,...poses}};
+ }).catch(()=>fallbackLibrary());
  return manifestPromise;
 }
 export function layerAttributes(g){const id=poseId(g);if(!id)return '';return ' data-life-pose="'+id+'"'+GEAR_KEYS.map(k=>' data-gear-'+k+'="'+(safeId(g[k])?g[k]:GEAR_DEFAULTS[k])+'"').join('');}
@@ -59,10 +62,13 @@ export function hydrateCharacterImages(root){
   img.dataset.skinStarted='true';
   const fallback=()=>{if(!img.isConnected)return;img.dataset.skinStarted='';hydrateSkinImages(img.parentElement);};
   loadCharacterLibrary().then(m=>{
-   if(!img.isConnected)return;const p=m?.poses?.[img.dataset.lifePose];
+   if(!img.isConnected)return;const id=img.dataset.lifePose,p=m?.poses?.[id]||fallbackFor(id);
    if(!p){fallback();return;}
    // Always use the same padded pose canvas, including the unmodified original, so equipping an item does not resize the character.
-   composite(p,tone,gear).then(url=>{if(img.isConnected){img.src=url;img.dataset.layerStatus='ready';}}).catch(fallback);
+   const src=img.dataset.skinSource||img.getAttribute('src'),pose=id.replace(/^classic-/,'');
+   const local=()=>renderFallback(src,pose,tone,gear);
+   const task=p.fallback?local():composite(p,tone,gear).catch(local);
+   task.then(url=>{if(img.isConnected){img.src=url;img.dataset.layerStatus='ready';}}).catch(()=>{img.dataset.layerStatus='error';fallback();});
   }).catch(fallback);
  }
  hydrateSkinImages(root);

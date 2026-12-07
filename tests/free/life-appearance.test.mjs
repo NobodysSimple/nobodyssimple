@@ -54,3 +54,11 @@ test('hidden items remain selected in saved wardrobe and return on a compatible 
  assert.deepEqual(hiddenGear(m,g),['hat','pack']);assert.equal(g.hat,'beanie');assert.equal(g.pack,'green');assert.deepEqual(hiddenGear(m,{...g,sprite:'pack-base'}),[]);
  const v=new Map(),storage={getItem:k=>v.get(k)||null,setItem:(k,x)=>v.set(k,x)};saveAppearance(storage,'a',g);assert.equal(readAppearance(storage,'a').hat,'beanie');
 });
+
+import {fallbackLibrary,POSE_BOUNDS} from '../../ns-life-wardrobe-fallback.mjs';
+test('built-in fitted wardrobe contains every uploaded pose even without raster atlases',()=>{
+ const m=fallbackLibrary();assert.equal(Object.keys(POSE_BOUNDS).length,66);
+ for(const id of UPLOADED_SPRITES){const g=cleanAppearance({sprite:'pack-'+id});assert.equal(compatibleGear(m,g,'outfit','cosy'),true);}
+ assert.equal(compatibleGear(m,cleanAppearance({sprite:'pack-base'}),'hat','sunhat'),true);
+ assert.equal(compatibleGear(m,cleanAppearance({sprite:'pack-miner'}),'hat','sunhat'),false);
+});
