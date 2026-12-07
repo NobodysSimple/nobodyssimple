@@ -10,3 +10,6 @@ test('banner is a separate cosmetic, retains the same character and persists saf
  assert.equal(avatarMarkup({banner:'ink'}),avatarMarkup(DEFAULT_APPEARANCE));
  assert.match(portraitMarkup(readAppearance(s,'a')),/viewBox="36 5 178 178"/);
 });
+
+import {UPLOADED_SPRITES,UPLOADED_SPRITE_FILES,SPRITES,spritePickerMarkup,spritePackReady} from '../../ns-life-appearance.mjs';
+test('all 66 uploaded original filenames are selectable without a manifest',async()=>{assert.equal(UPLOADED_SPRITES.length,66);assert.equal(Object.keys(UPLOADED_SPRITE_FILES).length,66);assert.equal(new Set(Object.values(UPLOADED_SPRITE_FILES)).size,66);assert.equal(await spritePackReady(),true);const html=spritePickerMarkup({sprite:'pack-engineering'});for(const id of UPLOADED_SPRITES){assert.ok(html.includes('data-life-sprite="pack-'+id+'"'));assert.ok(avatarMarkup({sprite:'pack-'+id}).includes(encodeURIComponent(UPLOADED_SPRITE_FILES[id])));}assert.match(html,/data-life-sprite="pack-engineering" aria-pressed="true"/);assert.equal(SPRITES.length,95);});
