@@ -4,6 +4,7 @@ import {readWorkspace,live,saveRecord} from './ns-field-guide-workspace-data.mjs
 import {readLearnProgress} from './ns-learn-progress-v2.mjs';
 import {completedCampaignSteps} from './ns-profile-missions.mjs';
 import {DEFAULT_APPEARANCE,cleanAppearance,readAppearance,saveAppearance,appearanceFields,avatarMarkup,portraitMarkup,spritePickerMarkup,spritePackReady} from './ns-life-appearance.mjs';
+import {hydrateSkinImages} from './ns-life-skin-tones.mjs';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const routeName=hash=>(String(hash||'#home').replace(/^#/,'').split('/')[0]||'home');
 const top=[['home','Character'],['guide','Notepad'],['learn','Learn'],['triumphs','Triumphs'],['blog','Community'],['messages','DMs']];
@@ -39,14 +40,14 @@ export function applyBannerAppearance(appearance=DEFAULT_APPEARANCE){
  if(!banner)return;
  banner.dataset.lifeBanner=safe.banner;
  const portrait=banner.querySelector('[data-life-banner-portrait]');
- if(portrait)portrait.innerHTML=portraitMarkup(safe);
+ if(portrait){portrait.innerHTML=portraitMarkup(safe);hydrateSkinImages(portrait);}
 }
 export function refreshLifeIdentity(account={},storage=localStorage){
  const banner=document.querySelector('.life-banner');if(!banner)return;
  const appearance=account.locked?DEFAULT_APPEARANCE:readAppearance(storage,account.uid);
  const milestones=account.locked?{}:savedMilestones(storage);
  const brand=banner.querySelector('.life-brand');
- if(brand)brand.innerHTML=bannerIdentityMarkup(account,appearance,milestones);
+ if(brand){brand.innerHTML=bannerIdentityMarkup(account,appearance,milestones);hydrateSkinImages(brand);}
  banner.dataset.lifeBanner=appearance.banner;
 }
 export function levelFromMilestones(m={}){const lessons=Math.max(0,Math.floor(Number(m.lessons)||0)),practices=Math.max(0,Math.floor(Number(m.practices)||0)),xp=lessons+practices;return {level:1+Math.floor(xp/5),progress:xp%5,total:xp};}
@@ -62,9 +63,9 @@ export function mountCharacter(root,getAccount,storage=localStorage){
  let data=safeData(storage,getAccount()),selected='',chosen='',dirty=false,trigger=null;
  let appearance=getAccount().locked?{...DEFAULT_APPEARANCE}:readAppearance(storage,owner),draft={...appearance},editing=false;
  const applyScene=scene=>{document.body.dataset.lifeScene=scene;};
- root.innerHTML=characterMarkup(data,getAccount().locked,appearance,getAccount().locked?{}:savedMilestones(storage));applyScene(appearance.scene);applyBannerAppearance(appearance);
- const preview=()=>{root.querySelector('[data-life-avatar]').innerHTML=avatarMarkup(draft);applyScene(draft.scene);applyBannerAppearance(draft);};
- let packReady=true;const spriteHost=root.querySelector('[data-life-sprite-host]');const drawSprites=()=>{spriteHost.innerHTML=spritePickerMarkup(draft,packReady);};
+ root.innerHTML=characterMarkup(data,getAccount().locked,appearance,getAccount().locked?{}:savedMilestones(storage));applyScene(appearance.scene);applyBannerAppearance(appearance);hydrateSkinImages(root);
+ const preview=()=>{root.querySelector('[data-life-avatar]').innerHTML=avatarMarkup(draft);applyScene(draft.scene);applyBannerAppearance(draft);hydrateSkinImages(root.querySelector('[data-life-avatar]'));};
+ let packReady=true;const spriteHost=root.querySelector('[data-life-sprite-host]');const drawSprites=()=>{spriteHost.innerHTML=spritePickerMarkup(draft,packReady);hydrateSkinImages(spriteHost);};
  void spritePackReady().then(ready=>{if(signal.aborted)return;packReady=ready;if(editing)drawSprites();});
  const mode=value=>{editing=value;spriteHost.hidden=!value;root.querySelector('.life-character').classList.toggle('life-editing',value);for(const name of ['left','right']){root.querySelector('[data-life-profile-'+name+']').hidden=value;root.querySelector('[data-life-gear-'+name+']').hidden=!value;}root.querySelector('.life-challenge').hidden=value;root.querySelector('.life-character-checkin').hidden=value;root.querySelector('.life-appearance-actions').hidden=!value;const b=root.querySelector('[data-life-customise]');b.setAttribute('aria-pressed',String(value));b.querySelector('span').textContent=value?'Back to Self-Map':'Customise';if(value){draft={...appearance};drawSprites();root.querySelectorAll('[data-life-gear]').forEach(el=>el.value=draft[el.dataset.lifeGear]);root.querySelector('[data-life-appearance-status]').textContent='';}else{draft={...appearance};}preview();};
 
@@ -75,6 +76,7 @@ export function mountCharacter(root,getAccount,storage=localStorage){
  const error=err=>{const status=content.querySelector('[role=status]');if(status)status.textContent=err.message;else{content.replaceChildren();const p=document.createElement('p');p.textContent=err.message;content.append(p);const a=document.createElement('a');a.href='#account';a.textContent='Open Account';content.append(a);}};
  root.addEventListener('change',ev=>{const select=ev.target.closest('[data-life-gear]');if(!editing||!select)return;draft=cleanAppearance({...draft,[select.dataset.lifeGear]:select.value,...(['hat','scarf','outfit','pack','shoes','accessory','pose'].includes(select.dataset.lifeGear)?{sprite:'custom'}:{})});drawSprites();preview();},{signal});
  root.addEventListener('click',ev=>{
+   const tone=ev.target.closest('[data-life-tone]');if(editing&&tone){draft=cleanAppearance({...draft,skin:tone.dataset.lifeTone});drawSprites();preview();root.querySelector('[data-life-tone="'+draft.skin+'"]')?.focus({preventScroll:true});return;}
    const sprite=ev.target.closest('[data-life-sprite]');if(editing&&sprite){draft=cleanAppearance({...draft,sprite:sprite.dataset.lifeSprite});drawSprites();preview();root.querySelector('[data-life-sprite="'+draft.sprite+'"]')?.focus({preventScroll:true});return;}
    if(ev.target.closest('[data-life-customise]')){if(!editing){try{check();mode(true);}catch(err){window.alert(err.message);}}else if(JSON.stringify(draft)===JSON.stringify(appearance)||window.confirm('Discard unsaved appearance changes?'))mode(false);return;}
    if(ev.target.closest('[data-life-appearance-cancel]')){mode(false);return;}
@@ -116,4 +118,4 @@ export function mountTriumphs(root,getAccount,storage=localStorage){
  paint();root.addEventListener('submit',ev=>{const f=ev.target;if(!f.matches('[data-life-triumph]'))return;ev.preventDefault();try{const a=getAccount();if(a.locked||(a.uid||null)!==owner)throw Error('Your workspace has changed. Open Account.');const v=Object.fromEntries(new FormData(f));saveTriumph(storage,v.kind,v.title,v.body);paint();root.querySelector('[data-life-status]').textContent='Moment saved privately.';}catch(err){f.querySelector('[data-life-status]').textContent=err.message;}},{signal:ctl.signal});return ()=>ctl.abort();
 }
 export {sanctuaryMarkup as groundingMarkup, mountSanctuary as mountGrounding} from './ns-sanctuary.mjs';
-export function updateLifeBanner(account,hash){const banner=document.querySelector('.life-banner');if(banner){const appearance=account.locked?DEFAULT_APPEARANCE:readAppearance(localStorage,account.uid);banner.innerHTML=bannerMarkup(account,hash,appearance,account.locked?{}:savedMilestones(localStorage));banner.dataset.lifeBanner=appearance.banner;}let back=document.querySelector('[data-life-return]');if(!back){back=document.createElement('nav');back.dataset.lifeReturn='';back.setAttribute('aria-label','Directional navigation');}if(back.parentElement!==document.body)document.body.append(back);back.innerHTML=returnMarkup(hash);back.hidden=routeName(hash)==='home';const community=document.querySelector('[data-life-community]');if(community){community.innerHTML=communityMarkup(hash);community.hidden=!community.innerHTML;}document.body.dataset.lifeScene=account.locked?'countryside':readAppearance(localStorage,account.uid).scene;}
+export function updateLifeBanner(account,hash){const banner=document.querySelector('.life-banner');if(banner){const appearance=account.locked?DEFAULT_APPEARANCE:readAppearance(localStorage,account.uid);banner.innerHTML=bannerMarkup(account,hash,appearance,account.locked?{}:savedMilestones(localStorage));banner.dataset.lifeBanner=appearance.banner;hydrateSkinImages(banner);}let back=document.querySelector('[data-life-return]');if(!back){back=document.createElement('nav');back.dataset.lifeReturn='';back.setAttribute('aria-label','Directional navigation');}if(back.parentElement!==document.body)document.body.append(back);back.innerHTML=returnMarkup(hash);back.hidden=routeName(hash)==='home';const community=document.querySelector('[data-life-community]');if(community){community.innerHTML=communityMarkup(hash);community.hidden=!community.innerHTML;}document.body.dataset.lifeScene=account.locked?'countryside':readAppearance(localStorage,account.uid).scene;}

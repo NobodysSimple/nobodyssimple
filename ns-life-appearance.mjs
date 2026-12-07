@@ -1,4 +1,5 @@
 // Cosmetic, device-local, account-separated choices. No clinical inference.
+import {SKIN_TONES,skinColor,skinImageAttributes,skinPickerMarkup} from './ns-life-skin-tones.mjs';
 const spriteLabel=id=>({"walzing":"Waltzing","appluading":"Applauding","ashame":"Ashamed","frollicking":"Frolicking","thinking2":"Thinking II","looking2":"Looking II","looking3":"Looking III","reading2":"Reading II","excited2":"Excited II","sit-looking":"Sitting and looking","yippie":"Yippee","base":"Classic Nobody"})[id]||id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 export const UPLOADED_SPRITES=["thinking2","tired","trumpet","waiting","walking","walzing","watering","waving","wow","yippie","affirmed","appluading","ashame","base","bowing","building","comparing","compass","confident","confused","crawling","dancing","drawing","engineering","excited","excited2","fighting","frollicking","gardening","glowing","hiking","huzzah","kissing","lighting","looking","looking2","looking3","lying","mapping","masking","meditating","miner","moon","noting","peeking","pointing","positing","predicting","prideful","radio","reading","reading2","resilient","sailor","shielding","sit-looking","sitting","smelting","solving","stacking","star","still","sulking","teaching","testing","thinking"];
 export const EXISTING_SPRITES=["base","building","checklist","compass","confused","drawing","friends","guide","helping","hiking","lantern","mapping","meditate","message","moon","plant","radio","reading","shield","sitting","solving","star","teaching","thinking","waiting","watering","wave","writing"];
@@ -81,20 +82,21 @@ export const OPTIONS=Object.freeze({
  pose:[['standing','Standing'],['wave','Waving'],['sitting','Sitting']],
  scene:[['countryside','Countryside'],['meadow','Meadow'],['paper','Quiet paper']],
  sprite:SPRITES.map(s=>[s.id,s.label]),
+ skin:SKIN_TONES.map(([id,label])=>[id,label]),
  banner:[['linen','Soft linen'],['botanical','Botanical vines'],['constellations','Constellations'],['waves','Japanese waves'],['mountains','Mountain ridges'],['quilt','Patchwork quilt'],['sunrise','Golden sunrise'],['ink','Night garden']]
 });
-export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background',banner:'Banner pattern',sprite:'Character sprite'};
+export const LABELS={hat:'Headwear',scarf:'Scarf',outfit:'Outfit',pack:'Backpack',shoes:'Footwear',accessory:'Accessory',pose:'Pose',scene:'Background',banner:'Banner pattern',sprite:'Character sprite',skin:'Skin tone'};
 export const DEFAULT_APPEARANCE=Object.freeze(Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v[0][0]])));
 export function cleanAppearance(value){return Object.fromEntries(Object.entries(OPTIONS).map(([k,v])=>[k,v.some(([id])=>id===value?.[k])?value[k]:v[0][0]]));}
 const key=uid=>'ns-life-cosmetics-v1:'+encodeURIComponent(uid||'guest');
 export function readAppearance(storage,uid){try{return cleanAppearance(JSON.parse(storage.getItem(key(uid))||'{}'));}catch{return {...DEFAULT_APPEARANCE};}}
 export function saveAppearance(storage,uid,value){const safe=cleanAppearance(value);storage.setItem(key(uid),JSON.stringify(safe));return safe;}
 export function appearanceFields(keys,value){return keys.map(k=>'<label class="life-gear-slot"><span>'+LABELS[k]+'</span><select data-life-gear="'+k+'">'+OPTIONS[k].map(([id,t])=>'<option value="'+id+'" '+(value[k]===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('');}
-const cream='#fbf2df',ink='#292a23',palette={sage:'#8ca77b',ochre:'#dfb76a',rose:'#cd9383',tan:'#b99161',green:'#73936c',brown:'#a47b51'};
+const ink='#292a23',palette={sage:'#8ca77b',ochre:'#dfb76a',rose:'#cd9383',tan:'#b99161',green:'#73936c',brown:'#a47b51'};
 export function avatarMarkup(value){
- const g=cleanAppearance(value);
- const sprite=SPRITES.find(s=>s.id===g.sprite);if(sprite?.src)return '<img class="life-avatar-art life-sprite-art" src="'+sprite.src+'" alt="'+sprite.label+'" width="240" height="300">';
- if(Object.keys(g).filter(k=>k!=='scene'&&k!=='banner'&&k!=='sprite').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp" alt="Your Nobody character" width="240" height="300">';
+ const g=cleanAppearance(value),cream=skinColor(g.skin);
+ const sprite=SPRITES.find(s=>s.id===g.sprite);if(sprite?.src)return '<img class="life-avatar-art life-sprite-art" src="'+sprite.src+'"'+skinImageAttributes(g.skin,sprite.id,sprite.src)+' alt="'+sprite.label+'" width="240" height="300">';
+ if(Object.keys(g).filter(k=>k!=='scene'&&k!=='banner'&&k!=='sprite'&&k!=='skin').every(k=>g[k]===DEFAULT_APPEARANCE[k]))return '<img class="life-avatar-art" src="ns-character-base.webp"'+skinImageAttributes(g.skin,'built-base','ns-character-base.webp')+' alt="Your Nobody character" width="240" height="300">';
  // The same rounded, black-outlined Nobody silhouette, with independent cosmetic layers.
  const sit=g.pose==='sitting',wave=g.pose==='wave',lower=sit?'M91 177Q67 191 51 213Q40 232 65 236L108 232Q120 230 125 216Q130 230 142 232L185 236Q210 232 199 213Q183 191 159 177Z':'M91 174L85 236Q82 251 101 253Q117 255 119 241L125 218L131 241Q133 255 149 253Q168 251 165 236L159 174Z';
  const armLeft=wave?'M96 143Q77 142 66 121L58 97Q54 88 46 94Q40 99 44 115L51 143Q60 167 80 174L96 164Z':'M97 145Q70 155 65 187Q62 203 72 204Q83 205 87 187L102 164Z';
@@ -112,8 +114,8 @@ export function portraitMarkup(value){
 }
 
 export function spritePickerMarkup(value,packReady=true){
- const chosen=cleanAppearance(value).sprite;
+ const g=cleanAppearance(value),chosen=g.sprite;
  const available=SPRITES.filter(s=>s.id==='custom'||s.id.startsWith('built-')||(packReady&&s.id.startsWith('pack-')));
- return '<section class="life-sprite-picker" aria-label="Choose your character"><h2>Character collection</h2><p>Choose a complete illustrated character, or keep your custom outfit.</p><div class="life-sprite-grid">'+available.map(s=>'<button type="button" data-life-sprite="'+s.id+'" aria-pressed="'+String(chosen===s.id)+'">'+(s.src?'<img src="'+s.src+'" loading="lazy" alt="" width="80" height="90">':'<span class="life-custom-sprite-icon" aria-hidden="true">✧</span>')+'<span>'+s.label+'</span></button>').join('')+'</div></section>';
+ return skinPickerMarkup(g.skin)+'<section class="life-sprite-picker" aria-label="Choose your character"><h2>Character collection</h2><p>Choose a complete illustrated character, or keep your custom outfit.</p><div class="life-sprite-grid">'+available.map(s=>'<button type="button" data-life-sprite="'+s.id+'" aria-pressed="'+String(chosen===s.id)+'">'+(s.src?'<img src="'+s.src+'"'+skinImageAttributes(g.skin,s.id,s.src)+' loading="lazy" alt="" width="80" height="90">':'<span class="life-custom-sprite-icon" aria-hidden="true">✧</span>')+'<span>'+s.label+'</span></button>').join('')+'</div></section>';
 }
 export async function spritePackReady(){return true;}
