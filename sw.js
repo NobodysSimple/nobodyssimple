@@ -3,7 +3,7 @@
  * static assets may be cached; Firebase requests and personal data never are.
  * New assets are cached when visited rather than forcing a large precache.
  */
-const CACHE = 'nobodyssimple-release-v291-personal-creed';
+const CACHE = 'nobodyssimple-release-v292-destination-banners';
 const OWN_CACHE_PREFIXES = ['nobodyssimple-v', 'nobodyssimple-release-v'];
 const SCOPE = self.registration.scope;
 const OFFLINE = new URL('offline.html', SCOPE).href;
@@ -11,6 +11,7 @@ const INSTALL_ESSENTIAL = ['offline.html'];
 // Static SDK code only; never cache Firebase authentication or database traffic.
 const SDK_FILES = ['firebase-app.js','firebase-auth.js','firebase-firestore.js','firebase-app-check.js'].map(x=>'https://www.gstatic.com/firebasejs/13.0.0/'+x);
 const INSTALL_OPTIONAL = [
+  'ns-destination-banners.css', 'banner-art/ns-banner-community-forum.webp', 'banner-art/ns-banner-direct-messages.webp', 'banner-art/ns-banner-gratitude.webp', 'banner-art/ns-banner-learn.webp',
   'index.html', 'ns-learn-reading.mjs', 'ns-learn-depth.mjs', 'learn-content/narcissism-depth.mjs', 'learn-content/reputation-repair-models.mjs', 'learn-content/reputation-repair-perspectives.mjs', 'ns-reputation-perspectives.mjs', 'learn-content/reading-openings.mjs', 'learn-content/reading-additional.mjs', 'learn-content/reading-interpersonal.mjs', 'learn-content/interpersonal-adaptations.mjs', 'ns-learn-reading-player.mjs', 'ns-learn-reading.css', 'accounts.mjs', 'account-storage.mjs', 'account-policy.mjs', 'account-sync.mjs', 'account-config.mjs', 'account-i18n.mjs', 'account-free.mjs', 'core.mjs', 'ns-field-guide-notebook.mjs', 'ns-field-guide-notebook.css', 'ns-notebook-helpers.mjs', 'ns-notebook-attachments.mjs', 'ns-notebook-indexer.html', 'ns-quick-tools.mjs', 'ns-quick-tools.css', 'logo.png', 'manifest.webmanifest',
   'styles.css', 'account.css', 'strategy.css', 'community.css', 'ns-community-campfire.css', 'community-ui.mjs', 'community-art/lantern-gathering.svg', 'community-art/quiet-letters.svg', 'community-art/campfire-reference-hero.svg', 'community-art/campfire-hero.svg', 'community-art/lantern-seat.svg', 'community-art/campfire-card.svg',
   'app-design.css', 'ns-shell.css', 'ns-home.css',
