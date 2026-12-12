@@ -1,6 +1,7 @@
 import './ns-shell.mjs';
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,refreshLifeIdentity,directionBetween} from './ns-life-shell.mjs';
+import {mountCompassPreview} from './ns-character-preview.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
 import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
 let detachCommunityAtlas=()=>{};
@@ -964,7 +965,7 @@ function route() {
   });
   (
     ({
-      home: () => {detachLife=mountCharacter(main,accountState);},
+      home: () => {if(id==='remember'||id==='reviews')detachLife=mountCompassPreview(main,accountState,id);else detachLife=mountCharacter(main,accountState,localStorage,{compassPreview:id==='preview'});},
       "": () => {detachLife=mountCharacter(main,accountState);},
       "classic-home": () => homePage({learningView:"home"}),
       triumphs: () => {detachLife=mountTriumphs(main,accountState);},

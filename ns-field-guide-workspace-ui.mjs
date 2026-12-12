@@ -184,7 +184,7 @@ function recordPage(data,id,quickToolsHTML){
  const all=live(data),r=all.find(x=>x.id===id);
  if(!r)return book(heading('NOT FOUND','This saved entry is unavailable'),quickToolsHTML);
  const related=all.filter(x=>r.links.includes(x.id)||x.links.includes(r.id)||x.chapterId===r.id||r.chapterId===x.id||x.notebookId===r.id||r.notebookId===x.id).filter(x=>x.id!==r.id);
- const extras=Object.entries(r.fields).filter(([,v])=>v).map(([k,v])=>'<section class="ns-fw-detail-field"><h3>'+e(k.replace(/([A-Z])/g,' $1'))+'</h3><p>'+e(v)+'</p></section>').join('');
+ const extras=Object.entries(r.fields).filter(([k,v])=>k!=='characterMetaV1'&&v).map(([k,v])=>'<section class="ns-fw-detail-field"><h3>'+e(k.replace(/([A-Z])/g,' $1'))+'</h3><p>'+e(v)+'</p></section>').join('');
  const versions=r.history.slice().reverse();
  const left=heading('YOUR '+r.type.toUpperCase()+' · '+dateLabel(r.createdAt),r.title)+
     '<div class="ns-fw-actions">'+link('#guide/workspace/edit/'+encodeURIComponent(r.id),'Edit this page','ns-guide6-primary')+action('pin',r.pinned?'Unpin':'Pin for later',r.id)+action('export-one','Export this page',r.id)+'</div>'+

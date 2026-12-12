@@ -540,3 +540,28 @@ html[data-theme=dark] .life-focus :is(input,select,textarea){background:#1f3329;
 html[data-theme=dark] .life-focus :is(.life-focus-links a,footer a,.life-focus-links button,.life-focus-quiet){color:#e2ebd3!important}
 html[data-theme=dark] .life-focus-card{border-color:#718b75}
 @media(max-width:600px){.life-character [data-life-focus-host]{margin:6px auto 8px}.life-focus{padding:12px}.life-focus h2{font-size:22px}}
+
+/* Opt-in Living Compass preview. Reuse existing paper and forest palette. */
+.lc-home,.lc-page{--lc-paper:#fffaf0;--lc-ink:#294b38;--lc-sub:#4d6654;--lc-border:#a7b69c;--lc-primary:#315c43;--lc-on:#fffaf0;box-sizing:border-box;background:var(--lc-paper);color:var(--lc-ink);border:1px solid var(--lc-border);border-radius:16px;padding:clamp(12px,2.5vw,24px);width:min(100%,1120px);margin:12px auto;overflow-wrap:anywhere;min-width:0;font:500 15px/1.55 system-ui,sans-serif}
+.lc-page{width:min(calc(100% - 24px),900px);margin:20px auto}
+.lc-home h2,.lc-page h1,.lc-page h2{font-family:Georgia,serif;font-weight:500;color:var(--lc-ink);margin:8px 0 12px;line-height:1.2}
+.lc-page h1{font-size:clamp(28px,4vw,38px)}.lc-page h2,.lc-home h2{font-size:clamp(22px,3vw,28px)}
+.lc-kicker{font:750 12px/1.4 system-ui,sans-serif;letter-spacing:.065em;color:var(--lc-sub);margin:0 0 4px}
+.lc-muted{color:var(--lc-sub);font-size:13px}.lc-text{white-space:pre-wrap}
+.lc-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.lc-home .lc-quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lc-home a,.lc-page a{color:var(--lc-ink)!important;text-decoration:underline;text-underline-offset:3px}
+.lc-home .lc-quick a,.lc-page .lc-quick button,.lc-page .lc-button,.lc-home .lc-button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid var(--lc-border);border-radius:10px;padding:8px;color:var(--lc-ink)!important;background:var(--lc-paper);text-decoration:none;font:650 15px/1.35 system-ui,sans-serif}
+.lc-page .lc-quick button[aria-pressed=true]{border:2px solid var(--lc-primary);text-decoration:underline}
+.lc-item{border:1px solid var(--lc-border);border-radius:12px;padding:14px;margin:10px 0;min-width:0}.lc-item h3{font-size:18px;line-height:1.3;margin:4px 0 8px;color:var(--lc-ink)}
+.lc-page details{margin:8px 0}.lc-page summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+.lc-page form{display:grid;gap:10px;margin:8px 0;min-width:0}.lc-page label{display:grid;gap:4px;font-weight:600;min-width:0}
+.lc-page :is(input:not([type=checkbox]),textarea,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid var(--lc-border);border-radius:10px;padding:8px;background:var(--lc-paper);color:var(--lc-ink);font:500 15px/1.4 system-ui,sans-serif}
+.lc-page fieldset{min-width:0;border:1px solid var(--lc-border);border-radius:10px;padding:8px;margin:6px 0}.lc-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.lc-page .lc-checks label,.lc-page .lc-inline{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500}.lc-page input[type=checkbox]{flex:none;min-width:18px;width:18px;height:18px}
+.lc-actions{display:flex;flex-wrap:wrap;gap:8px}.lc-page button{cursor:pointer;min-height:44px;border:1px solid var(--lc-primary);border-radius:10px;padding:8px 12px;background:var(--lc-primary);color:var(--lc-on);font:650 14px/1.3 system-ui,sans-serif}
+.lc-page button.lc-secondary,.lc-page button[data-lc-cancel]{background:var(--lc-paper);color:var(--lc-ink)}
+.lc-status:empty{display:none}.lc-status{font-weight:650}.lc-page :is(a,button,summary,input,select,textarea):focus-visible,.lc-home a:focus-visible{outline:3px solid #b78532;outline-offset:2px}
+html[data-theme=dark] :is(.lc-home,.lc-page){--lc-paper:#283f34;--lc-ink:#edf2df;--lc-sub:#c5d7ba;--lc-border:#718b75;--lc-primary:#d5e5ca;--lc-on:#23382b}
+.life-editing .lc-home{display:none}
+@media(max-width:600px){.lc-home .lc-quick,.lc-checks{grid-template-columns:1fr}.lc-page{margin:8px auto}.lc-quick{gap:6px}}
+@media(max-width:350px){.lc-quick{grid-template-columns:1fr}}

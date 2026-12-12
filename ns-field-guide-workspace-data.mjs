@@ -133,6 +133,7 @@ function sanitise(type,values,existing) {
     if(values.sources===undefined)obj.sources=existing.sources;
     if(values.events===undefined)obj.events=existing.events;
     if(values.fields===undefined)obj.fields=existing.fields;
+    else if(existing.fields.characterMetaV1!==undefined&&values.fields?.characterMetaV1===undefined)obj.fields={...obj.fields,characterMetaV1:existing.fields.characterMetaV1};
     if(values.pinned===undefined)obj.pinned=existing.pinned;
     if(values.chapterId===undefined)obj.chapterId=existing.chapterId;
     if(values.notebookId===undefined)obj.notebookId=existing.notebookId;
