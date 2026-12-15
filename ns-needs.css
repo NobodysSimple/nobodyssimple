@@ -237,3 +237,11 @@ body.app-body.ns-shell-v1 #main .ns-needs-sub{max-width:72ch;color:#56715c;font-
 @media(max-width:650px){
  body.app-body.ns-shell-v1 #main .ns-needs-subdomain-grid{grid-template-columns:1fr}
 }
+
+.ns-needs-search-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

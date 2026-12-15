@@ -78,17 +78,14 @@ const subdomainCard=group=>'<button type="button" class="ns-needs-subdomain" dat
  '<span class="ns-needs-theme-icon" aria-hidden="true">'+e(group.icon)+'</span>'+
  '<span><strong>'+e(group.title)+'</strong><small>'+e(group.short)+'</small><em>'+group.topics.length+' topics</em></span>'+
  '<span class="ns-needs-next" aria-hidden="true">→</span></button>';
-function landing(state){
+function problemChoices(state, matches){
  const areas=problemAreas(),active=areas.find(x=>x.id===state.theme);
  const subdomains=active?subdomainsForArea(active.id):[];
  const subdomain=subdomains.find(x=>x.id===state.subdomain);
  let content='';
  if(state.query.trim()){
-  const matches=matchingTopics(atlasProblemIndex,state.query);
   content='<section class="ns-needs-topic-panel ns-needs-search-results"><h2 tabindex="-1" data-needs-focus-heading>Search results</h2>'+
-   '<p class="ns-needs-sub">Matching topics from across all problem areas.</p>'+
-   '<p class="ns-needs-filter-count" role="status" aria-live="polite">'+(matches.length?'Showing '+Math.min(state.limit,matches.length)+' of '+matches.length+' topics':'No matching topics')+'</p>'+
-   '<div class="ns-needs-choices">'+(matches.length?matches.slice(0,state.limit).map(topicChoiceCard).join(''):'<p class="ns-needs-empty">No matching topics. Try another word.</p>')+'</div>'+
+   '<div class="ns-needs-choices">'+(matches.length?matches.slice(0,state.limit).map(topicChoiceCard).join(''):'<p class="ns-needs-empty">Try a shorter phrase, or clear the search to browse problem areas.</p>')+'</div>'+
    (matches.length>state.limit?'<button type="button" class="ns-needs-more" data-needs-more>Show more topics</button>':'')+'</section>';
  }else if(!active){
   content='<section class="ns-needs-panel"><h2 tabindex="-1" data-needs-focus-heading>Choose a problem area</h2>'+
@@ -107,12 +104,16 @@ function landing(state){
    '<div class="ns-needs-choices">'+subdomain.topics.slice(0,state.limit).map(topicChoiceCard).join('')+'</div>'+
    (subdomain.topics.length>state.limit?'<button type="button" class="ns-needs-more" data-needs-more>Show more topics</button>':'')+'</section>';
  }
+ return content;
+}
+function landing(state){
  return area('<header class="ns-needs-hero"><p class="ns-needs-eyebrow">NOBODY’S SIMPLE · PROBLEM NAVIGATOR</p>'+
   '<h1>What part of life has been difficult?</h1>'+
   '<p>Choose a broad area, then narrow it to a type of problem and a topic. You can search the full catalogue at any point.</p></header>'+
   '<label class="ns-needs-filter-label" for="needs-problem-search">Search all topics</label>'+
-  '<input id="needs-problem-search" type="search" autocomplete="off" placeholder="Try relationships, sleep, identity, work…" value="'+e(state.query)+'" data-needs-search>'+
-  content+
+  '<input id="needs-problem-search" type="search" autocomplete="off" placeholder="Try “I can’t decide” or “low mood”" data-needs-search>'+
+  '<p class="ns-needs-filter-count ns-needs-search-status" data-needs-search-status role="status"></p>'+
+  '<div data-needs-content>'+problemChoices(state,null)+'</div>'+
   '<p class="ns-needs-footnote">'+atlasProblemIndex.length+' topics are available across these areas. The categories help you find a page; they do not diagnose or explain you.</p>');
 }
 export function browsableTopicsForNeedsMode(modeId){
@@ -139,7 +140,19 @@ export function renderNeedsConsole(root,parts=[]){
  const requestedTheme=mode==='area'&&NAV_THEMES.some(t=>t.id===path[1])?path[1]:'';
  const requestedSubdomain=requestedTheme&&subdomainsForArea(requestedTheme).some(g=>g.id===path[2])?path[2]:'';
  const state={theme:requestedTheme,subdomain:requestedSubdomain,query:'',limit:NAV_TOPIC_PAGE_SIZE};
- const paint=(focus=true)=>{root.innerHTML=landing(state);if(focus)focusHeading(root);};
+ root.innerHTML=landing(state);
+ const panel=root.querySelector('[data-needs-content]');
+ const status=root.querySelector('[data-needs-search-status]');
+ const paint=(focus=true)=>{
+  const matches=state.query.trim()?matchingTopics(atlasProblemIndex,state.query):null;
+  if (panel) panel.innerHTML=problemChoices(state,matches);
+  if (status) {
+   status.textContent=!matches?'':matches.length
+    ?'Showing '+Math.min(state.limit,matches.length)+' of '+matches.length+' topics'
+    :'No matching topics';
+  }
+  if(focus)focusHeading(root);
+ };
  root.__nsNeedsState=state;root.__nsNeedsPaint=paint;
  if(root.dataset.nsNeedsNavigatorBound!=='true'){
   root.dataset.nsNeedsNavigatorBound='true';
@@ -156,13 +169,11 @@ export function renderNeedsConsole(root,parts=[]){
   root.addEventListener('input',event=>{
    const input=event.target.closest('[data-needs-search]');if(!input)return;
    const current=root.__nsNeedsState;if(!current)return;
-   const caret=input.selectionStart;current.query=input.value;current.limit=NAV_TOPIC_PAGE_SIZE;
-   root.__nsNeedsPaint();
-   const next=root.querySelector('[data-needs-search]');
-   next?.focus?.();if(next&&caret!==null)next.setSelectionRange(caret,caret);
+   if(event.isComposing)return;
+   current.query=input.value;current.limit=NAV_TOPIC_PAGE_SIZE;
+   root.__nsNeedsPaint(false);
   });
  }
- root.innerHTML=landing(state);
 }
 
 // Maintained for catalogue/search unit tests; no separate browse interface uses this.

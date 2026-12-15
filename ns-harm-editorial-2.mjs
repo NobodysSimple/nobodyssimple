@@ -37,7 +37,7 @@ export const HARM_EDITORIAL_2=[
       "Find a confidential sexual violence or domestic abuse service.",
       "Seek urgent medical or emergency help where needed without waiting to decide about reporting."
     ],
-    "safety": "Sexual coercion and assault require consent- and safety-focused support. Do not encourage confrontation with the perpetrator or force detailed journaling. In the UK, NHS SARCs can provide support even without a police report.",
+    "safety": "If someone is pressuring or threatening you, you can seek confidential specialist support. You can leave this page without confronting them or writing down what happened. In England, an NHS sexual assault referral centre can help even if you have not reported to the police.",
     "source": [
       "NHS: Sexual assault referral centres",
       "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/"

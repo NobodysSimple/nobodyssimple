@@ -10211,7 +10211,7 @@ body.app-body .app-mobile-brand small,
 body.app-body .app-footer .brand small {
   display: block;
   margin-top: 5px;
-  color: #829087;
+  color: #4d6256;
   font: 700 8px/1.4 system-ui, sans-serif;
   letter-spacing: .13em;
 }
@@ -10643,7 +10643,7 @@ body.app-body .app-footer .app-footer-brand {
 body.app-body .app-footer-brand p {
   max-width: 300px;
   margin: 14px 0 0;
-  color: #7b887f;
+  color: #4d6256;
   font-size: 11px;
   line-height: 1.55;
 }

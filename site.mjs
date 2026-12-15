@@ -1218,6 +1218,12 @@ window.addEventListener('ns:account-profile-change',()=>refreshLifeIdentity(acco
 window.addEventListener('ns:journey-refresh',()=>refreshLifeIdentity(accountState()));
 configureAccountHost({maps:renderMaps, tools:accountTools.map(x=>({...x,href:x.href||`#tool/${encodeURIComponent(x.id)}`})), posts});
 if((!location.hash||location.hash==="#home")&&notebookStartsFirst())history.replaceState(null,"","#guide");
+// This is an in-page jump. Changing the fragment would dispatch the app router.
+document.querySelector('a.skip[href="#main"]')?.addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView({block:'start'});
+});
 let lastLifeHash=location.hash||'#home',lifeTransition=null;
 // Header disclosure menus are mutually exclusive; Escape and outside clicks dismiss them.
 document.addEventListener('click',ev=>{const clicked=ev.target.closest('.life-header-menu');for(const menu of document.querySelectorAll('.life-header-menu[open]'))if(menu!==clicked||ev.target.closest('a[href]'))menu.open=false;});
