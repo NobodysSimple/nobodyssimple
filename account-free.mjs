@@ -1,9 +1,11 @@
+import { authApi, firestore } from './account-cloud.mjs';
 import {deleteCommunityAccountData,exportCommunityAccountData} from './community-data.mjs';
 // Spark-plan data operations. Firestore rules enforce permissions, names and cooldowns.
-import {doc,collection,getDoc,getDocs,setDoc,deleteDoc,query,where,orderBy,limit,startAfter,documentId,serverTimestamp,runTransaction,writeBatch} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
-import {deleteUser} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
 import {nicknamePolicy,safeProfile,cleanSettings,canRename,SAVED} from './account-policy.mjs';
 import {validPortrait} from './ns-public-character.mjs';
+
+const {doc,collection,getDoc,getDocs,setDoc,deleteDoc,query,where,orderBy,limit,startAfter,documentId,serverTimestamp,runTransaction,writeBatch} = firestore;
+const {deleteUser} = authApi;
 const stamp=v=>v?.toMillis?.()||0;
 function checkUser(auth){if(!auth.currentUser)throw Error('Sign in first.');return auth.currentUser;}
 export async function freeAccountCall(db,auth,name,data={}){

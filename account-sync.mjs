@@ -1,7 +1,9 @@
+import { firestore } from './account-cloud.mjs';
 import {mergeLearningRecords} from './ns-journey-progress.mjs';
 import {mergeWorkspace} from './ns-field-guide-workspace-data.mjs';
-import {collection,doc,getDocs,onSnapshot,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 import {SAVED,parseJSON,withinSize,shouldConflict} from './account-policy.mjs';
+
+const {collection,doc,getDocs,onSnapshot,runTransaction,serverTimestamp} = firestore;
 export class SavedSync {
   constructor(db,workspace,notify){this.db=db;this.ws=workspace;this.notify=notify;this.keys=new Set();this.pending={};this.conflicts=new Map();this.revisions=new Map();this.retry=1000;this.timer=0;this.busy=false;this.uid=null;this.state='Local saving';this.stop=null;workspace.onChange=(key,value,deleted)=>this.queue(key,value,deleted);window.addEventListener('online',()=>this.flush());}
   start(uid){this.end();this.uid=uid;this.keys=new Set(parseJSON(this.ws.original.get('ns-account-sync-v2:'+uid),[]).filter(k=>SAVED[k]));this.pending=parseJSON(this.ws.original.get('ns-account-pending-v2:'+uid),{});this.listen();}

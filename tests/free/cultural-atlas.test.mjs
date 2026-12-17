@@ -202,7 +202,7 @@ test('culture discovery is at the bottom of the homepage, not a separate tab',()
  const strategy=source('strategy.mjs');
  const index=source('index.html');
  const sw=source('sw.js');
- assert.ok(strategy.includes("renderCultureAtlas(root.querySelector('#ns-home-culture-map'))"));
+ assert.ok(strategy.includes("mountCultureAtlas(root.querySelector('#ns-home-culture-map'))"));
  assert.ok(strategy.indexOf('id="ns-home-culture-map"')>strategy.indexOf('class="ns-home-shortcuts"'));
  assert.ok(index.includes('ns-cultural-atlas.css'));
  assert.ok(sw.includes('ns-cultural-atlas.mjs'));

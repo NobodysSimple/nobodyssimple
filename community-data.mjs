@@ -1,12 +1,14 @@
-import {collection,collectionGroup,doc,getDoc,getDocs,getCountFromServer,query,where,orderBy,limit,startAfter,serverTimestamp,writeBatch,runTransaction,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
-import {reload} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
+import { authApi, firestore } from './account-cloud.mjs';
 import {text,title,threadId,flowers,checkFile,attachmentName,LIMITS,REACTIONS,memberHandle} from './community-policy.mjs';
+
+const {collection,collectionGroup,doc,getDoc,getDocs,getCountFromServer,query,where,orderBy,limit,startAfter,serverTimestamp,writeBatch,runTransaction,onSnapshot} = firestore;
+const {reload} = authApi;
 const rows=s=>s.docs.map(d=>({id:d.id,...d.data(),cursor:d}));
 const millis=v=>v?.toMillis?.()||0;
 const BOARD_CATEGORIES=new Set(['general','support','advice','wins','questions','venting','creativity','everyday']);
 const postCategory=value=>BOARD_CATEGORIES.has(value)?value:'general';
 export function createCommunityClient(connection){
- const state=()=>connection(),db=()=>state().db,user=()=>state().auth.currentUser;
+ const state=()=>connection(),db=()=>state().db,user=()=>state().auth?.currentUser;
  const ref=(...p)=>doc(db(),...p),col=(...p)=>collection(db(),...p);
  function verified(privateWork=false){const u=user();if(!u?.emailVerified)throw Error('Sign in and verify your email to take part.');if(privateWork&&state().locked)throw Error('Unlock your saved work in Account before opening messages.');return u;}
  async function identity(){const u=verified(),p=(await getDoc(ref('profiles',u.uid))).data();if(!p?.nickname)throw Error('Choose a nickname in Account > Profile before joining the discussion.');return {authorUid:u.uid,nickname:p.nickname,handle:p.handle,avatarId:p.avatarId,avatarData:p.avatarData||''};}

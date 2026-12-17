@@ -27,7 +27,7 @@ test('Home source still mounts all feature modules in original order',()=>{
   assert.ok(current>previous,'Home component moved or missing: '+id);
   previous=current;
  }
- for(const mount of ["renderLatest(root.querySelector('#home-latest'),posts)","renderWisbody(root.querySelector('[data-ns-wisbody-full]'),{compact:true})","renderCultureAtlas(root.querySelector('#ns-home-culture-map'))"]){
+ for(const mount of ["renderLatest(root.querySelector('#home-latest'),posts)","renderWisbody(root.querySelector('[data-ns-wisbody-full]'),{compact:true})","mountCultureAtlas(root.querySelector('#ns-home-culture-map'))"]){
   assert.ok(source.includes(mount),mount);
  }
  assert.ok(source.includes('href="#navigate"'));

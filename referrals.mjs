@@ -53,7 +53,6 @@ export const emergencyNumbers = {
   AU: "000",
   NZ: "111",
   IN: "112",
-  SG: "995 for ambulance/fire · 999 for police",
   FR: "112",
   DE: "112",
   ES: "112",
@@ -62,7 +61,14 @@ export const emergencyNumbers = {
   BE: "112",
   PL: "112",
   CZ: "112",
-  IL: "100 police · 101 MDA ambulance",
+};
+
+const emergencyServices = {
+  // https://www.scdf.gov.sg/home/about-scdf/emergency-medical-services
+  // https://www.police.gov.sg/contact-us
+  SG: [["Ambulance or fire", "995"], ["Police", "999"]],
+  // https://www.gov.il/he/pages/police_national_emergency_lines
+  IL: [["Ambulance", "101"], ["Fire", "102"], ["Police", "100"]],
 };
 
 export const referralServices = [
@@ -180,16 +186,6 @@ const topicLabels = [
   ["worried about someone else", "Worried about someone else"],
 ];
 
-function guessedCountry() {
-  const language = String(navigator.language || "").toLowerCase();
-  if (language.includes("en-gb")) return "GB";
-  if (language.includes("en-au")) return "AU";
-  if (language.includes("en-nz")) return "NZ";
-  if (language.includes("en-ca")) return "CA";
-  if (language.includes("en-us")) return "US";
-  return "";
-}
-
 function serviceCard(item, featured = false) {
   const actions = Object.values(item.contact || {})
     .filter(Boolean)
@@ -201,30 +197,89 @@ function serviceCard(item, featured = false) {
 
 function renderEmergency(country) {
   const number = emergencyNumbers[country];
-  const place = countryName.get(country) || "your area";
-  return `<div class="support-emergency"><div><p class="eyebrow">If there is immediate danger</p><h2>Call emergency services now.</h2><p>If you might act on thoughts of harming yourself or someone else, or someone is in immediate danger, call ${number ? `<strong>${esc(number)}</strong>` : "your local emergency number"} in ${esc(place)}. If you can, ask someone nearby to stay with you.</p></div>${number ? `<a class="button bright" href="${esc(safeHref(`tel:${number.split(" ")[0]}`))}">Call ${esc(number)} ↗</a>` : `<a class="button bright" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find local help ↗</a>`}</div>`;
+  const place = countryName.get(country);
+  const dial = number?.match(/^\d+/)?.[0];
+  const services = emergencyServices[country];
+  const instruction = number
+    ? `Call <strong>${esc(number)}</strong> in ${esc(place)}.`
+    : services ? `Choose an emergency service in ${esc(place)}.` : 'Call your local emergency number.';
+  const callLinks = services
+    ? `<div class="referral-actions support-call-actions">${services.map(([name, phone]) =>
+        `<a class="button bright" href="tel:${phone}">${esc(name)} ${phone}</a>`).join('')}</div>`
+    : dial ? `<a class="button bright" href="tel:${dial}">Call ${dial}</a>` : '';
+  return `<section class="support-emergency"><div><h2>Immediate danger</h2>
+    <p>If you or someone else is in immediate danger, act now. ${instruction} If you can, ask someone nearby to stay with you.</p></div>
+    ${callLinks}
+    </section>`;
+}
+
+function internationalDirectories() {
+  const links = referralServices.filter(item => item.country === global)
+    .map(item => `<a class="button secondary" href="${esc(safeHref(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.name)} ↗</a>`);
+  return `<section class="support-primary"><div><h2>Find a live directory.</h2>
+    <p>Search for listening services and specialist support where you are.</p></div>
+    <div class="referral-actions">${links.join("")}</div></section>`;
 }
 
 export function renderSupport(main) {
-  const defaultCountry = guessedCountry();
-  main.innerHTML = `<div class="wrap support-page"><section class="support-intro"><p class="eyebrow">Real-world support</p><h1>If you need a person, start here.</h1><p class="lead">These are crisis lines, listening services, specialist organisations and live directories outside Nobody’s Simple. You do not need to finish a reflection or use a tool before reaching out.</p><p class="fine">Choose your country to see the most relevant options. You can change it at any time, including if you are travelling.</p></section><div id="support-emergency"></div><section class="support-controls" aria-label="Find a support service"><label>Country or area<select id="referral-country"><option value="">Choose your country or use global directories</option>${referralCountries.map(([code, label]) => `<option value="${code}" ${code === defaultCountry ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label><label>What kind of support do you need?<select id="referral-topic"><option value="">Show all support</option>${topicLabels.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("")}</select></label></section><section id="support-primary"></section><section class="support-directory"><div class="section-head"><div><p class="eyebrow">Browse the directory</p><h2>More services and specialist routes.</h2></div><p class="fine" id="support-count"></p></div><div class="referral-grid" id="support-results"></div></section><section class="support-note"><h3>A note about this list</h3><p>Services can change their hours or contact routes. Check the official service page before relying on a limited-hours option. If your country is not listed, start with <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline ↗</a> or <a href="https://www.befrienders.org/" target="_blank" rel="noopener noreferrer">Befrienders Worldwide ↗</a>.</p><p class="fine">Nobody’s Simple is not an emergency service, does not diagnose, and cannot provide treatment.</p></section></div>`;
+  main.innerHTML = `<div class="wrap support-page">
+    <section class="support-intro">
+      <h1>Find urgent or practical support</h1>
+      <p class="lead">Find a crisis line, a listening service or specialist help.</p>
+    </section>
+    <div id="support-emergency"></div>
+    <section class="support-controls" aria-label="Find a support service">
+      <label>Country or area
+        <select id="referral-country">
+          <option value="">Choose where you are now</option>
+          ${referralCountries.map(([code, label]) => `<option value="${code}">${esc(label)}</option>`).join('')}
+        </select>
+      </label>
+      <label>What kind of support do you need?
+        <select id="referral-topic">
+          <option value="">Show all support</option>
+          ${topicLabels.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join('')}
+        </select>
+      </label>
+    </section>
+    <div id="support-primary"></div>
+    <section class="support-directory">
+      <div class="section-head"><h2>Services and specialist support</h2><p class="fine" id="support-count" role="status"></p></div>
+      <div class="referral-grid" id="support-results"></div>
+    </section>
+    <section class="support-note">
+      <h3>A note about this list</h3>
+      <p>Check the official service page for current hours and contact details.</p>
+      <p class="fine">Nobody’s Simple is not an emergency service and does not provide diagnosis or treatment.</p>
+    </section>
+  </div>`;
 
-  const country = document.getElementById("referral-country");
-  const topic = document.getElementById("referral-topic");
+  const country = main.querySelector("#referral-country");
+  const topic = main.querySelector("#referral-topic");
+  const emergency = main.querySelector("#support-emergency");
+  const featured = main.querySelector("#support-primary");
+  const count = main.querySelector("#support-count");
+  const results = main.querySelector("#support-results");
+
   const update = () => {
     const selected = country.value;
     const selectedTopic = topic.value;
-    document.getElementById("support-emergency").innerHTML = renderEmergency(selected);
-    const primaryName = primaryByCountry[selected];
-    const primary = referralServices.find((item) => item.name === primaryName);
-    document.getElementById("support-primary").innerHTML = primary
-      ? `<section class="support-primary"><div><p class="eyebrow">A first route${countryName.get(selected) ? ` in ${esc(countryName.get(selected))}` : ""}</p><h2>Talk to someone now.</h2><p>Start with a crisis or listening service. You can choose another route below if this is not the right fit.</p></div>${serviceCard(primary, true)}</section>`
-      : `<section class="support-primary"><div><p class="eyebrow">Country not selected</p><h2>Find a live directory.</h2><p>Find A Helpline can help you locate a current service by country and topic. Befrienders Worldwide is another route for emotional support centres.</p></div><div class="referral-actions"><a class="button" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find A Helpline ↗</a><a class="button secondary" href="https://www.befrienders.org/" target="_blank" rel="noopener noreferrer">Befrienders Worldwide ↗</a></div></section>`;
-    const local = selected ? referralServices.filter((item) => item.country === selected || item.country === global) : referralServices.filter((item) => item.country === global);
-    const filtered = local.filter((item) => !selectedTopic || item.topics.includes(selectedTopic));
-    document.getElementById("support-count").textContent = `${filtered.length} ${filtered.length === 1 ? "route" : "routes"}`;
-    document.getElementById("support-results").innerHTML = filtered.length ? filtered.map((item) => serviceCard(item)).join("") : `<p class="notice">No matching route is listed for this country and topic yet. Try a different topic or use Find A Helpline.</p>`;
+    emergency.innerHTML = renderEmergency(selected);
+
+    const local = referralServices.filter(item => item.country === selected || item.country === global);
+    const matches = local.filter(item => !selectedTopic || item.topics.includes(selectedTopic));
+    const primary = matches.find(item => item.name === primaryByCountry[selected]);
+    const showDirectories = !selected || !matches.some(item => item.country === selected);
+    const remaining = matches.filter(item => item !== primary && !(showDirectories && item.country === global));
+
+    featured.innerHTML = primary
+      ? `<section class="support-primary"><h2>Talk to someone now.</h2>${serviceCard(primary, true)}</section>`
+      : (showDirectories ? internationalDirectories() : "");
+    count.textContent = remaining.length ? `${remaining.length} ${remaining.length === 1 ? "service" : "services"}` : "";
+    results.innerHTML = remaining.map(item => serviceCard(item)).join("");
+    results.closest('.support-directory').hidden = remaining.length === 0;
   };
+
   country.addEventListener("change", update);
   topic.addEventListener("change", update);
   update();

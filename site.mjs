@@ -3,8 +3,8 @@ import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook
 import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,refreshLifeIdentity,directionBetween} from './ns-life-shell.mjs';
 import {mountCompassPreview} from './ns-character-preview.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
-import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
-let detachCommunityAtlas=()=>{};
+import {mountCultureAtlas} from './ns-cultural-atlas-entry.mjs';
+let detachCultureAtlas;
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
 import {mountQuickToolsHome,attachQuickToolsPage,cleanupQuickToolsPage} from './ns-quick-tools.mjs';
 let detachQuickUrge=()=>{};
@@ -86,7 +86,6 @@ import {renderReasoningGuide,renderReasoningTool} from './ns-reasoning-bridge.mj
 import {renderCourseHub} from './ns-learn-courses.mjs?v=csw-20261121b';
 import {renderNotebookBlogPost} from './ns-blog-notebook.mjs?v=hello-notebook-20261115-2';
 import {mountPublishedTopicEditorial} from './ns-topic-publications.mjs';
-import { renderSupport } from "./referrals.mjs";
 configureStrategy(accountState);
 configureCommunity({connection:communityConnection,signIn:communitySignIn,confirmIdentity:communityConfirmIdentity});
 const main = document.querySelector("main");
@@ -136,14 +135,6 @@ const showWorkbook = options => {
   return renderIntegratedWorkbook(main,{...options,locked:Boolean(accountState().locked)});
 };
 installDailyCheckin();
-const supportDialog = document.createElement('dialog');
-supportDialog.className = 'support-dialog'; supportDialog.setAttribute('aria-label','Get help');
-supportDialog.innerHTML = '<div class="support-dialog-bar"><strong>Get help</strong><button type="button" class="button secondary" data-close-support>Close ×</button></div><div data-support-content></div>';
-document.body.append(supportDialog);
-supportDialog.querySelector('[data-close-support]').onclick = () => supportDialog.close();
-supportDialog.addEventListener('click',event=>{if(event.target===supportDialog)supportDialog.close();});
-function openSupport(){ if(supportDialog.open)return; supportDialog.showModal(); renderSupport(supportDialog.querySelector('[data-support-content]')); supportDialog.querySelector('[data-close-support]').focus(); }
-document.addEventListener('click',event=>{const link=event.target.closest('a[href="#support"]');if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;event.preventDefault();openSupport();});
 const imageLightbox = document.createElement("dialog");
 imageLightbox.className = "site-image-lightbox";
 imageLightbox.setAttribute("aria-label", "Full-size image");
@@ -306,7 +297,7 @@ function legacyLibrary() {
 }
 function homePage({learningView=null,scrollTo=null,wizardOnly=false}={}) {
   if(learningView !== null) { libraryState.view = ['crash','courses','videos','audios','blog','stories','debates'].includes(learningView) ? learningView : 'home'; libraryState.query = ''; }
-  renderHome(main, posts, {wizardOnly});
+  detachCultureAtlas=renderHome(main, posts, {wizardOnly});
   updateDailyCheckinButtons();
   mountQuickToolsHome(main,accountState);
   if(scrollTo) requestAnimationFrame(() => {
@@ -530,7 +521,7 @@ function blog() {
   // Mount both canonical renderers in independent roots. Forum refreshes cannot erase the blog.
   renderDiscussion(main.querySelector('#life-forum'));
   renderLearningHub(main.querySelector('#life-blog'),{embeddedBlog:true});
-  detachCommunityAtlas=renderCultureAtlas(main.querySelector('#life-culture-map'));
+  detachCultureAtlas=mountCultureAtlas(main.querySelector('#life-culture-map'));
 }
 function post(id) {
   const p = posts.find((p) => p.id === id);
@@ -923,7 +914,7 @@ function route() {
   detachQuickUrge();detachQuickUrge=()=>{};
   cleanupNSFieldGuide();
   cleanupCommunity();
-  detachCommunityAtlas();detachCommunityAtlas=()=>{};
+  detachCultureAtlas?.();detachCultureAtlas=undefined;
   main.onclick = null;
   const routeParts = location.hash.slice(1).split("/");
   const [name,id] = routeParts;
@@ -1087,7 +1078,6 @@ function route() {
       messages: () => renderMessages(main, safeRoutePart(id)),
       "discussion-moderation": () => renderDiscussionModeration(main),
       maps: () => renderAccount(main, "maps"),
-      support: () => { homePage({learningView:"home"}); openSupport(); },
       watch: () => {
         libraryState.view = "videos";
         libraryState.query = "";
@@ -1201,8 +1191,10 @@ function route() {
   if (pageLabelNode) pageLabelNode.textContent = pageLabel;
   if (pageKickerNode) pageKickerNode.textContent = pageKicker;
 }
+const editorialRequest = new AbortController();
+const editorialDeadline = setTimeout(() => editorialRequest.abort(), 3500);
 try {
-  const r = await fetch("content.json", { cache: "no-store" });
+  const r = await fetch("content.json", { cache: "no-store", signal: editorialRequest.signal });
   if (!r.ok) throw Error();
   const data = await r.json();
   if (!Array.isArray(data.posts)) throw Error();
@@ -1212,6 +1204,8 @@ try {
 } catch {
   loadError =
     "Published content could not be loaded. Check your connection and refresh; the curriculum and tools remain available.";
+} finally {
+  clearTimeout(editorialDeadline);
 }
 await accountReady;
 window.addEventListener('ns:account-profile-change',()=>refreshLifeIdentity(accountState()));
