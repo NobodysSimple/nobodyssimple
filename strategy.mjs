@@ -2,7 +2,7 @@ import {escapeHTML as esc, safeImage} from './core.mjs';
 import {renderWisbody as renderWisbodyUI} from './wisbody-ui.mjs';
 import {tools as toolCatalogue} from './tool-catalog.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
-import {renderCultureAtlas} from './ns-cultural-atlas.mjs';
+import {mountCultureAtlas} from './ns-cultural-atlas-entry.mjs';
 
 export const DRAFT_KEY='ns-account-tool-drafts-v2', QUOTE_KEY='ns-learn-quote-notes-v1';
 let account=()=>({preferences:window.nsAccountPreferences||{},syncKeys:[],locked:false});
@@ -75,7 +75,7 @@ export function renderStrategyHome(root,posts=[],rail='',options={}){
  renderLatest(root.querySelector('#home-latest'),posts);
  renderWisbody(root.querySelector('[data-ns-wisbody-full]'),{compact:true});
  setupHomeUpdates(posts);
- renderCultureAtlas(root.querySelector('#ns-home-culture-map'));
+ return mountCultureAtlas(root.querySelector('#ns-home-culture-map'));
 }
 
 function renderLatest(section,posts){

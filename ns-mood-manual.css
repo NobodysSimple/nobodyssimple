@@ -98,5 +98,7 @@
 
 /* Clear, proportionate urgent-care guidance on clinically sensitive topics. */
 .ns-mood-safety{max-width:780px;margin:0 auto 35px;padding:17px 21px;border:1px solid #d7ccae;border-left:4px solid #967c42;border-radius:0 13px 13px 0;background:#fdf8ed;color:#413d30}
+.ns-judge-hero .ns-mood-safety{margin:14px 0}
+.ns-judge-hero .ns-mood-safety h2{margin:0 0 6px;font-size:1.1rem}
 .ns-mood-safety p{font-size:.95rem;line-height:1.68;margin:0 0 9px}
 .ns-mood-safety a{font-size:.9rem;font-weight:750;color:#28583e;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}

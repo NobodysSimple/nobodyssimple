@@ -3,7 +3,7 @@
  * static assets may be cached; Firebase requests and personal data never are.
  * New assets are cached when visited rather than forcing a large precache.
  */
-const CACHE = 'nobodyssimple-release-v295-compass-preview';
+const CACHE = 'nobodyssimple-release-v297-guest-access';
 const OWN_CACHE_PREFIXES = ['nobodyssimple-v', 'nobodyssimple-release-v'];
 const SCOPE = self.registration.scope;
 const OFFLINE = new URL('offline.html', SCOPE).href;
@@ -331,6 +331,9 @@ const OFFLINE_MODULES = [
   "questionnaires.mjs",
   "quote-content-legacy.mjs",
   "referrals.mjs",
+  "support-entry.mjs",
+  "ns-cultural-atlas-entry.mjs",
+  "account-cloud.mjs",
   "sensory-recipe.mjs",
   "social-battery.mjs",
   "studio-course-lab-drafts.mjs",

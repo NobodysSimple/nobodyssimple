@@ -527,7 +527,7 @@ html[data-theme=dark] .sm-creed-editor textarea{background:#25392d;color:#f3efd9
 .life-focus :is(input,select,textarea){box-sizing:border-box;min-width:0;width:100%;min-height:44px;padding:8px 10px;border:1px solid #a9b9a3;border-radius:8px;background:#fffdf5;color:#294b38;font:500 14px/1.35 system-ui,sans-serif}
 .life-focus button:not(.life-focus-quiet){background:#315c43;color:#fffaf0;border:1px solid #315c43;border-radius:9px;min-height:44px;padding:8px 13px;font:650 13px system-ui,sans-serif;cursor:pointer}
 .life-focus .life-focus-actions,.life-focus-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.life-focus .life-focus-links a,.life-focus footer a{display:inline-flex;min-height:44px;align-items:center;color:#315c43!important;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.life-focus .life-focus-links a,.life-focus-library a{display:inline-flex;min-height:44px;align-items:center;color:#315c43!important;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .life-focus .life-focus-links button,.life-focus .life-focus-quiet{background:none;color:#315c43;border:0;min-height:44px;padding:6px 0;font:650 13px system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:start}
 .life-focus-card{border-top:1px solid #d5dccb;padding-top:10px;margin-top:9px}
 .life-focus-last,.life-focus-cue{white-space:pre-wrap}
@@ -537,7 +537,7 @@ html[data-theme=dark] .sm-creed-editor textarea{background:#25392d;color:#f3efd9
 html[data-theme=dark] .life-focus{background:#283f34;color:#edf2df;border-color:#718b75}
 html[data-theme=dark] .life-focus :is(.life-focus-label,header>span){color:#c5d7ba}
 html[data-theme=dark] .life-focus :is(input,select,textarea){background:#1f3329;color:#edf2df;border-color:#8ba48a}
-html[data-theme=dark] .life-focus :is(.life-focus-links a,footer a,.life-focus-links button,.life-focus-quiet){color:#e2ebd3!important}
+html[data-theme=dark] .life-focus :is(.life-focus-links a,.life-focus-library a,.life-focus-links button,.life-focus-quiet){color:#e2ebd3!important}
 html[data-theme=dark] .life-focus-card{border-color:#718b75}
 @media(max-width:600px){.life-character [data-life-focus-host]{margin:6px auto 8px}.life-focus{padding:12px}.life-focus h2{font-size:22px}}
 
@@ -565,3 +565,48 @@ html[data-theme=dark] :is(.lc-home,.lc-page){--lc-paper:#283f34;--lc-ink:#edf2df
 .life-editing .lc-home{display:none}
 @media(max-width:600px){.lc-home .lc-quick,.lc-checks{grid-template-columns:1fr}.lc-page{margin:8px auto}.lc-quick{gap:6px}}
 @media(max-width:350px){.lc-quick{grid-template-columns:1fr}}
+
+/* The same two routes are available above the private Character workspace. */
+.life-home-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 990px);
+  margin: 4px auto 6px;
+}
+.life-home-actions > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid #326048;
+  border-radius: 12px;
+  background: #315746;
+  color: #fff9ec;
+  text-decoration: none;
+  font: 650 15px/1.25 system-ui, sans-serif;
+}
+.life-home-actions > a + a {
+  background: #fff9ec;
+  color: #254737;
+}
+.life-home-actions > a:hover strong { text-decoration: underline; }
+.life-home-actions > a:focus-visible {
+  outline: 3px solid #172d23;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff9ec;
+}
+html[data-theme=dark] .life-home-actions > a:focus-visible { outline-color: #fff9ec; }
+.sanctuary-title [data-life-quiet] {
+  min-height: 44px;
+  margin-top: 8px;
+  white-space: normal;
+}
+.sanctuary-title [data-life-quiet-status]:empty { display: none; }
+@media (max-width: 480px) {
+  .life-home-actions { grid-template-columns: 1fr; }
+}
+
+.life-focus > details { margin-bottom: 0; }

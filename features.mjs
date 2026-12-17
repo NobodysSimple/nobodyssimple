@@ -318,7 +318,7 @@ function renderHomeLegacy(root, posts) {
 }
 
 export function renderHome(root, posts = [], options = {}) {
-  renderStrategyHome(root, posts, announcementRail(posts), {...options, renderConsole: pane => renderHelp(pane, {home:true})});
+  return renderStrategyHome(root, posts, announcementRail(posts), {...options, renderConsole: pane => renderHelp(pane, {home:true})});
 }
 
 export function renderHelp(root, options = {}) {

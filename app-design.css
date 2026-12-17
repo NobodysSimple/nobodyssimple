@@ -566,13 +566,15 @@ body.app-body #main .ui-illustrated-header { width:100%;max-width:none; }
 html[data-theme=dark] body.app-body #main :is(span,time) { color:var(--ui-ink)!important; }
 html[data-theme=dark] body.app-body #main .library-theme-card :is(strong,small,span) { color:#254536!important; }
 html[data-theme=dark] body.app-body #main .console-progress li[aria-current=step] { color:#173021!important; }
-body.app-body .support-dialog .support-intro { position:relative;padding:24px 145px 24px 24px;min-height:200px;border:1px solid var(--ui-line);border-radius:20px;background:var(--ui-soft) url('ns-character-helping.webp') calc(100% - 20px) center/100px 130px no-repeat; }
+body.app-body .support-dialog .support-intro { position:relative;padding:24px 145px 24px 24px;min-height:140px;border:1px solid var(--ui-line);border-radius:20px;background:var(--ui-soft) url('ns-character-helping.webp') calc(100% - 20px) center/100px 130px no-repeat; }
 body.app-body .support-dialog .support-intro h1 { font-size:34px;line-height:1.1; }
 body.app-body .support-dialog .support-intro .lead { font-size:13px; }
 body.app-body .support-dialog :is(.referral-card,.support-primary,.support-emergency,.support-note) { border:1px solid var(--ui-line);border-radius:17px;background:var(--ui-paper);color:var(--ui-ink); }
 body.app-body .support-dialog :is(.support-emergency,.support-primary) { padding:22px; }
+body.app-body .support-dialog .support-call-actions .button { margin-top:0; }
 body.app-body .support-dialog :is(h1,h2,h3,p,span,strong,small,label,a:not(.button)) { color:var(--ui-ink); }
-@media(max-width:620px){body.app-body .support-dialog .support-intro{padding:22px 85px 22px 18px;background-size:65px 90px;background-position:calc(100% - 10px) 30px}body.app-body .support-dialog .support-intro h1{font-size:27px}}
+@media(max-width:620px){body.app-body .support-dialog .support-intro{padding:18px 85px 18px 18px;min-height:112px;background-size:65px 90px;background-position:calc(100% - 10px) 30px}body.app-body .support-dialog .support-intro h1{font-size:27px}}
+html:is([data-low-stim=true],[data-visual=text]) body.app-body .support-dialog .support-intro { background-image:none;padding-right:24px;min-height:0; }
 body.app-body .library-theme-card-count { align-self:flex-start; }
 
 /* Direct toolbox directory: the actual tools sit beneath clear headings. */

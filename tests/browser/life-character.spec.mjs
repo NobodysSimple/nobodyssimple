@@ -18,7 +18,7 @@ test('character popups persist via the existing Field Guide, all directions are 
  await page.locator('.life-right').click();
  await expect(page.getByRole('heading',{name:'Lifestyle',exact:true})).toBeVisible();
  await page.locator('.life-top-tabs a[href="#home"]').click();
- await page.locator('.life-down').click();
+ await page.getByRole('link',{name:'Take a quiet minute',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Your Sanctuary'})).toBeVisible();
  await page.locator('.life-top-tabs a[href="#triumphs"]').click();
  await page.locator('[data-life-triumph] [name=body]').fill('I took time to rest.');
@@ -43,7 +43,7 @@ test('customise switches the two slot columns, persists and restores normal mode
  await expect(page.locator('body')).toHaveAttribute('data-life-scene','meadow');
  await page.locator('.life-left').click();await expect(page.locator('.life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
  await page.locator('.life-right').click();await expect(page.locator('.life-return-left')).toBeVisible();await page.locator('.life-return-left').click();
- await page.locator('.life-down').click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
+ await page.getByRole('link',{name:'Take a quiet minute',exact:true}).click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
  await page.locator('.life-top-tabs a[href="#blog"]').click();await expect(page.locator('#life-forum .board-campfire')).toBeVisible();await expect(page.locator('#life-blog .learn-section-panel')).toBeVisible();
  await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
  await page.locator('.life-top-tabs a[href="#learn"]').click();await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
@@ -86,7 +86,9 @@ test('profile banner previews and saves cosmetic patterns; settings and navigati
  await banner.getByLabel('More places').click();await expect(banner.locator('.life-more nav')).toBeVisible();for(const href of ['#questionnaires','#account/maps','#classic-home'])await expect(banner.locator('.life-more a[href="'+href+'"]')).toHaveCount(0);
  await banner.getByLabel('Settings',{exact:true}).click();await expect(banner.locator('.life-settings nav')).toBeVisible();await expect(banner.locator('.life-more nav')).toBeHidden();
  await page.keyboard.press('Escape');await expect(banner.locator('.life-settings nav')).toBeHidden();
- const check=await page.locator('.life-character-checkin').boundingBox(),challenge=await page.locator('.life-challenge').boundingBox();expect(check.y).toBeLessThan(challenge.y);expect(check.height).toBeGreaterThan(challenge.height);
+ const check=await page.locator('.life-character-checkin').boundingBox();
+ const help=await page.getByRole('link',{name:'Find help with a problem'}).boundingBox();
+ expect(help.y).toBeLessThan(check.y);
  await banner.getByRole('link',{name:'Notepad',exact:true}).click();await expect(page.getByRole('heading',{name:'Your Notepad'})).toBeVisible();
 });
 test('community and private messages have distinct compact headers',async({page})=>{

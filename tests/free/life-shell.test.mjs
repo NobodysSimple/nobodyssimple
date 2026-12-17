@@ -23,6 +23,6 @@ test('header identity, settings and sensible destinations use the existing activ
  assert.match(nav,/Notepad/);assert.match(nav,/href="#messages" aria-current="page"/);
  assert.match(bannerMarkup({locked:true,nickname:'Locked'},'#home',{}, {lessons:999}),/Power level Locked/);
 });
-test('Daily check-in precedes the secondary challenge and banner is customisable',()=>{
- const html=characterMarkup(readWorkspace(storage()).data);assert.ok(html.indexOf('data-ns-open-checkin')<html.indexOf('href="#navigate"'));assert.match(html,/data-life-gear="banner"/);assert.match(html,/Notepad/);
+test('Immediate help precedes daily check-in and banner is customisable',()=>{
+ const html=characterMarkup(readWorkspace(storage()).data);assert.ok(html.indexOf('href="#navigate"')<html.indexOf('data-ns-open-checkin'));assert.match(html,/data-life-gear="banner"/);assert.match(html,/Notepad/);
 });

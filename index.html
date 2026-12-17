@@ -130,7 +130,7 @@
         <header class="life-banner" aria-label="Nobody’s Simple navigation"></header>
         <div data-life-community hidden></div>
         <main id="main" tabindex="-1">
-          <p class="loading">Opening Nobody’s Simple…</p>
+          <div class="loading"><p>Opening Nobody’s Simple…</p><a href="#support">Get help</a></div>
         </main>
 
         <footer class="app-footer">
@@ -190,11 +190,15 @@
         message.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;font-size:0.8rem';
         message.textContent = startupErrors.slice(-3).join('\n') || 'No browser error was reported.';
         more.append(summary, message);
-        section.append(heading, detail, retry, more);
+        const support = document.createElement('a');
+        support.href = '#support';
+        support.textContent = 'Get help';
+        section.append(heading, detail, retry, ' ', support, more);
         root.replaceChildren(section);
       }, 15000);
     })();
     </script>
+        <script type="module" src="support-entry.mjs"></script>
         <script type="module" src="site.mjs?v=personal-creed-20261207"></script>
   </body>
 </html>

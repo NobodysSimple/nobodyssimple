@@ -16,7 +16,7 @@ export function startFieldGuideDraft(input={}){
     sources:pendingDraft.sourceType!=='manual'?[{app:pendingDraft.sourceType,id:pendingDraft.sourceId,title:pendingDraft.title,href:pendingDraft.sourceType==='lab'?'#lab':'#learn'}]:[]});
 }
 const rootLink='#guide';
-const nav=()=>`<nav class="ns-guide6-back" aria-label="Notepad navigation"><a href="#account">← Your space</a><a href="#lab">Life Lab ↗</a></nav>`;
+const nav=()=>`<nav class="ns-guide6-back" aria-label="Notepad navigation"><a href="#account">← Your space</a><a href="#guide/workspace/practice">Personal practices →</a></nav>`;
 const note=()=>`<p class="ns-guide6-small">This is your working notebook, not a fixed profile or diagnosis. An entry can be revised, contradicted or removed. Nothing here is shared publicly.</p>`;
 const statusLabel=id=>GUIDE_TAGS.find(t=>t.id===id)?.name||'Working note';
 const categoryLabel=id=>GUIDE_CATEGORIES.find(c=>c.id===id)?.name||'Your notes';
