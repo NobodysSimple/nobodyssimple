@@ -228,24 +228,24 @@ function updateGame(st,actionName,choice){
   default:return st;
  }
 }
-export function renderGameCarousel(host,guide){
+export function renderGameCarousel(host,guide,directGame=null){
  if(!host||!guide||guide.safetyFirst)return;
- const games=gamesForGuide(guide);
- host.innerHTML=carousel(games);
+ const games=directGame?[directGame]:gamesForGuide(guide);
+ host.innerHTML=directGame?'<div data-game-selection></div>':carousel(games);
  const track=host.querySelector('[data-game-track]'),selection=host.querySelector('[data-game-selection]');
  let filter='all',active=null,gameState=null;
  const repaint=()=>{
+  if(directGame)return;
   const subset=gamesForFilter(games,filter);
   track.innerHTML=subset.map(g=>gameCard(g,active?.id)).join('');
   host.querySelector('[data-game-count]').textContent=subset.length+' games · Swipe or use the arrows';
   host.querySelectorAll('[data-game-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gameFilter===filter)));
  };
- const open=game=>{
+ const open=(game,focus=true)=>{
   active=game;gameState=initialState(game);
   selection.innerHTML=gameControls(game,gameState);
   repaint();
-  selection.querySelector('h3')?.focus({preventScroll:true});
-  selection.scrollIntoView({block:'nearest',behavior:'instant'});
+  if(focus){selection.querySelector('h3')?.focus({preventScroll:true});selection.scrollIntoView({block:'nearest',behavior:'instant'});}
  };
  host.addEventListener('click',ev=>{
   const el=ev.target.closest('button');if(!el)return;
@@ -256,7 +256,7 @@ export function renderGameCarousel(host,guide){
    return;
   }
   if(el.dataset.gameOpen){const game=games.find(g=>g.id===el.dataset.gameOpen);if(game)open(game);return;}
-  if(el.hasAttribute('data-game-close')){active=null;gameState=null;selection.replaceChildren();repaint();host.querySelector('h2')?.focus({preventScroll:true});return;}
+  if(el.hasAttribute('data-game-close')){if(directGame){location.hash='#home';return;}active=null;gameState=null;selection.replaceChildren();repaint();host.querySelector('h2')?.focus({preventScroll:true});return;}
   if(el.hasAttribute('data-game-action')&&active){
    const previous=gameState,actionName=el.dataset.gameAction;
    let next=updateGame(gameState,actionName,el.dataset.gameChoice);
@@ -270,5 +270,12 @@ export function renderGameCarousel(host,guide){
    candidate?.focus({preventScroll:true});
   }
  });
- repaint();
+ if(directGame)open(directGame,false);else repaint();
+}
+
+export function renderRegulationGame(root,id){
+ const game=Object.hasOwn(GAME_BY_ID,id)?GAME_BY_ID[id]:null;
+ if(!game){root.innerHTML='<div class="wrap"><h1>Activity unavailable</h1><a href="#home">Return to Character</a></div>';return;}
+ root.innerHTML='<div class="wrap life-content"><h1 class="life-sr">'+e(game.title)+'</h1><div data-standalone-game></div></div>';
+ renderGameCarousel(root.querySelector('[data-standalone-game]'),{},game);
 }

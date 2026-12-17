@@ -1,6 +1,7 @@
 import './ns-shell.mjs';
 import {notebookStartsFirst,attachPublishedClip} from './ns-field-guide-notebook.mjs';
 import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,refreshLifeIdentity,directionBetween} from './ns-life-shell.mjs';
+import {renderRegulationGame} from './ns-regulation-games.mjs';
 import {mountCompassPreview} from './ns-character-preview.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
 import {mountCultureAtlas} from './ns-cultural-atlas-entry.mjs';
@@ -974,6 +975,7 @@ function route() {
       "workbook-topic": () => showWorkbook({topic:safeRoutePart(id)}),
       need: () => {
         const target=safeRoutePart(id);
+        if(routeParts[2]==='try'&&target.startsWith('process-')){renderNeedsActivity(main,target);return;}
         if(target==='support-safety'){renderNeedsActivity(main,target);return;}
         const match=getNeedsMode('regulate')?.options.find(x=>x.target===target);
         const mode=match?'regulate':target.startsWith('process-')?'process':null;
@@ -1053,7 +1055,11 @@ function route() {
         if(match)showWorkbook({mode:'regulate',option:match.id});
         else {renderTool(main,toolId);enhanceToolGuide(main,toolId);attachSteadyGuidebookToTool(main,toolId,guideId);}
       },
-      play: () => renderInteractiveTool(main, safeRoutePart(id)),
+      play: () => {
+        const toolId = safeRoutePart(id);
+        if (toolId.startsWith('game-')) renderRegulationGame(main, toolId.slice(5));
+        else renderInteractiveTool(main, toolId);
+      },
       guided: () => renderLifeNavigation(main, safeRoutePart(id)),
       team: () => renderTeam(main),
       simplyfocus: () => location.replace('#lifestyle/focus'),
