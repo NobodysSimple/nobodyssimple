@@ -81,7 +81,7 @@ export function notebookBlogMarkup(post,publishedPosts){
   <div class="nb-background nb-background-right" aria-hidden="true"></div>
   <div class="nb-top-scene" aria-hidden="true"></div>
   <div class="nb-shell">
-   <nav class="nb-backline" aria-label="Back to learning"><a href="#library/blog"><span aria-hidden="true">←</span> Back to Learn</a><span> / </span><span>Blog</span><span> / </span><span aria-current="page">${esc(post.title)}</span></nav>
+   <nav class="nb-backline" aria-label="Blog navigation"><a href="#blogs"><span aria-hidden="true">←</span> Back to blogs</a><span> / </span><span>Blog</span><span> / </span><span aria-current="page">${esc(post.title)}</span></nav>
    <div class="nb-columns">
     <aside class="nb-left-rail" aria-label="Article navigation">
      <div class="nb-left-sticky">

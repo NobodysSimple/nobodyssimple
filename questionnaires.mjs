@@ -162,9 +162,10 @@ function questionnaireHeader(eyebrow, title, lead) {
   return `<div class="section-title"><p class="eyebrow">${esc(eyebrow)}</p><h1>${title}</h1><p class="lead">${esc(lead)}</p></div>`;
 }
 
-export function renderQuestionnaires(root) {
+export function renderQuestionnaires(root, { embedded = false } = {}) {
+  const cardHeading = embedded ? 'h3' : 'h2';
   root.innerHTML = `<div class="wrap questionnaires-page">
-    ${questionnaireHeader("Understand yourself", "Questionnaires.", "Three different ways to notice patterns without turning a person into a fixed type.")}
+    ${embedded ? '<div class="section-title"><h2>Questionnaires</h2><p class="lead">Choose a questionnaire to explore your own patterns.</p></div>' : questionnaireHeader("Understand yourself", "Questionnaires.", "Three different ways to notice patterns without turning a person into a fixed type.")}
     <section class="questionnaire-notice" aria-label="How to use these questionnaires">
       <strong>Use these as starting points, not verdicts.</strong>
       <span>They are for reflection and education. None of these questionnaires is a clinical assessment, diagnosis or substitute for professional support.</span>
@@ -173,7 +174,7 @@ export function renderQuestionnaires(root) {
       <article class="questionnaire-card questionnaire-card-main">
         <div class="questionnaire-card-top"><span class="questionnaire-number">01</span><span class="questionnaire-meta">100 situation choices · 15–20 min</span></div>
         <p class="eyebrow">Nobody’s Simple original</p>
-        <h2>Nobody’s Simple Personality Test</h2>
+        <${cardHeading}>Nobody’s Simple Personality Test</${cardHeading}>
         <p>A longer, situation-based exploration that turns your choices into a practical, context-sensitive guide for relationships, work, decisions, regulation and growth.</p>
         <p class="questionnaire-caution"><b>Important:</b> This is an experimental reflective tool. It is not clinical, it does not diagnose anything and it has not been proven as a psychometric test.</p>
         <a class="button" href="#personality">Open Nobody’s Simple Personality Test ↗</a>
@@ -181,7 +182,7 @@ export function renderQuestionnaires(root) {
       <article class="questionnaire-card questionnaire-card-big-five">
         <div class="questionnaire-card-top"><span class="questionnaire-number">02</span><span class="questionnaire-meta">50 statements · 8–12 min</span></div>
         <p class="eyebrow">Five broad dimensions</p>
-        <h2>Big Five Personality Questionnaire</h2>
+        <${cardHeading}>Big Five Personality Questionnaire</${cardHeading}>
         <p>Rate short IPIP statements, then explore an interactive personality atlas: five dimensions, real-life contexts, chosen goals and practical experiments.</p>
         <p class="questionnaire-caution"><b>Important:</b> This browser version is an educational self-reflection. It is not clinical, diagnostic or a proven psychometric test, and the scores are not population percentiles.</p>
         <a class="button secondary" href="#big-five">Start the Big Five questionnaire ↗</a>
@@ -189,17 +190,17 @@ export function renderQuestionnaires(root) {
       <article class="questionnaire-card questionnaire-card-systems">
         <div class="questionnaire-card-top"><span class="questionnaire-number">03</span><span class="questionnaire-meta">30 statements · 10–15 min</span></div>
         <p class="eyebrow">Nobody’s Simple systems map</p>
-        <h2>How big are your systems?</h2>
+        <${cardHeading}>How big are your systems?</${cardHeading}>
         <p>Adjust your first visual estimate, then answer ten questions about each of Drive, Soothing and Threat. Compare the two maps and explore what to try when the systems are balanced, uneven or pulling against each other.</p>
         <p class="questionnaire-caution"><b>Important:</b> This is a reflective model of current prominence, not an objective measure of your worth, a diagnosis or a validated psychometric test.</p>
         <a class="button secondary" href="#systems" data-systems-entry>Map my systems ↗</a>
       </article>
     </section>
-    <section class="questionnaire-chooser">
+    ${embedded ? '' : `<section class="questionnaire-chooser">
       <div><p class="eyebrow">Which route fits?</p><h2>Choose the amount of detail you want.</h2></div>
       <div class="questionnaire-chooser-grid"><p><b>Want a researched five-dimension map?</b><br>Try the Big Five and explore the optional interactive atlas.</p><p><b>Prefer situation choices?</b><br>Try the Nobody’s Simple test for a different, original reflective route.</p><p><b>Want to understand the current balance?</b><br>Map Drive, Soothing and Threat, then compare your first impression with your answers.</p></div>
     </section>
-    <p class="pf-back"><a href="#home">← Back to the main screen</a></p>
+    <p class="pf-back"><a href="#home">← Back to the main screen</a></p>`}
   </div>`;
 }
 
