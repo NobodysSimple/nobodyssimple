@@ -3,6 +3,7 @@ test('character popups persist via the existing Field Guide, all directions are 
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/index.html#home');
  await expect(page.locator('.life-slot')).toHaveCount(13,{timeout:25000});
+ await page.getByText('Life domains and self-map',{exact:true}).click();
  await page.locator('[data-life-domain="communication"]').click();
  await expect(page.locator('dialog[open] h2')).toHaveText('Communication');
  await page.locator('dialog [name=body]').fill('Writing helps me communicate.');
@@ -29,11 +30,12 @@ test('character layout is accessible at phone width',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/index.html#home');
  await expect(page.locator('.life-slot')).toHaveCount(13,{timeout:25000});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(5);
+ await page.getByText('Life domains and self-map',{exact:true}).click();
  await page.locator('[data-life-domain=identity]').click();await expect(page.locator('dialog[open]')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('dialog[open]')).toHaveCount(0);
 });
 
 test('customise switches the two slot columns, persists and restores normal mode',async({page})=>{
- await page.goto('/index.html#home');await expect(page.locator('.life-slot:visible')).toHaveCount(13,{timeout:25000});
+ await page.goto('/index.html#home');await page.getByText('Life domains and self-map',{exact:true}).click();await expect(page.locator('.life-slot:visible')).toHaveCount(13,{timeout:25000});
  await page.locator('[data-life-customise]').click();await expect(page.locator('.life-slot:visible')).toHaveCount(0);
  await page.locator('[data-life-gear="hat"]').selectOption('sunhat');
  await page.locator('[data-life-gear="scene"]').selectOption('meadow');
