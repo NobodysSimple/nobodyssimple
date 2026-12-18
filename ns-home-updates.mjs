@@ -47,9 +47,9 @@ function openUpdates(){
  if(!bell)return;
  const el=dialog();
  const articles=current.length?current.map(post=>`<article class="ns-update-item"><div class="ns-update-item__meta"><span>${esc(post.announcementLabel||'Developer update')}</span><time>${esc(displayDate(post.publishedAt||post.updatedAt))}</time></div><h3>${esc(post.title||'An update from Nobody’s Simple')}</h3><p>${esc(readableBody(post.body||post.excerpt||post.intro||'A new update is available.'))}</p><a href="${esc(postLink(post))}">Read full update <span aria-hidden="true">→</span></a></article>`).join(''):'<p class="ns-updates-empty">No developer updates have been published yet. Check again another time.</p>';
- el.innerHTML=`<div class="ns-updates-header"><div><p class="ns-updates-eyebrow">FROM THE CREATOR</p><h2 id="ns-updates-heading">Developer updates</h2><p>Notes about what’s changing at Nobody’s Simple.</p></div><button type="button" data-ns-updates-close aria-label="Close updates">×</button></div><div class="ns-updates-list">${articles}</div>`;
+ el.innerHTML=`<div class="ns-updates-header"><div><p class="ns-updates-eyebrow">FROM THE CREATOR</p><h2 id="ns-updates-heading">Developer updates</h2><p>Notes about what’s changing at Nobody’s Simple.</p></div><button type="button" data-ns-updates-close aria-label="Close updates">×</button></div><div class="ns-updates-list">${articles}</div><div class="ns-updates-reading"><a class="button secondary" href="#blogs" data-ns-read-blogs>Read blogs</a></div>`;
  el.querySelector('[data-ns-updates-close]').onclick=()=>el.close();
- el.querySelectorAll('.ns-update-item a').forEach(a=>a.addEventListener('click',()=>el.close()));
+ el.querySelectorAll('.ns-update-item a, [data-ns-read-blogs]').forEach(a=>a.addEventListener('click',()=>el.close()));
  if(typeof el.showModal==='function'&&!el.open)el.showModal();else el.setAttribute('open','');
  const next=new Set(readSeen());current.forEach(p=>next.add(stamp(p)));saveSeen([...next]);syncBell();
  el.querySelector('[data-ns-updates-close]').focus();

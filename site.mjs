@@ -4,6 +4,7 @@ import {mountCharacter,mountTriumphs,mountGrounding,updateLifeBanner,refreshLife
 import {renderRegulationGame} from './ns-regulation-games.mjs';
 import {mountCompassPreview} from './ns-character-preview.mjs';
 import {setupHomeUpdates} from './ns-home-updates.mjs';
+import {blogDomains,blogDomainIds} from './ns-blog-domains.mjs';
 import {mountCultureAtlas} from './ns-cultural-atlas-entry.mjs';
 let detachCultureAtlas;
 import {renderNSUrgePause} from './ns-urge-pause.mjs';
@@ -389,8 +390,8 @@ function renderLearningHub(root,{embeddedBlog=false}={}) {
     const items = searchItems(posts.filter((post) => post.type === "debate"));
     content = `<section class="learn-section-panel"><div class="learn-section-heading learn-door-debates"><div><p class="eyebrow">Current topics · competing perspectives</p><h2>Debates</h2><p>Explore a focused question, understand the strongest arguments on different sides and decide what you think.</p></div><span class="learn-section-icon">↔</span></div><label class="learn-search">Search debates<input id="learn-search" type="search" value="${esc(s.query)}" placeholder="Find a question…"></label>${resourceGrid(items, "No debates have been published yet. New discussions will appear here when they are ready.")}</section>`;
   } else {
-    const items = searchItems(blogs);
-    content = `<section class="learn-section-panel"><div class="learn-section-heading learn-door-blog"><div><p class="eyebrow">Longer notes · arguments · reflections</p><h2>Blog</h2><p>Essays, arguments and reflections to explore at your own pace.</p></div><span class="learn-section-icon">Aa</span></div><label class="learn-search">Search the blog<input id="learn-search" type="search" value="${esc(s.query)}" placeholder="Find a thought…"></label>${resourceGrid(items, "No blog posts have been published yet. New writing will appear here automatically.")}</section>`;
+    const items = embeddedBlog ? blogs.slice(0, 3) : searchItems(blogs);
+    content = `<section class="learn-section-panel"><div class="learn-section-heading learn-door-blog"><div><p class="eyebrow">Longer notes · arguments · reflections</p><h2>Blog</h2><p>Essays, arguments and reflections to explore at your own pace.</p></div><span class="learn-section-icon">Aa</span></div>${embeddedBlog ? '<a class="button secondary" href="#blogs">Read blogs</a>' : `<label class="learn-search">Search the blog<input id="learn-search" type="search" value="${esc(s.query)}" placeholder="Find a thought…"></label>`}${resourceGrid(items, "No blog posts have been published yet. New writing will appear here automatically.")}</section>`;
   }
   root.innerHTML = embeddedBlog?`<div class="learn-page">${loadError?`<p class="notice error">${esc(loadError)}</p>`:""}<div id="learn-content">${content}</div></div>`:`<div class="learn-page"><section class="learn-page-hero"><div><p class="eyebrow">Learn · context without flattening</p><h2 id="home-learning-title">Learn with Nobody’s Simple.</h2><p class="lead">Read, watch, reflect and build understanding at the pace that fits. Choose one shelf; you do not need to commit to the whole library.</p></div><div class="learn-page-mark" aria-hidden="true">✳</div></section>${view !== "home" ? `<button type="button" class="learn-back" data-learn-view="home">← All Learn sections</button>` : ""}${loadError ? `<p class="notice error">${esc(loadError)}</p>` : ""}<div id="learn-content">${content}</div></div>`;
   root.querySelectorAll("[data-learn-view]").forEach((button) => button.addEventListener("click", () => {
@@ -480,49 +481,52 @@ function libraryResults() {
     .join("");
   target.innerHTML = `<p class="fine">2026–27 · 4 quarters · 12 modules · 48 lessons + 4 synthesis checkpoints.<br>“Planned” means no resource has been published for that lesson yet.</p>${quarterHTML || empty("No lessons match these filters. Try another search or switch to Videos & writing.")}<p class="fine">The curriculum is a learning sequence; lesson titles are questions to investigate.</p>`;
 }
-function legacyBlog() {
-  main.innerHTML = `<div class="wrap">${heading("The blog", "Space for a longer thought.", "Original posts, reflections and ideas. Separate from the curriculum, organized by theme.")}<div class="filters"><label>Search posts<input id="blog-search" type="search" placeholder="Find a thought…"></label><label>Theme<select id="blog-topic"><option value="">All themes</option>${[
-    ...new Set(
-      posts.filter((p) => p.type === "blog").flatMap((p) => p.topics || []),
-    ),
-  ]
-    .sort()
-    .map((t) => `<option>${esc(t)}</option>`)
-    .join(
-      "",
-    )}</select></label></div>${loadError ? `<p class="notice error">${esc(loadError)}</p>` : ""}<div class="grid" id="blog-posts"></div></div>`;
-  const update = () => {
-    const query = document.getElementById("blog-search").value.toLowerCase(),
-      topic = document.getElementById("blog-topic").value;
-    document.getElementById("blog-posts").innerHTML =
-      posts
-        .filter(
-          (p) =>
-            p.type === "blog" &&
-            (!topic || p.topics?.includes(topic)) &&
-            [p.title, p.excerpt, ...(p.topics || [])]
-              .join(" ")
-              .toLowerCase()
-              .includes(query),
-        )
-        .map(card)
-        .join("") ||
-      empty(
-        "No blog posts here yet. Published posts will automatically appear under their themes.",
-      );
+function blogLibrary(domain) {
+  const selected = blogDomains.some(item => item.id === domain) ? domain : "";
+  const entries = posts.filter(post => post.type === "blog").map(post => ({
+    post, domains: blogDomainIds(post),
+    searchText: [post.title, post.excerpt, post.intro, ...(post.topics || [])].join(" ").toLowerCase()
+  }));
+  main.innerHTML = `<div class="wrap life-blog-library">
+    <header class="life-blog-library-heading"><a href="#blog">← Back to Community</a><h1>Blog library</h1>
+      <p>Read the latest writing or browse by life domain.</p></header>
+    <div class="life-blog-library-filters">
+      <div><label for="blog-domain">Life domain</label><select id="blog-domain"><option value="">All blogs</option>${blogDomains.map(({id,title}) =>
+        `<option value="${id}"${id === selected ? " selected" : ""}>${esc(title)} (${entries.filter(entry => entry.domains.includes(id)).length})</option>`).join("")}</select></div>
+      <div><label for="blog-search">Search blogs</label><input id="blog-search" type="search" placeholder="Search by title or topic"></div>
+      <p id="blog-count" role="status"></p>
+    </div>
+    ${loadError ? `<p class="notice error">${esc(loadError)}</p>` : ""}
+    <div class="grid learn-content-grid" id="blog-posts"></div>
+  </div>`;
+  const filter = main.querySelector('#blog-domain');
+  const search = main.querySelector('#blog-search');
+  const count = main.querySelector('#blog-count');
+  const results = main.querySelector('#blog-posts');
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    const visible = entries.filter(({ domains, searchText }) =>
+      (!filter.value || domains.includes(filter.value)) && searchText.includes(query));
+    count.textContent = `${visible.length} published ${visible.length === 1 ? "blog" : "blogs"}`;
+    results.innerHTML = visible.map(({ post }) => card(post)).join("") ||
+      empty(filter.value || query ? "No blogs match. Try All blogs or a different search." : "No blogs have been published yet.");
+  }
+  filter.onchange = () => {
+    history.replaceState(history.state, "", filter.value ? `#blogs/${filter.value}` : "#blogs");
+    update();
   };
-  document.getElementById("blog-search").oninput = update;
-  document.getElementById("blog-topic").onchange = update;
+  search.oninput = update;
   update();
 }
 function blog() {
   libraryState.view = "blog";
   libraryState.query = "";
-  main.innerHTML='<div class="life-community-page"><section id="life-forum" aria-label="Community forum"></section><section id="life-blog" class="wrap life-blog-section" aria-label="Blog"></section><section id="life-culture-map" class="wrap life-blog-section" aria-label="Cultural atlas"></section></div>';
+  main.innerHTML='<div class="life-community-page"><section id="life-forum" aria-label="Community forum"></section><section id="life-blog" class="wrap life-blog-section" aria-label="Blog"></section><section id="life-culture-map" class="wrap life-blog-section" aria-label="Cultural atlas"></section><section id="life-questionnaires" aria-label="Questionnaires"></section></div>';
   // Mount both canonical renderers in independent roots. Forum refreshes cannot erase the blog.
   renderDiscussion(main.querySelector('#life-forum'));
   renderLearningHub(main.querySelector('#life-blog'),{embeddedBlog:true});
   detachCultureAtlas=mountCultureAtlas(main.querySelector('#life-culture-map'));
+  renderQuestionnaires(main.querySelector('#life-questionnaires'),{embedded:true});
 }
 function post(id) {
   const p = posts.find((p) => p.id === id);
@@ -1037,6 +1041,7 @@ function route() {
         library(bits);
       },
       blog,
+      blogs: () => blogLibrary(safeRoutePart(id)),
       writing: blog,
       tools: () => {
         // The separate, uncontextualised tools catalogue is retired. Old
@@ -1098,7 +1103,7 @@ function route() {
   window.scrollTo(0, 0);
   attachQuickToolsPage(main,location.hash,accountState);
   const title =
-    name === "learn" && (id === "lesson" || id === "path")
+    name === "blogs" ? "Blog library" : name === "learn" && (id === "lesson" || id === "path")
       ? (main.querySelector("h1")?.textContent?.trim() || "Learn")
       : name === "navigate"
       ? "Find your next step"
@@ -1153,6 +1158,7 @@ function route() {
     library: "Home",
     learn: "Learn",
     blog: "Community",
+    blogs: "Blog library",
     writing: "Home",
     account: "Account",
     profile: "Profile",

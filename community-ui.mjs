@@ -151,12 +151,14 @@ export async function renderDiscussion(root,id=''){
   </div>
   <div class="board-community-grid">
    <div class="board-community-main">
+    <div class="board-feed-controls">
     <p class="board-public-note">Posts and comments are public. Use your nickname and avoid sharing anyone’s private information.</p>
     <label class="field board-search-field">Search loaded discussions<input type="search" data-board-search placeholder="Search discussions…" autocomplete="off"></label>
     <div class="board-topic-filters" role="group" aria-label="Filter loaded discussions by suggested topic">
      ${boardTopics.map(topic=>`<button type="button" class="board-topic-filter" data-board-topic="${topic.id}" aria-pressed="${topic.id==='all'}"><span aria-hidden="true">${topic.icon}</span> ${topic.label}</button>`).join('')}
     </div>
     <p class="board-filter-note">Browse topics from loaded discussions. Older posts are grouped by suggested themes.</p>
+    </div>
     <div class="board-feed" data-board-feed><p role="status">Gathering conversations…</p></div>
     <button class="button secondary board-load-more" data-feed-more hidden>Load more discussions</button>
     <p role="status" data-feed-status></p><div data-staff-door></div>
