@@ -19,7 +19,7 @@ test('character popups persist via the existing Field Guide, all directions are 
  await page.locator('.life-right').click();
  await expect(page.getByRole('heading',{name:'Lifestyle',exact:true})).toBeVisible();
  await page.locator('.life-top-tabs a[href="#home"]').click();
- await page.getByRole('link',{name:'Take a quiet minute',exact:true}).click();
+ await page.getByRole('link',{name:/Sanctuary/,exact:true}).click();
  await expect(page.getByRole('heading',{name:'Your Sanctuary'})).toBeVisible();
  await page.locator('.life-top-tabs a[href="#triumphs"]').click();
  await page.locator('[data-life-triumph] [name=body]').fill('I took time to rest.');
@@ -45,7 +45,7 @@ test('customise switches the two slot columns, persists and restores normal mode
  await expect(page.locator('body')).toHaveAttribute('data-life-scene','meadow');
  await page.locator('.life-left').click();await expect(page.locator('.life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
  await page.locator('.life-right').click();await expect(page.locator('.life-return-left')).toBeVisible();await page.locator('.life-return-left').click();
- await page.getByRole('link',{name:'Take a quiet minute',exact:true}).click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
+ await page.getByRole('link',{name:/Sanctuary/,exact:true}).click();await expect(page.locator('.life-return-up')).toBeVisible();await page.locator('.life-return-up').click();
  await page.locator('.life-top-tabs a[href="#blog"]').click();await expect(page.locator('#life-forum .board-campfire')).toBeVisible();await expect(page.locator('#life-blog .learn-section-panel')).toBeVisible();
  await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();
  await page.locator('.life-top-tabs a[href="#learn"]').click();await expect(page.locator('body > [data-life-return] .life-return-right')).toBeVisible();await page.locator('.life-return-right').click();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createFocus,selectFocus,reviewFocus,activeFocuses,availablePractices,focusMarkup} from '../../ns-character-focus.mjs';
+import {createFocus,selectFocus,reviewFocus,setDailyIntention,activeFocuses,availablePractices,focusMarkup} from '../../ns-character-focus.mjs';
 import {readWorkspace,saveRecord,live} from '../../ns-field-guide-workspace-data.mjs';
 import {saveProfile} from '../../ns-self-map.mjs';
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
@@ -29,4 +29,13 @@ test('invalid input and locked rendering never create or expose private content'
  const r=saveRecord(s,'practice',{title:'<script>secret</script>'});
  selectFocus(s,r.id,r.revision);assert.match(focusMarkup(data(s)),/&lt;script&gt;secret/);
  assert.doesNotMatch(focusMarkup(data(s),true),/secret/);assert.doesNotMatch(focusMarkup(null),/data-focus-create/);
+});
+test('checking off an intention can be undone without completing the underlying practice',()=>{
+ const s=store(),r=createFocus(s,{action:'Ask for a pause'});
+ const checked=setDailyIntention(s,r.id,r.revision,true);
+ assert.equal(checked.status,'active');
+ assert.match(focusMarkup(data(s)),/aria-label="Complete Ask for a pause" checked/);
+ const undone=setDailyIntention(s,r.id,checked.revision,false);
+ assert.equal(undone.status,'active');
+ assert.doesNotMatch(focusMarkup(data(s)),/aria-label="Complete Ask for a pause" checked/);
 });

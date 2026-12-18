@@ -21,7 +21,8 @@ test('a slot catalogue is searchable, saves a choice and launches it directly', 
   const loadout = page.getByRole('region', { name: 'Your loadout' });
   const change = loadout.getByRole('button', { name: 'Change Act tool' });
   await change.click();
-  const picker = page.getByRole('dialog', { name: 'Act tools' });
+  await page.getByRole('region', { name: 'Act quick tools' }).getByRole('button', { name: 'Open Vault' }).click();
+  const picker = page.getByRole('dialog', { name: 'Act Vault' });
   const search = picker.getByRole('searchbox', { name: 'Search by tool or situation' });
   await expect(search).toBeFocused();
   await expect(picker.getByRole('button', { name: 'Equip Find an anchor', exact: true })).toHaveCount(0);
@@ -41,7 +42,9 @@ test('the picker supports keyboard dismissal and passes automated accessibility 
   const change = page.getByRole('button', { name: 'Change Act tool' });
   await change.focus();
   await page.keyboard.press('Enter');
-  const picker = page.getByRole('dialog', { name: 'Act tools' });
+  await page.getByRole('region', { name: 'Act quick tools' }).getByRole('button', { name: 'Open Vault' }).focus();
+  await page.keyboard.press('Enter');
+  const picker = page.getByRole('dialog', { name: 'Act Vault' });
   await expect(picker).toBeVisible();
   const results = await new AxeBuilder({ page }).include('[data-loadout-picker]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -60,7 +63,8 @@ test('a starter set changes all three slots and a quiet-life-area choice opens t
   }
 
   await loadout.getByRole('button', { name: 'Change Steady tool' }).click();
-  const picker = page.getByRole('dialog', { name: 'Steady tools' });
+  await page.getByRole('region', { name: 'Steady quick tools' }).getByRole('button', { name: 'Open Vault' }).click();
+  const picker = page.getByRole('dialog', { name: 'Steady Vault' });
   await picker.getByLabel('Life area').selectOption('connection');
   await picker.getByRole('button', { name: 'Equip Make room for a feeling', exact: true }).click();
   await loadout.getByRole('link', { name: /Make room for a feeling/ }).click();

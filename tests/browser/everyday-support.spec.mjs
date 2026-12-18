@@ -5,7 +5,7 @@ test('Home offers problem help and a quiet minute in the first viewport', async 
   await page.goto('/index.html#home');
   const actions = page.getByRole('navigation', {name:'Help for right now'});
   const find = actions.getByRole('link', {name:'Find help with a problem'});
-  const pause = actions.getByRole('link', {name:'Take a quiet minute'});
+  const pause = page.getByRole('link', {name:/Sanctuary/});
   await expect(find).toBeInViewport({ratio:1});
   await expect(pause).toBeInViewport({ratio:1});
   expect((await new AxeBuilder({page}).include('.life-home-actions').analyze()).violations).toEqual([]);

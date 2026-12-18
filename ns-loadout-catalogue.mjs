@@ -123,15 +123,38 @@ export function loadoutCatalogue(slot, query = '', theme = '') {
   return { tools, practices };
 }
 
-export function readLoadout(storage) {
-  const defaults = starterLoadouts[0].slots;
-  let saved;
-  try { saved = JSON.parse(storage?.getItem(CHARACTER_LOADOUT_KEY) ?? '{}'); } catch { /* usable defaults */ }
-  return Object.fromEntries(loadoutSlots.map(({ id }) => [id, findLoadoutTool(id, saved?.[id])?.id || defaults[id]]));
+function storedLoadout(storage) {
+  try { return JSON.parse(storage?.getItem(CHARACTER_LOADOUT_KEY) ?? '{}'); }
+  catch { return {}; }
 }
 
-export function saveLoadout(storage, slots) {
-  storage.setItem(CHARACTER_LOADOUT_KEY, JSON.stringify(Object.fromEntries(
-    loadoutSlots.map(({ id }) => [id, findLoadoutTool(id, slots[id])?.id || starterLoadouts[0].slots[id]])
-  )));
+function normalizeSlots(saved) {
+  return Object.fromEntries(loadoutSlots.map(({ id }) => [id,
+    saved?.[id] === null ? null : findLoadoutTool(id, saved?.[id])?.id || starterLoadouts[0].slots[id]
+  ]));
+}
+
+const trayLimit = 9;
+function normalizeTray(slot, ids) {
+  return [...new Set(ids)].filter(id => findLoadoutTool(slot, id)).slice(0, trayLimit);
+}
+
+export const readLoadout = storage => normalizeSlots(storedLoadout(storage));
+
+export function readLoadoutTrays(storage, equipped) {
+  const saved = storedLoadout(storage);
+  return Object.fromEntries(loadoutSlots.map(({ id }) => {
+    const defaults = [equipped[id], ...starterLoadouts.map(set => set.slots[id]),
+      ...directTools.filter(tool => tool.slot === id).map(tool => tool.id)];
+    const ids = Array.isArray(saved?.trays?.[id]) ? saved.trays[id] : defaults;
+    return [id, normalizeTray(id, ids)];
+  }));
+}
+
+export function saveLoadout(storage, slots, trays) {
+  const saved = normalizeSlots(slots);
+  saved.trays = trays
+    ? Object.fromEntries(loadoutSlots.map(({ id }) => [id, normalizeTray(id, trays[id] || [])]))
+    : storedLoadout(storage)?.trays;
+  storage.setItem(CHARACTER_LOADOUT_KEY, JSON.stringify(saved));
 }

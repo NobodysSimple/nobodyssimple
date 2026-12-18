@@ -928,6 +928,7 @@ function route() {
   if (name === "maps" || (name === "tool" && id === "maps")) { location.replace("#account/maps"); return; }
   const currentName = name || "home";
   document.body.dataset.lifeRoute=currentName;
+  document.body.removeAttribute('data-starting');
   updateLifeBanner(accountState(),location.hash);
   setupHomeUpdates(posts);
   if(name === "routes" || name === "route") { location.replace("#home"); return; }
